@@ -76,3 +76,14 @@ Neither law "balances load" toward uniform. Evidence: `E04/long_horizon`.
 **F19. INFERRED: the harness stepper is a second implementation of the law.** It is an independent vectorized re-implementation of the Boolean-sector map.
 It matched the Engine bit-for-bit on random states (L=3, 4, 5, 8 updates), on every Engine-checked comparison case, and on L=9 for the halo burst.
 Results that rely on it beyond the Engine-checked windows (fresh samples in F8, F12, F13) carry that caveat. AGENTS.md rule 5 ("only Engine advances state") is respected in the sense that the stepper never feeds the Engine.
+
+## Discussion probes
+
+**F20. VERIFIED (E05): the engine already supports exact integer superposition, but not unitarity.**
+With the linear tensor 3×L0 (2O-covariant, 288 monomials) and r=0, Rule3 reduces exactly to b' = Mb − a.
+Over 40 updates, F(s1+s2) = F(s1)+F(s2) bit-for-bit. A state plus its negative cancels exactly (destructive interference), and the run rewinds exactly.
+But amplitudes grow without bound: the largest integer is 6 bits at update 1, 23 at 10, 45 at 20 and 92 at 40 (about 2.3 bits per update). No norm is conserved.
+INFERRED: over the integers, the only matrices that conserve the Euclidean norm are signed permutations. So exact-integer, norm-conserving, linear dynamics cannot mix basis states, which is what genuine quantum superposition requires.
+Routes:
+- (a) An integer leapfrog whose operator M has spectrum within [−2, 2]. It would conserve a non-Euclidean quadratic energy instead.
+- (b) An exact ring containing 1/√2 and i, such as Clifford+T amplitudes. This leaves Rule3's integer contract.
