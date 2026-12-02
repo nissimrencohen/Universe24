@@ -164,20 +164,21 @@ def recoverability(model, T, seed, region_sizes, times_single):
 def run(cid):
     """Stages are checkpointed to <id>.partial.json so a killed run resumes where it stopped.
 
-    E (27 qubits) runs every stage in complex64: in complex128 it was OOM-killed twice at the
-    machine's 14 GB cgroup limit (deviation from the pre-registration, which fixed complex64
-    only for E's reference run; recorded in FINDINGS).
+    Precision as pre-registered: complex128 everywhere except E's reference (recoverability)
+    run, which is complex64. E was OOM-killed once in its OTOC stage (it held the Haar state
+    plus two evolved copies); the OTOC now regenerates the Haar state instead.
     """
     cell, L, T = CONF[cid]
     J, th = params(20261202)[cell]
     big = L == 3
-    dt = np.complex64 if big else np.complex128
+    dt = np.complex128
+    dt_rec = np.complex64 if big else np.complex128
     t0 = time.time()
     part = RUNS / 'E08_qca_measure' / f'{cid}.partial.json'
     part.parent.mkdir(parents=True, exist_ok=True)
     out = json.loads(part.read_text()) if part.exists() else {}
     out.update({'config': cid, 'cell': cell, 'L': L, 'T': T, 'J': J.tolist(), 'theta': th.tolist(),
-                'dtype': np.dtype(dt).name})
+                'dtype': np.dtype(dt).name, 'dtype_recover': np.dtype(dt_rec).name})
 
     def stage(key, fn):
         if key in out:
@@ -226,7 +227,7 @@ def run(cid):
     sizes = list(range(1, N)) if not big else [1, 3, 6, 9, 12, 15, 18, 21, 24, 26]
     tsingle = set(range(T + 1)) if not big else {0, 2, 4, 6, 8}
     for name, mix in (('recover_law', True), ('recover_shadow', False)):
-        stage(name, lambda: recoverability(Model(cell, L, J, th, mixing=mix, dtype=dt), T, 3, sizes, tsingle))
+        stage(name, lambda: recoverability(Model(cell, L, J, th, mixing=mix, dtype=dt_rec), T, 3, sizes, tsingle))
     out['seconds'] = time.time() - t0
     return out
 

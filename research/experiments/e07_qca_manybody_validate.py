@@ -46,11 +46,19 @@ def _check(cell, L, J, th):
     dims = [m.d] * m.N
     dist = [int(sum(min(v, L - v) for v in x)) for x in m.coords]
     far = [y for y in range(m.N) if dist[y] >= 2]
+    if dt == np.complex64:
+        # float32 accumulation over 2^26 terms leaves ~1e-4 noise in single-cell marginals, so the
+        # light cone is checked in complex128 (one model, two full vectors at a time)
+        del m
+        m = Model(cell, L, J, th)
+        psi = psi.astype(np.complex128)
+        out['light_cone_dtype'] = 'complex128'
     a = m.step(psi)
     ra = {y: reduced(a, dims, [y]) for y in far}; del a
     b = m.step(m.apply_local(psi, shift_op(m.d), 0))
     out['light_cone_violation'] = max((trace_distance(ra[y], reduced(b, dims, [y])) for y in far), default=0.0)
     del b, m
+    psi = psi.astype(dt)
     # classical shadow: populations frozen
     sh = Model(cell, L, J, th, mixing=False, dtype=dt)
     q = psi
