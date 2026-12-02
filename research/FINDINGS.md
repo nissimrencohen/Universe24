@@ -152,6 +152,18 @@ Code: `qca/manybody.py`, `experiments/e07_*.py` (validation), `e08_qca_measure.p
   - I(R:A) in D for |A| = 1..7 is 0.02, 0.04, 0.15, 3.02, 5.90, 6.00, 6.00 bits out of 6.
   - This is the Hayden–Preskill / Page pattern of a scrambler.
 
+- **Robustness (two further pre-registered parameter draws, A–D, M1 and M4 only):**
+
+  | draw | A | B | C | D |
+  | --- | --- | --- | --- | --- |
+  | seed 20261203: S̄/P1, min cell/P1 → H-sat | 0.957, 0.872 → fail | 0.902, 0.778 → fail | 0.974, 0.960 → pass | 0.912, 0.763 → fail |
+  | seed 20261204: S̄/P1, min cell/P1 → H-sat | 0.981, 0.955 → pass | 0.999, 0.999 → pass | 1.000, 0.999 → pass | 1.000, 1.000 → pass |
+  | min_y max_t D_y (03 / 04) | 0.127 / 0.088 | 0.010 / 0.019 | 0.024 / 0.005 | 0.016 / 0.004 |
+
+  - Entropy saturation depends on the parameters. It fails for 4 of the 8 extra draws, including D at seed 20261203 (θ = 0.76, 2.35, 1.57), and holds in all four at seed 20261204.
+  - The D_y criterion fails for every d ≥ 4 draw (F25) and passes for every tet2 draw.
+  - So the owner's hypothesis is not a property of "the law" as a family. At best it holds for some parameter choices.
+
 **F25. VERIFIED + INFERRED: the D_y threshold is failed by the random-circuit control too.**
 - The pre-registered control (ii), fresh Haar two-cell gates (a generic scrambler), gives min_y max_t D_y = 0.115 / 0.027 / 0.016 / 0.0098 for A–D. That fails the same 0.05 threshold in B, C and D. (VERIFIED)
 - INFERRED: once cells approach the maximally mixed state I/d, a local perturbation changes single-cell marginals very little, even though the perturbation has spread. For d ≥ 4 the 0.05 bar is not a criterion that even a known scrambler meets on 8 cells.
