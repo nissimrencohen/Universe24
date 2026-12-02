@@ -8,3 +8,7 @@ dist/
 coverage.xml
 .coverage
 runs/
+
+# research fork
+research/runs/
+.venv/
