@@ -27,7 +27,8 @@ bash research/experiments/run_all.sh        # writes research/runs/ (gitignored)
 | `CLAIMS_LEDGER.md` | Every substantive README/docs claim → status → evidence |
 | `GAPS.md` | Each PHYSICS.md criterion → why it fails → what would move it |
 | `MENTAL_MODEL.md` | One-page plain-language model of the update rule and architecture |
-| `IDEAS.md` | Phase 3 (not started) |
+| `IDEAS.md` | Phase 3 ideas |
+| `qca/` | Universe24-Q (separate quantum research law), D6 pre-registrations |
 | `harness/u24h.py` | Matched-control measurement harness (`compare(bits, L, steps)`) |
 | `experiments/e0*.py` | One script per experiment, fixed seeds |
 | `runs/` | Generated outputs (gitignored), one folder per experiment id |
@@ -44,6 +45,27 @@ r['Q_conserved'], r['S2_difference'], r['support_difference'], r['engine_seconds
 (6 updates by default) and refuses to run if they disagree. The stepper is an
 independent re-implementation of the documented Boolean-sector map. It is used
 only for measurement over long horizons and never feeds the Engine.
+
+## D6: Universe24-Q, a separate quantum research law (owner's idea, interpretation B)
+
+`research/qca/` holds a **separate** law, never pooled with the repo's
+`capacity-scatter48`. In it every cell is a quantum system in superposition of
+all its states.
+
+* Step 1 (single particle, 48 channels, `qca/u24q.py`, E06):
+  * a covariant, unitary, local quantum walk exists (F21);
+  * its front is far less anisotropic than the classical one (F22, preliminary).
+* Step 2 (many-body, d = 2–8 per cell, 8–27 cells, exact statevector, `qca/manybody.py`, E07/E08):
+  * Pre-registered in `qca/PREREG_D6_step2.md` before any measurement.
+  * Results are F23–F27.
+  * **The pre-registered primary hypothesis fails in all five configurations.**
+  * By the pre-registered OTOC and region criteria, the law scrambles for d ≥ 6 on 8 cells and for d = 2 on 27 cells. Information about a local initial condition leaves every single cell. It is held only collectively by any region larger than half the system.
+  * That is the Holevo-consistent form of "information about the part is everywhere"; no single cell contains the whole.
+
+```bash
+bash research/experiments/run_d6_step2.sh   # sequential, resumable; ~12 GB peak on a 15 GB machine, ~10 h
+python research/experiments/e08_analyze.py  # applies the pre-registered criteria
+```
 
 ## Headline of the audit (details in FINDINGS.md)
 

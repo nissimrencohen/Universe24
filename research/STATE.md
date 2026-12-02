@@ -1,6 +1,6 @@
 # STATE: living status
 
-_Last update: 2026-12-02. Phase: **Phase 3 started with D6 (owner's idea: every cell in local superposition), on a separate research law in `research/qca/`.** H1 verified (F21); H2 preliminary (F22)._
+_Last update: 2026-12-02. Phase: **Phase 3, D6 step 2 complete (many-body Universe24-Q, pre-registered); stopped for owner review as instructed.** H1 verified (F21); H2 preliminary (F22); step-2 results F23–F27._
 
 ## Environment (VERIFIED)
 
@@ -51,7 +51,21 @@ _Last update: 2026-12-02. Phase: **Phase 3 started with D6 (owner's idea: every 
 
 ## Next step
 
-Wait for owner approval of the Phase 3 shortlist (below). Do not start ideation experiments before then.
+**Stopped after D6 step 2, as instructed. Waiting for the owner.** Do not start step 3 (few-particle / number-conserving sector) or step 4 (tensor networks) before approval.
+
+### D6 step 2 summary (pre-registration `qca/PREREG_D6_step2.md` at 7981e71; results F23–F27)
+
+| config | H-sat | H-spread (D_y / OTOC) | PRIMARY | controls | "every cell holds it" | scrambling |
+| --- | --- | --- | --- | --- | --- | --- |
+| A tet2 2³ | pass | pass / **fail 0.745** | fail | pass | fail | fail (finite size, see E) |
+| B diag4 2³ | **fail** | **fail** / pass | fail | pass | fail | fail |
+| C face6 2³ | pass | **fail** / pass | fail | pass | fail | pass |
+| D vert8 2³ | pass | **fail** / pass | fail | pass | fail | pass |
+| E tet2 3³ (27 qubits) | pass | **fail** / pass 0.996 | fail | pass | fail | pass |
+
+Robustness draws: H-sat fails in 4 of 8; D_y fails in every d ≥ 4 draw, and the random-circuit control also fails it (F25).
+
+Reproduce: `bash research/experiments/run_d6_step2.sh`. It runs sequentially and resumably, needs about 12 GB peak for E (on a 15 GB machine) and takes about 10 h on this machine.
 
 ### Proposed Phase 3 shortlist (not started)
 
@@ -61,7 +75,7 @@ Wait for owner approval of the Phase 3 shortlist (below). Do not start ideation 
 | D2 | Transport regime: ballistic vs diffusive vs localized response of a single perturbation, large L, many seeds, capacity vs free | G1 balancing / distribution |
 | D3 | Emergent persistent structures: exhaustive search for localized oscillators or translating gate-active patterns | G4 massive bodies / emergent structure |
 | D4 | Operational delay metric: measure held-time delay through prepared congested media and test the probe independence the equivalence principle needs | G3 metric / clocks |
-| D6 | **Owner's idea, interpretation B, ACTIVE:** Universe24-Q, a 2O-covariant quantum walk / QCA on the same lattice and labels. H1 existence: done (F21). H2 continuum isotropy and dispersion (Weyl/Dirac?): next. H3 interference vs classical control. Multi-particle (per-slot superposition of occupation, the quantum capacity gate): later, small lattices | G5 Lorentz, G10 quantum |
+| D6 | **Owner's idea, interpretation B, ACTIVE (step 2 done, F23–F27; stopped for review):** Universe24-Q, a 2O-covariant quantum walk / QCA on the same lattice and labels. H1 existence: done (F21). H2 continuum isotropy and dispersion (Weyl/Dirac?): next. H3 interference vs classical control. Multi-particle (per-slot superposition of occupation, the quantum capacity gate): later, small lattices | G5 Lorentz, G10 quantum |
 | D5 | Coarse-grained isotropy and front speed: compare to the 1/√3 zigzag bound and to cube vs sphere anisotropy | G5 Lorentz / light cone |
 
 ## Phase 0 record

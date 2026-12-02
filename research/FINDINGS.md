@@ -140,21 +140,25 @@ Code: `qca/manybody.py`, `experiments/e07_*.py` (validation), `e08_qca_measure.p
 | B diag4 (4, 16) | 0.955 | **0.878** | fail | **0.0099** | 0.913 | fail | **fail** | pass | fail | fail (I(R:0) = 0.46 > 0.40) |
 | C face6 (6, 20.7) | 0.986 | 0.970 | pass | **0.0114** | 0.935 | fail | **fail** | pass | fail | **pass** |
 | D vert8 (8, 24) | 0.997 | 0.993 | pass | **0.0081** | 0.980 | fail | **fail** | pass | fail | **pass** |
-| E tet2 L=3 (2, 27) | E_PENDING |
+| E tet2 L=3 (2, 27), T=8 | 0.9993 | 0.9988 | pass | **0.0022** | 0.996 | fail | **fail** | pass | fail | **pass** |
 
-- **The owner's primary hypothesis, as pre-registered, fails in every configuration run so far.** H-sat holds for A, C and D. H-spread fails everywhere, for two different reasons:
+- **The owner's primary hypothesis, as pre-registered, fails in all five configurations.** H-sat holds for A, C, D and E. H-spread fails everywhere, for two different reasons:
   - In A the OTOC never reaches 0.9 by T=12 (0.68 at t=8, 0.745 at t=12, still rising).
-  - In B, C and D the perturbation criterion D_y ≥ 0.05 fails.
+  - In B, C, D and E the perturbation criterion D_y ≥ 0.05 fails (E: 0.0022), although the OTOC passes (0.91–0.996).
 - Controls behave exactly as pre-registered:
   - The shadow (no mixing) has D_y < 4e−15 at distance ≥ 2, clock-OTOC < 2e−15, and shift-OTOC < 3e−15 at every t.
   - Without mixing, local information never leaves cell 0's neighbourhood.
 - **The strong reading "every cell holds the information" is rejected in every configuration.**
   - At T, the largest single-cell I(R:y) is 0.46 bits out of a possible 4 (B, cell 0). For every other cell it is 0.0004–0.05 bits.
   - Distant-cell MI is small and of the order of the Haar value: law 0.060 / 0.0054 / 0.0015 / 0.0003 vs Haar 0.024 / 0.0026 / 0.0005 / 0.0002 (A–D).
-- **The scrambling reading holds for C and D.**
+- **The scrambling reading holds for C, D and E.**
   - The information about cell 0's initial state is almost absent from every single cell, but almost fully present in any region larger than half the system.
   - I(R:A) in D for |A| = 1..7 is 0.02, 0.04, 0.15, 3.02, 5.90, 6.00, 6.00 bits out of 6.
+  - In E (27 qubits) I(R:A) for |A| = 1, 3, 6, 9, 12, 15, 18, 21, 24, 26 is 0.0001, 0.0002, 0.0006, 0.003, 0.14, 1.86, 2.00, 2.00, 2.00, 2.00 bits out of 2. Every single cell holds ≤ 1e-4 bits.
   - This is the Hayden–Preskill / Page pattern of a scrambler.
+  - The E reference run is complex64 as pre-registered. Its I values exceed the maximum by up to 2e−4, which is the precision of that run.
+- E's shadow control holds at 27 qubits: D_y at distance ≥ 2 < 4e−14, clock-OTOC < 2e−14, and I(R:0) at T = 1.88 of 2 bits stays in cell 0.
+- E's late MI(0:far) is 1.4e−7, against a Page/Haar estimate of 4.8e−8. Its half-system entropy at T is 0.998 of Page.
 
 - **Robustness (two further pre-registered parameter draws, A–D, M1 and M4 only):**
 
@@ -174,15 +178,19 @@ Code: `qca/manybody.py`, `experiments/e07_*.py` (validation), `e08_qca_measure.p
 - The threshold is not changed after the fact: PRIMARY stays **fail**.
 - The scrambling-sensitive measures (OTOC, I(R:A)) are the informative ones, and on those C and D behave like scramblers.
 
-**F26. VERIFIED: the law scrambles more slowly than a random circuit, and the classical shadow does not scramble at all.**
+**F26. VERIFIED: the law scrambles more slowly than a random circuit (L=2; no random-circuit control was pre-registered for E), and the classical shadow does not scramble at all.**
 - Time to reach S̄ ≥ 0.9·P1, law vs random circuit: A 2 vs 2, B 6 vs 1, C 3 vs 1, D 4 vs 1.
 - Late S̄/P1, law vs random circuit: 0.955 vs 0.998, 0.955 vs 1.000, 0.986 vs 1.000, 0.997 vs 1.000.
 - Half-system entropy at T over Page: 0.875 / 0.926 / 0.966 / 0.994.
-- Shadow late S̄/P1: 0.49–0.66 (entanglement from phases alone, no mixing).
+- Shadow late S̄/P1: 0.49–0.66 (entanglement from phases alone, no mixing); E: 0.52.
 - Shadow I(R:0) at T: 1.57 / 2.96 / 3.43 / 3.15 bits; the information stays readable in cell 0.
 
 **F27. INFERRED (Holevo-aware interpretation).** A d-level cell yields at most log2 d classical bits (Holevo bound), so a single cell cannot "contain all information about the whole".
 This law does something that is physically possible and measurable:
 - It moves the information about a local initial condition **out** of the cell and into correlations among many cells. Afterwards no single cell, and no region smaller than half the system, holds it; every region larger than half holds nearly all of it.
 - This is "information about the part is everywhere, but only collectively", not "every cell contains the whole".
-- In A (d=2) the region part fails at |A|=5. Its OTOC is also slowest. SPECULATIVE: the extra Z₂ parity of the kicked-Ising tet2 law (F23) and the small d may both slow scrambling; not tested.
+- A (tet2, 8 cells) fails the region part at |A|=5 and has the slowest OTOC. E is the same law with the same parameters on 27 cells, and it passes both: OTOC 0.996, regions ≥ 15 cells ≥ 1.86 of 2 bits.
+  - VERIFIED: A's weakness is not a property of the tet2 law at these parameters.
+  - INFERRED: it is a finite-size effect of the 8-cell doubled-edge lattice, which is below the repo's own L ≥ 3 minimum.
+  - The global Z₂ parity of tet2 (F23) does not prevent scrambling at 27 cells.
+- The robustness draws (F24) show parameter sets where single-cell entropy does not saturate on 8 cells (e.g. small mixing angle θ = 0.095 for B). Saturation is generic but not universal in the family.
