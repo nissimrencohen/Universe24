@@ -58,3 +58,70 @@ Every output of this analysis is labelled **POST-HOC / EXPLORATORY**.
 * It refuses to start any run estimated above **13 GB** and records it as NOT RUN.
 * Any OOM kill, external kill or container restart during a run is logged as **INCONCLUSIVE (hardware)**, never as FAIL. The resumable runner then continues from the last checkpoint.
 * This also applies retroactively to how the step-2 OOM events are described.
+
+## Part B (committed before Control 2 or the slab check runs)
+
+The owner chose the **matched qubit pair** as Control 2 and added a secondary same-law check on the 2×2×1 slab. Nothing in 951777c or Part A is altered.
+
+### B1. Control 2 = matched qubit pair (PRIMARY for H-slowdown). Code `qca/qubitpair.py`, run `experiments/e13_qubit_pair.py`
+
+* **Lattice and modes.** The periodic 3³ lattice (27 cells), with one Boolean mode (qubit) per cell.
+* **Update.** 9 edge layers (axis i ∈ {x,y,z}, offset o ∈ {0,1,2}: all edges (x, x+e_i) with x_i = o, which are disjoint), then an on-site kick.
+  * **Edge gate:** G = exp(i[J(|01⟩⟨10| + |10⟩⟨01|) + V|11⟩⟨11|]). It conserves number and is symmetric under swapping its two qubits.
+  * **Kick:** exp(ihZ) for the **conserving** member, exp(ihX) for the **broken** member. This is the only difference between them.
+* **Parameters.** `default_rng(20261215).uniform(0, π, 3)` gives (J, V, h) = (1.075248, 0.327568, 2.130362). Both members use the same values.
+* **Limitations (stated now):**
+  * Within one update the depth-9 circuit can carry information across the lattice. Its time unit is therefore not the port law's.
+  * The fixed layer order is not exactly cube-covariant.
+  * The pair is not the 6-port law. It isolates conservation as the only difference.
+* **Precision.** complex64 for every run of both members, for memory. Validated against an independent tensordot implementation and checked for unitarity to ≤ 1e−15 in complex128 on the 2³ lattice.
+* **Fillings.**
+  * dilute: N = 3, the A3 particle count and 1/9 per cell;
+  * half: N = 13.
+* **Initial state.** A reference R of dimension 2 encodes the particle's position: branch 0 has it at cell 0, branch 1 at cell 1 = (0,0,1). N−1 spectators sit at fixed cells drawn with `default_rng(20261216)` from cells ∉ {0,1}:
+  * dilute: cells 14, 15;
+  * half: cells 2, 4, 6, 9, 10, 13, 18, 20, 21, 23, 25, 26.
+* **Measurements.**
+  * **Recovery:** I(R:A) on ball regions from cell 0 (graph distance, ties by index), sizes 1, 3, 6, 9, 14, 18, 21, at t ∈ {0, 1, 2, 3, 4, 6, 8, 12}. The number distribution is recorded at the same times.
+  * **OTOC:** t ∈ {1, 2, 3, 4, 6, 8}, with V = Z on cell 0 and W = Z on the far cell (1,1,1). ψ is Haar-random (seed 7) in the member's own space: the fixed-N subspace for the conserving member, the full 2²⁷ space for the broken one.
+* **Ideals (seed 900).**
+  * Recovery: conserving member, a Haar isometry of R into the fixed-N subspace; broken member, a Haar isometry into the full space. Both are evaluated on the same regions.
+  * OTOC: C_ideal = (1 − (1 − 2N/27)²)² for the conserving member, and 1 for the broken one.
+* **Metrics.** t90_rec and t90_otoc exactly as in Part A2, with N_cells = 27: big regions ≥ 14 cells, small regions ≤ 9.
+* **H-slowdown (PRIMARY).**
+  * For each filling: H-slowdown holds iff t90_rec(conserving) > t90_rec(broken) **and** t90_otoc(conserving) > t90_otoc(broken), with the Part A2 rule for values > T.
+  * **Primary verdict:** H-slowdown holds at **both** the dilute and the half filling. Each filling is also reported separately.
+  * Context only, not part of the verdict: the registered port law's t90_rec (E10 ball series against its sector-Haar ideal) and t90_otoc (E12).
+
+### B2. SECONDARY, not counted toward any verdict: the same 6-port law on the 2×2×1 slab. Code `qca/slabfock.py`, run `experiments/e14_slab_pair.py`
+
+* **Model.** The exact S·E·C of `qca/fermions.py`, in the full Fock space of 24 modes. It is verified against the fixed-N sector code: dynamics to 4e−17 and I(R:A) to 1e−10.
+* **Parameters.** The main step-3 draw (seed 20261210).
+* **Broken member.** Adds Δ Σ_e (c†₊ₑc†₋ₑ + h.c.) to H_cell, with Δ = 0.319837 from `default_rng(20261217)`. It changes the particle number by 2 and keeps fermion parity, verified on a test state.
+* **Limitations (stated now):**
+  * only 4 cells;
+  * z-ports shift onto themselves (L_z = 1), and the doubled edges of the 2-lattice apply;
+  * the symmetry is reduced to that of a square, and the pair term's fixed +e/−e orientation breaks it further;
+  * fermion parity is still conserved by the broken member.
+* **Fillings.** N = 3 and N = 12 (half).
+* **Initial state.** R of dimension 6 is maximally entangled with the port of a particle in cell 0. Spectators sit in modes of cells 1–3 drawn with `default_rng(20261218)`:
+  * N=3: modes 19, 20;
+  * N=12: modes 7, 8, 9, 10, 11, 12, 14, 16, 17, 20, 22.
+* **Measurements.**
+  * **Recovery:** I(R:A) on ball regions {cell 0} and {cells 0, 1, 2} at t ∈ {0, …, 8, 10, 12}. 2-cell regions are skipped because they cost about 5 min each and the t90 rule for N_cells = 4 (big ≥ 3, small ≤ 1) does not use them.
+  * **OTOC:** t ∈ {1, …, 8}, with V = 1 − 2n on (cell 0, +x) and W = 1 − 2n on (cell 3, +x). ψ is Haar-random in the fixed-N sector (conserving) or the parity sector (broken).
+* **Ideals.**
+  * Recovery: a Haar isometry in the same subspaces.
+  * OTOC: C_ideal = (1 − v²)², where v is the exact mean of V over that subspace.
+* **Metrics.** The same t90 rule and the same "slower" rule. The result is reported as **SECONDARY / sanity check**.
+
+### B3. Queue and engineering
+
+* **Queue.** `experiments/run_d6_step3_addendum.sh` waits until the 951777c runner has finished. It then runs, strictly one at a time:
+  * E12 A3, B6, A4;
+  * E13 dil_cons, dil_brok, half_cons, half_brok;
+  * E14 3_cons, 3_brok, 12_cons, 12_brok;
+  * the analysis (`experiments/e13_analyze.py`).
+* **Memory.** `experiments/_memguard.py` estimates peak memory before each job (E12 ≤ 5.8 GB, E13 11.0 GB, E14 10.5 GB) and refuses anything above 13 GB.
+* **Kills.** Any kill (exit 137/143/139) is logged INCONCLUSIVE (hardware) and resumed once from its checkpoint.
+* **Post-hoc analysis.** The step-2 re-analysis of Part A3 is in the same analysis script, labelled POST-HOC / EXPLORATORY.

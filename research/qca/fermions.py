@@ -87,10 +87,12 @@ def cell_hamiltonian(t_adj, t_opp, U_adj, U_opp):
 class Sector:
     """Fixed-N fermion sector on the periodic L-cube with 6 ports per cell."""
 
-    def __init__(self, L, Np):
-        self.L, self.Np, self.N = L, Np, L ** 3
+    def __init__(self, L, Np, shape=None):
+        """periodic L-cube, or a periodic box `shape` = (Lx, Ly, Lz) (used for the 2x2x1 slab check)."""
+        self.shape = tuple(shape) if shape is not None else (L,) * 3
+        self.L, self.Np, self.N = L, Np, int(np.prod(self.shape))
         self.M = NF * self.N
-        self.coords = [np.array(np.unravel_index(n, (L,) * 3)) for n in range(self.N)]
+        self.coords = [np.array(np.unravel_index(n, self.shape)) for n in range(self.N)]
         self.B = binom_table(self.M, Np)
         self.dim = comb(self.M, Np)
         cfg = np.fromiter(itertools.chain.from_iterable(itertools.combinations(range(self.M), Np)),
@@ -102,7 +104,7 @@ class Sector:
         self._rows = {}
 
     def cell_of(self, x):
-        return int(np.ravel_multi_index(tuple(np.asarray(x) % self.L), (self.L,) * 3))
+        return int(np.ravel_multi_index(tuple(np.asarray(x) % np.array(self.shape)), self.shape))
 
     # ----- mode permutations (shift, rotations) -----
     def perm_map(self, pi):
