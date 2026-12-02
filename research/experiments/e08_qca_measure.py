@@ -98,18 +98,20 @@ def run_trajectory(model, T, far, half, seed, rc=None, full_half=True, measure_D
 
 
 def otoc(model, times, far, seed, Wop):
+    """The Haar state is regenerated from `seed` instead of kept, so only two full vectors live."""
     d = model.d
-    psi = haar_state(d ** model.N, np.random.default_rng(seed), model.dtype)
+    def psi0():
+        return haar_state(d ** model.N, np.random.default_rng(seed), model.dtype)
     V = shift_op(d)
     out = {}
     for t in times:
-        a = model.apply_local(psi, V, 0)
+        a = model.apply_local(psi0(), V, 0)
         for _ in range(t):
             a = model.step(a)
         a = model.apply_local(a, Wop, far)
         for _ in range(t):
             a = model.step_inv(a)
-        b = psi.copy()
+        b = psi0()
         for _ in range(t):
             b = model.step(b)
         b = model.apply_local(b, Wop, far)
@@ -160,48 +162,71 @@ def recoverability(model, T, seed, region_sizes, times_single):
 
 
 def run(cid):
+    """Stages are checkpointed to <id>.partial.json so a killed run resumes where it stopped.
+
+    E (27 qubits) runs every stage in complex64: in complex128 it was OOM-killed twice at the
+    machine's 14 GB cgroup limit (deviation from the pre-registration, which fixed complex64
+    only for E's reference run; recorded in FINDINGS).
+    """
     cell, L, T = CONF[cid]
     J, th = params(20261202)[cell]
     big = L == 3
+    dt = np.complex64 if big else np.complex128
     t0 = time.time()
-    out = {'config': cid, 'cell': cell, 'L': L, 'T': T, 'J': J.tolist(), 'theta': th.tolist()}
-    model = Model(cell, L, J, th)
-    N, d = model.N, model.d
+    part = RUNS / 'E08_qca_measure' / f'{cid}.partial.json'
+    part.parent.mkdir(parents=True, exist_ok=True)
+    out = json.loads(part.read_text()) if part.exists() else {}
+    out.update({'config': cid, 'cell': cell, 'L': L, 'T': T, 'J': J.tolist(), 'theta': th.tolist(),
+                'dtype': np.dtype(dt).name})
+
+    def stage(key, fn):
+        if key in out:
+            log(cid, key, 'cached'); return
+        log(cid, key)
+        out[key] = fn()
+        part.write_text(json.dumps(out, default=str))
+    model = None
+    def law():
+        nonlocal model
+        if model is None:
+            model = Model(cell, L, J, th, dtype=dt)
+        return model
+    d = {'tet2': 2, 'diag4': 4, 'face6': 6, 'vert8': 8}[cell]; N = L ** 3
     far = int(np.ravel_multi_index((1, 1, 1), (L,) * 3))
     half = list(range(N // 2))            # C-order: x=0 plane first; 4 of 8 (L=2), 13 of 27 (L=3)
     out['P1'] = page_entropy(d, d ** (N - 1)); out['log2d'] = float(np.log2(d))
     out['P_half'] = page_entropy(d ** len(half), d ** (N - len(half)))
-    out['dist'] = [int(sum(min(v, L - v) for v in x)) for x in model.coords]
-    log(cid, 'law trajectory')
-    out['law'] = run_trajectory(model, T, far, half, 1, full_half=not big)
+    coords = [np.array(np.unravel_index(n, (L,) * 3)) for n in range(N)]
+    out['dist'] = [int(sum(min(v, L - v) for v in x)) for x in coords]
+    stage('law', lambda: run_trajectory(law(), T, far, half, 1, full_half=not big))
     if not big:
-        log(cid, 'random circuit')
-        out['random_circuit'] = run_trajectory(model, T, far, half, 1, rc=RandomCircuit(d, L, 99))
-        hs = [haar_state(d ** N, np.random.default_rng(500 + s)) for s in range(3)]
-        dims = [d] * N
-        out['haar'] = {'S1': float(np.mean([entropy(reduced(h, dims, [0])) for h in hs])),
-                       'MI_0_far': float(np.mean([entropy(reduced(h, dims, [0])) + entropy(reduced(h, dims, [far]))
-                                                  - entropy(reduced(h, dims, [0, far])) for h in hs]))}
-        del hs
+        stage('random_circuit', lambda: run_trajectory(law(), T, far, half, 1, rc=RandomCircuit(d, L, 99)))
+        def haar():
+            hs = [haar_state(d ** N, np.random.default_rng(500 + s)) for s in range(3)]
+            dims = [d] * N
+            return {'S1': float(np.mean([entropy(reduced(h, dims, [0])) for h in hs])),
+                    'MI_0_far': float(np.mean([entropy(reduced(h, dims, [0])) + entropy(reduced(h, dims, [far]))
+                                               - entropy(reduced(h, dims, [0, far])) for h in hs]))}
+        stage('haar', haar)
     else:
         out['haar'] = {'S1': out['P1'], 'MI_0_far': 2 * out['P1'] - page_entropy(d * d, d ** (N - 2))}
     times = [1, 2, 3, 4, 6, 8, 12] if not big else [2, 4, 8]
-    log(cid, 'OTOC law');  out['otoc_law'] = otoc(model, times, far, 7, shift_op(d))
-    del model
-    shadow = Model(cell, L, J, th, mixing=False)
-    log(cid, 'shadow trajectory')
-    out['shadow'] = run_trajectory(shadow, T, far, half, 1, full_half=not big)
-    log(cid, 'OTOC shadow shift'); out['otoc_shadow_shift'] = otoc(shadow, times, far, 7, shift_op(d))
-    log(cid, 'OTOC shadow clock'); out['otoc_shadow_clock'] = otoc(shadow, times, far, 7, clock_op(d))
-    del shadow
+    stage('otoc_law', lambda: otoc(law(), times, far, 7, shift_op(d)))
+    model = None
+    shadow = None
+    def sh():
+        nonlocal shadow
+        if shadow is None:
+            shadow = Model(cell, L, J, th, mixing=False, dtype=dt)
+        return shadow
+    stage('shadow', lambda: run_trajectory(sh(), T, far, half, 1, full_half=not big))
+    stage('otoc_shadow_shift', lambda: otoc(sh(), times, far, 7, shift_op(d)))
+    stage('otoc_shadow_clock', lambda: otoc(sh(), times, far, 7, clock_op(d)))
+    shadow = None
     sizes = list(range(1, N)) if not big else [1, 3, 6, 9, 12, 15, 18, 21, 24, 26]
     tsingle = set(range(T + 1)) if not big else {0, 2, 4, 6, 8}
-    dt = np.complex64 if big else np.complex128
     for name, mix in (('recover_law', True), ('recover_shadow', False)):
-        log(cid, name)
-        m = Model(cell, L, J, th, mixing=mix, dtype=dt)
-        out[name] = recoverability(m, T, 3, sizes, tsingle)
-        del m
+        stage(name, lambda: recoverability(Model(cell, L, J, th, mixing=mix, dtype=dt), T, 3, sizes, tsingle))
     out['seconds'] = time.time() - t0
     return out
 

@@ -132,8 +132,12 @@ class Model:
             # broadcast T over axes x, y in the right order
             Tb = T if x < y else T.T
             sh2 = [1] * self.N; sh2[min(x, y)] = self.d; sh2[max(x, y)] = self.d
-            phase = phase + Tb.reshape(sh2)
-        self.D = np.exp(1j * phase).astype(dtype).reshape(-1)
+            phase += Tb.reshape(sh2)               # in place: same sums, same order, no copy
+        phase = phase.reshape(-1)
+        self.D = np.empty(phase.size, dtype=dtype)
+        step = 1 << 22
+        for s in range(0, phase.size, step):       # chunked: no full-size complex128 temporaries
+            self.D[s:s + step] = np.exp(1j * phase[s:s + step])
         del phase
 
     # ----- dynamics on flat state vectors (optional trailing reference factor dR) -----
