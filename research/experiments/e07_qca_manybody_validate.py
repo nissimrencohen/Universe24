@@ -17,35 +17,59 @@ CONFIGS = [c for c in [('tet2', 2), ('diag4', 2), ('face6', 2), ('vert8', 2), ('
            if PART == 'all' or (PART == 'L2') == (c[1] == 2)]
 NPAR = {'tet2': (1, 1), 'diag4': (3, 1), 'face6': (3, 2), 'vert8': (2, 3)}
 res = {'configs': {}}
+def _check(cell, L, J, th):
+    """All checks for one configuration, holding as few full state vectors as possible.
+
+    L=3 (2^27 amplitudes) runs in complex64 because complex128 does not fit next to the
+    intermediates on a 15 GB machine (E07 L3 was OOM-killed twice). Tolerances therefore
+    differ: ~1e-6 for complex64 vs ~1e-15 for complex128; a real defect gives O(1) errors.
+    """
+    dt = np.complex64 if L == 3 else np.complex128
+    m = Model(cell, L, J, th, dtype=dt)
+    psi = random_product(m, rng)
+    out = {'d': m.d, 'cells': m.N, 'qubits': round(m.N * np.log2(m.d), 2), 'edges': len(m.edges),
+           'dtype': np.dtype(dt).name}
+    x = m.step(psi)
+    out['norm_err'] = abs(float(np.linalg.norm(x)) - 1)
+    x = m.step_inv(x)
+    out['unitarity_err'] = float(np.abs(x - psi).max()); del x
+    rots = ROTATIONS if L == 2 else ROTATIONS[1:4]
+    cov = 0.0
+    for R in rots:
+        x = m.act(m.step(psi), R)
+        y = m.act(psi, R)
+        y = m.step(y)
+        np.subtract(x, y, out=x); del y
+        cov = max(cov, float(np.abs(x).max())); del x
+    out['covariance_err'], out['rotations_checked'] = cov, len(rots)
+    # light cone: perturb cell 0, one step, cells at graph distance >= 2 unchanged
+    dims = [m.d] * m.N
+    dist = [int(sum(min(v, L - v) for v in x)) for x in m.coords]
+    far = [y for y in range(m.N) if dist[y] >= 2]
+    a = m.step(psi)
+    ra = {y: reduced(a, dims, [y]) for y in far}; del a
+    b = m.step(m.apply_local(psi, shift_op(m.d), 0))
+    out['light_cone_violation'] = max((trace_distance(ra[y], reduced(b, dims, [y])) for y in far), default=0.0)
+    del b, m
+    # classical shadow: populations frozen
+    sh = Model(cell, L, J, th, mixing=False, dtype=dt)
+    q = psi
+    for _ in range(3):
+        q = sh.step(q)
+    del sh
+    out['shadow_population_change'] = float(np.abs(np.abs(q) ** 2 - np.abs(psi) ** 2).max())
+    del q, psi
+    return out
+
+
 for cell, L in CONFIGS:
     t0 = time.time()
     nJ, nT = NPAR[cell]
     J, th = rng.uniform(0, np.pi, nJ), rng.uniform(0, np.pi, nT)
-    m = Model(cell, L, J, th)
-    psi = random_product(m, rng)
-    back = m.step_inv(m.step(psi))
-    rots = ROTATIONS if L == 2 else ROTATIONS[1:4]
-    cov = max(float(np.abs(m.act(m.step(psi), R) - m.step(m.act(psi, R))).max()) for R in rots)
-    # light cone: perturb cell 0, one step, cells at graph distance >= 2 unchanged
-    dims = [m.d] * m.N
-    a, b = m.step(psi), m.step(m.apply_local(psi, shift_op(m.d), 0))
-    dist = [int(sum(min(v, L - v) for v in x)) for x in m.coords]
-    far = [y for y in range(m.N) if dist[y] >= 2]
-    lc = max((trace_distance(reduced(a, dims, [y]), reduced(b, dims, [y])) for y in far), default=0.0)
-    # classical shadow: populations frozen
-    sh = Model(cell, L, J, th, mixing=False)
-    p0 = np.abs(psi) ** 2
-    q = psi
-    for _ in range(3):
-        q = sh.step(q)
-    res['configs'][f'{cell}_L{L}'] = {
-        'd': m.d, 'cells': m.N, 'qubits': round(m.N * np.log2(m.d), 2), 'edges': len(m.edges),
-        'unitarity_err': float(np.abs(back - psi).max()), 'norm_err': abs(float(np.linalg.norm(m.step(psi))) - 1),
-        'covariance_err': cov, 'rotations_checked': len(rots),
-        'light_cone_violation': lc, 'shadow_population_change': float(np.abs(np.abs(q) ** 2 - p0).max()),
-        'seconds': round(time.time() - t0, 1)}
-    print(f'{cell}_L{L}', res['configs'][f'{cell}_L{L}'], flush=True)
-    del m, sh, psi, back, a, b, q
+    r = _check(cell, L, J, th)
+    r['seconds'] = round(time.time() - t0, 1)
+    res['configs'][f'{cell}_L{L}'] = r
+    print(f'{cell}_L{L}', r, flush=True)
 
 # exact cyclotomic variant
 if PART == 'L3':
