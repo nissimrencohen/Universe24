@@ -168,15 +168,21 @@ class Model:
 
     # ----- symmetry -----
     def act(self, psi, R):
-        """A_R: cell at x -> R x (mod L), labels a -> R a."""
+        """A_R: cell at x -> R x (mod L), labels a -> R a. Memory-lean index map (int32/int64)."""
         p = self.cell.perm(R)
-        t = psi.reshape((self.d,) * self.N)
-        inv = np.argsort(p)
-        for ax in range(self.N):
-            t = np.take(t, inv, axis=ax)        # new label p[a] carries old amplitude a
+        d, N = self.d, self.N
         dest = [int(np.ravel_multi_index(tuple((R @ x) % self.L), (self.L,) * 3)) for x in self.coords]
-        src = np.argsort(dest)                   # new axis dest[x] <- old axis x
-        return np.ascontiguousarray(np.transpose(t, src)).reshape(-1)
+        it = np.int32 if d ** N < 2 ** 31 else np.int64
+        rem = np.arange(d ** N, dtype=it)
+        new = np.zeros(d ** N, dtype=it)
+        for x in range(N - 1, -1, -1):           # digit of cell x (C-order: cell 0 most significant)
+            a = rem % d
+            rem //= d
+            new += p[a].astype(it) * it(d ** (N - 1 - dest[x]))
+        del rem, a
+        out = np.empty_like(psi)
+        out[new] = psi
+        return out
 
 
 # ----- states and measurements -----

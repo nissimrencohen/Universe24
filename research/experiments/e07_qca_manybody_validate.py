@@ -12,7 +12,9 @@ from qca.manybody import Model, ROTATIONS, random_product, reduced, trace_distan
 from qca.exact16 import evolve_exact, norm_exact, to_complex
 
 rng = np.random.default_rng(7)
-CONFIGS = [('tet2', 2), ('diag4', 2), ('face6', 2), ('vert8', 2), ('tet2', 3)]
+PART = sys.argv[1] if len(sys.argv) > 1 else 'all'   # 'L2' (A-D + exact), 'L3' (E), or 'all'
+CONFIGS = [c for c in [('tet2', 2), ('diag4', 2), ('face6', 2), ('vert8', 2), ('tet2', 3)]
+           if PART == 'all' or (PART == 'L2') == (c[1] == 2)]
 NPAR = {'tet2': (1, 1), 'diag4': (3, 1), 'face6': (3, 2), 'vert8': (2, 3)}
 res = {'configs': {}}
 for cell, L in CONFIGS:
@@ -46,6 +48,8 @@ for cell, L in CONFIGS:
     del m, sh, psi, back, a, b, q
 
 # exact cyclotomic variant
+if PART == 'L3':
+    print(save('E07_qca_manybody_validate_L3', res)); raise SystemExit
 m = Model('tet2', 2, (np.pi / 8,), (np.pi / 8,))
 ex = evolve_exact(m, 0, 12)
 psi = np.zeros(256, dtype=complex); psi[0] = 1
@@ -57,4 +61,4 @@ for c, k in ex[1:]:
 res['exact_pi8_tet2_L2'] = {'steps': 12, 'float_vs_exact_max_dev': dev, 'exact_norm_one_every_step': all(norms),
                             'max_integer_bits': max(int(abs(v)).bit_length() for v in ex[-1][0].flat), 'denominator_exponent': ex[-1][1]}
 print('exact', res['exact_pi8_tet2_L2'])
-print(save('E07_qca_manybody_validate', res))
+print(save('E07_qca_manybody_validate' + ('' if PART == 'all' else '_' + PART), res))
