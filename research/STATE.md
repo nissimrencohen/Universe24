@@ -1,6 +1,6 @@
 # STATE: living status
 
-_Last update: 2026-12-02. Phase: **checkpoint after Phase 2. Phase 3 (ideation) not started.**_
+_Last update: 2026-12-02. Phase: **Phase 3 started with D6 (owner's idea: every cell in local superposition), on a separate research law in `research/qca/`.** H1 verified (F21); H2 preliminary (F22)._
 
 ## Environment (VERIFIED)
 
@@ -61,6 +61,7 @@ Wait for owner approval of the Phase 3 shortlist (below). Do not start ideation 
 | D2 | Transport regime: ballistic vs diffusive vs localized response of a single perturbation, large L, many seeds, capacity vs free | G1 balancing / distribution |
 | D3 | Emergent persistent structures: exhaustive search for localized oscillators or translating gate-active patterns | G4 massive bodies / emergent structure |
 | D4 | Operational delay metric: measure held-time delay through prepared congested media and test the probe independence the equivalence principle needs | G3 metric / clocks |
+| D6 | **Owner's idea, interpretation B, ACTIVE:** Universe24-Q, a 2O-covariant quantum walk / QCA on the same lattice and labels. H1 existence: done (F21). H2 continuum isotropy and dispersion (Weyl/Dirac?): next. H3 interference vs classical control. Multi-particle (per-slot superposition of occupation, the quantum capacity gate): later, small lattices | G5 Lorentz, G10 quantum |
 | D5 | Coarse-grained isotropy and front speed: compare to the 1/√3 zigzag bound and to cube vs sphere anisotropy | G5 Lorentz / light cone |
 
 ## Phase 0 record

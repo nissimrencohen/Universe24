@@ -87,3 +87,23 @@ INFERRED: over the integers, the only matrices that conserve the Euclidean norm 
 Routes:
 - (a) An integer leapfrog whose operator M has spectrum within [−2, 2]. It would conserve a non-Euclidean quadratic energy instead.
 - (b) An exact ring containing 1/√2 and i, such as Clifford+T amplitudes. This leaves Rule3's integer contract.
+
+## Phase 3: direction D6, "every cell in superposition" (owner's idea, interpretation B). SEPARATE LAW in `research/qca/`
+
+**F21. VERIFIED (E06): H1 holds.** A local, 2O-covariant, exactly norm-conserving update exists that creates genuine superposition on the Universe24 lattice and labels.
+Construction: U = S·C. S is the repo's free transport. C is an on-site "coin" in the group algebra C[2O] (right convolution), which makes U commute with the joint 2O action by construction.
+- C[2O] in the 48-channel space splits into 8 blocks (irreps of dimension 1,1,2,2,2,3,3,4; Σd² = 48). The covariant unitary coins are exactly U(1)²×U(2)³×U(3)²×U(4), a 48-parameter family.
+- The 8 projectors onto these blocks are exact in Z[√2]/48. Idempotence, orthogonality, completeness and symmetry were all checked in exact integer arithmetic.
+  So coins C = Σ φ_ρ P_ρ with φ_ρ ∈ {1, i, −1, −i} are exactly unitary over Q(√2, i). That gives 65,536 exact coins.
+- For every tested coin (2 exact special cases, 4 exact central-phase coins, 3 generic random covariant coins): unitarity error ≤ 2e−15, covariance error under all 48 group elements ≤ 9e−14, reversal error ≤ 1.2e−14, norm drift over 200 updates ≤ 9e−14.
+- Genuine superposition: from one basis state, one update spreads amplitude to 1 slot (classical), 2 (C_z = (I + iR_z)/√2), and 36–48 slots for central-phase and generic coins.
+- C = I reproduces the classical free transport bit-for-bit (classical shadow).
+- C_z is a trivial case: it only mixes the two lifts ±g, which move identically, so the transport equals the classical one.
+
+**F22. VERIFIED but PRELIMINARY (E06, H2 teaser).** Front anisotropy h_max/h_min was measured over the axis, face-diagonal and body-diagonal directions (1% mass quantile, t=12, symmetrized over 2O).
+- Classical: 1.732 = √3 (the zigzag).
+- Quantum coins: 1.061–1.155. Median over 64 random exact central-phase coins: 1.155; range 1.061–1.732.
+- RMS speed falls from 0.577 (classical) to 0.31–0.40.
+
+Caveats: a single t on a lattice gives quantized quantiles (1.0607 = 3/(2√2) is a lattice ratio), and there is no t-scaling or continuum limit yet.
+INFERRED: quantum mixing makes the front much less anisotropic than the classical shadow. Whether it becomes isotropic in the continuum is H2 and is untested.
