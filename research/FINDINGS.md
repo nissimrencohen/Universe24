@@ -123,7 +123,11 @@ Code: `qca/manybody.py`, `experiments/e07_*.py` (validation), `e08_qca_measure.p
   - one-edge light cone: violation ≤ 4e−15
   - classical shadow (W=I) freezes populations ≤ 1e−16
 - Exact ζ₁₆ variant (tet2, J=θ=π/8, Z[ζ₁₆][1/2]): float vs exact ≤ 1.8e−14 over 12 updates, exact norm 1 at every step, at most 95-bit integers after 12 updates.
-- 3³ lattice (27 qubits): E07_L3_PENDING
+- 3³ lattice (tet2, 27 qubits; 3 rotations checked, since only those act within memory):
+  - complex64: unitarity 1.2e−8, covariance 7.5e−9, shadow populations 6e−10, norm 0
+  - complex128: light cone 1.8e−14
+  - A first all-complex64 pass gave light-cone 2.4e−4. That was float32 accumulation over 2²⁶ terms in the marginal, and it vanished in complex128.
+  - Two earlier attempts were OOM-killed at the 14 GB memory limit (complex128, too many full vectors held). The memory-lean rewrite reproduces the 2³ numbers bit-for-bit.
 - VERIFIED: the OTOC between cell 0 and the far cell (graph distance 3) is zero to 1e−14 at t = 1, 2 and becomes nonzero at t = 3 in all four configurations, as the light cone requires.
 - VERIFIED, extra symmetry: for tet2, applying the same label swap to every cell (without moving cells) commutes with U exactly.
   - The tet2 law is a kicked Ising model (Σ zz edge phases, then a transverse kick e^{iθX}), so it has a global Z₂ parity ∏X that the other cells lack.
