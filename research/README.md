@@ -70,11 +70,19 @@ all its states.
   * **H-conserved fails:** the particle number is exact, but the two-particle spreading exponent falls between the registered classes.
   * **H-slowdown fails:** in a matched qubit pair that differs only in conservation, conservation slows scrambling at dilute filling but not at half filling.
 
+* Step 4 (owner-redefined; `qca/dispersion.py`, E15/E16):
+  * Pre-registered in `qca/PREREG_D6_step4.md` (c9ec343).
+  * Results are F36–F41; the evidence summary for a proposal is in `PROPOSAL_EVIDENCE.md`.
+  * **4A (primary).** The single-particle spectrum has massless Weyl (±1) and spin-1 (±2) cones, exactly isotropic at leading order. But the pre-registered isotropy hypothesis **fails**: spin-3/2-type cones stay anisotropic unless 4 parameters are tuned, and the species have no common speed.
+  * **4B.** Pairwise mutual information reads out the lattice adjacency in the 27-qubit law at every time, and more sharply after scrambling. This reflects the law's locality, not emergent geometry.
+
 ```bash
 bash research/experiments/run_d6_step2.sh   # sequential, resumable; ~12 GB peak on a 15 GB machine, ~10 h
 python research/experiments/e08_analyze.py  # applies the pre-registered criteria
 bash research/experiments/run_d6_step3.sh            # step 3 (E09–E12), then:
 bash research/experiments/run_d6_step3_addendum.sh   # E13/E14 + analyses; 13 GB guard, ~12.5 GB peak
+python research/experiments/e15_dispersion.py        # step 4A, ~3 h, <1 GB
+bash research/experiments/run_d6_step4.sh            # step 4B heavy jobs; then e16_info_geometry.py L2, e16_analyze.py
 ```
 
 ## Headline of the audit (details in FINDINGS.md)

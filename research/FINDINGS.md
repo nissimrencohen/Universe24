@@ -340,3 +340,132 @@ INFERRED: without number conservation the step-2 law matches the Haar ideal on 4
    - The 6-port law in step 3 is dilute (N=3–6 on 8–27 cells), so conservation may contribute to its slowness. But E14 (both members slow) and E10 (free fermions as slow as the interacting law) indicate that conservation alone does not account for it. This is INFERRED, not tested beyond these runs.
 3. **Transport (F30).** Charge spreads ballistically for one particle. The two-particle fit is undetermined at the registered window, and identical to free fermions.
 4. **Nothing here bears on Einstein geometry, matter or a Big Bang.** These are information-theoretic properties of a separate quantum law on 8–27 cells.
+
+### D6 step 4: emergent propagation (4A, primary) and geometry from information (4B, secondary)
+
+Pre-registered in `qca/PREREG_D6_step4.md` (commit c9ec343), before any step-4 measurement.
+Code: `qca/dispersion.py`, `experiments/e15_dispersion.py` (4A), `experiments/e16_info_geometry.py` and `e16_analyze.py` (4B); committed in c220af5 and later.
+Outputs: `runs/E15_dispersion/result.json` and `runs/E16_info_geometry/`.
+This is a separate law, not the repo's. Step 4 replaces the tensor-network plan, which was not approved.
+
+**F36. VERIFIED (E15): the momentum-space step operator is exact.**
+U(k) = P_T·D(k)·C, a 48×48 matrix, with D(k) = diag exp(−ik·n_g).
+All validation checks passed on the three step-1 random coins, C_z, the classical shadow and generic seed 4000:
+* V1: plane waves on the L=5 lattice match `u24q.step` to ≤ 5e−15.
+* V2: unitarity ≤ 2e−15.
+* V3: covariance under all 48 elements of 2O ≤ 4e−15.
+* V5: first-order generator vs Richardson finite differences ≤ 1.2e−8.
+* V4, classical shadow: 8 cycles of length 6, every drift velocity u ∈ {(±1, ±1, ±1)/3}, and every band is exactly ω = k·u + 2πj/6 (≤ 2e−15).
+
+So the classical shadow is a perfectly linear but maximally anisotropic "light": signals move only along the 8 body diagonals at 1/√3. Its long-wavelength front-speed anisotropy is exactly √3.
+
+**F37. VERIFIED (E15, PRIMARY): generic covariant coins give massless Weyl and spin-1 cones, but the long-wavelength limit is NOT isotropic and has NO single speed.**
+Sample: 200 generic covariant coins (seeds 4000–4199).
+
+* **Structure.** The k=0 spectrum splits exactly as the representation-theory prediction registered in advance. There are 18 clusters per coin:
+  - A1, A2: 1 each;
+  - E, E1/2, E5/2: 2 each;
+  - T1, T2: 3 each;
+  - G3/2: 4.
+
+  The 14 linear (massless) clusters are E1/2, E5/2, T1, T2 and G3/2. The 4 quadratic clusters are A1, A2 and E ×2. This held in every coin.
+* **H4A-lin: PASS (200/200).**
+  - Every E1/2 and E5/2 cluster is a Weyl cone ±v·|k|, with Berry monopole charge ±1.
+  - Every T1 and T2 cluster is a spin-1 cone {+v, 0, −v}·|k| with charge ±2 (reported).
+  - These cones are isotropic to ≤ 8e−11 for every coin, as the symmetry forces.
+* **H4A-iso (primary): FAIL (0/200 isotropic; threshold A ≤ 1.01).**
+  - The G3/2 clusters break isotropy. Their front-speed anisotropy A ranges 1.0013–1.413 (median 1.163), and only 2.4% of the 800 G3/2 clusters are below 1.01.
+  - Per coin, max A ranges 1.059–1.413 (median 1.223).
+  - The fastest direction of the anisotropic G3/2 clusters is the cube axis in 603 of 800 and the body diagonal in 197.
+  - Their axis front speed reaches 0.63, above the classical 1/√3.
+* **H4A-universal: FAIL (0/200).**
+  - Even the isotropic clusters of one coin do not share one speed: max/min is 2.75–5,010 across coins.
+  - So there is no common "speed of light". The cones are many species with different speeds, which is not Lorentz-like.
+* **Comparison with the classical shadow.** The anisotropy drops from √3 = 1.732 to a median of 1.22. The spinor and vector species become exactly isotropic at leading order. This is consistent with, and sharper than, F22's preliminary front measurement.
+* **Exact central-phase coins (all 64) and C_z: anisotropic, A = √3.** These coins are not generic. Their k=0 clusters merge across irreps (accidental degeneracies), and some clusters lose their linear term.
+  - INFERRED: such coins inherit the classical shadow's body-diagonal anisotropy at long wavelength.
+  - This differs from F22's finite-time front ratio (1.06–1.73), which measures a different quantity, so the two are not in conflict.
+
+**F38. VERIFIED (E15, ID4A): which mixing parameters make the long-wavelength limit isotropic.**
+* **Blocks that are always isotropic.** Every E1/2, E5/2, T1 and T2 cone is isotropic at leading order for every coin (F37). A1 and A2 clusters are isotropic at order k²: their curvature spread across directions is ≤ 3e−3, a residual of κ=1e−3. The E clusters are anisotropic at order k² (median spread 0.49).
+* **The G3/2 block is the only obstruction.** The space of covariant linear couplings in a G3/2 cluster is exactly two-dimensional:
+  - the singular-value gap is 7.5e−15 against 9.8;
+  - every generic cluster is in this space to 3e−13.
+
+  Writing the coupling as an angle θ, the anisotropy A(θ) has three isotropic lines (mod π):
+  - θ ≈ 0.741 and 1.669 rad: spin-3/2 cones, band speeds in ratio 3:1 (k·J type);
+  - θ ≈ 2.776 rad: a doubled Weyl cone, ±v twice (k·σ⊗1 type).
+
+  The A ≤ 1.01 tolerance windows around them are only 0.019–0.035 rad wide. Generic coins spread θ roughly uniformly.
+* **Condition.** INFERRED: a coin is isotropic at leading order iff each of its 4 G3/2 clusters sits on one of the isotropic lines. That is 4 real conditions on the 16-parameter G3/2 block; every other block is free.
+* **Construction.** Optimising only the G3/2 block of coin 4000 (20 restarts, pre-registered) gave a coin with max A = 1 + 1.1e−7 over 4,013 directions, which passes ≤ 1.001. Nine of the 20 restarts (4, 5, 6, 7, 10, 11, 13, 16, 18) reached an objective ≤ 1.5e−6; the other 11 stalled at 0.006–0.20.
+* **Finite-k anisotropy of that isotropic coin grows with |k| (descriptive, κ = 0.01, 0.03, 0.1, 0.3, 1.0).**
+  - Weyl clusters: A − 1 ∝ κ^p with p ≈ 1.1–1.8. Spinor clusters allow only an isotropic k² term, so the anisotropy enters later.
+  - Spin-1 and G3/2 clusters: p ≈ 0.8–1.2.
+  - At κ = 0.1, A − 1 = 2e−4 to 0.31.
+  - So the isotropy is an emergent long-wavelength property, broken at short wavelength as in lattice QCAs generally.
+
+**F39. VERIFIED + INFERRED (E15): massless vs massive, and Dirac.**
+* **Massive-like modes.** A1, A2 and E clusters have zero group velocity at k=0 and quadratic dispersion (for coin 4000, curvatures of magnitude 0.03–2.2 per unit k²). They are non-relativistic "massive-like" bands, not Dirac masses.
+* **Opposite-chirality pairs.** In every generic coin, the two E1/2 clusters have opposite chirality and equal speed (to 1e−13), and so do the two E5/2 clusters (200/200 each).
+  - Each pair is therefore a massless Dirac fermion whose two Weyl nodes sit at different quasi-energies. The separation is 0.45–π for E1/2 (median 2.25) and 0.37–π for E5/2.
+  - INFERRED: this is a Dirac equation with an axial energy offset (b₀γ⁰γ⁵-type), not a mass gap. Each node stays a gapless linear cone.
+* **The pre-registered "Dirac-like pair" (|Δω| < 0.1) does not occur** within a spinor irrep in the sample.
+  - The closest opposite-chirality pair overall (seed 4146, Δω = 0.021) is E1/2 with E5/2.
+  - INFERRED from representation theory: E1/2⊗E5/2 contains no T1, so these two cannot couple at linear order, and its axis bands cross without a visible gap.
+  - So no coin in the sample shows a massive Dirac dispersion ±√(m² + v²k²). Getting one would need tuning: two same-irrep opposite-chirality nodes brought together with an inter-node coupling.
+* **Comparison with known QCA results (DOCUMENTED, literature).** D'Ariano & Perinotti (Phys. Rev. A 90, 062106, 2014; arXiv:1306.1934) derive Weyl automata whose large-scale limit is the Weyl equation, and couple two of them to get Dirac's equation at small k and small mass. Lorentz covariance is distorted at large k.
+  - Here the same qualitative picture appears for the spinor species: isotropic Weyl cones at leading order and anisotropic corrections at finite k.
+  - Universe24-Q differs in three ways. It carries 14 massless species with different speeds. It has spin-1 and spin-3/2 cones besides Weyl cones, analogous to the "multifold" fermions of chiral cubic crystals (literature, not re-checked here). And its isotropy is generic only for the spinor and vector species.
+* **Brillouin zone (24³ grid, 200 coins).**
+  - The fastest group speed per coin is 0.47–0.90 (median 0.66), always along a cube axis (it equals the largest single velocity component).
+  - All speeds respect the light-cone bound of 1.
+  - The fraction of states faster than the classical 1/√3 has median 0.2% and maximum 8.5%.
+  - The classical shadow has speed exactly 1/√3 and components ≤ 1/3.
+  - INFERRED: quantum interference lets some short-wavelength states outrun the classical zigzag along the axes. That axis preference is the anisotropy of the microscopic light cone (octahedron |x|+|y|+|z| ≤ t).
+
+**F40. VERIFIED (E16, secondary): pairwise mutual information reads out the lattice adjacency at every t = 1…8 in the 27-qubit step-2 law, and the readout sharpens as the state scrambles. That contradicts the stated expectation for H4B-late.**
+* **States.** The step-2 configuration E (tet2, 3³ lattice, 27 qubits) was recomputed. Its single-cell entropies equal `E08` exactly (max difference 0.0), for both the law and the shadow.
+* **Measurement.** I_ij = S_i + S_j − S_ij on all 351 pairs, against the periodic graph distance (1: 6 cells, 2: 12 cells, 3: 8 cells).
+* **Law, per t:**
+
+  | t | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | adjacency precision P (chance 0.23) | 0.889 | 0.988 | 0.988 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+  | Spearman ρ(I, d) | −0.915 | −0.912 | −0.903 | −0.895 | −0.906 | −0.920 | −0.928 | −0.928 |
+  | mean I at d=1 (bits) | 5.8e−2 | 2.1e−2 | 5.0e−3 | 1.8e−3 | 1.1e−3 | 8.6e−4 | 6.8e−4 | 5.5e−4 |
+  | mean I at d=3 (bits) | 3e−14 | 1.2e−4 | 3.3e−5 | 7.1e−6 | 1.6e−6 | 4.6e−7 | 1.6e−7 | 8.7e−8 |
+
+  Permutation p = 1e−4 (the floor of 10,000 relabellings) at every t ≥ 1.
+* **H4B-geom: PASS** (window t = 1…8).
+* **H4B-late: PASS**, against the pre-stated expectation of FAIL.
+  - At t = 8 the far pairs are at about the Page level: 8.7e−8 bits against the step-2 Haar estimate of 4.8e−8.
+  - Nearest neighbours still share 5.5e−4 bits, about 6,000× more.
+  - Over t = 4…8, neighbour MI decays like t^−1.7 and far MI like t^−6.5, so the contrast grows from 150× (t=3) to 6,300× (t=8).
+  - INFERRED: scrambling removes long-range pairwise correlation first. Residual short-range correlation from the local gates decays slowly, so within T=8 the geometry becomes *more* readable, not less.
+* **MDS (descriptive).** The rank correlation of 3-D embedded distances with the graph distance is 0.47–0.54. The 3-torus does not embed in R³, so this is not a criterion.
+* **Shadow control (W = I, edge phases only).**
+  - MI is exactly zero at distance 3 (≤ 3e−14) at every t. Distance-2 pairs that share a neighbour do correlate, which corrects the stated expectation of "neighbours only".
+  - MI oscillates without spreading (P = 0.78–0.96; it passes at t = 1, 3, 4, 5, 7, 8 and fails at t = 2 and 6).
+  - It reads out geometry because its gates are local, and it never scrambles (F24).
+* **Haar control (3 seeds).** P = 0.22–0.27 (chance), ρ = −0.02 to −0.14, max pair MI 1.3–1.5e−7 bits. No readout.
+  - One seed has p = 0.006 for its weak ρ = −0.135. That is a reminder that ρ alone is not sufficient; the combined criterion rejects it.
+* **Exploratory (not counted).**
+  - Step-3 A3 (3 fermions, 27 cells): no readout at any t (P = 0.36–0.46, ρ = −0.34 to −0.50). With 3 particles, MI sits around the particles, not along all edges.
+  - 8-cell step-2 configurations: the law reads out at most times for B, C and D, and at no time for A (tet2, P ≤ 0.67). The 8-cell doubled-edge cube has only 3 distance shells.
+* **Interpretation (registered in advance).** A PASS shows the law is local and the readout exists. It does **not** show that geometry emerges, because the lattice is built into the gates. The non-trivial findings are about structure in the law, not emergence:
+  - the readout persists, and sharpens, into the scrambled regime;
+  - the far pairs reach the Page level while near pairs do not.
+* **Engineering events (no measurement or criterion changed).**
+  - The pair entropies were moved to forked workers to save time.
+  - One worker was OOM-killed because our estimate omitted a conj() copy. This is logged as an implementation error, and the run resumed from its checkpoint.
+  - The final code (2 workers, copy-free Gram matrix) gives results identical to the serial code (checked on 20 qubits).
+  - Peak memory measured for the cgroup was 11.4 GB, under the 13 GB guard.
+
+**F41. INFERRED (synthesis of step 4).**
+1. **The quantum lift turns the classical shadow's single-direction zigzag into genuine relativistic-looking cones.** These are Weyl (charge ±1) and spin-1 (charge ±2) cones that are exactly isotropic at leading order for every covariant coin.
+   - It does **not** give one isotropic light cone. The spin-3/2-type species are anisotropic unless 4 conditions are tuned (F38), and the 14 species move at different speeds (F37).
+   - A single "c" would need a selection principle for the coin that this law does not supply.
+2. Spinor species come in opposite-chirality pairs of equal speed (massless Dirac with an axial offset). A mass gap is absent in the sample.
+3. Geometry is readable from pairwise information in the scrambled 27-qubit state, more sharply over time. That reflects the law's locality, not an emergent metric.
+4. None of this is Einstein geometry, the Standard Model, or a Big Bang.

@@ -1,6 +1,6 @@
 # Evidence summary for a funding proposal (Universe24-Q research line)
 
-_Draft, 2026-12-03. Fork `nissimrencohen/Universe24`, branch `research/audit`._
+_Draft, 2026-12-03 (step-4 commit: see `git log research/FINDINGS.md`; F36–F41). Fork `nissimrencohen/Universe24`, branch `research/audit`._
 
 Every claim carries:
 * a tag:
@@ -76,11 +76,21 @@ Pre-registered hypotheses are reported with their registered verdicts, including
   - Its anisotropy reappears at finite wavelength, growing about ∝ κ to κ².
 * **VERIFIED + INFERRED, F39.** Same-irrep Weyl pairs always have opposite chirality and equal speed. Each pair is a massless Dirac field with an axial quasi-energy offset, not a massive Dirac particle. No sampled coin shows a Dirac mass gap.
 * **DOCUMENTED.** The qualitative picture matches D'Ariano & Perinotti (PRA 90, 062106, 2014): Weyl at small k, distorted covariance at large k. Universe24-Q adds multifold cones and multiple speeds.
-* BZ_LINE
+* **VERIFIED, F39.** Over the whole Brillouin zone, group speeds respect the microscopic light cone (≤ 1). The fastest states move along cube axes (up to 0.90), so at short wavelength the octahedral lattice light cone, not an isotropic one, sets the limits.
 
 ## 5. Geometry from information (step 4B, secondary)
 
-B4_SUMMARY
+* **VERIFIED, F40.** In the 27-qubit step-2 law, pairwise mutual information between cells reconstructs the lattice adjacency at every t = 1…8:
+  - adjacency precision 0.89–1.00 (chance 0.23);
+  - Spearman ρ ≈ −0.9;
+  - permutation p ≤ 1e−4.
+
+  The pre-registered H4B-geom PASSED. H4B-late also PASSED, against our stated expectation.
+  - At t = 8 the far pairs are at the Page/Haar level (8.7e−8 bits), while neighbours keep 5.5e−4 bits. The contrast grows over time.
+  - The Haar control shows no readout. The classical shadow reads out adjacency but never scrambles.
+* **INFERRED, F40.** This reflects the law's built-in locality, not an emergent geometry; the interpretation was registered in advance.
+  - The informative, non-trivial part is that geometry stays readable, and becomes sharper, after the state has scrambled by every single-cell and far-pair measure.
+  - With 3 conserved fermions (step 3, exploratory) there is no readout.
 
 ## Reproduction
 

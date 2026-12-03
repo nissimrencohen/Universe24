@@ -1,6 +1,6 @@
 # STATE: living status
 
-_Last update: 2026-12-03. Phase: **Phase 3, D6 step 3 complete (conserved charge, pre-registered with addendum); stopped for owner review as instructed.** H1 verified (F21); H2 preliminary (F22); step-2 results F23–F27; step-3 results F28–F35._
+_Last update: 2026-12-03. Phase: **Phase 3, D6 step 4 complete (owner-redefined: 4A dispersion, 4B information geometry; pre-registered); stopped for owner review.** Step-2 results F23–F27, step-3 F28–F35, step-4 F36–F41. Proposal evidence summary: `PROPOSAL_EVIDENCE.md`._
 
 ## Environment (VERIFIED)
 
@@ -51,7 +51,22 @@ _Last update: 2026-12-03. Phase: **Phase 3, D6 step 3 complete (conserved charge
 
 ## Next step
 
-**Stopped after D6 step 3, as instructed. Waiting for the owner.** Do not start step 4 (tensor networks) before approval.
+**Stopped after D6 step 4, as instructed. Waiting for the owner.** The tensor-network plan was not approved and was not started.
+
+### D6 step 4 summary
+
+Pre-registration: `qca/PREREG_D6_step4.md` (c9ec343). Code: c220af5 and f271977. Results: F36–F41.
+
+| hypothesis | role | verdict | evidence |
+| --- | --- | --- | --- |
+| H4A-lin (massless Weyl cones exist) | 4A | **PASS** 200/200: Weyl ±1 and spin-1 ±2 cones, isotropic at leading order | F37 |
+| H4A-iso (isotropic long-wavelength limit) | **4A primary** | **FAIL** 0/200: spin-3/2-type (G3/2) cones anisotropic, A 1.06–1.41 per coin (classical √3) | F37 |
+| H4A-universal (one speed) | 4A | **FAIL** 0/200: species speeds differ by 2.75–5,010× | F37 |
+| ID4A (which parameters give isotropy) | 4A identification | 4 conditions on the G3/2 block only; an isotropic coin was constructed (A − 1 = 1e−7); anisotropy returns at finite k | F38 |
+| H4B-geom (pairwise MI reads out adjacency) | 4B secondary | **PASS**, t = 1…8 (P 0.89–1.00, ρ ≈ −0.9) | F40 |
+| H4B-late (readout survives scrambling) | 4B | **PASS**, against the stated expectation; Haar no readout; shadow local only | F40 |
+
+Reproduce: `python research/experiments/e15_dispersion.py` (about 3 h, under 1 GB; the Brillouin-zone sweep dominates). Then `bash research/experiments/run_d6_step4.sh` and `python research/experiments/e16_info_geometry.py L2` (about 3.5 h, measured peak 11.4 GB). Then `python research/experiments/e16_analyze.py`.
 
 ### D6 step 3 summary
 
@@ -91,7 +106,7 @@ Reproduce: `bash research/experiments/run_d6_step2.sh`. It runs sequentially and
 | D2 | Transport regime: ballistic vs diffusive vs localized response of a single perturbation, large L, many seeds, capacity vs free | G1 balancing / distribution |
 | D3 | Emergent persistent structures: exhaustive search for localized oscillators or translating gate-active patterns | G4 massive bodies / emergent structure |
 | D4 | Operational delay metric: measure held-time delay through prepared congested media and test the probe independence the equivalence principle needs | G3 metric / clocks |
-| D6 | **Owner's idea, interpretation B, ACTIVE (steps 2–3 done, F23–F35; stopped for review):** Universe24-Q, a 2O-covariant quantum walk / QCA on the same lattice and labels. H1 existence: done (F21). H2 continuum isotropy and dispersion (Weyl/Dirac?): next. H3 interference vs classical control. Multi-particle (per-slot superposition of occupation, the quantum capacity gate): later, small lattices | G5 Lorentz, G10 quantum |
+| D6 | **Owner's idea, interpretation B, ACTIVE (steps 2–4 done, F23–F41; stopped for review):** Universe24-Q, a 2O-covariant quantum walk / QCA on the same lattice and labels. H1 existence: done (F21). H2 continuum isotropy and dispersion: done in step 4A (F36–F39). H3 interference vs classical control. Multi-particle (per-slot superposition of occupation, the quantum capacity gate): later, small lattices | G5 Lorentz, G10 quantum |
 | D5 | Coarse-grained isotropy and front speed: compare to the 1/√3 zigzag bound and to cube vs sphere anisotropy | G5 Lorentz / light cone |
 
 ## Phase 0 record
