@@ -125,3 +125,13 @@ The owner chose the **matched qubit pair** as Control 2 and added a secondary sa
 * **Memory.** `experiments/_memguard.py` estimates peak memory before each job (E12 ≤ 5.8 GB, E13 11.0 GB, E14 10.5 GB) and refuses anything above 13 GB.
 * **Kills.** Any kill (exit 137/143/139) is logged INCONCLUSIVE (hardware) and resumed once from its checkpoint.
 * **Post-hoc analysis.** The step-2 re-analysis of Part A3 is in the same analysis script, labelled POST-HOC / EXPLORATORY.
+
+### B4. Engineering deviation (recorded 2026-12-03, before any E13 output exists)
+
+* **What happened.** The first eight E13 attempts were killed by the out-of-memory killer: all four ids, twice each. Each was killed at about 14 GB resident, during the t=0 entropy of the 14-cell ball region, before any measurement had been written. Under rule A4 they are logged INCONCLUSIVE (hardware).
+* **Root cause.** The fault was ours, not the machine's. The B3 memory estimate (11.0 GB) left out the 2¹⁴×2¹⁴ reduced-density-matrix copies made by the generic `reduced()`/`entropy()` path: Hermitisation, normalisation and the eigensolver's internal copy.
+* **Fix (implementation only).**
+  * `e13_qubit_pair.S_side` now forms the Gram matrix once and promotes it to complex128. It normalises in place and calls `eigvalsh` without an explicit Hermitisation copy.
+  * Checked against the original routine on a 19-qubit + R random state: |ΔS| ≤ 1.3e−6 bits. The difference is the original's complex64 eigensolve; the new path is the more accurate one.
+  * Measured peak at full size: 8.5 GB. The guard estimate is revised to 12.5 GB, which is conservative.
+* **Unchanged.** Measurements, regions, times, parameters, ideals, metrics and decision rules are all unchanged. E12 and E14 were unaffected and are not rerun.

@@ -53,12 +53,25 @@ def popcount_mask(N):
     return pc == N
 
 
-def S_side(psi, keep):
-    """entropy of the qubits `keep` (index NQ = the reference), via the smaller side."""
-    comp = [i for i in range(NQ + 1) if i not in keep]
-    side = keep if len(keep) <= len(comp) else comp
-    rho = reduced(psi, [2] * NQ + [DR], sorted(side))
-    return entropy(rho / np.trace(rho).real)          # psi holds DR unit-norm branches
+def S_side(psi, keep, nq=NQ):
+    """entropy of the qubits `keep` (index nq = the reference), via the smaller side.
+
+    Memory-lean (deviation logged in FINDINGS, made after the first E13 attempts were OOM-killed):
+    the Gram matrix is formed once in the state's dtype, promoted to complex128, normalised in
+    place and diagonalised with eigvalsh (which reads one triangle, so no explicit Hermitisation
+    copy). Mathematically identical to entropy(reduced(...)/tr); checked against it in E13 tests."""
+    comp = [i for i in range(nq + 1) if i not in keep]
+    side = sorted(keep if len(keep) <= len(comp) else comp)
+    rest = [i for i in range(nq + 1) if i not in side]
+    M = np.ascontiguousarray(np.transpose(psi.reshape([2] * nq + [DR]), side + rest)).reshape(2 ** len(side), -1)
+    rho = M @ M.conj().T
+    del M
+    rho = rho.astype(np.complex128)
+    rho /= np.trace(rho).real                          # psi holds DR unit-norm branches
+    w = np.linalg.eigvalsh(rho)
+    del rho
+    w = w[w > 1e-14]
+    return float(-(w * np.log2(w)).sum())
 
 
 def info(psi, regions):

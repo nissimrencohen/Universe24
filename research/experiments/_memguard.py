@@ -18,8 +18,11 @@ def est(job):
         return (ncell * dim * i32 + dim * 8 + dim * c128 + dim * 9 + 4 * dim * c128) / GB + 0.5
     if job.startswith('E13_'):
         n = 2 ** 27
-        # psi (dR=2) + mix temporary (1/4) + reduced() transposed copy + Gram 2^14^2 + eig workspace
-        traj = (2 * n * c64 * 2.25 + 2 * n * c64 + 2 * (2 ** 14) ** 2 * c64) / GB
+        # psi (dR=2) + mix temporary (1/4), or, at the 2^14-side entropy (lean S_side, revised after
+        # the first attempts were OOM-killed): psi + Gram c64 + Gram c128 + eigvalsh's c128 copy.
+        # Measured peak of the entropy stage at full size: 8.5 GB RSS.
+        g = (2 ** 14) ** 2
+        traj = max(2 * n * c64 * 1.25, 2 * n * c64 + g * c64 + 2 * g * c128) / GB
         # popcount mask (int64 idx + int8) + Haar generation + OTOC: psi0 + x + V/W float32
         otoc = (n * 8 + n + 2 * n * c64 + 2 * n * 4 + 2 * n * 8) / GB
         return max(traj, otoc) + 0.5
