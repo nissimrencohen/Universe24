@@ -18,12 +18,50 @@ def log(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
-def pair_mi(psi, d, N):
+_PSI = None
+
+
+def pair_entropy(psi, dims, keep):
+    """entropy of the cells `keep`: one transposed copy M, Gram matrix by row vdots (no conj() copy;
+    replaces M @ M.conj().T after a worker was OOM-killed). Equal to entropy(reduced(...)) to rounding."""
+    rest = [i for i in range(len(dims)) if i not in keep]
+    dk = int(np.prod([dims[i] for i in keep]))
+    M = np.ascontiguousarray(np.transpose(psi.reshape(dims), list(keep) + rest)).reshape(dk, -1)
+    rho = np.empty((dk, dk), dtype=complex)
+    for a in range(dk):
+        for b in range(a, dk):
+            rho[a, b] = np.vdot(M[b], M[a])
+            rho[b, a] = np.conj(rho[a, b])
+    del M
+    return entropy(rho)
+
+
+def _pair_worker(args):
+    pairs, d, N = args
+    dims = [d] * N
+    return [(i, j, pair_entropy(_PSI, dims, [i, j])) for i, j in pairs]
+
+
+def pair_mi(psi, d, N, workers=2):
+    """S_i and I_ij for all pairs. Pair entropies are computed by `workers` forked processes that read
+    the state copy-on-write (engineering only: identical numbers; added after the first E_law time point
+    took 13 min serially). Peak for 27 qubits: psi 2 GB + diagonal 2 GB + workers x 2 GB transposition copies (= 8 GB with 2)."""
+    global _PSI
     dims = [d] * N
     S1 = [entropy(reduced(psi, dims, [i])) for i in range(N)]
+    pairs = list(itertools.combinations(range(N), 2))
     I = np.zeros((N, N))
-    for i, j in itertools.combinations(range(N), 2):
-        I[i, j] = I[j, i] = S1[i] + S1[j] - entropy(reduced(psi, dims, [i, j]))
+    if workers > 1 and psi.size >= 2 ** 20:
+        import multiprocessing as mp
+        _PSI = psi
+        chunks = [(pairs[w::workers], d, N) for w in range(workers)]
+        with mp.get_context('fork').Pool(workers) as pool:
+            res = [r for part in pool.map(_pair_worker, chunks) for r in part]
+        _PSI = None
+    else:
+        res = [(i, j, pair_entropy(psi, dims, [i, j])) for i, j in pairs]
+    for i, j, Sij in res:
+        I[i, j] = I[j, i] = S1[i] + S1[j] - Sij
     return S1, I
 
 
