@@ -77,7 +77,7 @@ def S_side(psi, keep, nq=NQ):
 def info(psi, regions):
     out = {}
     for name, A in regions.items():
-        SA, SAR = S_side(psi, A), S_side(psi, A + [NQ])
+        SA, SAR = S_side(psi, A, NQ), S_side(psi, A + [NQ], NQ)
         out[name] = {'I': float(np.log2(DR) + SA - SAR), 'size': len(A)}
     return out
 
@@ -117,18 +117,34 @@ def run(cid):
     def save():
         part.write_text(json.dumps(out, default=str))
     if 'traj' not in out:
-        psi = initial(N)
-        rec = {'I': {}, 'number_weights': {}}
-        for t in range(max(TIMES) + 1):
+        # per-time checkpoint (state vector on disk, atomic rename) so container restarts resume
+        # mid-trajectory; the dynamics are deterministic, so a resumed run is identical.
+        ck = OUT / f'{cid}.traj_psi.npy'
+        prog = out.get('traj_progress')
+        if prog is not None and ck.exists():
+            psi, t_done = np.load(ck), prog['t']
+            rec = {'I': {int(k): v for k, v in prog['rec']['I'].items()},
+                   'number_weights': {int(k): v for k, v in prog['rec']['number_weights'].items()}}
+            log(cid, f'resume trajectory after t={t_done}')
+        else:
+            psi, t_done, rec = initial(N), -1, {'I': {}, 'number_weights': {}}
+        for t in range(t_done + 1, max(TIMES) + 1):
             if t:
                 q.step(psi, dR=DR, inplace=True)
             if t in TIMES:
                 rec['I'][t] = info(psi, regions)
                 rec['number_weights'][t] = (q.number_weights(psi, DR) / DR).tolist()
                 log(cid, f't={t}', {k: round(v['I'] / 2, 3) for k, v in rec['I'][t].items()})
+                tmp = OUT / f'{cid}.traj_psi.tmp.npy'
+                np.save(tmp, psi)
+                tmp.replace(ck)
+                out['traj_progress'] = {'t': t, 'rec': rec}
+                save()
         out['traj'] = rec
+        out.pop('traj_progress', None)
         del psi
         save()
+        ck.unlink(missing_ok=True)
     mask = None if broken else popcount_mask(N)
     if 'ideal' not in out:
         h = haar(mask, DR, 900)

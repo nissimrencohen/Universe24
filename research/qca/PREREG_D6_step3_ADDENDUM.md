@@ -135,3 +135,8 @@ The owner chose the **matched qubit pair** as Control 2 and added a secondary sa
   * Checked against the original routine on a 19-qubit + R random state: |ΔS| ≤ 1.3e−6 bits. The difference is the original's complex64 eigensolve; the new path is the more accurate one.
   * Measured peak at full size: 8.5 GB. The guard estimate is revised to 12.5 GB, which is conservative.
 * **Unchanged.** Measurements, regions, times, parameters, ideals, metrics and decision rules are all unchanged. E12 and E14 were unaffected and are not rerun.
+* **Second engineering change (2026-12-03, before any E13 half_brok output exists).**
+  * Container restarts at about 13:07 and 13:40 UTC killed E13 half_brok twice in its 2-hour trajectory stage. Both are logged INCONCLUSIVE (hardware).
+  * The trajectory now checkpoints after every recorded time: the state vector goes to disk with an atomic rename, and the partial records go to JSON.
+  * A run killed at t=2 and resumed was checked against an uninterrupted run on the 2³ lattice. Its records were identical (bit-for-bit JSON).
+  * No measurement or rule changed. The three finished E13 runs are not rerun.
