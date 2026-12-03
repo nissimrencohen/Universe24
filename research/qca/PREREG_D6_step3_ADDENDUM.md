@@ -140,3 +140,12 @@ The owner chose the **matched qubit pair** as Control 2 and added a secondary sa
   * The trajectory now checkpoints after every recorded time: the state vector goes to disk with an atomic rename, and the partial records go to JSON.
   * A run killed at t=2 and resumed was checked against an uninterrupted run on the 2³ lattice. Its records were identical (bit-for-bit JSON).
   * No measurement or rule changed. The three finished E13 runs are not rerun.
+
+### Relabel note (2026-12-03, owner request, after all step-3 results)
+
+The eight E13 out-of-memory kills (B4 deviation above) are relabelled **implementation error**, not hardware.
+They were caused by our own memory estimate, not by the machine. The A4 rule ("INCONCLUSIVE (hardware), never FAIL")
+was meant for external events, and these kills were not external.
+No verdict is affected: every killed E13 attempt was rerun in full after the 27abea5 fix, and no result comes from a killed attempt.
+The three container restarts remain INCONCLUSIVE (hardware). `runs/hardware_events.log` was updated accordingly.
+That log is local and gitignored, as are all run outputs.

@@ -65,7 +65,7 @@ Pre-registration: `qca/PREREG_D6_step3.md` (951777c). Addendum: Part A 543d60e, 
 | Same-law 6-port slab, 2×2×1 | secondary, not counted | not distinguishable (all t90 > T) | F33 (E14) |
 | Step 2 under the step-3 metric | post-hoc, exploratory | calibrated criterion holds for A, C, D, E; fails for B | F34 |
 
-Hardware events: 3 container restarts and 8 OOM kills (E13, caused by our memory estimate) were all logged as INCONCLUSIVE (hardware) in `runs/hardware_events.log`. Every affected run was rerun or resumed; no verdict comes from a killed attempt.
+Hardware and implementation events (`runs/hardware_events.log`): 3 container restarts are logged INCONCLUSIVE (hardware). The 8 E13 OOM kills are logged as **implementation error** (our memory estimate omitted the 2¹⁴×2¹⁴ Gram copies), not hardware; they were first logged as hardware and relabelled on 2026-12-03 at the owner's request. Every affected run was rerun or resumed; no verdict comes from a killed attempt.
 
 Reproduce: `bash research/experiments/run_d6_step3.sh` then `bash research/experiments/run_d6_step3_addendum.sh`. Both are sequential and resumable, with a 13 GB memory guard. On this machine they need about 12.5 GB peak (E13) and roughly 20 h of compute in total.
 
