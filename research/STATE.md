@@ -1,6 +1,6 @@
 # STATE: living status
 
-_Last update: 2026-12-02. Phase: **Phase 3, D6 step 2 complete (many-body Universe24-Q, pre-registered); stopped for owner review as instructed.** H1 verified (F21); H2 preliminary (F22); step-2 results F23–F27._
+_Last update: 2026-12-03. Phase: **Phase 3, D6 step 3 complete (conserved charge, pre-registered with addendum); stopped for owner review as instructed.** H1 verified (F21); H2 preliminary (F22); step-2 results F23–F27; step-3 results F28–F35._
 
 ## Environment (VERIFIED)
 
@@ -51,7 +51,23 @@ _Last update: 2026-12-02. Phase: **Phase 3, D6 step 2 complete (many-body Univer
 
 ## Next step
 
-**Stopped after D6 step 2, as instructed. Waiting for the owner.** Do not start step 3 (few-particle / number-conserving sector) or step 4 (tensor networks) before approval.
+**Stopped after D6 step 3, as instructed. Waiting for the owner.** Do not start step 4 (tensor networks) before approval.
+
+### D6 step 3 summary
+
+Pre-registration: `qca/PREREG_D6_step3.md` (951777c). Addendum: Part A 543d60e, Part B dd6e112, B4 engineering notes 27abea5 and 6cf64aa (no criteria changed). Results: F28–F35.
+
+| hypothesis | role | verdict | evidence |
+| --- | --- | --- | --- |
+| H-collective-cal (does step 2's encoding survive number conservation?) | primary | **FAIL; SURVIVES = no** in A3, A4 and B6 (max dev 0.36 / 0.67 / 0.55; limit 0.10) | F29 (E10) |
+| H-conserved | registered | **FAIL**: number exact (2.1e−11); N=1 ballistic (α 0.965); N=2 α 0.727 undetermined | F30 (E11) |
+| H-slowdown (matched qubit pair, 27 cells) | primary | **FAIL**: slower at dilute N=3 (t90 6/6 vs 3/2); not slower at half N=13 (t90_rec 2 vs 2) | F32 (E13) |
+| Same-law 6-port slab, 2×2×1 | secondary, not counted | not distinguishable (all t90 > T) | F33 (E14) |
+| Step 2 under the step-3 metric | post-hoc, exploratory | calibrated criterion holds for A, C, D, E; fails for B | F34 |
+
+Hardware events: 3 container restarts and 8 OOM kills (E13, caused by our memory estimate) were all logged as INCONCLUSIVE (hardware) in `runs/hardware_events.log`. Every affected run was rerun or resumed; no verdict comes from a killed attempt.
+
+Reproduce: `bash research/experiments/run_d6_step3.sh` then `bash research/experiments/run_d6_step3_addendum.sh`. Both are sequential and resumable, with a 13 GB memory guard. On this machine they need about 12.5 GB peak (E13) and roughly 20 h of compute in total.
 
 ### D6 step 2 summary (pre-registration `qca/PREREG_D6_step2.md` at 7981e71; results F23–F27)
 
@@ -75,7 +91,7 @@ Reproduce: `bash research/experiments/run_d6_step2.sh`. It runs sequentially and
 | D2 | Transport regime: ballistic vs diffusive vs localized response of a single perturbation, large L, many seeds, capacity vs free | G1 balancing / distribution |
 | D3 | Emergent persistent structures: exhaustive search for localized oscillators or translating gate-active patterns | G4 massive bodies / emergent structure |
 | D4 | Operational delay metric: measure held-time delay through prepared congested media and test the probe independence the equivalence principle needs | G3 metric / clocks |
-| D6 | **Owner's idea, interpretation B, ACTIVE (step 2 done, F23–F27; stopped for review):** Universe24-Q, a 2O-covariant quantum walk / QCA on the same lattice and labels. H1 existence: done (F21). H2 continuum isotropy and dispersion (Weyl/Dirac?): next. H3 interference vs classical control. Multi-particle (per-slot superposition of occupation, the quantum capacity gate): later, small lattices | G5 Lorentz, G10 quantum |
+| D6 | **Owner's idea, interpretation B, ACTIVE (steps 2–3 done, F23–F35; stopped for review):** Universe24-Q, a 2O-covariant quantum walk / QCA on the same lattice and labels. H1 existence: done (F21). H2 continuum isotropy and dispersion (Weyl/Dirac?): next. H3 interference vs classical control. Multi-particle (per-slot superposition of occupation, the quantum capacity gate): later, small lattices | G5 Lorentz, G10 quantum |
 | D5 | Coarse-grained isotropy and front speed: compare to the 1/√3 zigzag bound and to cube vs sphere anisotropy | G5 Lorentz / light cone |
 
 ## Phase 0 record
@@ -97,6 +113,6 @@ Mechanics are not physics, and the free-transport control and unfavorable compar
 **Conflicts with the research prompt (reported, resolved by prompt precedence):**
 1. AGENTS says not to restore an experiment menu or commit experiment archives. We add `research/experiments/*.py` to the fork branch. They are outside the package and CLI, and outputs stay gitignored, so rule 10 is kept.
 2. AGENTS rule 5 says only the Engine advances state. The harness has an independent fast stepper for long-horizon measurement. It is Engine-validated, never feeds the Engine, and its caveat is noted in F19.
-3. Branch: this cloud session was assigned `claude/gracious-tesla-dvcv0o`. Per your explicit instruction, all work is on `research/audit`. The same commits are also mirrored to the session branch so they survive the container.
+3. Branch: this cloud session was assigned `claude/gracious-tesla-dvcv0o`. Per your explicit instruction, all work is on `research/audit`. Nothing is pushed to the session branch: on your instruction it was deleted, and `git ls-remote origin` shows only `main` and `research/audit` (checked 2026-12-03).
 
 No engine, model, test or doc file of upstream was modified (`git diff 0426970 -- universe24 docs README.md AGENTS.md` is empty).

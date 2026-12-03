@@ -194,3 +194,149 @@ This law does something that is physically possible and measurable:
   - INFERRED: it is a finite-size effect of the 8-cell doubled-edge lattice, which is below the repo's own L ≥ 3 minimum.
   - The global Z₂ parity of tet2 (F23) does not prevent scrambling at 27 cells.
 - The robustness draws (F24) show parameter sets where single-cell entropy does not saturate on 8 cells (e.g. small mixing angle θ = 0.095 for B). Saturation is generic but not universal in the family.
+
+### D6 step 3: conserved charge (pre-registered in `qca/PREREG_D6_step3.md`, commit 951777c; addendum Part A 543d60e, Part B dd6e112, B4 engineering notes 27abea5 and 6cf64aa)
+
+This is a separate law, not the repo's. Spinless fermions occupy the 6 face ports of each cell (one mode per port, at most one particle per port). The update U = S·E·C has three parts:
+* C: an on-site, number-conserving, rotation-covariant cell Hamiltonian, with port hopping t_adj/t_opp and interactions U_adj/U_opp/V;
+* E: edge phases;
+* S: the repo's free transport of ports.
+Exact fixed-N statevectors with Jordan–Wigner signs.
+Final criteria output: `runs/E10_qca_conserved/analysis.json` and `runs/E13_qubit_pair/analysis.json` (`H_slowdown_PRIMARY: false`).
+Code: `qca/fermions.py`, `qca/transport.py`, `experiments/e09_*` (validation), `e10_*` (H-collective), `e11_*` (transport), `e12_*` (OTOC), `e13_*` (matched qubit pair), `e14_*` (slab), plus the `e10_analyze.py` and `e13_analyze.py` criteria.
+What is lost against the 48-channel cell:
+* 6 ports instead of 48 channels;
+* no spinor or 2O lift, so the symmetry is the 24 proper rotations;
+* Rule3 and the classical capacity gate are dropped;
+* the occupation is quantum but Boolean per port (Pauli exclusion), not the repo's integer channel load.
+
+**F28. VERIFIED (E09): the number-conserving law is valid as specified.**
+Checked on L=3 with N=1, 2, 3 and on L=2 with N=4, at seed-7 random parameters:
+* the cell unitary is block-diagonal in particle number (off-block ≤ 2e−15);
+* unitarity ≤ 3e−16, norm ≤ 2e−15, total-number error ≤ 3e−14;
+* covariance under all 24 rotations ≤ 8e−16;
+* light cone: violation ≤ 2e−16;
+* shadow (C = I) = the repo's free transport, exactly;
+* free variant = Slater determinant (≤ 1.5e−14);
+* fermionic entanglement entropy = the exact free-fermion formula (≤ 4e−15);
+* the transport solvers agree with the Fock code.
+All checks pass at ≤ 3e−14.
+
+**F29. VERIFIED (E10): H-collective FAILS for the conserving law in every configuration. The pre-registered survival verdict is "does not survive".**
+
+The owner's absolute criterion (registered verbatim as H-collective-abs) is failed even by the sector-Haar ideal in every sector, so it was labelled unattainable before any run. The primary criterion is H-collective-cal: |I_law − I_Haar| / Imax ≤ 0.10 on every region at T=24, and on ball regions at t=20.
+
+| config (L, N, dim) | law max dev at T | shadow | free fermions | **H-collective-cal** | **SURVIVES** |
+| --- | --- | --- | --- | --- | --- |
+| A3 (3, 3, 695,520) | **0.360** | 1.000 | 0.403 | fail | **no** |
+| A4 (3, 4, 27,646,920) | **0.666** | 1.000 | 0.486 | fail | **no** |
+| B6 (2, 6, 12,271,512) | **0.546** | 1.000 | 0.729 | fail | **no** |
+| A3 robustness, seed 20261211 | 0.256 | — | — | fail | — |
+| A3 robustness, seed 20261212 | 0.529 | — | — | fail | — |
+
+* **The failure is retention in small regions.** Ball I(R:A)/Imax at T for A3, law vs sector-Haar:
+
+  | ball size | 1 | 3 | 6 | 9 | 13 | 14 | 18 | 21 | 26 |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | law | 0.04 | 0.16 | 0.41 | 0.61 | 0.75 | 0.83 | 0.93 | 0.97 | 1.00 |
+  | sector-Haar | 0.00 | 0.02 | 0.11 | 0.25 | 0.47 | 0.53 | 0.75 | 0.89 | 1.00 |
+
+  - Large regions recover the information, but regions far below half the system still hold much of it.
+  - A4 at T: ball_9 0.83 against Haar 0.17.
+  - B6 at T: the single cell still holds 0.44.
+* **It is slow, not frozen (INFERRED from the series).** The largest ball deviation from Haar falls monotonically with no sign of a floor:
+  - A3: 0.75, 0.63, 0.54, 0.50, 0.43, 0.36, 0.36 (t = 2, 4, 8, …, 24);
+  - A4: 0.80 → 0.67;
+  - B6: 0.64 at t=12, 0.45 at t=24.
+  - The registered horizon T=24 is not enough. The verdict stands as registered.
+* **Interactions barely matter at these parameters.** The interacting law is only slightly closer to Haar than non-interacting free fermions in A3 and B6, and is further from it in A4. A3 at T: 0.36 vs 0.40; B6: 0.55 vs 0.73; A4: 0.67 vs 0.49.
+  - Free fermions are not chaotic: their information profile oscillates, for example A4 ball_1 at 0.06, 0.34, 0.04 at t = 16, 20, 24.
+* **Controls behave as registered.** The classical shadow never removes the information from the encoded cell (I/Imax = 1.00 on every region at every t).
+* **Parameter dependence.** Across the three A3 draws the deviation ranges from 0.26 to 0.53. Neither weak adjacent-port mixing (main draw t_adj = 0.055) nor any single parameter orders them: seed 20261212 has t_adj = 1.02 and is the worst. This is SPECULATIVE beyond the three points.
+* Particle number is exact in every run: largest error 2.1e−11, limit 1e−10.
+
+**F30. VERIFIED (E11): H-conserved FAILS on its spreading clause. Conservation is exact.**
+* (a) The largest particle-number error across E10 and E11 is 2.1e−11, below 1e−10. **Pass.**
+* (b) Spreading, fit of log σ against log t:
+
+  | | law α → class | free α | shadow α |
+  | --- | --- | --- | --- |
+  | N=1 (L=61, t ∈ [10,30]) | **0.965 → ballistic** | 0.965 | 1.000 |
+  | N=2 (L=11, t ∈ [2,5]) | **0.727 → undetermined** | 0.724 | 1.088 |
+
+* The registered pass needs ballistic or diffusive for both N=1 and N=2. **H-conserved = fail.**
+* One particle is ballistic, as predicted, and equals free fermions exactly. This is required: with one particle the interactions have no partner.
+* The two-particle exponent 0.73 falls in the registered gap between the classes. Free fermions give the same value (0.724), so the interaction does not cause the miss.
+* INFERRED: the short N=2 window, flagged as low-power in the pre-registration, measures the early-time crossover of a ballistic spread rather than a distinct transport class.
+
+**F31. VERIFIED (E12, context only): the conserving port law's OTOC is far from scrambled at T.**
+C/C_ideal at t=24 is 0.199 (A3), 0.224 (A4) and 0.064 (B6). It still rises (A3: 0.006, 0.025, 0.069, 0.113, 0.199 at t = 8, 12, 16, 20, 24), and t90_otoc > T everywhere.
+Port-law t90_rec (E10 ball series against sector-Haar) is also > T in A3, A4 and B6. Both are consistent with F29.
+
+**F32. VERIFIED (E13): H-slowdown (PRIMARY) FAILS. In the matched qubit pair on 27 cells, conservation slows scrambling at dilute filling only.**
+Control 2 as chosen by the owner:
+* edge gate exp(i[J(|01⟩⟨10|+h.c.) + V|11⟩⟨11|]), then an on-site kick;
+* the kick is e^{ihZ} for the conserving member and e^{ihX} for the broken member, and that is the only difference;
+* parameters (J, V, h) = (1.075, 0.328, 2.130);
+* complex64.
+
+Each member is scored against its own Haar ideal (fixed-N subspace vs full space). Results:
+
+| filling | member | t90_rec | t90_otoc | C/C_ideal at t = 1, 2, 3, 4, 6, 8 |
+| --- | --- | --- | --- | --- |
+| dilute N=3 | conserving | **6** | **6** | 0.19, 0.56, 0.71, 0.83, 0.94, 0.96 |
+| dilute N=3 | broken | **3** | **2** | 0.37, 0.92, 0.98, 1.00, 1.00, 1.00 |
+| half N=13 | conserving | **2** | **3** | 0.21, 0.80, 0.95, 0.99, 1.00, 1.00 |
+| half N=13 | broken | **2** | **2** | 0.37, 0.92, 0.98, 1.00, 1.00, 1.00 |
+
+* **Dilute: slower on both metrics → H-slowdown holds at N=3.**
+  - At t=12 the conserving member still holds ball_9 at 0.24 of Imax (ideal 0.20) and ball_3 at 0.031 (ideal 0.003).
+  - The broken member's regions of ≤ 9 cells reach ≤ 0.001 by t=4.
+* **Half filling: not slower → H-slowdown does not hold at N=13.**
+  - Recovery reaches the registered t90 at t=2 in both members. A tie is not "slower" under the registered rule.
+  - The OTOC lags by one update in the conserving member (3 vs 2). The rule requires both metrics, so this does not count.
+  - At t=2 the conserving member's regions of ≤ 9 cells hold ≤ 0.006 of Imax, against 0.004 for the broken member.
+  - With N=13 the fixed-N sector has 2.0×10⁷ states, and its Haar ideal is almost the full-space one (ball_14: 0.720 vs 0.729).
+* **PRIMARY verdict (both fillings required): **FAIL.** Conservation slows scrambling at dilute filling, not at half filling.**
+* Sanity checks:
+  - At t=1 both members give identical I(R:A) on every region. This is required, because a single on-site unitary cannot change mutual information.
+  - The conserving member stays at exactly N (weight 1.0). The broken member's number spreads binomially; dilute at t=12 is centred on N=13–14 with weight spanning N=4–23.
+  - The broken member's OTOC is identical at both fillings, as it must be: its Haar reference state lives in the full space (same seed), so the filling enters only through the recovery probe.
+  - The raw dilute OTOC values at t=8 (0.15 vs 1.00) are not comparable: the conserving N=3 ideal is only 0.156. The rule compares each member with its own ideal.
+* Limitations (registered in B1):
+  - The depth-9 circuit can carry information across the lattice in one update, so time units differ from the port law's.
+  - The layer order is not exactly cube-covariant.
+  - The pair is not the 6-port law. It isolates conservation as the only difference between the members.
+
+**F33. VERIFIED (E14, SECONDARY, not counted): the same-law check on the 2×2×1 slab cannot discriminate.**
+* In both members and at both fillings (N=3 and N=12), t90_rec and t90_otoc are > T (T = 12 for recovery, 8 for the OTOC). By the registered rule that is "not distinguishable", so slower = no.
+* C/C_ideal at t=8 is ≤ 0.016 everywhere. The single cell 0 still holds 0.62–0.69 of Imax at t=12 in all four runs, against an ideal ≤ 0.08.
+* The broken member does break number as designed (N=3 → weight on N = 1, 3, 5, …, 13), and parity is exact.
+* INFERRED: on 4 cells, at the main step-3 parameters, the 6-port law scrambles too slowly within 8–12 updates for conservation to make a visible difference. Together with F29 and F31, the port law's slowness is not caused by conservation alone.
+* Limitations (registered in B2): 4 cells, z-ports shifting onto themselves, square symmetry only, parity conserved by the broken member.
+
+**F34. POST-HOC / EXPLORATORY (addendum A3, not counted toward any verdict): the step-2 outputs under the step-3 metric.**
+Page-formula ideal; step 2 has regions only at T.
+
+| step-2 config | H-collective-abs at T | max dev from Page ideal | H-collective-cal at T | first t with I(R:cell 0) ≤ ideal + 0.1·Imax |
+| --- | --- | --- | --- | --- |
+| A tet2 2³ | no | 0.090 | yes | 3 |
+| B diag4 2³ | no | 0.186 | no | > T |
+| C face6 2³ | yes | 0.080 | yes | 7 |
+| D vert8 2³ | yes | 0.010 | yes | 5 |
+| E tet2 3³ | yes | 0.001 | yes | 4 |
+
+INFERRED: without number conservation the step-2 law matches the Haar ideal on 4 of 5 configurations. With conservation (step 3), the port law matches none.
+
+**F35. INFERRED (synthesis of step 3).**
+1. **Does step 2's collective encoding survive conservation in the 6-port law?** No, within the registered horizon (F29, F31).
+   - The information about a local initial state does move outward, and large regions recover it.
+   - But regions well below half the system keep far more than a scrambler would.
+   - It approaches the ideal monotonically but too slowly to reach it by t=24.
+2. **Is conservation itself the reason?** In the matched qubit pair (F32), conservation slows scrambling at dilute filling: t90 is 6 against 2–3.
+   - At half filling it does not: both members recover at t=2, and only the OTOC lags by one update.
+   - Under the registered rule, H-slowdown therefore **fails**.
+   - INFERRED: conservation is a bottleneck when there are few carriers of the charge (3 particles in 27 cells must physically move). It is not a bottleneck when the conserved sector is a large fraction of the space.
+   - The 6-port law in step 3 is dilute (N=3–6 on 8–27 cells), so conservation may contribute to its slowness. But E14 (both members slow) and E10 (free fermions as slow as the interacting law) indicate that conservation alone does not account for it. This is INFERRED, not tested beyond these runs.
+3. **Transport (F30).** Charge spreads ballistically for one particle. The two-particle fit is undetermined at the registered window, and identical to free fermions.
+4. **Nothing here bears on Einstein geometry, matter or a Big Bang.** These are information-theoretic properties of a separate quantum law on 8–27 cells.

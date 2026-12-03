@@ -62,9 +62,19 @@ all its states.
   * By the pre-registered OTOC and region criteria, the law scrambles for d ≥ 6 on 8 cells and for d = 2 on 27 cells. Information about a local initial condition leaves every single cell. It is held only collectively by any region larger than half the system.
   * That is the Holevo-consistent form of "information about the part is everywhere"; no single cell contains the whole.
 
+* Step 3 (conserved charge: spinless fermions on the 6 face ports per cell, plus a matched qubit-pair control; E09–E14):
+  * Pre-registered in `qca/PREREG_D6_step3.md` (951777c), with the addendum `qca/PREREG_D6_step3_ADDENDUM.md`, before any measurement.
+  * Results are F28–F35.
+  * **Step 2's collective encoding does not survive number conservation in the 6-port law** (H-collective-cal fails in all three configurations).
+  * Information about a local initial state moves outward and large regions recover it. But regions well below half the system keep far more than a scrambler would, and at t=24 the law is still approaching the ideal.
+  * **H-conserved fails:** the particle number is exact, but the two-particle spreading exponent falls between the registered classes.
+  * **H-slowdown fails:** in a matched qubit pair that differs only in conservation, conservation slows scrambling at dilute filling but not at half filling.
+
 ```bash
 bash research/experiments/run_d6_step2.sh   # sequential, resumable; ~12 GB peak on a 15 GB machine, ~10 h
 python research/experiments/e08_analyze.py  # applies the pre-registered criteria
+bash research/experiments/run_d6_step3.sh            # step 3 (E09–E12), then:
+bash research/experiments/run_d6_step3_addendum.sh   # E13/E14 + analyses; 13 GB guard, ~12.5 GB peak
 ```
 
 ## Headline of the audit (details in FINDINGS.md)
