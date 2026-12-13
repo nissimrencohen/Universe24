@@ -584,3 +584,16 @@ confirmed the cone in any case.**
     (A − 1 = 1.2e−14);
   - **F43's "gaps pinned at 0.25" was a solver artifact, not structure.**
 - A relayed claim that the spin-1/2 speed is "fixed at exactly 1/3" is refuted for this law: 1/3 is the supremum.
+
+**F48. Correction to F47 (block regime): VERIFIED for speed, DERIVED for mass.**
+- F47 said the relayed claim ("spin-1/2 speed exactly 1/3 for every coin") was refuted. That holds **only** for the cluster
+  slope (k ≪ the splitting δ inside the irrep).
+- The quasi-energies are free, so the block regime δ ≪ k ≪ Δ_inter is reachable. There the spinor bands move at the
+  coin-independent block speed 1/3, isotropically.
+  - Coin 4000, E1/2 pair re-spaced to δ = 1e−3: |v| = 0.31–0.35 at k = 5e−3 to 1e−2, identical across 4 directions to 1e−3.
+  - The scatter is linear in k, about ±6% at k = 0.01, from inter-irrep mixing (INFERRED).
+- Spin-1 blocks move at 1/2. G3/2 is anisotropic (0.667/0.608/0.577, review 1 of round 6).
+- The E1/2 block is a Dirac Hamiltonian with c = 1/3, m = δ/2 and chiral angle φ (s = c·cos φ). So a pure mass needs one
+  condition per spinor irrep (DERIVED, to be verified in round 6 R4).
+- Exact: U(k + π(1,1,1)) = −U(k), because every n_g = ±e_i.
+- The relayed local-session claims look right in this regime.

@@ -66,3 +66,60 @@ Written 2026-12-13, before any of the work below. SEPARATE LAW (Universe24-Q). T
   - `qca/DERIVATION_D6_step6.md`;
   - small scripts `experiments/e18_*.py`, with outputs in `runs/E18_*`;
   - findings F48+.
+
+## Addendum A: response to review 1 (2026-12-13, before any round-6 work)
+
+Raw review: `qca/REVIEWS_D6_step6_review1_raw.md`. Summary and responses: `qca/REVIEWS_D6_step6.md`. All changes below are
+made before any work.
+
+**A1. R1 becomes descriptive.**
+- c ≤ 1/3 is already F47's Weyl bound.
+- The reviewer's numerics put the G3/2 doubled-Weyl limit at g* ≈ 1/3 (residual 2e−11 at 0.333 vs 7e−3 at 0.3345).
+  The Weyl and spin-1 closed forms are one rotation angle each.
+- R1 is significant only if an exact g* is proved in both directions, with an explanation of why it equals 1/3, and c_max
+  for U1′ is also found. Otherwise R1 is reported as descriptive.
+- G3/2 (μ = 2) is a joint-diagonal problem for two matrices, not a Schur–Horn problem.
+
+**A2. R2 counts are corrected and the bar replaced.**
+- Of the 18 quasi-energies, one is a global phase, so **17** affect the dispersion. The other free parameters are 18 basis
+  directions plus c.
+- Second-order mixing is mostly inter-irrep: 6.44 of tr(N'_z²) = 16 lies inside blocks. It enters through cot(Δω/2)-type
+  terms of the unitary step.
+- **New R2 bar:**
+  - significant iff (a) a proof or exact rank computation shows that exact nulling of every O(k²) coefficient of the
+    continued massless bands on the U1 set is infeasible; or
+  - (b) an explicit certified U1 coin has all O(k²) band coefficients zero, to ≤ 1e−8 by finite differences over the 26
+    directions.
+- κ₁% is reported descriptively. With the cubic term unchanged, a 10× gain is not reachable from second order alone:
+  κ₁% ≈ 8.2e−3.
+
+**A3. R3(i) is dropped as trivially negative and recorded as a lemma.**
+- D(k) is diagonal in labels with n_g ∈ {±e_i}. So any m-dimensional subspace invariant under all U(k) splits along
+  displacement classes and reaches at most m face neighbours.
+- The D'Ariano–Perinotti Weyl QCA needs the 8 BCC neighbours in 2 dimensions. D'Ariano–Perinotti (2014) also show that the
+  simple cubic lattice hosts no 2-component Weyl QCA under their axioms.
+- R3 is reframed as **R3′**: equivalence to O(kⁿ) with a k-dependent J(k), in the block regime, compared with the
+  D'Ariano–Perinotti small-k dispersion and its speed. Descriptive.
+
+**A4. New registered question R4 (the Dirac mass), from the block regime.**
+- Claim to test, DERIVED in review 1: the E1/2 (and E5/2) block is a Dirac Hamiltonian with c = 1/3, m = δ/2 (δ = the
+  intra-irrep quasi-energy splitting) and chiral angle φ, with cluster slope s = c·cos φ. A pure Dirac mass needs exactly
+  one condition per spinor irrep, s = 0.
+- **Significant for R4 iff both:**
+  1. a written derivation (block reduction, then the Dirac form, with the identification of m, c and φ); and
+  2. a numerical verification on ≥ 3 coins with s = 0 constructed in closed form, at m ∈ {1e−3, 1e−2}. The four spinor
+     bands must satisfy |ω − ω̄|² = m² + k²/9 to relative error ≤ 1e−3 for k ∈ [m/10, 10m]. Inter-irrep corrections are
+     quantified separately and made small by taking Δ_inter = 2π/18-scale gaps.
+- A control coin with s ≠ 0 must show the predicted φ-dependent form, not a mass gap.
+
+**A5. New descriptive question R5 (doubling and chirality).**
+- Using U(k + π(1,1,1)) = −U(k), compute the net chirality per quasi-energy gap and the 3D winding of U(k).
+- Compare with Nielsen–Ninomiya doubling and with the Floquet anomaly (Higashikawa–Nakagawa–Ueda 2019).
+
+**A6. The lead's queue items 3 and 4 are mapped onto this round.**
+- Item 3 (continuum limit, coefficient by coefficient against Weyl and Dirac) is covered by R4 (first order and the mass)
+  and R2 (second order).
+- Item 4 (autodiff inverse search) is used only where R1, R2 or R4 show the target is allowed. It is pre-registered
+  separately when reached.
+
+**Order of work:** R4, then R2, R5, R3′, R1.

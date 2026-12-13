@@ -6,10 +6,14 @@ so the original derivation could not be read. This assessment is against Univers
 > Claim, as relayed: "symmetry fixes the spin-1/2 pair's speed at exactly 1/3 for every covariant coin"; and "the same
 > argument (Schur–Horn) may give round 5's Weyl and spin-1 parts on paper".
 
-## Verdict
+## Verdict (corrected 2026-12-13 after review; see "Correction: block regime" below)
 
-- **The mechanism holds and is stronger than SUMRULE_PROOF.md.**
-- **"Fixed at exactly 1/3" is false for this law: 1/3 is the maximum.**
+- The mechanism holds and is stronger than SUMRULE_PROOF.md.
+- "Fixed at exactly 1/3" is **false for the cluster slope**: at k much smaller than the quasi-energy splitting inside an
+  irrep, 1/3 is only the maximum.
+- It is **right in the block regime**: when that splitting is much smaller than k, which is much smaller than the gaps to
+  other irreps, the spinor bands move at 1/3 for every coin.
+- My first version called the claim refuted. That was wrong for the regime the claim most plausibly meant.
 
 ## Structure (PROVED; standard commutant argument plus Wigner–Eckart)
 
@@ -61,3 +65,26 @@ cluster speed.
 - The local session's mass-gap statement ("needs only one tuning condition") could not be checked: the branch is not
   available, and it may concern a different model.
 - In Universe24-Q the two Weyl clusters of an irrep have opposite couplings and independent quasi-energies (F39, F42).
+
+## Correction: block regime (from review 1 of round 6; reproduced by us)
+
+The cluster slope s_j describes only k ≪ the quasi-energy splitting δ inside the irrep. Those quasi-energies are free
+(see above), so the opposite regime is reachable: δ ≪ k ≪ Δ_inter, the gaps to other irreps.
+- In that regime the whole isotypic block acts together, with first-order generator P_ρ N' P_ρ.
+- Its spectrum is coin-independent: speed 1/3 for E1/2 and E5/2, 1/2 for T1 and T2, isotropic.
+- G3/2 is anisotropic: the reviewer measured 0.667 (axis), 0.608 (face) and 0.577 (body).
+
+**VERIFIED by us.** On coin 4000, whose E1/2 cluster slope is 0.30, re-spacing the E1/2 pair to δ = 1e−3 (and to 0) gives
+all four spinor bands |v| = 0.31–0.35 at k = 5e−3 to 1e−2.
+- The values agree across the directions (1,0,0), (1,1,0), (1,1,1) and (1,2,3) to 1e−3.
+- The scatter around 1/3 grows linearly in k: about ±6% at k = 0.01. INFERRED: this is second-order mixing with other
+  irreps, which is not derived yet.
+
+**DERIVED (review 1; to be checked in round 6, R4).** The E1/2 block is a Dirac Hamiltonian with c = 1/3, mass m = δ/2
+and a chiral angle φ, where the cluster slope is s = c·cos φ.
+- A massive Dirac fermion (pure mass) needs exactly one real condition per spinor irrep, s = 0. The mass δ/2 is free.
+- This supports the local session's "one tuning condition".
+- F39's "axial offset" is the other end of this one-parameter family.
+
+**Exact identity.** Every n_g is a unit face vector ±e_i, so U(k + π(1,1,1)) = −U(k). Every node at Γ has a twin at R,
+with quasi-energy shifted by π and the same couplings.
