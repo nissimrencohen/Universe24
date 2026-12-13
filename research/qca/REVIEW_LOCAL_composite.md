@@ -55,3 +55,26 @@ Builder errors found by my own v2 tests (before any search): the spinor cone-slo
 | Bars in code = registered bars; K = 0 is the only registered momentum | matches | HOLDS |
 
 Verdict: **PASS stands.** Builder note: the keep[−20:] deviation is a code-vs-prereg mismatch; it is recorded, not fixed, because it does not change the verdict. Per the prereg, P1 is a feasibility map; the gap is certified at K = 0 only.
+
+## Pre-run review of P1b v1 (fresh subagent, 2026-12-14) and decision
+
+* OK: derivation checked numerically (H(E) vs direct P₀U₂(λ−U₂)⁻¹P₀ to 2.3e−15; |Vψ−λψ| ≤ 3e−12 at roots; p₀ formula
+  matches |ψ(0)|²/‖ψ‖² to 6 digits over 12 roots, p₀ from 0.0007 to 0.998).
+* MUST-FIX: p₀ from interpolated slopes is wrong at (near-)degenerate roots; "b-th sorted root" is not a band (122–276
+  roots 0.002 apart; index jumps make fake ΔE); the n = 8 gap (ss 0.51) is wider than the true gap (G96 0.41, certified
+  0.28), so roots near the edge are not bound states; max-slope vs RMS speed compared unlike numbers.
+* MUST-FIX (decisive): the gap window does not move with K (ss lower edge 1.71–1.73 at Γ, X, M, R). Builder argument:
+  the two-particle gap comes from gaps in the single-particle sector spectra, which are K-independent arcs, so the
+  continuum window is the same at every K. A bound band must stay inside it, so W_b ≤ G ≤ 0.41 / 0.27 / 0.30, and a
+  band of that width has typical slope ≈ W_b/2 ≲ 0.2, against constituent v_max 0.56–0.62.
+* SHOULD-FIX: look-elsewhere (coins × φ × gaps × hundreds of bands); the two gaps are one gap (S = (−1)^{x₁+y₁+z₁}
+  gives SVS† = −V, so E(K+R) = E(K) + π); identical particles (swap symmetry, 300 + 276 blocks); convergence on the
+  selected band; novelty (Ahlbrecht et al. NJP 14, 073050 (2012); Bisio et al., Thirring QCA, PRA 97, 032132 (2018);
+  from the reviewer's memory, not checked).
+
+**Decision: P1b closed before running.** With the honest bar (tightly bound, speed compared max to max, band confined
+to the true gap), the outcome is a predictable FAIL: composites in this law are slow, with bandwidth ≤ the continuum gap
+(≤ 0.41) because the gap window is fixed in E. A PASS could come only from the artefacts listed above. Not measured;
+the bound "typical slope ≲ W_b/2" is a heuristic, not a theorem (a band could have a short steep segment).
+What would change this: a coin whose two-particle gap window moves with K, which needs a gap not inherited from
+single-particle gaps. Not searched.
