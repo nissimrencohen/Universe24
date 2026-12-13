@@ -459,3 +459,18 @@ main conclusion" is judged against F44 (κ₁% ≈ 1e−3) and F46.
     damping otherwise.
 - The frozen starts, the stopping rules, the certification and the interpretation (4a) are unchanged. The whole frozen
   list re-runs from the start.
+
+## R2 implementation note 4c (15:20 UTC; registered while the 4a/4b frozen list is still running, after 4 of 11 runs)
+- **Observed (4 of 4 finished runs: tensor0, base1, cf0.1, cf0.06):** every run stalls through the same mechanism.
+  - A gap that was not in the active set collapses: final min gap 0.039, 0.012, 3e−4 and 8e−5.
+  - c falls to 0.050–0.078.
+  - The spinor k² residual stays at 6e−3 to 0.21.
+  - Cause: the 4a active set covers only gaps < 0.30 at the start, and the closed-form starts have every gap at 0.349.
+    The unconstrained steps cross the 0.25 wall before a restart adds the pair.
+  - So the 4a/4b runs test feasibility without a gap guard. Under 4a's interpretation they stay **joint stalls**
+    (evidence, not proof).
+- **Variant "guarded" (`e23_spinor_gn.py joint <start> guarded`).** Everything as in 4a/4b, plus a feasibility-preserving
+  line search: a trial step is accepted only if **every** pair gap stays ≥ 0.25 − 1e−9 (any gap that comes within 1e−6
+  of 0.25 joins the slack set). Steps are otherwise halved as before.
+- **Starts:** the same 11 frozen starts. **Stopping rules, certification and interpretation:** unchanged.
+- It runs after the 4a/4b list finishes; both result sets will be reported.
