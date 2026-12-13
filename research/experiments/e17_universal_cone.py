@@ -162,6 +162,79 @@ def lm(p, config, maxit=400, tol=1e-12):
     return p, float(np.abs(r).max()), it
 
 
+def roles(p, config):
+    """role of each k=0 cluster at p, as residuals() assigns them: (B0, kind) with kind in weyl/vec/vec0/g/g0."""
+    cl = clusters(coin(p[:48]))
+    by = {}
+    for k in cl:
+        by.setdefault(list(k['irreps'])[0], []).append(k)
+    out = [(k['B'], 'weyl') for ir in SPIN for k in by[ir]]
+    for ir in VEC:
+        hs = [hmats(k['B']) for k in by[ir]]
+        order = np.argsort([np.trace(h[0] @ h[0]).real / 2 for h in hs])
+        for rank, idx in enumerate(order):
+            zero = (config == 'U2') or (config in ('U1', 'U1p') and rank == 0)
+            out.append((by[ir][idx]['B'], 'vec0' if zero else 'vec'))
+    hs = [hmats(k['B']) for k in by['G3/2']]
+    order = np.argsort([np.sum(np.abs(h) ** 2) for h in hs])
+    for rank, idx in enumerate(order):
+        zero = (config == 'U2') or (config == 'U1p' and rank < 2)
+        out.append((by['G3/2'][idx]['B'], 'g0' if zero else 'g'))
+    return out
+
+
+def smooth_residuals(p, ref):
+    """same targets as residuals(), as raw entries in a basis gauge-aligned to the reference (polar/Procrustes),
+    hence differentiable at degenerate solutions (implementation note 4). Used only to polish; certification is separate."""
+    c = 0.05 + p[48] ** 2
+    cl = clusters(coin(p[:48]))
+    if len(cl) != 18:
+        return None
+    om = np.array([k['omega'] for k in cl])
+    res = [max(0.0, GAP - abs(np.angle(np.exp(1j * (om[i] - om[j]))))) for i in range(18) for j in range(i + 1, 18)]
+    for B0, kind in ref:
+        cand = [k['B'] for k in cl if k['dim'] == B0.shape[1]]
+        B = max(cand, key=lambda Bj: np.linalg.norm(B0.conj().T @ Bj))
+        u, _, vh = np.linalg.svd(B.conj().T @ B0)
+        h = hmats(B @ (u @ vh))
+        if kind in ('weyl', 'vec'):
+            res.append(np.trace(h[0] @ h[0]).real / 2 - c * c)
+        elif kind in ('vec0', 'g0'):
+            res.extend(cvec(h))
+        else:
+            for a in range(3):
+                for b in range(a, 3):
+                    res.extend(cvec((h[a] @ h[b] + h[b] @ h[a]) / 2 - (c * c if a == b else 0) * np.eye(4)))
+    return np.array(res)
+
+
+def polish(p, config, maxit=30):
+    """Gauss-Newton/LM on smooth_residuals with central differences; returns p and the registered (eigenvalue) residual."""
+    ref = roles(p, config)
+    r = smooth_residuals(p, ref)
+    lam = 1e-6
+    for it in range(maxit):
+        J = np.empty((len(r), len(p)))
+        for a in range(len(p)):
+            dp = np.zeros_like(p); dp[a] = 1e-6
+            rp, rm = smooth_residuals(p + dp, ref), smooth_residuals(p - dp, ref)
+            if rp is None or rm is None:
+                return p, it
+            J[:, a] = (rp - rm) / 2e-6
+        g, A = J.T @ r, J.T @ J
+        improved = False
+        for _ in range(12):
+            d = np.linalg.lstsq(A + lam * np.diag(np.diag(A) + 1e-14), -g, rcond=None)[0]
+            rn = smooth_residuals(p + d, ref)
+            if rn is not None and np.sum(rn ** 2) < np.sum(r ** 2):
+                p, r, lam, improved = p + d, rn, max(lam / 10, 1e-14), True
+                break
+            lam *= 10
+        if not improved or np.abs(r).max() < 1e-14:
+            break
+    return p, it
+
+
 def jac_rank(p, config):
     r = residuals(p, config)
     J = np.empty((len(r), len(p)))
@@ -206,11 +279,21 @@ def main(configs):
     for config in configs:
         rec = out.get(config, {'restarts': {}})
         for r in range(20):
-            if str(r) in rec['restarts']:
+            if str(r) in rec['restarts'] and 'lm_residual' in rec['restarts'][str(r)]:
                 continue
-            p0 = np.concatenate([x_from_seed(5000 + r), [0.4]])
-            p, res, it = lm(p0, config)
-            entry = {'max_residual': res, 'iterations': it}
+            if str(r) in rec['restarts']:                 # finished before the polish stage existed
+                old = rec['restarts'][str(r)]
+                p, res, it = np.array(old['p']) if 'p' in old else None, old['max_residual'], old['iterations']
+            else:
+                p0 = np.concatenate([x_from_seed(5000 + r), [0.4]])
+                p, res, it = lm(p0, config)
+            entry = {'max_residual': res, 'iterations': it, 'lm_residual': res}
+            if np.isfinite(res) and 1e-10 < res < 1e-4:
+                p, pit = polish(p, config)
+                rr = residuals(p, config)
+                if rr is not None:
+                    res = float(np.abs(rr).max())
+                entry.update({'max_residual': res, 'polish_iterations': pit})
             if np.isfinite(res):
                 entry['c'] = 0.05 + p[48] ** 2
                 entry['p'] = p.tolist()
