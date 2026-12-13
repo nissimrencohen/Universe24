@@ -189,7 +189,7 @@ def tuned_coins(cfg='U1', n=3):
 
 
 def main(what):
-    out_f = OUT / 'packets.partial.json'
+    out_f = OUT / ('packets.tuned.partial.json' if what == 'tuned' else 'packets.partial.json')   # separate files: no write race
     out = json.loads(out_f.read_text()) if out_f.exists() else {}
 
     def do(key, fn):
@@ -208,6 +208,10 @@ def main(what):
             do(f'tuned_{cfg}_{r}', lambda: {**run_coin(f'tuned_{cfg}_{r}', C), 'kappa1': k1})
             for cs in (5051, 5052):  # supplementary (B4)
                 do(f'tuned_{cfg}_{r}_chi{cs}', lambda: run_coin(f'tuned_{cfg}_{r}_chi{cs}', C, chi_seed=cs))
+    for other in ('packets.partial.json', 'packets.tuned.partial.json'):
+        if (OUT / other).exists() and OUT / other != out_f:
+            for k, v in json.loads((OUT / other).read_text()).items():
+                out.setdefault(k, v)
     seeds = out.get('generic_seeds', [])
     tk = [k for k in out if k.startswith('tuned_') and '_chi' not in k]
     if seeds and tk and all(f'generic_{sd}' in out for sd in seeds):
