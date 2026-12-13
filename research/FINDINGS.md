@@ -571,3 +571,16 @@ confirmed the cone in any case.**
   - the spin-3/2 family is known from multifold fermions in chiral cubic crystals;
   - in D'Ariano–Perinotti-type automata a single c is built in, whereas here it must be tuned at codimension 12.
 - Not Lorentz invariance, not gravity, not the Standard Model.
+
+**F47. PROVED + VERIFIED: Schur–Horn structure. This corrects the F43 caveat.** See `qca/SCHUR_HORN_NOTE.md`.
+- The covariant coin is ⊕_ρ 1⊗C_ρ with C_ρ arbitrary. So the k=0 quasi-energies (18) and the cluster bases
+  (30 parameters) are independent.
+- First-order couplings are the diagonal entries of fixed matrices A_ρ in the coin's basis, so they lie in the Schur–Horn
+  permutohedron of spec(A_ρ).
+- Maximum speeds: Weyl 1/3 and spin-1 1/2 (exact block spectra). The measured maxima over 200 coins are 0.328 and 0.479.
+- Consequences:
+  - U1 needs c ≤ 1/3;
+  - **the quasi-energies are free**: re-spacing the certified U1 coin's clusters to equal gaps of 2π/18 keeps it certified
+    (A − 1 = 1.2e−14);
+  - **F43's "gaps pinned at 0.25" was a solver artifact, not structure.**
+- A relayed claim that the spin-1/2 speed is "fixed at exactly 1/3" is refuted for this law: 1/3 is the supremum.
