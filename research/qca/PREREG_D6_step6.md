@@ -274,3 +274,47 @@ default, with κ₁% still bounded by the cubic term (A2). It would not be new p
   - c_max(U1′) = 1/3, also constructed.
   - Review 3 (adversarial) found the bar met, with caveats about wording only; those are applied. Scope: a first-order,
     group-theoretic lemma.
+
+## Pre-registration: R3′ (descriptive) and I1 (inverse search) — 13 Dec, 14:30 UTC, before any run
+
+**R3′ (descriptive; A3): Weyl bands against the D'Ariano–Perinotti (DP) BCC Weyl automaton, order by order.**
+- **DP form**, recalled from DP 2014 and to be checked against the paper: ω = arccos(c_x c_y c_z ∓ s_x s_y s_z).
+  - Its small-k expansion, checked numerically, is ω = |k| ± k_x k_y k_z/|k| + O(k³).
+  - So DP has an O(k²), helicity-odd, **A2-type** anisotropy. That term is allowed because DP's symmetry is tetrahedral,
+    not the full O.
+- **Claims to derive for Universe24-Q (2O covariance).** Weyl cluster c (E1/2 or E5/2), band ±:
+  1. O(k): s σ·k (PROVED, F42/F47).
+  2. O(k²): λ_c|k|², isotropic and the same for both helicities (End(E1/2) = A1 + T1 and Sym²T1 ∩ A1 = k²). The xyz
+     term is forbidden because xyz is A2 under O. λ_c is nulled by the log-gas equilibrium (F52).
+  3. O(k³): ±(a_c|k|³ + b_c Σk_i⁴/|k|). These are the two T1 couplings of Sym³T1 to σ: isotropic a and cubic b.
+- **Numerics (descriptive).** On the 2 recertified U1 coins and 5 generic coins (seeds 4000–4004), with quasi-energies as
+  given and also moved to log-gas equilibrium:
+  - fit the Weyl bands along DIRS26 to order t⁴ from symmetric eigenphase data (t ∈ {1, 2, 4, 8}·1e−3);
+  - report λ, a, b and the fit residual;
+  - check that the forms in claims 2–3 hold (residual of the angular fit ≤ 1e−6 relative);
+  - compare the anisotropy with DP's.
+
+**I1 (queue item 4, the inverse search; allowed because R2 showed the isotropic part nullable): an isotropic Weyl/Dirac
+species to third order.**
+- **Target.** The cubic anisotropy b_c = 0 and λ_c = 0 for all four spinor Weyl clusters (E1/2 ×2, E5/2 ×2) of a coin
+  that is **not** required to be on U1. This is a single-species question, not the universal cone.
+  - Conditions: 8 (4 λ, 4 b).
+  - Parameters: 7 spinor quasi-energy differences + 16 spinor basis directions.
+- **Method.** LM with finite-difference Jacobians (no autodiff library is installed; finite-difference LM is the
+  substitute, disclosed).
+  - Residuals: λ_c from the analytic formula; b_c from a third-order formula.
+  - Third-order formula: either derived, or a symmetric-difference fit along 7 directions with t ∈ {2, 4, 8}·1e−3,
+    cross-checked on DIRS26.
+  - Starts: 10 generic coins (seeds 7000–7009), maxit 300, single-thread, ≤ 4 processes.
+  - Gap rule ≥ 0.25 kept (registered U1 practice).
+- **Significant iff all of:**
+  1. a coin with max|λ_c|, max|b_c| ≤ 1e−8, verified independently by fitting U_of_k eigenphases on DIRS26;
+  2. the 8 Weyl bands' group-speed spread max|v|/min|v| − 1 stays < 1% for all |k| ≤ 0.05 over DIRS26. That is the
+     κ₁% gate of round 5 (≥ 0.05) applied to this species; round 5 was 8.8e−4;
+  3. a control at the same coin with b restored (the starting coin) fails 2;
+  4. a second, adversarial reviewer agrees.
+- **Meaning if met.** One 2O-covariant Weyl/Dirac species whose Lorentz violation starts at O(k⁴), against O(k²) in the
+  DP BCC Weyl automaton.
+  - It would not be a universal shared cone, and not Lorentz invariance of the model.
+  - Whether it "changes the main conclusion" is judged against F46 by the reviewer.
+- **Null if** no start reaches 1e−8 (report the minimum per condition), or gate 2 fails.
