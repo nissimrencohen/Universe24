@@ -69,3 +69,9 @@ Stated expectation: none with confidence. My guess is FAIL: the speed bar is a t
 * No interaction is simulated in P1 (that is P1b).
 * Gaps at K ≠ 0 are descriptive only.
 * The infinite-volume rigour of the spectral-flow argument (review 1 S1) is not proved here.
+
+## Result note (2026-12-13/14, after analysis): H-P1 PASS (17 ss / 11 vv / 10 vs); break-it review: PASS stands
+* Registered descriptive (computed late, `experiments/p1_kcover.py`, `runs/P1_composite/kcover.json`): the fraction of the
+  8³ K grid with uncertified gap ≥ 0.05 at n = 24, for the top coin per σ: ss 1.00 (min 0.405), vv 1.00 (min 0.249),
+  vs 1.00 (min 0.264). The gap is almost K-independent. Builder reading (not checked): it comes from gaps in the
+  single-particle sector spectra, so the two-particle gap exists at every K.
