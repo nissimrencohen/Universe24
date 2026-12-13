@@ -276,8 +276,12 @@ and 4002).**
 ## R3′: O(k³) structure of Weyl clusters (DERIVED + VERIFIED)
 - Taylor expansion along t = |k| in a fixed direction: ω±(t k̂) = ω₀ + Σ_n c_n^± t^n.
 - Under O, each coefficient is a polynomial in k̂ that transforms in Sym^n T1.
-  - Sym²T1 = A1 + E + T2. The E and T2 parts are excluded by the R1-proven Weyl form, which leaves λ isotropic.
-  - Sym³T1 = A2 + 2T1 + T2. A scalar coefficient contains A1 only through |k|² × (T1 ⊗ helicity). With helicity
-    σ·k̂ odd, the odd part of c₃ is a + bΣk̂_i⁴, and the even part of c₃ must vanish: A2 (xyz) is not an O scalar,
-    and only under T does it become a scalar.
+  - The 2×2 block of a Weyl cluster at order n is h₀(k)·1 + h(k)·σ. Here h₀ needs an A1 in Sym^n T1, and h needs a
+    T1, because σ spans T1 for E1/2 and E5/2.
+  - n = 2: Sym²T1 = A1 + E + T2. This gives h₀ = λ|k|² (isotropic), with no T1, so there is no σ term.
+  - n = 3: Sym³T1 = A2 + 2T1 + T2. There is no A1, so the even part of c₃ = 0. The two T1 terms are |k|²k and
+    (k_x³, k_y³, k_z³), so h = a|k|²k + b k^{∘3}.
+  - Eigenvalue at order t³: ±k̂·(a k̂ + b k̂^{∘3}) = ±(a + bΣk̂_i⁴). There is no cross term, because the
+    second-order σ part is zero.
+  - Under T, T1 and T2 merge, so Sym²T contains T. That allows the O(k²) σ term behind DP's ±k_xk_yk_z/|k|.
 - Verified numerically in 28/28 clusters (FINDINGS F53).
