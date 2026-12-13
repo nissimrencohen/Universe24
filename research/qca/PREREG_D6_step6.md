@@ -330,3 +330,51 @@ species to third order.**
 - **R3′ (descriptive, run 14:28 UTC):** even-t³ = 0 sharp test holds in 28/28 Weyl clusters (≤ 1e−10). λ is isotropic. The
   O(k³) odd part fits a + bΣk̂⁴ exactly, with b ≠ 0 everywhere. Two near-degenerate clusters were rechecked at smaller r
   (disclosed tool limit). See FINDINGS F53.
+
+## R2 implementation note 4 (13 Dec, 14:50 UTC; method change recorded before any run. The A2 bar is unchanged)
+**Why (disclosed exploratory diagnostic at the two U1 starts, no optimisation).**
+- The spinor-relevant part of the U1 tangent is 17-dimensional (16 after the global phase). On it the spinor
+  second-order Jacobian has rank 13, against rank 16 on the full parameter space.
+- The 3 deficit directions are identities **consistent with r = 0**: the residual's components along them are ≤ 1e−6
+  at both points. Locally, then, 13 effective equations face 16 effective unknowns. The rank deficit is **not** an
+  obstruction, so the note-2 rank route to bar (a) is closed.
+- The 20 penalty-LM spinor endpoints are not evidence of infeasibility:
+  - all end off U1 (residual 1.4e−3 to 6.2e−2);
+  - all have 7–12 gaps below 0.25;
+  - most stopped by stagnation.
+  F52's "obstruction INFERRED" is therefore withdrawn and replaced by "not tested by a feasible method".
+
+**Method (sector-split Gauss–Newton projection).**
+1. **Tensor block** is taken from each exact tensor solution (lm_tensor files with U1 residual ≤ 1e−12 and tensor second
+   order ≤ 1e−12; at 14:45 UTC these are starts 0, 4, 6, 8, 16 and 18). c is held fixed at its value there.
+2. **Spinor deformation.** Only the spinor block is deformed:
+   - x = x₀ + S δ, where S is an orthonormal basis of the generator directions whose Hermitian matrix lies in the
+     spinor isotypic block (expected dimension 24; checked).
+   - Because the sector projector is central, the tensor block is unchanged exactly. This is checked by recomputing the
+     tensor residuals at the end.
+3. **Equations** F(δ) = 0, solved together:
+   - the full U1 smooth residuals, including the gap hinge rows max(0, 0.25 − gap);
+   - the spinor second-order residuals on SOLVE_DIRS.
+4. **Solver.** Damped Gauss–Newton with minimum-norm pseudo-inverse steps (rcond 1e−8), because the identities make the
+   Jacobian consistently rank-deficient.
+   - Step halving on ‖F‖₂; at most 200 iterations.
+   - Stop when ‖F‖∞ ≤ 1e−13, or when ‖F‖ fails to fall by 1e−3 relative in 20 iterations.
+5. **Starts.** Per tensor solution:
+   - (i) its own spinor block;
+   - (ii) 5 random spinor-subspace perturbations δ₀ ~ N(0, 0.05²), seeds 8000 + 10·solution + j.
+   No other starts. Work is single-thread; the R2 workers still running take priority over the 4-process cap.
+6. **Gauge identities.** If rank-deficient components of F stay nonzero, that is reported as an obstruction candidate.
+   It is not claimed as a no-go without an analytic derivation, so bar (a) still needs a proof.
+
+**Certification for bar (b), unchanged and independent of the solver.** Every converged coin must pass all of:
+- `E17` U1 recertification at the registered note-5 tolerances, with min gap ≥ 0.25 and c ≥ 0.05;
+- every O(k²) band coefficient ≤ 1e−8 over **DIRS26**, by the formula (all 18 clusters);
+- an independent symmetric finite-difference/Richardson fit of the eigenphases of U(k) itself:
+  - t ∈ {1, 2, 4}·1e−3 along DIRS26;
+  - for each first-order branch group, the power sums Σ(ω_i − ω₀) and Σ(ω_i − ω₀)², with the k² coefficient of each
+    deviation ≤ 1e−6 (finite-difference precision limit; disclosed).
+
+**κ₁% is descriptive** (A2 expects ≈ 8.2e−3 if met).
+
+**Rule for claiming significance.** Bar (b) met triggers a second, adversarial reviewer before any claim. "Changes the
+main conclusion" is judged against F44 (κ₁% ≈ 1e−3) and F46.
