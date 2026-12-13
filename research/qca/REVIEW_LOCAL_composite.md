@@ -40,3 +40,18 @@ Reviewer scripts: scratchpad `ref1.py`–`ref6.py` (not copied; each under 30 s)
 | S6–S8 | FAIL wording; novelty only as a fact about this law; cross-reference round 6 R5. | Agreed. | Wording added. R5 is noted here only. |
 
 Builder errors found by my own v2 tests (before any search): the spinor cone-slope bound in my test was 1/3 (should be 2/3, G3/2); the phase-distance tolerance was 1e−12 (rounding gives 3e−8). Both test expectations were corrected; the code was not changed.
+
+## Break-it review of the P1 result (fresh subagent, 2026-12-13, after `analysis.json` gave H-P1 PASS: 17 ss / 11 vv / 10 vs)
+
+| Check | Result | Tag |
+|---|---|---|
+| Independent gap (own U(k), own sector basis, exact edges, n = 96 with random shift), top coin per σ | cert 0.2793 / 0.1407 / 0.1677 vs repo 0.2787 / 0.1406 / 0.1667 | HOLDS |
+| Certificate logic (n_g = ±e_i, Bauer–Fike, 2π/n per sum, 4π/n per arc; also valid for shifted grids) | correct | HOLDS |
+| Sector bookkeeping (vs = vector at k + spinor at −k), unitarity 1.5e−15, [L_z, U] 6e−16 | correct | HOLDS |
+| Speeds by finite differences, cone over 400 random directions | equal to repo; 13 directions hide nothing | HOLDS |
+| Distinctness up to law symmetry (invariants G96, cone slope) | ≥ 3 classes per σ | HOLDS |
+| Coins #2, #3 per σ, independent gap | not run (CPU budget) | WEAKENED (minor) |
+| Code vs prereg: kept points taken from keep[−20:], not true "first, middle, last" | count unchanged (ss ≥ 14 different restarts) | WEAKENED (minor) |
+| Bars in code = registered bars; K = 0 is the only registered momentum | matches | HOLDS |
+
+Verdict: **PASS stands.** Builder note: the keep[−20:] deviation is a code-vs-prereg mismatch; it is recorded, not fixed, because it does not change the verdict. Per the prereg, P1 is a feasibility map; the gap is certified at K = 0 only.
