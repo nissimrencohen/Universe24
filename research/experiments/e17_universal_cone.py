@@ -286,7 +286,7 @@ def main(configs):
                 p, res, it = np.array(old['p']) if 'p' in old else None, old['max_residual'], old['iterations']
             else:
                 p0 = np.concatenate([x_from_seed(5000 + r), [0.4]])
-                p, res, it = lm(p0, config)
+                p, res, it = lm(p0, config, tol=1e-7)
             entry = {'max_residual': res, 'iterations': it, 'lm_residual': res}
             if np.isfinite(res) and 1e-10 < res < 1e-4:
                 p, pit = polish(p, config)
