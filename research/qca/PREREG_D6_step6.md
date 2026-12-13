@@ -131,3 +131,57 @@ made before any work.
   - Controls behaved as registered.
   - A post hoc descriptive scaling run (`e18_dirac_scaling.py`) is recorded separately. It does not change the verdict.
   - No second reviewer was needed, because nothing is claimed significant.
+
+## R2 implementation note 1 (13 Dec, written before any R2 run on a U1 coin; the A2 bar is unchanged)
+
+**Formula (DERIVED, checked numerically on generic coin 4000).**
+- Write U(k) = e^{−iK} U₀, with K = k·N′. The diagonality of P_T D P_T⁻¹ is VERIFIED to 0.
+- For a band b of cluster c, with first-order slope s_b and first-order eigenvector |b(k̂)⟩, the k² coefficient is
+
+  a_b(k̂) = ⟨b(k̂)| M_c(k̂) |b(k̂)⟩,  where  M_c(k̂) = Σ_{c′≠c} ½ cot((ω_c − ω_{c′})/2) · P_c (k̂·N′) P_{c′} (k̂·N′) P_c.
+
+- Check: this matches finite differences to 1.3e−7 on all four E1/2 Weyl bands of coin 4000 along (1,2,3)/√14. The
+  finite-difference fit used t = 1e−3 to 4e−3 with terms t² to t⁴, so the agreement is limited by that fit.
+- **Degenerate first-order subspaces** (the G3/2 doubled-Weyl ±c pairs): the coefficients are the eigenvalues of
+  P_± M_c P_±.
+
+**Which bands must be nulled.**
+- The **32 cone bands of U1**:
+  - E1/2 and E5/2 Weyl bands (4 clusters × 2);
+  - helicity ±1 of the four T1/T2 cone clusters (4 × 2);
+  - G3/2 doubled-Weyl bands (4 × 4).
+- The 10 flat bands and the 6 quadratic (A1, A2, E) bands are **not** required: k² is their leading term. Their
+  coefficients are reported descriptively.
+
+**Symmetry upper bound on the number of independent conditions (DERIVED from cubic covariance, M_c(Rk) = ρ(q) M_c(k) ρ(q)†).**
+- The k_i k_j part spans A1 ⊕ E ⊕ T2. Its couplings into End(ρ) give:
+  - E1/2 and E5/2: 1 condition each (M = α k²·1), 4 in total;
+  - T cone clusters: ≤ 2 each (isotropic part plus cubic anisotropy), 8 in total;
+  - G3/2: ≤ 4 each, 16 in total.
+- **Total ≤ 28**, against 36 free directions on the U1 set (37 minus the global phase). Counting alone therefore does
+  **not** forbid nulling.
+
+**Procedure.**
+1. **Rank (part of bar a).** At each distinct recertified U1 coin, compute the second-order residual Jacobian restricted to
+   the tangent space of the U1 set (the null space of the smooth first-order Jacobian, threshold 1e−6·σ_max). Report the
+   rank r₂ and the singular values.
+   - If r₂ > the tangent dimension, the system is over-determined by count. That is still **not** a proof; it is reported
+     as INFERRED.
+   - Bar (a) needs an analytic argument.
+2. **Solve (bar b).** LM on the combined residuals, all with tolerances unchanged:
+   - the smooth first-order U1 residuals of round 5;
+   - the gap penalty ≥ 0.25;
+   - the second-order residuals: a_b for the Weyl/T bands and the entries of P_± M P_± for G3/2, on DIRS26.
+
+   Starts, maxit 400, solve tolerance 1e−12:
+   - the 2 distinct recertified U1 coins;
+   - the 18 other recertified U1/U1′ restarts converted to U1 roles where the pattern allows;
+   - 10 random seeds 6000–6009.
+3. **Certification of any solution with residual ≤ 1e−10.**
+   - Full Addendum B recertification as U1.
+   - Finite-difference k² coefficients of all 32 cone bands over DIRS26: central differences ω(t) + ω(−t) − 2ω(0) along
+     the analytic (Rellich) branch, Richardson with t = 1e−2 and 2e−2. Bar: **max |a| ≤ 1e−8**.
+   - κ₁% reported descriptively.
+4. **Controls.**
+   - The same second-order map on the 2 U1 coins before solving, and on 10 generic coins: the scale of a_b.
+   - The flat and quadratic bands' coefficients at any solution, reported.
