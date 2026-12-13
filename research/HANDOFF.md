@@ -1,6 +1,6 @@
 # Handoff note (research audit, D6 rounds 5–6). Read this first after a context reset
 
-Updated 2026-12-13 16:10 UTC. Branch: `research/audit` (push only here; never main or upstream; no PRs).
+Updated 2026-12-13 22:55 UTC. Branch: `research/audit` (push only here; never main or upstream; no PRs).
 
 **Rules.**
 - The Engine is never modified. Experiments live in `research/`, and outputs go to the ignored `runs/`.
@@ -36,6 +36,16 @@ Updated 2026-12-13 16:10 UTC. Branch: `research/audit` (push only here; never ma
 - **TOP5 cloud queue (user's acceleration plan; prereg `PREREG_TOP5_cloud.md`), done 18:37:** T4 HaPPY hard bars pass;
   T2 MM dimension passes; T2 BD passes, but only because the noise is large; T1 ℓ₃ = 0 for 2O and 0.66 for the 2T
   control. The local PC owns #5 (space from Hilbert space) and #3 (CDT); do not duplicate. Reports: at most 5 lines.
+
+- **Round 7 (user 22:23: "keep managing loads"; prereg `qca/PREREG_D6_step7.md`):**
+  - **A1:** inconclusive (F54).
+    - Within the spinor sector alone, G* = 0.58–0.75 ≥ 0.25 at all 43 points.
+    - The joint 18-cluster gap is 0.09–0.18 < 0.25, so the tension is cross-sector crowding.
+    - A1b (LP) cannot give a no-go.
+  - **C2:** dropped (tautological bar).
+  - **I1:** descriptive, running: `experiments/i1_inverse.py`, seeds 7000–7009, 3 parallel, log
+    `runs/I1_inverse/i1.log`, ~20 s per LM iteration.
+  - The PC owns P1, L2, #5 and #3-4D.
 
 **Key code.**
 - `experiments/e17_universal_cone.py`: U1 residuals and recertify.
