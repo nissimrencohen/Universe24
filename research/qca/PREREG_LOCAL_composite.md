@@ -46,7 +46,7 @@ Stated expectation: **FAIL** (I expect the gap to close before the speed reaches
 ## Controls (registered)
 
 * Generic coins (seeds 4000–4009): G_24 ≤ 0.02 rad. If not, the gap measure is wrong and the round stops.
-* Flat coins R_h: G = π/2 to 1e−9 and v_max ≤ 1e−9.
+* Flat coins R_h: sector-resolved G = π (within 2 bins) and v_max ≤ 1e−9. (v1 said π/2, which is the gap with all sectors mixed. Found by the implementation test before any search: the vector bands sit at {0, π} and the spinor bands at {π/2, 3π/2}, so each sector pair has two sums π apart.)
 * Hellmann–Feynman speeds agree with central differences (step 1e−6) to 1e−5 at 20 random non-degenerate points.
 * The search code is run on the generic coins as starts too (2 restarts, descriptive): it should not climb to a PASS from there. If it does, that is reported as such (it would not be an error).
 

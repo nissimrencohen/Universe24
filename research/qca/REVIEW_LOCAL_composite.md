@@ -13,3 +13,10 @@ The reviewer ran four short single-thread checks. Its scripts are copied to `exp
 | 5 | New candidate P1: is there a coin with both a two-particle continuum gap and a fast light cone? P2: 2D tori size scaling, only if L2 is anomalous. | Adopted P1 as the next round (see `PREREG_LOCAL_composite.md`). Builder addition: F47 (cloud, round 6) shows that the 18 k = 0 quasi-energies are free parameters, separate from the first-order speeds. That makes the trade-off a real open question, not a predictable outcome. | – |
 
 Not verified by the builder: the reviewer's literature items marked "(memory)", and its C2 time-reversal remark.
+
+## Builder notes from the implementation tests (before any search run)
+
+* `experiments/p1_tests.py`: ALL PASS. [L_z, U(k)] = 2.7e−15; Hellmann–Feynman velocity vs finite difference 1.4e−9 over 2880 band components; generic coins 4000–4002 give G_8 = 0.010–0.011 rad.
+* Correction to v1: the flat-coin control value is G = π for the sector-resolved gap, not π/2. Vector bands sit at {0, π} and spinor bands at {π/2, 3π/2} for all 8 flat coins (checked directly). The review-0 value π/2 mixes the sectors.
+* Near flat coin h = 2 (ε = 0.05 toward coin 4001, K = (3,1,0)·2π/8) the sector-resolved gaps are 2.68 / 2.68 / 2.71 rad (vv / vs / ss), against 1.11 rad with the sectors mixed. That coin has v_rms = 0.017, v_max = 0.063.
+* Calibration fact for the speed bar: with this v_rms definition, generic coins 4000–4002 give v_rms = 0.21 / 0.24 / 0.30 and v_max = 0.73 / 0.61 / 0.58 (n = 8). The prereg's "F22: 0.31–0.40" is a different quantity (front-based, t = 12). To be settled with the pre-run review.
