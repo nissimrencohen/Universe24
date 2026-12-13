@@ -360,3 +360,20 @@ Combined: 0.0147 s per call, about 20× faster than before.
   its seed.
 - Seeds, iteration caps, the solver, the polish stage, the residuals and all criteria are unchanged.
 - Memory is about 45 MB per E17 job and about 1.1 GB per packet job, far under the 13 GB guard.
+
+**Note 7 (13 Dec, 13:05 UTC): the registered generic-control seed rule is infeasible. A disclosed substitute is used. The
+verdict is unchanged.**
+- The rule was "the first 10 seeds ≥ 4000 whose k=0 clusters are all ≥ 0.25 apart" (H5-obs, line 88). For 18 clusters
+  that event is astronomically rare.
+  - Measured: the largest minimum pairwise gap over seeds 4000–4199 is 0.087. The median is 0.017 and the 99th
+    percentile 0.077.
+  - Estimate for independent uniform phases: P ≈ (1 − 18·0.25/2π)^17 ≈ 5e−10 per seed.
+  - The controls job (all three restarts) therefore never left the seed search: 0 coins in about 2 h of CPU in total.
+    This is logged as an **implementation/design error in the pre-registration**, not a result.
+- The round-5 verdict does not depend on these controls. It is null through the B1 κ₁% conjunct (F44/F46). Addendum B
+  already states that H5-obs can no longer support a positive.
+- **Disclosed substitute (descriptive only).** Use seeds 4000–4009 with their 18 cluster bases unchanged and the
+  quasi-energies re-spaced to equal gaps 2π/18 (≥ 0.25).
+  - This is legitimate because the quasi-energies are free parameters independent of the bases (F47).
+  - Run through the identical pipeline: χ seed 5050, plus the matched-selection variant.
+  - The classical shadow is unchanged. Code: `experiments/e17_packets_respaced.py`.
