@@ -13,7 +13,7 @@ import sys, os, json, time
 import numpy as np
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1]))
 from qca.u24q import random_covariant_coin
-from qca.dispersion import clusters, NPRIME, U_of_k
+from qca.dispersion import clusters, NPRIME, U_of_k, PT
 import e15_dispersion as E15
 import e17_universal_cone as E17
 from e17_descriptives import DIRS26, kappa1
@@ -83,9 +83,19 @@ def roles_full(p):
     return out
 
 
-def so_residuals(p, ref, dirs=SOLVE_DIRS):
+from qca.dispersion import LEFT
+CEN = [q for q in range(1, 48) if all(np.allclose(LEFT[q] @ LEFT[r], LEFT[r] @ LEFT[q]) for r in range(48))
+       and np.allclose(LEFT[q] @ LEFT[q], np.eye(48))][0]                  # central element of 2O (review 2)
+
+
+def is_spinor(B):
+    return bool(np.real(np.trace(B.conj().T @ LEFT[CEN] @ B)) < 0)
+
+
+def so_residuals(p, ref, dirs=DIRS26, sectors=('spinor', 'tensor'), cl=None, with_mask=False):
     """smooth second-order residuals in reference-aligned bases (same gauge alignment as E17.smooth_residuals)."""
-    C = E17.coin(p[:48]); cl = clusters(C)
+    if cl is None:
+        cl = clusters(E17.coin(p[:48]))
     if len(cl) != 18:
         return None
     aligned = []
@@ -95,12 +105,13 @@ def so_residuals(p, ref, dirs=SOLVE_DIRS):
         i, k = max(cand, key=lambda t: np.linalg.norm(B0.conj().T @ t[1]['B']))
         used.add(i)
         u, _, vh = np.linalg.svd(k['B'].conj().T @ B0)
-        aligned.append((k['B'] @ (u @ vh), k['omega'], kind))
-    res = []
-    for i, (B, w, kind) in enumerate(aligned):
-        if kind not in ('weyl', 'vec', 'g'):
+        aligned.append((k['B'] @ (u @ vh), k['omega'], kind, is_spinor(B0)))
+    res, mask = [], []
+    for i, (B, w, kind, sp) in enumerate(aligned):
+        if kind not in ('weyl', 'vec', 'g') or ('spinor' if sp else 'tensor') not in sectors:
             continue
-        others = [(B2, w2) for j, (B2, w2, _) in enumerate(aligned) if j != i]
+        others = [(B2, w2) for j, (B2, w2, _, sp2) in enumerate(aligned) if j != i and sp2 == sp]   # sectors decouple
+        n0 = len(res)
         for kh in dirs:
             M = mmat(B, w, others, kh)
             h = h_of(B, kh)
@@ -115,75 +126,138 @@ def so_residuals(p, ref, dirs=SOLVE_DIRS):
                 for sgn in (1, -1):
                     P = (np.eye(4) + sgn * h / c) / 2                  # exact spectral projector when h^2 = c^2
                     res.extend(E17.cvec(P @ M @ P))
-    return np.array(res)
+        mask.extend([sp] * (len(res) - n0))
+    res = np.array(res)
+    return (res, np.array(mask, bool)) if with_mask else res
 
 
-def combined(p, ref1, ref2):
+def combined(p, ref1, ref2, sectors=('spinor', 'tensor'), dirs=DIRS26):
     r1 = E17.smooth_residuals(p, ref1)
-    r2 = so_residuals(p, ref2)
+    r2 = so_residuals(p, ref2, dirs=dirs, sectors=sectors)
     if r1 is None or r2 is None:
         return None
     return np.concatenate([r1, r2])
 
 
-def lm_combined(p, maxit=400, tol=1e-12, logf=None):
+def lm_combined(p, sectors=('spinor', 'tensor'), dirs=DIRS26, maxit=400, tol=1e-12, logf=None, stall=30):
     ref1 = E17.roles(p, 'U1')
     ref2 = roles_full(p)
-    r = combined(p, ref1, ref2)
+    f = lambda q: combined(q, ref1, ref2, sectors, dirs)
+    r = f(p)
+    n1 = len(E17.smooth_residuals(p, ref1))
     lam = 1e-3
-    hist = []
+    hist, best = [], [np.sum(r ** 2)]
     for it in range(maxit):
         J = np.empty((len(r), len(p)))
         for a in range(len(p)):
             dp = np.zeros_like(p); dp[a] = 1e-6
-            rp, rm = combined(p + dp, ref1, ref2), combined(p - dp, ref1, ref2)
+            rp, rm = f(p + dp), f(p - dp)
             if rp is None or rm is None:
-                return p, float(np.abs(r).max()), it, hist
+                return p, r, n1, it, hist
             J[:, a] = (rp - rm) / 2e-6
         g, A = J.T @ r, J.T @ J
         improved = False
         for _ in range(14):
             d = np.linalg.lstsq(A + lam * np.diag(np.diag(A) + 1e-14), -g, rcond=None)[0]
-            rn = combined(p + d, ref1, ref2)
+            rn = f(p + d)
             if rn is not None and np.sum(rn ** 2) < np.sum(r ** 2):
                 p, r, lam, improved = p + d, rn, max(lam / 3, 1e-14), True
                 break
             lam *= 10
+        best.append(np.sum(r ** 2))
         if it % 10 == 0:
-            n1 = len(E17.smooth_residuals(p, ref1))
-            hist.append((it, float(np.abs(r[:n1]).max()), float(np.abs(r[n1:]).max())))
+            hist.append((it, float(np.abs(r[:n1]).max()), float(np.abs(r[n1:]).max()), float(np.sqrt(best[-1]))))
             if logf:
-                logf(it, 'first', f'{hist[-1][1]:.2e}', 'second', f'{hist[-1][2]:.2e}', 'c', round(0.05 + p[48] ** 2, 5))
+                logf(it, 'first', f'{hist[-1][1]:.2e}', 'second', f'{hist[-1][2]:.2e}', 'norm', f'{hist[-1][3]:.3e}',
+                     'c', round(0.05 + p[48] ** 2, 5))
         if not improved or np.abs(r).max() < tol:
             break
-    return p, float(np.abs(r).max()), it, hist
+        if len(best) > stall and best[-1] > (1 - 1e-6) * best[-1 - stall]:
+            break                                                       # stagnation
+    return p, r, n1, it, hist
+
+
+def jac_c(f, p, h=1e-6):
+    r0 = f(p)
+    J = np.empty((len(r0), len(p)))
+    for a in range(len(p)):
+        dp = np.zeros_like(p); dp[a] = h
+        J[:, a] = (f(p + dp) - f(p - dp)) / (2 * h)
+    return J
+
+
+def first_tangent(p, ref1, h=1e-6):
+    J1 = jac_c(lambda q: E17.smooth_residuals(q, ref1)[E17.NGAP:], p, h)
+    u, s, vh = np.linalg.svd(J1)
+    r1 = int(np.sum(s > 1e-6 * s[0]))
+    return r1, vh[r1:].T
 
 
 def tangent_rank(p):
-    """rank of the second-order Jacobian restricted to the tangent space of the U1 set at p."""
+    """per-sector rank of the second-order Jacobian on the tangent of the U1 set (note 2, step 2), with sensitivity."""
     ref1 = E17.roles(p, 'U1'); ref2 = roles_full(p)
-    def jac(f):
-        r0 = f(p)
-        J = np.empty((len(r0), len(p)))
-        for a in range(len(p)):
-            dp = np.zeros_like(p); dp[a] = 1e-6
-            J[:, a] = (f(p + dp) - f(p - dp)) / 2e-6
-        return J
-    J1 = jac(lambda q: E17.smooth_residuals(q, ref1)[E17.NGAP:])
-    J2 = jac(lambda q: so_residuals(q, ref2))
-    u, s, vh = np.linalg.svd(J1)
-    r1 = int(np.sum(s > 1e-6 * s[0]))
-    T = vh[r1:].T                                                       # tangent basis (49 - r1)
-    s2 = np.linalg.svd(J2 @ T, compute_uv=False)
-    r2 = int(np.sum(s2 > 1e-6 * s2[0]))
-    return {'codim_first': r1, 'tangent_dim': T.shape[1], 'rank_second_on_tangent': r2,
-            'sv_second': s2.tolist(), 'n_second_rows': J2.shape[0]}
+    out = {}
+    for h in (1e-5, 1e-6):
+        r1, T = first_tangent(p, ref1, h)
+        _, mask = so_residuals(p, ref2, with_mask=True)
+        J2 = jac_c(lambda q: so_residuals(q, ref2), p, h)
+        o = {'codim_first': r1, 'tangent_dim': T.shape[1]}
+        for name, m in (('spinor', mask), ('tensor', ~mask)):
+            sv = np.linalg.svd(J2[m] @ T, compute_uv=False)
+            o[name] = {'rank': {str(th): int(np.sum(sv > th * sv[0])) for th in (1e-5, 1e-6, 1e-7)}, 'sv': sv[:20].tolist()}
+        out[str(h)] = o
+    # note 3: LM uses the 7 SOLVE_DIRS; check they give the same per-sector rank as DIRS26
+    r1, T = first_tangent(p, ref1)
+    _, mask7 = so_residuals(p, ref2, dirs=SOLVE_DIRS, with_mask=True)
+    J7 = jac_c(lambda q: so_residuals(q, ref2, dirs=SOLVE_DIRS), p)
+    for name, m in (('spinor', mask7), ('tensor', ~mask7)):
+        sv = np.linalg.svd(J7[m] @ T, compute_uv=False)
+        out['solve_dirs_rank_' + name] = int(np.sum(sv > 1e-6 * sv[0]))
+    return out
+
+
+def respace(p):
+    """same cluster bases, quasi-energies re-spaced to 2 pi j/18 in sorted order (F47; note 2 step 1)."""
+    C = E17.coin(p[:48]); cl = clusters(C)
+    order = np.argsort([k['omega'] for k in cl])
+    U0 = sum(np.exp(-1j * 2 * np.pi * j / 18) * cl[i]['B'] @ cl[i]['B'].conj().T for j, i in enumerate(order))
+    C2 = np.linalg.inv(PT) @ U0
+    w, V = np.linalg.eig(C2)
+    H = V @ np.diag(np.angle(w)) @ np.linalg.inv(V); H = (H + H.conj().T) / 2
+    x = np.array([np.vdot(G, H).real for G in E17.BASIS])
+    assert np.abs(E17.coin(x) - C2).max() < 1e-9, np.abs(E17.coin(x) - C2).max()
+    return np.concatenate([x, p[48:]])
 
 
 def u1_starts():
     rc = json.loads((E17.OUT / 'recert.json').read_text())['U1']
     part = json.loads((E17.OUT / 'U1.partial.json').read_text())['U1']['restarts']
     return [(r, E17.polish(E17.rewrap(np.array(part[r]['p'])), 'U1')[0]) for r in rc['distinct_recertified']]
+
+
+def make_starts():
+    """note 2 step 1: the 2 recertified U1 coins re-spaced, + 18 random-walk points (seeds 6100-6117)."""
+    base = []
+    for r, p in u1_starts():
+        q, _ = E17.polish(respace(p), 'U1')
+        base.append((f'U1_{r}_respaced', q))
+    pts = list(base)
+    for j, sd in enumerate(range(6100, 6118)):
+        name0, p0 = base[j % len(base)]
+        r1, T = first_tangent(p0, E17.roles(p0, 'U1'))
+        v = T @ np.random.default_rng(sd).normal(size=T.shape[1])
+        q, _ = E17.polish(p0 + 0.2 * v / np.linalg.norm(v), 'U1', maxit=60)
+        pts.append((f'walk_{sd}_from_{name0}', q))
+    out = []
+    for name, q in pts:
+        rr = E17.residuals(q, 'U1')
+        ok = rr is not None and float(np.abs(rr).max()) <= 1e-10
+        cl = clusters(E17.coin(q[:48])); om = np.array([k['omega'] for k in cl])
+        mg = min(abs(np.angle(np.exp(1j * (a - b)))) for i, a in enumerate(om) for b in om[i + 1:])
+        out.append({'name': name, 'p': q.tolist(), 'u1_residual': float(np.abs(rr).max()) if rr is not None else None,
+                    'on_U1': bool(ok), 'c': 0.05 + q[48] ** 2, 'min_gap': mg})
+        log('start', name, 'U1 res', out[-1]['u1_residual'], 'c', round(out[-1]['c'], 5), 'min gap', round(mg, 4))
+    return out
 
 
 def fd_coeffs(C, cl_roles, dirs, t=1e-2):
@@ -213,12 +287,29 @@ def fd_coeffs(C, cl_roles, dirs, t=1e-2):
 
 def main(what, args):
     OUT.mkdir(parents=True, exist_ok=True)
+    sf = OUT / 'starts.json'
+    if what == 'starts':
+        sf.write_text(json.dumps({'provenance': provenance(), 'starts': make_starts()}, indent=1, default=E15._js) + '\n')
+        return
+    starts = json.loads(sf.read_text())['starts'] if sf.exists() else []
     if what == 'controls':
         res = {}
-        for r, p in u1_starts():
-            co = cone_coeffs(roles_full(p), DIRS26)
-            res[f'U1_{r}'] = {k: (float(np.abs(v).max()) if v else None) for k, v in co.items()}
-            log('U1', r, res[f'U1_{r}'])
+        for st in starts[:2]:
+            p = np.array(st['p']); R = roles_full(p)
+            co = cone_coeffs(R, DIRS26)
+            r2, mask = so_residuals(p, R, with_mask=True)
+            tr = {}
+            for name, sp in (('spinor', True), ('tensor', False)):
+                tr[name] = float(sum(np.trace(mmat(B, w, [(B2, w2) for j, (B2, w2, _) in enumerate(R) if j != i and is_spinor(B2) == sp], kh)).real
+                                     for i, (B, w, _) in enumerate(R) if is_spinor(B) == sp for kh in DIRS26[:3]))
+            res[st['name']] = {**{k: (float(np.abs(v).max()) if v else None) for k, v in co.items()},
+                               'max_res_spinor': float(np.abs(r2[mask]).max()), 'max_res_tensor': float(np.abs(r2[~mask]).max()),
+                               'trace_identity': tr, 'c': st['c']}
+            C = E17.coin(p[:48])
+            fd = fd_coeffs(C, R, DIRS26[:6], t=2e-3)
+            an = np.sort(cone_coeffs(R, DIRS26[:6])['cone'])
+            res[st['name']]['fd_vs_formula_sorted'] = float(np.abs(np.sort(fd) - an).max()) if len(fd) == len(an) else None
+            log('control', st['name'], res[st['name']])
         for sd in range(4000, 4010):
             C = random_covariant_coin(sd); cl = clusters(C)
             a = []
@@ -231,10 +322,39 @@ def main(what, args):
         (OUT / 'controls.json').write_text(json.dumps({'provenance': provenance(), **res}, indent=1, default=E15._js) + '\n')
     elif what == 'rank':
         res = {}
-        for r, p in u1_starts():
-            res[r] = tangent_rank(p)
-            log('rank', r, {k: v for k, v in res[r].items() if k != 'sv_second'}, np.round(res[r]['sv_second'][:30], 6).tolist())
+        for st in starts:
+            res[st['name']] = tangent_rank(np.array(st['p']))
+            o = res[st['name']]['1e-06']
+            log('rank', st['name'], 'codim', o['codim_first'], 'tangent', o['tangent_dim'],
+                'spinor', o['spinor']['rank'], 'tensor', o['tensor']['rank'],
+                'h=1e-5 spinor', res[st['name']]['1e-05']['spinor']['rank'],
+                'SOLVE_DIRS', res[st['name']]['solve_dirs_rank_spinor'], res[st['name']]['solve_dirs_rank_tensor'])
         (OUT / 'rank.json').write_text(json.dumps({'provenance': provenance(), **res}, indent=1, default=E15._js) + '\n')
+    elif what == 'lm':
+        variant, idx = args[0], [int(i) for i in args[1:]]
+        sectors = {'both': ('spinor', 'tensor'), 'spinor': ('spinor',), 'tensor': ('tensor',)}[variant]
+        for i in idx:
+            f = OUT / f'lm_{variant}_{i}.json'
+            if f.exists():
+                continue
+            st = starts[i]
+            p, r, n1, it, hist = lm_combined(np.array(st['p']), sectors, dirs=SOLVE_DIRS,
+                                             logf=lambda *a: log(variant, i, *a))
+            R = roles_full(p)
+            r2, mask = so_residuals(p, R, with_mask=True)                     # evaluated on DIRS26, both sectors
+            rr = E17.residuals(p, 'U1')
+            cl = clusters(E17.coin(p[:48])); om = np.array([k['omega'] for k in cl])
+            gaps = sorted(abs(np.angle(np.exp(1j * (a - b)))) for j, a in enumerate(om) for b in om[j + 1:])
+            c = 0.05 + p[48] ** 2
+            co = cone_coeffs(R, DIRS26)
+            out = {'start': st['name'], 'variant': variant, 'iterations': it, 'hist': hist, 'p': p.tolist(), 'c': c,
+                   'c_at_floor': bool(c < 0.05 + 1e-6), 'u1_residual': float(np.abs(rr).max()) if rr is not None else None,
+                   'second_max_spinor': float(np.abs(r2[mask]).max()), 'second_max_tensor': float(np.abs(r2[~mask]).max()),
+                   'second_norm_spinor': float(np.linalg.norm(r2[mask])), 'second_norm_tensor': float(np.linalg.norm(r2[~mask])),
+                   'max_abs_a_cone_over_c': float(np.abs(co['cone']).max() / c), 'max_abs_a_flat': float(np.abs(co['flat']).max()),
+                   'min_gap': float(gaps[0]), 'gaps_below_0.2501': int(sum(g < 0.2501 for g in gaps))}
+            f.write_text(json.dumps({'provenance': provenance(), **out}, default=E15._js) + '\n')
+            log('done', variant, i, {k: v for k, v in out.items() if k not in ('p', 'hist')})
 
 
 if __name__ == '__main__':

@@ -236,3 +236,20 @@ made before any work.
 **Novelty caveat (fixed before running).** D'Ariano–Perinotti Weyl automata have no k² term automatically (SU(2)-valued
 steps, odd dispersion). A positive (b) would be a feasibility result internal to Universe24-Q, matching the literature's
 default, with κ₁% still bounded by the cubic term (A2). It would not be new physics.
+
+## R2 implementation note 3 (13 Dec, 13:13 UTC, before any LM run; efficiency changes recorded first, the bar is unchanged)
+
+- **Directions in LM.** LM uses the 7 directions SOLVE_DIRS (3 axes, (1,1,0), (1,1,1), (1,2,3), (3,−1,2)) instead of
+  DIRS26, because one Jacobian costs about 7 s with 26 directions.
+  - Justification: the second-order map is a covariant quadratic form of fixed small dimension (≤ 4 per cluster), so 7
+    generic directions determine it.
+  - Check: the rank step also reports the per-sector tangent rank with SOLVE_DIRS. If it differs from DIRS26 at any start,
+    LM falls back to DIRS26.
+  - **All reported residuals and coefficients are evaluated on DIRS26.**
+- **Stagnation stop.** LM stops when Σr² has improved by less than a relative 1e−6 over 30 iterations, besides maxit 400
+  and tolerance 1e−12.
+- **Coupling inside second-order residuals.** Only same-sector clusters enter M_c. This is exact: P_c K P_c′ = 0 across
+  sectors (review 2).
+- **Runs.**
+  - Starts: 20 points, all on U1 to ≤ 9e−15; the re-spaced coins have min gap 0.349, the walks 0.25–0.32.
+  - Variants: 'both', 'spinor' and 'tensor', one process each on separate cores, one BLAS thread.
