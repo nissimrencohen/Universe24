@@ -378,3 +378,6 @@ species to third order.**
 
 **Rule for claiming significance.** Bar (b) met triggers a second, adversarial reviewer before any claim. "Changes the
 main conclusion" is judged against F44 (κ₁% ≈ 1e−3) and F46.
+- *Erratum to note 4 (timestamps only):* the note was written at about 14:32 UTC, not 14:50. The list of tensor
+  solutions is as of 14:32. The only pre-run work afterwards is the mechanics check `e23_spinor_gn.py check` on a
+  generic (non-U1) coin: spinor subspace dimension 24, tensor block unchanged to 2e−15.
