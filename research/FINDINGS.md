@@ -718,3 +718,15 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - Meaning: O symmetry pushes Weyl-cluster Lorentz violation from O(k²) (DP, under T) to O(k³). Tuning b to zero is
   standard O(k³) improvement (review 4). Novelty is low, and this is unrelated to the round-5 universal-cone null,
   which concerns all 48 bands sharing one cone.
+
+**F54. A1 (round 7): can the gap rule alone forbid isotropic spinor k² nulling? Inconclusive. Neither registered branch met.**
+- The log-gas maximiser over all 5040 chambers (S fixed at each of 43 U1 points) has min spinor gap G* = 0.58–0.75,
+  far above 0.25. The spinor sector alone allows isotropic nulling.
+- Placing that layout against the point's own tensor quasi-energies (free shift and reflection) gives an 18-cluster
+  min gap of only 0.087–0.176, below 0.25 everywhere.
+- Reading:
+  - the gap tension is cross-sector crowding;
+  - the analytic no-go route via the isotropic term fails (the PROVED branch was withdrawn by review: S varies with c);
+  - the LP relaxation cannot give a no-go, because feasible points exist.
+- This is a relaxation, not a proof: S and the tensor ω are held fixed. It is consistent with F52's gap-collapse stalls.
+- Does not change the main conclusion. Details: `qca/PREREG_D6_step7.md`, Results.

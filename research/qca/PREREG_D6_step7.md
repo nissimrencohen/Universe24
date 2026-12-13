@@ -65,3 +65,33 @@ Descriptive and low priority (review 4). It runs after A1 and C2, as registered 
   - Tensor fit (only if A1a or A1b is feasible): use the lm_tensor ω with a free relative shift between sectors.
 - **C2 dropped.** ⟨L⟩ = N₂/(2T) holds by construction, so the bar was a tautology. The exact transfer-matrix
   replacement costs more than its value as a method check. The PC's 4D CDT is unaffected.
+
+## Results (13 Dec, 22:30–22:52 UTC)
+- **Spinor control: pass.** S·cot gradient vs independent mmat trace: 1.1e−16.
+  - Row sums are 0.62078 (Weyl) and 1.24157 (G3/2), i.e. 2/3 − 2c² and 4/3 − 4c² at c = 0.1515, as stated.
+  - Zero pattern: exactly the 4 E1/2–E5/2 pairs (some points also show 1–2 accidental zero pairs). S-graph connected
+    at all 43 points.
+  - **Discrepancy recorded:** the reviewer quoted an equilibrium min gap ≈ 0.093 at U1_0. At lm_tensor_0, the
+    own-chamber equilibrium gives 0.0178. Source of 0.093 not traced. It does not affect G*, which maximises over
+    chambers.
+- **A1a (evidence level), 43 points:**
+  - G* lies in [0.576, 0.752] at every point: U1_0 basin ≈ 0.70–0.75, U1_15 basin ≈ 0.58–0.60, closed-form
+    0.64–0.71. Newton gradient ≤ 6e−16. S relative spread 0.55.
+  - **Within the spinor sector alone, isotropic nulling under the 0.25 gap rule is not obstructed** (with S held fixed).
+- **Joint 18-cluster test (amendment "tensor fit").** Spinor G* arrangement plus the point's own tensor ω, with a free
+  shift and reflection, 2×10⁴ shifts:
+  - best min gap 0.087–0.176 at all 43 points, **< 0.25 everywhere**;
+  - tensor-only min gap is 0.31–0.35.
+- **A1b stopped.**
+  - LP code check: infeasibility is exactly 0 at a known feasible equilibrium (min gap 0.59).
+  - Random sampling found no feasible ω in ~15 min because the feasible set is thin. A1a already supplies feasible ω,
+    so by the registered rule the relaxation is **inconclusive** (it cannot yield a no-go). Sweep killed to free cores.
+- **Registered reading.** Neither registered branch applies:
+  - not "evidence of no-go", because G* ≥ 0.25;
+  - not "counterexample", because the joint fit is < 0.25.
+- **Descriptive reading** (relaxation: S and tensor ω held fixed while spinor ω moves):
+  - The isotropic-null spinor layout itself fits the gap rule.
+  - It cannot be interleaved with the U1 tensor layout at gaps ≥ 0.25. The tension is **cross-sector crowding**, not
+    an intra-spinor obstruction.
+  - This is consistent with R2 (F52): the joint runs stalled through gap collapse.
+  - Not a proof: in the real coin, S and the tensor ω move with the spinor ω.
