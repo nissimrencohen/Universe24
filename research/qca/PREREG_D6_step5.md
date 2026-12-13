@@ -145,3 +145,65 @@ Memory is under 2 GB: the L = 256 real-space transform runs one label at a time.
    - Test: U1 restart 0 went from 1.16e−8 to 5.3e−13 in 5 polish iterations; c = 0.16983.
    - The four configurations were restarted with the polish stage. Their first run, killed and kept as runs/E17_*.log.killed,
      had completed one restart.
+
+## Addendum A: response to the round-5 review (2026-12-13, before any certification or H5-obs run)
+
+**State of knowledge when this addendum was written (disclosed):**
+- After the polish stage, U1 restart 0 had reached residual 5.3e−13 (c = 0.1698), and U1′ restart 0 had reached 1.5e−12
+  (c = 0.1148).
+- No certification (b–d) had been run.
+- One timing run of the packet pipeline had been made on generic seed 4000. That seed is not checked against the control
+  gap rule, and the run is not part of the result. It gave F_shell 0.670, R_prop 1.017, signal in all classes, so it
+  fails. It took 221 s and 1.1 GB.
+- That run shows R_prop alone does not discriminate a generic coin. Discrimination rests on F_shell.
+
+**A1. The sum rule is now proved.** See `qca/SUMRULE_PROOF.md`; its exact inputs are checked by
+`experiments/e17_sumrule_check.py`.
+- In every irrep block, the signed first-order couplings sum to zero for every covariant coin.
+- Consequences:
+  - H5-nogo (U0 impossible) is a theorem; the U0 run is only a consistency check of the code.
+  - A1, A2 and E are always quadratic.
+  - The Weyl pair of an irrep always has equal speed.
+- The INFERRED tag no longer applies.
+
+**A2. What a pass means physically, decided now. This strengthens the bar.**
+- *U1 pass:* 36 of 48 states share one isotropic first-order cone with speed c. These are 4 Weyl clusters (8 states),
+  4 spin-1 clusters (12 states) and 4 G3/2 clusters on the doubled-Weyl line (16 states).
+- The remaining 12 states are not on that cone:
+  - 6 states (A1, A2, E) are quadratic by symmetry; this is a theorem, not a tuning failure;
+  - 6 states (two spin-1 clusters) are flat at first order, as the sum rule forces.
+- This is weaker than a universal light cone for every species. It is "one light cone for all the species that can be
+  massless, with the rest massive-like or flat".
+- *U1′ pass:* 28 of 48 states on the cone.
+- *U2 pass:* only 8 states, the Weyl pairs. By A1 the two Weyl pairs already have equal speed within each irrep, so U2 adds
+  only |s_{1/2}| = |s_{5/2}| plus zero conditions. That is too weak to call a shared light cone.
+- **Revised bar for "significant"** (stricter than the original; nothing else changes):
+  - H5-U must pass with U1 or U1′, **and** H5-obs must pass on those certified U1/U1′ coins;
+  - H5-U alone is never significant;
+  - a U2-only pass is reported as descriptive and not significant.
+- H5-obs is still required because the claim is about propagation on one isotropic cone, not only about first-order
+  coefficients.
+
+**A3. Changelog. Criteria are unchanged since the pre-registration commit a13d32a, except the stricter bar in A2.**
+
+| Commit | Change | Criterion change |
+|---|---|---|
+| a13d32a | pre-registration | — |
+| 1a1f379 | implementation notes 1–2 (basis-invariant residuals; gauge-invariant packet) and E17 code | none |
+| 796a7a9 | implementation note 3 (subspace continuation) and packet code | none |
+| 819788c, 62c845d, 7f781d0 | polish stage (solver only) and note 4 | none |
+| this commit | Addendum A: sum-rule proof; bar made stricter (U2-only no longer significant) | stricter only |
+
+- Check it with `git diff a13d32a -- research/qca/PREREG_D6_step5.md`: through 7f781d0 the diff contains only added lines
+  (0 removed), and this addendum is also append-only.
+
+**A4. Generic-coin control through the identical pipeline.** This was already registered: 10 generic controls (the first
+seeds ≥ 4000 with all k=0 cluster gaps ≥ 0.25) and the classical shadow run through exactly the same `e17_packets.py`
+pipeline. They use the same σ_k, the same χ, and t = floor(100/v_fastest) of each coin. The default appearance of a
+generic coin in this pipeline is therefore reported next to the tuned coins.
+
+**A5. Review protocol from now on.**
+- Before each new run, an independent reviewer subagent with fresh context critiques the pre-registration.
+- Before any result is called significant, a second fresh reviewer tries to break it: other seeds, sizes and coins, and
+  a hunt for artefacts.
+- Both reviews, and what was changed in response, are recorded in `qca/REVIEWS_D6_step5.md`.
