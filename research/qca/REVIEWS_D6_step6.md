@@ -47,3 +47,20 @@ Full text: `qca/REVIEWS_D6_step6_review3_raw.md`. **Verdict: MET WITH CAVEATS.**
 | 2 | I1: 23 parameters against 8 conditions, so success is nearly predictable. Gate 2 fails trivially unless s(E1/2)² = s(E5/2)². The starting-coin control is dominated by λ (useless; use the log-gas coin). "LV starts at O(k⁴)" is false while the isotropic a ≠ 0. | I1 downgraded to **descriptive, low priority** (amendment below); no significance claim possible from it |
 | 3 | Finite-difference fits cannot verify 1e−8, and LM on fitted residuals is unworkable. Cauchy (complex-t) extraction is stable to about 1e−11. | Cauchy tool `e22_weyl_iso.py` adopted (built independently, same result: c₃ = −2.09918194) |
 | 4 | Novelty: removing O(k²) is explained by O vs T plus the log-gas lemma; tuning O(k³) is the standard Naik/Symanzik improvement programme. It cannot change the round-5 null. | Accepted |
+
+## Review 5: R2 implementation note 4 (fresh reviewer, 13 Dec, before any run)
+Verdict: **not runnable as written.** The reviewer ran quick checks of their own at E19 starts 0 and 1 and at lm_tensor 0
+and 4. Those checks are not evidence for either bar.
+
+| # | Finding | Severity | Action (amendment 4a) |
+|---|---|---|---|
+| 1 | The diagnostic reproduces with c free: rank 13, residual in the image (1e−7 to 3e−7 relative). With **c fixed**, as the frozen tensor block forces, the rank is **12** and 5.4e−2, 1.2e−4, 6.8e−2 and 5.7e−2 of the residual lie outside the image. So the registered fixed-c solver starts from a linearly inconsistent system. | blocker | Primary method becomes a **joint, c-free Gauss–Newton over all 49 parameters**. Fixed-c sector split becomes a secondary variant; its stall is pre-declared non-diagnostic. |
+| 2 | "13 equations vs 16 unknowns, not an obstruction" is overstated. One image direction is weak (σ₁₃ 9e−4 to 7e−3) and dominated by c. The linear null-step is non-local (norm 5–78, Δc −0.66 to −3). The reviewer's probe lowered \|r₂\| with c and hit the gap wall. | major | Reworded (below). Bar-(a) lead recorded: the 4th left-null functional at fixed c. |
+| 3 | Full-space rank 16 is partly a residual-writing artefact: P± is a projector only on U1. | minor | Stated. Null components reported relative to \|r\| and against a null-model value of about 0.4. |
+| 4 | Freezing c and the tensor block biases toward failure: 3–4 spinor–tensor gaps are active. The hinge has a half-slope finite-difference Jacobian at its kink. | blocker | c and all quasi-energies free in the primary method. Active gaps use slack variables, gap = 0.25 + s², not the hinge. |
+| 5 | Certification weakened bar (b): the formula is not independent, and the finite-difference tolerance was 1e−6. F52 already reached 2e−9. | blocker | Independent check restored at **≤ 1e−8 absolute**. |
+| 6 | Power sums cannot see the G3/2 traceless part, which is the dominant spinor residual. Note 2's compressed-block check was dropped. | blocker | **Riesz-projector Cauchy extraction** of H_eff(t) and eig(P±H₂P±), with controls (below). |
+| 7 | "All 18 clusters" conflicts with the 32 cone bands. | minor | Changed to the 32 cone bands in 12 cone clusters; flat and quadratic bands are descriptive. |
+| 8 | Starts were not frozen and came from one basin (U1_0, c ≈ 0.15–0.18). | major | List frozen now. Added base 1 (start 1) and F50 closed-form coins at c = 0.06, 0.1, 0.2, 0.3. |
+| 9 | Forking paths sit on the negative side. | minor | Symmetric interpretations of stalls and successes registered; every variant run logged. |
+| 10 | Bar (b) met would not overturn F44/F46 qualitatively. κ₁% ≈ 8.2e−3 is an extrapolation; b ≠ 0 (F53); flat bands keep k² terms; about 25 tuned conditions. | minor | Interpretation committed in advance (below). |

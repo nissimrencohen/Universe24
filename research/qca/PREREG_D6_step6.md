@@ -381,3 +381,59 @@ main conclusion" is judged against F44 (κ₁% ≈ 1e−3) and F46.
 - *Erratum to note 4 (timestamps only):* the note was written at about 14:32 UTC, not 14:50. The list of tensor
   solutions is as of 14:32. The only pre-run work afterwards is the mechanics check `e23_spinor_gn.py check` on a
   generic (non-U1) coin: spinor subspace dimension 24, tensor block unchanged to 2e−15.
+
+## Amendment 4a to R2 implementation note 4 (after review 5, before any run; the A2 bar is unchanged)
+**Rewording (review 5 #2–3).**
+- With c free, the spinor second-order residual lies, at linear order, in the 13-dimensional image of the Jacobian on
+  the U1 tangent. One image direction is weak and dominated by c, and the linear null step is non-local.
+- With c fixed, the rank is 12 and the residual is partly outside the image.
+- The rank deficit is therefore **neither** a proven obstruction **nor** evidence of a nearby zero.
+- The full-space rank of 16 partly reflects that P± is a projector only on U1.
+- F52 is reworded to "spinor nulling not yet tested by a feasible method". The earlier "obstruction INFERRED" is
+  withdrawn, and the deficit is not called benign either.
+- Lead for bar (a): find the 4th left-null functional at fixed c analytically, and test whether it depends only on c
+  along U1 (all 20 starts).
+
+**Primary method: joint Gauss–Newton (`e23_spinor_gn.py joint`).**
+- Unknowns: all 49 parameters (c free, floor kept through c = 0.05 + p₄₈²), plus one slack variable per active gap.
+- Equations:
+  - U1 first-order equality rows;
+  - for each pair with gap < 0.30 at the start, gap − 0.25 − s² = 0. A gap that falls below 0.25 later is added to
+    the active set and the solve restarts from there (at most 5 times);
+  - tensor second-order rows and spinor second-order rows on SOLVE_DIRS.
+- Solver: minimum-norm pseudo-inverse steps (rcond 1e−8) with step halving. At most 300 iterations. Stop at
+  ‖F‖∞ ≤ 1e−13, or when ‖F‖ falls by less than 1e−3 (relative) over 20 iterations.
+
+**Secondary method: the note-4 fixed-c sector split (`run`).** A stall there is **non-diagnostic**, declared in advance.
+
+**Frozen starts (14:58 UTC).**
+- (i) Exact tensor solutions lm_tensor {0, 4, 6, 8, 16, 18}, which are the U1_0 basin.
+- (ii) E19 start 1 (U1_15_respaced, base 1, c ≈ 0.08).
+- (iii) F50 closed-form U1 coins at c ∈ {0.06, 0.1, 0.2, 0.3}: `e21.build_coin`, seed-4000 basis, quasi-energies
+  2πj/18.
+- Total 11 joint runs. The secondary method runs only on (i), 6 runs, its own spinor block only.
+
+**Certification (bar (b), independent of `mmat`; review 5 #5–7).**
+- Bands: the 32 cone bands of the 12 cone clusters (Weyl ×4, T cone pairs, G3/2 ±c pairs). Flat and quadratic bands
+  are descriptive.
+- Per cluster, direction (DIRS26) and complex t = r e^{iθ} (r ∈ {0.01, 0.02}, M = 32):
+  - Riesz projector Q(t) from the eigen-decomposition of U(t) (eigenvalues within the cluster's gap window);
+  - X(t) = (B₀†QB₀)⁻¹B₀†UQB₀;
+  - H_eff(t) = i log(e^{iω₀}X(t)) by eigen-decomposition.
+- Taylor matrices H₁ and H₂ come from the FFT. The band coefficients are the eigenvalues of P±(k̂)H₂P±(k̂), with P± the
+  spectral projectors of H₁ onto ±s.
+- **Bar:** every coefficient |a| ≤ 1e−8, absolute, for every band and direction. Radii must agree to ≤ 1e−10.
+- Controls, required before the check is used:
+  - (C1) positive: at E19 start 0 it reproduces the formula's nonzero spinor and tensor coefficients to ≤ 1e−9;
+  - (C2) at lm_tensor 0 it reproduces the formula's zero tensor coefficients (≤ 1e−10);
+  - fallback if C1 or C2 fail: mpmath at 30 digits on U_of_k at real t (Richardson).
+- In addition: E17 U1 recertification at the note-5 tolerances, min gap ≥ 0.25, c ≥ 0.05.
+
+**Interpretation, committed in advance (review 5 #9–10).**
+- **Success** (a certified coin): a registered second-order feasibility result. F44's κ₁% may move from about 1e−3
+  to at most about 1e−2, measured and not extrapolated. F44's conclusion (a shared cone only at long wavelength,
+  O(k³) anisotropy b ≠ 0 per F53, and the fine-tuning concern) and the F46 null **stand**. An adversarial reviewer
+  is still required before any claim.
+- **Joint stall** (no run reaches 1e−8): report the per-run minimum, c, and the active gaps. This is evidence, not a
+  proof, of infeasibility. Bar (a) still needs the analytic functional.
+- **Secondary stall:** non-diagnostic.
