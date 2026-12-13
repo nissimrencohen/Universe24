@@ -54,7 +54,7 @@ _Last update: 2026-12-13. Phase: **Phase 3, D6 round 5 complete: NULL for signif
 **D6 round 6 in progress** (`qca/PREREG_D6_step6.md`; order R4, R2, R5, R3′, R1).
 - R4 (Dirac mass): derivation done, registered numeric bar FAILED, not significant (F49, `qca/DERIVATION_D6_step6.md`).
 - Next: R2 (exact nulling of the O(k²) coefficients on U1, or a no-go), then R5, R3′, R1 (descriptive).
-- Round-5 tail: H5-U count final (F43). The H5-obs generic controls are still running in the background.
+- Round-5 tail: complete (H5-U count final, F43; substitute controls, F45).
 
 ### D6 round 5 summary
 
@@ -66,7 +66,7 @@ Reviews: `qca/REVIEWS_D6_step5.md`. Results: F42–F46.
 | H5-nogo (U0 impossible) | **PROVED** (theorem); numerics consistent (3/3 restarts ≥ 2.4e−3) | F42, `qca/SUMRULE_PROOF.md` |
 | H5-U (shared isotropic cone, U1/U1′) | **Exists**: U1 and U1′ recertified to 1e−14, codim 12 (analytic 12). Final count: U1 2 distinct, U1′ 9, U2 18; max κ₁% 7.2e−3 | F43 |
 | κ₁% conjunct (Addendum B1, ≥ 0.05) | **FAIL**: 8.8e−4 (U1), 7.6e−4 (U1′) | F44 |
-| H5-obs (packets on one cone) | **FAIL**: F_shell 0.84–0.87 < 0.9 on 3 χ seeds; wrap 4–5%; R_prop alone not discriminative | F45 |
+| H5-obs (packets on one cone) | **FAIL**: F_shell 0.84–0.87 < 0.9 on 3 χ seeds; wrap 4–5%; R_prop alone not discriminative; re-spaced generic controls 0.66–0.81 (substitute, note 7) | F45 |
 | Significant (A2 + B1) | **NO**: null | F46 |
 
 ### D6 step 4 summary

@@ -557,8 +557,14 @@ confirmed the cone in any case.**
   - minimum continuation weight 0.883, below 0.9;
   - zero assignment failures.
 - A disclosed generic timing run (seed 4000) gave F_shell 0.670 and R_prop 1.017. **R_prop alone does not discriminate.**
-- Ten registered generic controls, the classical shadow and matched-selection controls were still running when this was
-  written; see the addendum below when done.
+- **Controls (added 13 Dec).** The registered seed rule for generic controls is infeasible (P ≈ 5e−10 per seed, note 7).
+  A disclosed substitute, which is **descriptive only**, uses seeds 4000–4009 with cluster bases kept and quasi-energies
+  re-spaced to 2π/18.
+  - All 10 fail: F_shell 0.67–0.81 (matched selection 0.66–0.80), R_prop 1.00–1.09. Wrap ≤ 1.3%; continuation weight
+    ≥ 0.91.
+  - The classical shadow has F_shell 0.913 but **no signal** off the body diagonals, so it fails as expected.
+  - The tuned coin's F_shell (0.84–0.87) is above every generic control (max 0.81), but below the 0.9 bar. Tuning
+    concentrates the packet shell measurably but not enough.
 
 **F46. Round-5 verdict: NULL for significance (pre-registered bar not met).**
 - The bar, made stricter in Addenda A and B before any certification or H5-obs result, needed three things:
