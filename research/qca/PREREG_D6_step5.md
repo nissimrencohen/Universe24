@@ -112,3 +112,14 @@ If H5-U fails for U1, U1′ and U2, the round is a null. The best residuals are 
 
 `experiments/e17_universal_cone.py` produces `runs/E17_universal_cone/result.json`, and `experiments/e17_packets.py` produces `runs/E17_universal_cone/packets.json`.
 Memory is under 2 GB: the L = 256 real-space transform runs one label at a time.
+
+## Dated implementation notes (2026-12-13, before any H5-obs run; no criterion changed)
+
+1. **E17 residuals.** They are implemented in the algebraically equivalent, basis-invariant form: eigenvalues of
+   (h_i h_j + h_j h_i)/2 − c²δ_ij, eigenvalues of h for zero targets, and s² = tr(h_x²)/2 for Weyl and spin-1. Directions are not sampled.
+   - The first implementation used raw matrix entries. Those depend on the arbitrary basis of a cluster, and the solver stalled.
+   - c is parametrised as 0.05 + y², which excludes the trivial all-zero solution c → 0.
+   - The certification (b) still uses 4,013 directions with the step-4 code.
+2. **H5-obs packet.** The phases c_b of independently computed eigenvectors are gauge-dependent, and a random gauge per k
+   would delocalise the packet. The packet is therefore φ(k) = g(k) P_sel(k) χ. Here P_sel(k) projects onto the continued
+   nonzero-slope massless bands, and χ is a fixed random unit 48-spinor (seed 5050). This is gauge-invariant; k = 0 itself is excluded.
