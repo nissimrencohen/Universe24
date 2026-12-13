@@ -493,3 +493,28 @@ main conclusion" is judged against F44 (κ₁% ≈ 1e−3) and F46.
   | tensor8 | 181 | 0.050 | 1.7e-02 | 3.2e-02 | 6.9e-04 |
 
   Under 4a these are evidence, not proof. The guarded variant (4c) runs next.
+
+- **R2 guarded variant (4c), finished about 16:05 UTC: 11/11 stalls; bar (b) not met.**
+  - The 6 tensor-solution starts sit on the gap wall (12 gaps at 0.25 + 1e−12). Every step is rejected at iteration
+    0, so these runs are non-informative (a design limit of the guard at a pinned start).
+  - The closed-form and base-1 starts reach the wall within 12–21 iterations and then cannot descend. Spinor k²
+    stays at 0.27–0.54.
+
+  | start | iterations | c | min gap | U1 residual | spinor k² | tensor k² |
+  |---|---|---|---|---|---|---|
+  | base1 | 14 | 0.078 | 0.250001 | 7.7e-05 | 2.7e-01 | 3.5e-01 |
+  | cf0.06 | 12 | 0.199 | 0.250000 | 6.8e-03 | 5.4e-01 | 6.3e-01 |
+  | cf0.1 | 21 | 0.195 | 0.250000 | 6.6e-03 | 5.1e-01 | 5.9e-01 |
+  | cf0.2 | 15 | 0.231 | 0.250000 | 2.1e-03 | 4.5e-01 | 5.7e-01 |
+  | cf0.3 | 16 | 0.295 | 0.250001 | 2.9e-03 | 4.3e-01 | 4.6e-01 |
+  | tensor0 | 0 | 0.151 | 0.250000 | 4.2e-14 | 2.1e-01 | 1.9e-13 |
+  | tensor16 | 0 | 0.177 | 0.250000 | 1.1e-14 | 2.1e-01 | 6.8e-14 |
+  | tensor18 | 0 | 0.168 | 0.250000 | 1.1e-14 | 1.5e-01 | 8.9e-14 |
+  | tensor4 | 0 | 0.152 | 0.250000 | 2.5e-15 | 1.9e-01 | 1.3e-14 |
+  | tensor6 | 0 | 0.151 | 0.250000 | 2.9e-14 | 2.1e-01 | 1.1e-13 |
+  | tensor8 | 0 | 0.155 | 0.250000 | 2.6e-15 | 1.9e-01 | 9.7e-15 |
+
+  **Joint reading (4a interpretation; evidence, not proof).** In 22 runs the spinor k² residual decreased only
+  while pair gaps collapsed and c fell toward its floor. With the gaps held at ≥ 0.25 it did not decrease. That
+  suggests spinor second-order nulling conflicts with the registered 0.25 gap rule. Bar (a) still needs an
+  analytic functional. The R2 run phase is closed: no further method variants are registered.

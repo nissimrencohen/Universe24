@@ -661,7 +661,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - The tensor sector is not balanced per irrep: three T clusters with charge ±2 each give net ±2 per irrep, and the
   sector total is 0 or ±4. So nodes away from k=0 must exist (INFERRED, not located).
 
-**F52. R2 (in progress): second-order nulling on U1. Registered bar NOT met so far.**
+**F52. R2: second-order nulling on U1. Registered bar NOT met (final).**
 - **Exact structure.**
   - Spinor and tensor sectors decouple exactly.
   - The isotropic (trace) second-order terms of a whole sector vanish at the equilibrium of a log-gas on the
@@ -687,8 +687,17 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - `spinor`: 20 runs; 0 on U1; minimum spinor second order 3.8e−4 (off U1); 7 ended at the c floor.
   - `both`: 20 runs; 0 on U1; minimum combined 2.0e−3 (spinor 1.6e−4, off U1); 2 at the c floor.
   - All spinor and both endpoints are off U1 and below the gap rule, so these runs do not test spinor feasibility.
-    The joint c-free Gauss–Newton (amendment 4a/4b, `e23_spinor_gn.py joint`, 11 frozen starts) is that test. It is
-    running.
+    The joint c-free Gauss–Newton (amendment 4a/4b/4c, `e23_spinor_gn.py joint`, 11 frozen starts, unguarded and
+    gap-guarded) is that test.
+  - **Joint test, 22 runs: bar (b) not met. 0 runs certify, so the independent E24 check was never triggered.**
+    - Unguarded (11/11): the residual falls only through collapse of a pair gap (final min gap 8e−6 to 0.04) while
+      c moves toward its floor (0.050–0.078; one run 0.246). The best spinor k² was 3.8e−3, off U1.
+    - Guarded (11/11): starts pinned at the wall cannot move. Free starts hit the wall within 21 iterations and then
+      stall at spinor k² 0.27–0.54.
+    - Reading (evidence, not proof): spinor second-order nulling on U1 appears incompatible with the 0.25 gap rule.
+      No analytic no-go exists, so bar (a) is not met either.
+  - **R2 final status: registered bar not met. Tensor sector exactly nullable; spinor sector not achieved.** As
+    committed in advance (amendment 4a, review 5 #10), even a success would not have changed F44/F46.
 - Independent confirmation (`e24_cert.py`, Riesz-projector Cauchy, independent of the formula): tensor cone k²
   coefficients at lm_tensor 0 are zero to 2.7e−12.
 
