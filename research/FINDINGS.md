@@ -669,8 +669,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
     always exists (DERIVED; verified to 1e−13).
   - This removes the common-mode βk² that broke R4. Any obstruction must therefore sit in the anisotropic terms.
 - **Tensor sector: exactly nullable.**
-  - LM reaches U1 residual 4e−14 with tensor k² coefficients at 1.9e−13 (finite differences ≤ 2e−9), on 2 of the 5
-    starts finished so far.
+  - LM reaches U1 residual 4e−14 with tensor k² coefficients at 1.9e−13 (finite differences ≤ 2e−9), on 9 of 20 starts (final tally below).
   - The T clusters are exactly h = c·S, the spin-1 matrices. This is a Riemann–Silberstein, Weyl-form Maxwell
     structure: helicity ±1 on the cone, a flat longitudinal mode. A unitary-CA Maxwell form is known from
     Bialynicki-Birula (1994).
@@ -678,7 +677,20 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - Rank on the U1 tangent is 13 against 15 attainable conditions, at all 20 starts.
   - The LM minima of the spinor second-order residual are ≥ 3.8e−4, always off U1, and smallest at the c floor. The
     anisotropic G3/2 terms dominate.
-  - Obstruction INFERRED; no analytic no-go, so bar (a) is not met.
+  - ~~Obstruction INFERRED~~ **withdrawn** (note 4 and amendment 4a, after review 5). Of the 13 rank, the 3 deficit
+    directions with c free are identities that the residual already satisfies at linear order. At fixed c the rank is
+    12 and the residual is partly outside the image. The linear step is non-local. The rank deficit is neither a
+    proof of obstruction nor evidence of a nearby zero. No analytic no-go, so bar (a) is not met.
+- **Final LM tally (all 60 runs, 15:00 UTC).**
+  - `tensor`: 20 runs; **9 exact on U1** (U1 ≤ 1e−10 and tensor k² ≤ 1e−10; minimum 5.1e−15): starts 0, 4, 6, 8, 10,
+    12, 14, 16 and 18, all from the U1_0 basin. All base-1 runs stopped at 1e−6 to 2e−2.
+  - `spinor`: 20 runs; 0 on U1; minimum spinor second order 3.8e−4 (off U1); 7 ended at the c floor.
+  - `both`: 20 runs; 0 on U1; minimum combined 2.0e−3 (spinor 1.6e−4, off U1); 2 at the c floor.
+  - All spinor and both endpoints are off U1 and below the gap rule, so these runs do not test spinor feasibility.
+    The joint c-free Gauss–Newton (amendment 4a/4b, `e23_spinor_gn.py joint`, 11 frozen starts) is that test. It is
+    running.
+- Independent confirmation (`e24_cert.py`, Riesz-projector Cauchy, independent of the formula): tensor cone k²
+  coefficients at lm_tensor 0 are zero to 2.7e−12.
 
 **F53. R3′ (descriptive): Weyl-cluster dispersion to O(k⁴) under O symmetry. No bar; does not change the main conclusion.**
 - Method: Cauchy (complex-t) Taylor extraction of each E1/2 and E5/2 band (`e22_weyl_iso.py r3prime`), 26 directions,
