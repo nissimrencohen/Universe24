@@ -262,3 +262,35 @@ restart-0 point. I reproduced the measurement with the registered descriptive κ
 
 **Changelog row:** this commit, Addendum B, stricter only. It adds the κ₁% conjunct and stricter certification; nothing is
 relaxed.
+
+## Implementation note 5 (2026-12-13, after the first recertification; no tolerance changed, failure disclosed)
+
+**What happened.** The first `recertify` pass ran on U1 restart 0 and U1′ restart 0. Both had registered residual ≤ 1e−10.
+Both failed the original `certify` *only* on V3 covariance:
+- U1: 1.16e−12; U1′: 1.64e−12; registered tolerance 1e−12.
+- All physics checks passed:
+
+| | U1 | U1′ |
+|---|---|---|
+| max A − 1 | 3.9e−12 | 1.1e−11 |
+| speed deviation | 4.9e−12 | 1.1e−11 |
+| species pattern | exact | exact |
+| helicity-0 bands | exact | exact |
+
+- The raw record is kept in `runs/E17_universal_cone/recert_v1_rawonly.json`.
+
+**Cause.** The optimizer let the generator grow (‖x‖ = 2.2e4 and 3.0e4; largest eigenvalue of H 3,135 and 4,299 rad). The
+covariance defect max‖[L_q, C]‖ then equals the V3 value, about ‖H‖·ε: a floating-point representation effect.
+
+**Change.**
+- `recertify` now re-expresses each solution as the same unitary, with the generator eigenvalues wrapped into (−π, π].
+  The wrapped generator is a function of H, so it stays in the covariant commutant.
+- It then re-polishes and re-evaluates the registered residual (≤ 1e−10) and every certification check, with the
+  tolerances unchanged.
+- Raw and rewrapped verdicts are both reported.
+
+**Codimension.**
+- The smooth-Jacobian rank came out as 23 (U1) and 49 (U1′), against the analytic 12.
+- The solutions sit on the gap boundary (smallest gaps ≈ 0.25), so the inequality rows max(0, 0.25 − gap) added rank.
+- The rank is now taken over the equality rows only. The number of gaps within 1e−6 and within 1e−3 of 0.25 is reported:
+  the tuning drives clusters toward the imposed minimum separation.

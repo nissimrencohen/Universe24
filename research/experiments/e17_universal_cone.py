@@ -341,15 +341,28 @@ PATTERN = {'U1': {'E1/2': 2, 'E5/2': 2, 'T1': 2, 'T2': 2, 'G3/2': 4},
            'U2': {'E1/2': 2, 'E5/2': 2, 'T1': 0, 'T2': 0, 'G3/2': 0}}
 
 
+NGAP = 18 * 17 // 2
+
+
 def smooth_codim(p, config):
+    """rank of the equality rows of the smooth residual Jacobian (gap inequality rows excluded; note 5)."""
     ref = roles(p, config)
     r = smooth_residuals(p, ref)
     J = np.empty((len(r), len(p)))
     for a in range(len(p)):
         dp = np.zeros_like(p); dp[a] = 1e-6
         J[:, a] = (smooth_residuals(p + dp, ref) - smooth_residuals(p - dp, ref)) / 2e-6
-    sv = np.linalg.svd(J, compute_uv=False)
+    sv = np.linalg.svd(J[NGAP:], compute_uv=False)
     return int(np.sum(sv > 1e-6 * sv[0])), [float(v) for v in sv[:16]]
+
+
+def rewrap(p):
+    """same unitary, generator eigenvalues wrapped into (-pi, pi]; stays in the covariant commutant (note 5)."""
+    H = np.tensordot(p[:48], BASIS, axes=1); H = (H + H.conj().T) / 2
+    w, V = np.linalg.eigh(H)
+    H2 = (V * np.angle(np.exp(1j * w))) @ V.conj().T
+    x2 = np.array([np.vdot(G, H2).real for G in BASIS])
+    return np.concatenate([x2, p[48:]])
 
 
 def recertify(configs=('U1', 'U1p', 'U2')):
@@ -364,9 +377,16 @@ def recertify(configs=('U1', 'U1p', 'U2')):
         rec = json.loads(f.read_text())[config]
         o = out.setdefault(config, {'solutions': {}})
         for r, e in sorted(rec['restarts'].items(), key=lambda t: int(t[0])):
-            if r in o['solutions'] or not (e['max_residual'] <= 1e-10):
+            if (r in o['solutions'] and 'raw' in o['solutions'][r]) or not (e['max_residual'] <= 1e-10):
                 continue
-            p = np.array(e['p']); C = coin(p[:48]); c = 0.05 + p[48] ** 2
+            p_raw = np.array(e['p'])
+            raw_cert = certify(coin(p_raw[:48]), 0.05 + p_raw[48] ** 2, config)
+            p = rewrap(p_raw)
+            dC = float(np.abs(coin(p[:48]) - coin(p_raw[:48])).max())
+            p, pit = polish(p, config)
+            rr = residuals(p, config)
+            res2 = float(np.abs(rr).max()) if rr is not None else np.inf
+            C = coin(p[:48]); c = 0.05 + p[48] ** 2
             cert = certify(C, c, config)
             cl = clusters(C)
             lin = [k for k in cl if np.abs(np.linalg.eigvalsh(E15.H1(k['B'], np.eye(3)))).max() >= 1e-6]
@@ -381,10 +401,17 @@ def recertify(configs=('U1', 'U1p', 'U2')):
             gaps = np.sort(np.diff(np.concatenate([om, [om[0] + 2 * np.pi]])))
             rank, sv = smooth_codim(p, config)
             k1, prof = kappa1(C)
-            o['solutions'][r] = {'c': c, 'residual': e['max_residual'], 'certify_original': cert['certified'],
+            om0 = np.array([k['omega'] for k in cl])
+            gp = [abs(np.angle(np.exp(1j * (om0[i] - om0[j])))) for i in range(18) for j in range(i + 1, 18)]
+            o['solutions'][r] = {'raw': {'residual': e['max_residual'], 'certified': raw_cert['certified'], 'validation': raw_cert['validation'],
+                                         'norm_x': float(np.linalg.norm(p_raw[:48]))},
+                                 'rewrap_coin_change': dC, 'norm_x': float(np.linalg.norm(p[:48])), 'polish_iterations': pit,
+                                 'gaps_within_1e-6_of_0.25': int(sum(g < GAP + 1e-6 for g in gp)),
+                                 'gaps_within_1e-3_of_0.25': int(sum(g < GAP + 1e-3 for g in gp)),
+                                 'c': c, 'residual': res2, 'certify_original': cert['certified'],
                                  'max_A': cert['max_A'], 'speed_rel_dev_max': cert['speed_rel_dev_max'],
                                  'species': cert['species'], 'pattern_ok': bool(pattern_ok), 'zero_bands_ok': bool(zero_ok),
-                                 'recertified': bool(cert['certified'] and pattern_ok and zero_ok),
+                                 'recertified': bool(res2 <= 1e-10 and cert['certified'] and pattern_ok and zero_ok),
                                  'codim_smooth': rank, 'codim_sv': sv, 'kappa1': k1, 'kappa_profile': prof,
                                  'gaps': gaps.tolist(), 'validation': cert['validation']}
             log('recert', config, r, 'recertified', o['solutions'][r]['recertified'], 'c', round(c, 5), 'codim', rank, 'kappa1', k1)
