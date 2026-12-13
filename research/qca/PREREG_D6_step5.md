@@ -123,3 +123,14 @@ Memory is under 2 GB: the L = 256 real-space transform runs one label at a time.
 2. **H5-obs packet.** The phases c_b of independently computed eigenvectors are gauge-dependent, and a random gauge per k
    would delocalise the packet. The packet is therefore φ(k) = g(k) P_sel(k) χ. Here P_sel(k) projects onto the continued
    nonzero-slope massless bands, and χ is a fixed random unit 48-spinor (seed 5050). This is gauge-invariant; k = 0 itself is excluded.
+3. **H5-obs continuation (added before any H5-obs run; no criterion changed).** A smoke test showed that greedy matching of
+   individual first-order eigenvectors is ill-defined: the overlap is ≤ 0.78 even at |k| = 0.02 for a generic coin. The cause
+   is degenerate first-order pairs (the tuned G3/2 clusters are ±c twice) and generic tiny-slope bands dominated by higher
+   order. Continuation is therefore by subspace:
+   - each eigenvector of U(k) is assigned to the k=0 cluster holding most of its weight;
+   - inside a linear cluster, the sorted frequency offsets are matched to the sorted first-order slopes × |k|;
+   - bands whose first-order slope is ≥ 1e−6 are selected.
+
+   Eigenvectors are taken orthonormal via eigh of A + βB, where A and B are the commuting Hermitian parts of U(k) and β is
+   the golden-ratio conjugate. Reported diagnostics: the minimum cluster weight of a selected band, the maximum relative
+   slope error, and the number of assignment failures.
