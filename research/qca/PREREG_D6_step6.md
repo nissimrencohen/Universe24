@@ -123,3 +123,11 @@ made before any work.
   separately when reached.
 
 **Order of work:** R4, then R2, R5, R3′, R1.
+
+## Results log (append-only; criteria above unchanged)
+
+- **R4 (13 Dec, run 12:50 UTC).** Part 1, the derivation, is met (`qca/DERIVATION_D6_step6.md`). Part 2, the numerical
+  bar, **FAILED**: the max relative error is 1.2e−3 to 1.5e−1 against the bar of 1e−3. **R4 is not significant.**
+  - Controls behaved as registered.
+  - A post hoc descriptive scaling run (`e18_dirac_scaling.py`) is recorded separately. It does not change the verdict.
+  - No second reviewer was needed, because nothing is claimed significant.

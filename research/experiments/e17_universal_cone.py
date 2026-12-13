@@ -368,7 +368,7 @@ def rewrap(p):
 def recertify(configs=('U1', 'U1p', 'U2')):
     """Addendum B2: stricter re-certification of every restart with registered residual <= 1e-10."""
     from e17_descriptives import kappa1
-    out_f = OUT / 'recert.json'
+    out_f = OUT / __import__('os').environ.get('RECERT_OUT', 'recert.json')
     out = json.loads(out_f.read_text()) if out_f.exists() else {}
     for config in configs:
         f = OUT / f'{config}.partial.json'

@@ -523,6 +523,10 @@ Sample: 200 generic covariant coins (seeds 4000–4199).
   touches U(k) directly (review 1).
 - The formal H5-U count (≥ 3 distinct recertified among 20 restarts per configuration) was **still running** when this was
   written: U1 had 1 converged of 2 finished restarts; U1′ 2 of 2; U2 1 of 1.
+- **Final formal H5-U count (added after all 20 restarts per configuration finished; Addendum B recertification,
+  tolerances unchanged):** U1 **2** distinct recertified (fails ≥ 3); U1′ **9 of 9** (passes ≥ 3); U2 18 of 18. All have
+  codim 12 (U2: 11–12). The largest κ₁% over all recertified coins is 1.9e−3 (U1′) and 7.2e−3 (U2), so the Addendum B1
+  conjunct (≥ 0.05) fails everywhere and the F46 null is unchanged. U0: 20/20 restarts above 1e−3 (best 2.25e−3).
 
 **F44. VERIFIED: the shared cone exists only at very long wavelength (κ₁% ≈ 1e−3).**
 - The emergence scale κ₁% (spread max|v|/min|v| − 1 above 1%, over 26 directions) is **8.8e−4** for U1 and **7.6e−4** for
@@ -597,3 +601,27 @@ confirmed the cone in any case.**
   condition per spinor irrep (DERIVED, to be verified in round 6 R4).
 - Exact: U(k + π(1,1,1)) = −U(k), because every n_g = ±e_i.
 - The relayed local-session claims look right in this regime.
+
+## D6 round 6: reverse engineering by derivation (pre-registered `qca/PREREG_D6_step6.md`, abbe8f3 + Addendum A cdcce86)
+
+**F49. R4 (Dirac mass): derivation DERIVED, registered numerical bar FAILED, so NOT significant.** See
+`qca/DERIVATION_D6_step6.md`.
+- **Derivation.** Wigner–Eckart, the sum rule (F42) and the exact block spectrum ±1/3 (F47) give, on the 4-dimensional
+  E1/2 isotypic space (and likewise E5/2): P N′_i P = σ_i ⊗ (1/3) â·τ.
+  - Hence H_V − ω̄ = (1/3) α·k + m β, the Dirac form, with α_i = σ_i ⊗ â·τ and β = 1 ⊗ n̂·τ, when n̂ ⊥ â.
+  - In general, E² = (m ± (cos φ/3)|k|)² + (sin²φ/9)k².
+  - c = 1/3 is a group constant. m = δ/2 is free. One angle condition per spinor irrep gives a pure mass.
+  - Numerical checks: rank-1 quadratic form {0, 0, 2/9}, and slope = cos φ/3 to 1e−15.
+- **Registered numbers.** Closed-form coins, seeds 4000–4002, relative error over k ∈ [m/10, 10m]:
+  - m = 1e−3: 3.5e−3, 1.5e−2, 1.2e−3;
+  - m = 1e−2: 3.8e−2, 1.5e−1, 1.4e−2;
+  - bar 1e−3, so **FAIL**.
+  - At k = m the error is 7e−5 to 4e−3.
+- **Controls (s ≠ 0)** follow their own φ form to the same accuracy and miss the mass formula by 0.71–1.05.
+- **Descriptive (post hoc).** At fixed k/m the error is linear in m (m = 1e−4 → 1e−2), so the Dirac form is the
+  continuum limit, with O(m) lattice corrections.
+  - The dominant piece is an isotropic band-centre shift β k², with β coin-dependent: 0.0107, −0.171, −0.0064.
+- **Novelty (DOCUMENTED/INFERRED).** Dirac automata are known (D'Ariano–Perinotti 2014; Bisio–D'Ariano–Tosini 2015).
+  - New here: the Dirac structure (spin from E1/2, particle/antiparticle from the multiplicity doublet) and c = 1/3 are
+    forced by 2O covariance of the 48-slot node rather than designed.
+  - Not Lorentz invariance of the whole spectrum (F44), not interacting matter, not about the Engine.
