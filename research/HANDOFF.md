@@ -33,6 +33,10 @@ Updated 2026-12-13 16:10 UTC. Branch: `research/audit` (push only here; never ma
     at k ≠ 0, the I1 descriptive run, and a bar-(a) analytic functional for the spinor sector.
   - Each needs pre-registration and a reviewer.
 
+- **TOP5 cloud queue (user's acceleration plan; prereg `PREREG_TOP5_cloud.md`), done 18:37:** T4 HaPPY hard bars pass;
+  T2 MM dimension passes; T2 BD passes, but only because the noise is large; T1 ℓ₃ = 0 for 2O and 0.66 for the 2T
+  control. The local PC owns #5 (space from Hilbert space) and #3 (CDT); do not duplicate. Reports: at most 5 lines.
+
 **Key code.**
 - `experiments/e17_universal_cone.py`: U1 residuals and recertify.
 - `e19_second_order.py`: second-order formula, per-sector residuals, LM, rank.

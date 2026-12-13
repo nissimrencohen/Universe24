@@ -57,3 +57,19 @@ Reports are ≤ 5 lines.
   - xyz is fitted to the helicity-odd parts and {1, Σk̂⁴ − 3/5} to the even parts of c₂ and c₃. The basis is
     sphere-normalised (RMS 1). Fit residuals are reported.
   - The 2T control is void if no 2T cluster shows ℓ₃ ≥ 1e−3.
+
+## Results (18:37 UTC)
+- **T4 (2 layers: 51 tiles, 95 boundary qubits): hard bars PASS.**
+  - Tile tensor perfect; S > min-cut in 0 regions; purity violated in 0.
+  - Connected S = min-cut in 5390 of 8930 intervals (60%); disconnected in 717 of 2000 (descriptive).
+  - The registered greedy-geodesic check of the mismatches was **not implemented** (disclosed).
+  - Erasure: the centre bulk qubit needs a 45-qubit interval out of 95; layer-1 qubits need 19 and 12; outer qubits
+    need 5.
+- **T2 Myrheim–Meyer dimension: PASS.** 3+1 gives 4.007 ± 0.012 (seed SD); 1+1 gives 2.0045 ± 0.0045.
+- **T2 Benincasa–Dowker operator, B·1: PASS, but uninformative.**
+  - Seed means −32 ± 35 (ε = 0.1) and −3.5 ± 4.6 (ε = 0.03), within 3 SE of 0.
+  - The fluctuations are O(10–100). B(t²) and B(z²) are far from ±2 at S ≈ 130–490, consistent with the expected
+    finite-size bias. Descriptive.
+- **T1: PASS.** 2O coins give max ℓ₃ = 4.6e−12 (bar ≤ 1e−9). The 2T control gives ℓ₃ = 0.66, so the control is not void.
+  ℓ₄ is up to 0.65 (2O) and 4.3 (2T).
+- No result is significant, and none changes the main conclusion. All of them reproduce known theory.
