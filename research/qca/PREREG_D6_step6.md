@@ -253,3 +253,13 @@ default, with κ₁% still bounded by the cubic term (A2). It would not be new p
 - **Runs.**
   - Starts: 20 points, all on U1 to ≤ 9e−15; the re-spaced coins have min gap 0.349, the walks 0.25–0.32.
   - Variants: 'both', 'spinor' and 'tensor', one process each on separate cores, one BLAS thread.
+
+- **R2 interim (13:45 UTC), descriptive.**
+  - Rank: spinor 13 and tensor 8 at all 20 starts, insensitive to step and threshold. SOLVE_DIRS gives the same ranks,
+    so the note-3 equivalence holds.
+  - LM, tensor-only: reaches exact nulling on U1 (start 0: U1 residual 4e−14, tensor second-order 1.9e−13).
+  - LM, spinor-only: never below 3.8e−4. It leaves U1 (first-order residual 1e−3 to 5e−2), and the smallest residuals
+    sit at the c floor 0.05. The anisotropic G3/2 part dominates.
+  - **Post hoc probe, added before running it (DESCRIPTIVE, not part of the bar):** `e19_second_order.py cscan` minimises
+    the spinor second-order residual at fixed c ∈ {0.05, 0.07, 0.1, 0.14, 0.2}, with first-order weight 1e3 to stay on
+    U1, from starts 0–3. Question: does the minimum go to zero only as c → 0?

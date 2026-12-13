@@ -357,5 +357,55 @@ def main(what, args):
             log('done', variant, i, {k: v for k, v in out.items() if k not in ('p', 'hist')})
 
 
+def cscan(c_val, start, wfirst=1e3, maxit=300, logf=None):
+    """POST HOC, DESCRIPTIVE (results log): minimise the spinor second-order residual on the U1 set at FIXED c.
+    First-order U1 residuals are weighted by wfirst so the minimiser stays on U1; c is not a parameter."""
+    p = np.array(start['p']); y = np.sqrt(c_val - 0.05)
+    ref1 = E17.roles(p, 'U1'); ref2 = roles_full(p)
+    def f(x):
+        q = np.concatenate([x, [y]])
+        r1 = E17.smooth_residuals(q, ref1); r2 = so_residuals(q, ref2, dirs=SOLVE_DIRS, sectors=('spinor',))
+        return None if r1 is None or r2 is None else np.concatenate([wfirst * r1, r2])
+    x = p[:48].copy(); r = f(x); lam = 1e-3; best = [np.sum(r ** 2)]
+    for it in range(maxit):
+        J = np.empty((len(r), 48))
+        for a in range(48):
+            dx = np.zeros(48); dx[a] = 1e-6
+            J[:, a] = (f(x + dx) - f(x - dx)) / 2e-6
+        g, A = J.T @ r, J.T @ J
+        ok = False
+        for _ in range(14):
+            d = np.linalg.lstsq(A + lam * np.diag(np.diag(A) + 1e-14), -g, rcond=None)[0]
+            rn = f(x + d)
+            if rn is not None and np.sum(rn ** 2) < np.sum(r ** 2):
+                x, r, lam, ok = x + d, rn, max(lam / 3, 1e-14), True; break
+            lam *= 10
+        best.append(np.sum(r ** 2))
+        if logf and it % 20 == 0:
+            n1 = len(E17.smooth_residuals(np.concatenate([x, [y]]), ref1))
+            logf(it, 'first', f'{np.abs(r[:n1]).max() / wfirst:.2e}', 'spinor2', f'{np.abs(r[n1:]).max():.2e}')
+        if not ok or (len(best) > 30 and best[-1] > (1 - 1e-6) * best[-31]):
+            break
+    q = np.concatenate([x, [y]])
+    n1 = len(E17.smooth_residuals(q, ref1))
+    r2 = so_residuals(q, roles_full(q), sectors=('spinor',))
+    rr = E17.residuals(q, 'U1')
+    return {'c': c_val, 'start': start['name'], 'iterations': it, 'first_max': float(np.abs(r[:n1]).max() / wfirst),
+            'u1_residual': float(np.abs(rr).max()) if rr is not None else None,
+            'spinor_second_max_dirs26': float(np.abs(r2).max()), 'spinor_second_norm_dirs26': float(np.linalg.norm(r2)), 'p': q.tolist()}
+
+
+def main_cscan(args):
+    starts = json.loads((OUT / 'starts.json').read_text())['starts']
+    for c_val in map(float, args[1:]):
+        for i in range(int(args[0])):
+            f = OUT / f'cscan_{c_val}_{i}.json'
+            if f.exists():
+                continue
+            o = cscan(c_val, starts[i], logf=lambda *a: log('cscan', c_val, i, *a))
+            f.write_text(json.dumps({'provenance': provenance(), **o}, default=E15._js) + '\n')
+            log('cscan done', c_val, i, {k: v for k, v in o.items() if k != 'p'})
+
+
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2:])
+    main_cscan(sys.argv[2:]) if sys.argv[1] == 'cscan' else main(sys.argv[1], sys.argv[2:])
