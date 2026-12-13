@@ -263,3 +263,6 @@ default, with κ₁% still bounded by the cubic term (A2). It would not be new p
   - **Post hoc probe, added before running it (DESCRIPTIVE, not part of the bar):** `e19_second_order.py cscan` minimises
     the spinor second-order residual at fixed c ∈ {0.05, 0.07, 0.1, 0.14, 0.2}, with first-order weight 1e3 to stay on
     U1, from starts 0–3. Question: does the minimum go to zero only as c → 0?
+  - **cscan probe stopped (13:54 UTC), no result.** With first-order weight 1e3 the problem is ill-conditioned: 220 LM
+    iterations at c = 0.05 lowered the spinor second-order residual only from 0.43 to 0.28. It was stopped to free a
+    core. Nothing is concluded from it.
