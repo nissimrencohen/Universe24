@@ -96,7 +96,7 @@ def clusters(C, tol=1e-8):
         Uq, s, _ = np.linalg.svd(V[:, gidx], full_matrices=False)
         B = Uq
         # character of the left action on the cluster
-        chi = np.array([np.trace(B.conj().T @ LEFT[q] @ B).real for q in range(48)])
+        chi = np.einsum('qgm,gm->q', LEFT @ B, B.conj()).real                  # = tr(B^+ L_q B), vectorised
         content = {}
         for name, d, ch in irreps():
             m = round(float(np.dot(ch, chi) / 48), 6)

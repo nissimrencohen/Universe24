@@ -339,3 +339,24 @@ A fresh-context reviewer (`qca/REVIEWS_D6_step5_reviewC_raw.md`) recommended not
 Addendum C is withdrawn and was never run. `experiments/e17_manifold.py` is kept for the record, unexecuted.
 **Round 5 stops as null for significance under B1.** The registered E17 restarts and H5-obs are completed and reported
 as they finish. Any second-order tuning would be a new, separately pre-registered round.
+
+## Implementation note 6: efficiency (2026-12-13 04:05, recorded before restarting; no method, order or criterion changed)
+
+**Diagnosis.** Each of the 5 jobs used 4 OpenBLAS threads on a 4-core container: 20 spinning threads on 48×48 matrices.
+- Measured under the same load: `residuals()` took 0.29 s per call with the default threads and 0.027 s with
+  OPENBLAS_NUM_THREADS=1.
+- Progress at 04:04: U0 4, U1 2, U1′ 4 and U2 2 restarts finished; 0 packet controls finished after 1.5 h.
+
+**Changes.**
+1. All jobs restart with OPENBLAS_NUM_THREADS=1.
+2. The cluster characters in `qca/dispersion.py` are vectorised: tr(B†L_qB) is computed with one einsum instead of 48
+   traces in Python. On 12 coins × 18 clusters it is identical to 4.0e−15. Irrep content is rounded to 1e−6, so no label
+   can change.
+
+Combined: 0.0147 s per call, about 20× faster than before.
+
+**What is unchanged.**
+- The restarts resume from the saved partial results; the restart in progress in each configuration is recomputed from
+  its seed.
+- Seeds, iteration caps, the solver, the polish stage, the residuals and all criteria are unchanged.
+- Memory is about 45 MB per E17 job and about 1.1 GB per packet job, far under the 13 GB guard.
