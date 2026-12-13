@@ -336,6 +336,72 @@ def main(configs):
     log('saved; H5-nogo', out['H5_nogo_pass'], 'H5-U', out['H5_U_pass'], passing)
 
 
+PATTERN = {'U1': {'E1/2': 2, 'E5/2': 2, 'T1': 2, 'T2': 2, 'G3/2': 4},
+           'U1p': {'E1/2': 2, 'E5/2': 2, 'T1': 2, 'T2': 2, 'G3/2': 2},
+           'U2': {'E1/2': 2, 'E5/2': 2, 'T1': 0, 'T2': 0, 'G3/2': 0}}
+
+
+def smooth_codim(p, config):
+    ref = roles(p, config)
+    r = smooth_residuals(p, ref)
+    J = np.empty((len(r), len(p)))
+    for a in range(len(p)):
+        dp = np.zeros_like(p); dp[a] = 1e-6
+        J[:, a] = (smooth_residuals(p + dp, ref) - smooth_residuals(p - dp, ref)) / 2e-6
+    sv = np.linalg.svd(J, compute_uv=False)
+    return int(np.sum(sv > 1e-6 * sv[0])), [float(v) for v in sv[:16]]
+
+
+def recertify(configs=('U1', 'U1p', 'U2')):
+    """Addendum B2: stricter re-certification of every restart with registered residual <= 1e-10."""
+    from e17_descriptives import kappa1
+    out_f = OUT / 'recert.json'
+    out = json.loads(out_f.read_text()) if out_f.exists() else {}
+    for config in configs:
+        f = OUT / f'{config}.partial.json'
+        if not f.exists():
+            continue
+        rec = json.loads(f.read_text())[config]
+        o = out.setdefault(config, {'solutions': {}})
+        for r, e in sorted(rec['restarts'].items(), key=lambda t: int(t[0])):
+            if r in o['solutions'] or not (e['max_residual'] <= 1e-10):
+                continue
+            p = np.array(e['p']); C = coin(p[:48]); c = 0.05 + p[48] ** 2
+            cert = certify(C, c, config)
+            cl = clusters(C)
+            lin = [k for k in cl if np.abs(np.linalg.eigvalsh(E15.H1(k['B'], np.eye(3)))).max() >= 1e-6]
+            pattern_ok = cert['species'] == PATTERN[config]
+            zero_ok = True
+            for k in lin:
+                e3 = np.abs(np.linalg.eigvalsh(E15.H1(k['B'], E15.DIRS)))
+                nz = (e3 < 1e-6).sum(1)
+                want = 1 if list(k['irreps'])[0] in VEC else 0
+                zero_ok &= bool(np.all(nz == want))
+            om = np.sort(np.mod([k['omega'] for k in cl], 2 * np.pi))
+            gaps = np.sort(np.diff(np.concatenate([om, [om[0] + 2 * np.pi]])))
+            rank, sv = smooth_codim(p, config)
+            k1, prof = kappa1(C)
+            o['solutions'][r] = {'c': c, 'residual': e['max_residual'], 'certify_original': cert['certified'],
+                                 'max_A': cert['max_A'], 'speed_rel_dev_max': cert['speed_rel_dev_max'],
+                                 'species': cert['species'], 'pattern_ok': bool(pattern_ok), 'zero_bands_ok': bool(zero_ok),
+                                 'recertified': bool(cert['certified'] and pattern_ok and zero_ok),
+                                 'codim_smooth': rank, 'codim_sv': sv, 'kappa1': k1, 'kappa_profile': prof,
+                                 'gaps': gaps.tolist(), 'validation': cert['validation']}
+            log('recert', config, r, 'recertified', o['solutions'][r]['recertified'], 'c', round(c, 5), 'codim', rank, 'kappa1', k1)
+            out_f.write_text(json.dumps(out, default=E15._js))
+        sols = [(r, v) for r, v in o['solutions'].items() if v['recertified']]
+        distinct = []
+        for r, v in sols:
+            inv = np.array([v['c']] + v['gaps'])
+            if all(np.abs(inv - d).max() > 1e-3 for _, d in distinct):
+                distinct.append((r, inv))
+        o['distinct_recertified'] = [r for r, _ in distinct]
+        o['n_restarts_seen'] = len(rec['restarts'])
+        o['max_kappa1'] = max([v['kappa1'] or 0 for _, v in sols], default=None)
+        out_f.write_text(json.dumps(out, default=E15._js))
+        log(config, 'distinct recertified', len(distinct), 'of', len(sols), 'max kappa1', o['max_kappa1'])
+
+
 def merge():
     out = {}
     for c in CONFIGS:
@@ -347,5 +413,7 @@ def merge():
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'merge':
         merge()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'recertify':
+        recertify(tuple(sys.argv[2:]) or ('U1', 'U1p', 'U2'))
     else:
         main(sys.argv[1:] or list(CONFIGS))

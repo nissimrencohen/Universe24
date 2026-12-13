@@ -207,3 +207,58 @@ generic coin in this pipeline is therefore reported next to the tuned coins.
 - Before any result is called significant, a second fresh reviewer tries to break it: other seeds, sizes and coins, and
   a hunt for artefacts.
 - Both reviews, and what was changed in response, are recorded in `qca/REVIEWS_D6_step5.md`.
+
+## Addendum B: response to review 1 (2026-12-13, before any certification or H5-obs run)
+
+- Review 1 was by a fresh-context referee subagent. It is recorded verbatim in `qca/REVIEWS_D6_step5_review1_raw.md`.
+- The response is summarised in `qca/REVIEWS_D6_step5.md`.
+
+**State of knowledge when this addendum was written (disclosed).** The reviewer measured group speeds on the polished U1
+restart-0 point. I reproduced the measurement with the registered descriptive κ₁% (`experiments/e17_descriptives.py`):
+
+| Coin | κ₁% | Speed spread max\|v\|/min\|v\| − 1 at k = 1e−4 / 1e−3 / 1e−2 / 0.05 / 0.1 |
+|---|---|---|
+| U1 restart 0 | 8.8e−4 (26 directions and (1,2,3) agree) | 0.0012 / 0.013 / 0.13 / 0.94 / 5.2 |
+| generic seed 4000 | < 1e−5 | 8.9 / 9.0 / 9.5 / 12.3 / 16.3 |
+
+- The tuned shared cone holds only for |k| ≲ 1e−3. The spread grows roughly as 13|k|.
+- At the registered packet scale σ_k = 0.05, the tuned coin's dynamics are governed by second-order terms.
+
+**B1. H5-obs is relabelled.**
+- As registered, H5-obs probes the |k| ~ 0.05 regime. It **cannot** confirm the first-order cone.
+- It is still run exactly as registered and reported.
+- The bar for "significant" (A2) gains one more conjunct: **κ₁% ≥ σ_k = 0.05** for the certified coins used. Otherwise
+  the packets would not probe the cone.
+- κ₁% is reported for every certified solution, as a primary quantity.
+- If the largest κ₁% over certified solutions is below 0.05, round 5 is **null for significance**, whatever H5-obs shows.
+  Any certified solution is then reported as a mathematical existence result with its emergence scale.
+
+**B2. Certification is made stricter. Review 1 found that it checks less than claimed.**
+- The original `certify` re-evaluates the same first-order algebra as the residual. It is reported as an *implementation
+  cross-check*, not as independent evidence; only V5 touches U(k) itself.
+- Re-certification (`recertify`) additionally requires:
+  1. the exact species pattern: U1 E1/2 2, E5/2 2, T1 2, T2 2, G3/2 4; U1′ the same with G3/2 2; U2 E1/2 2, E5/2 2;
+  2. that the only bands under 1e−6 inside linear clusters are the helicity-0 bands of the linear spin-1 clusters, exactly
+     one per cluster in every direction.
+- **Distinct** solutions are defined modulo phase and symmetry, using invariants: c and the sorted k=0 quasi-energy gaps.
+  Two solutions are distinct if these differ by > 1e−3.
+- **The codimension** is the rank of the central-difference Jacobian of the smooth residuals (note 4), with relative
+  threshold 1e−6. It is compared with the analytic count for U1: 2 (Weyl, given the sum rule) + 4 (spin-1) + 6 (G3/2:
+  8 conditions minus 2 sum-rule relations) = 12. That leaves a 37-dimensional solution set in 49 parameters.
+
+**B3. Wording is corrected.** Under U1:
+- 32 states move on the cone: 8 Weyl, 8 helicity ±1 states of the four linear spin-1 clusters, and 16 G3/2;
+- 4 helicity-0 states inside linear spin-1 clusters are flat;
+- 6 states in the two zero spin-1 clusters are flat at first order;
+- 6 states (A1, A2, E) are quadratic.
+
+**B4. Additions to the H5-obs report.** These are supplementary and outside the registered criterion.
+- Probability in the wrap zone (|x_i| > 118) is reported.
+- Each tuned coin is also run at χ seeds 5051 and 5052.
+- A matched-selection generic control drops the slowest spin-1 cluster per block, as the tuned packet does.
+- Near-miss controls are not run: by B1, H5-obs can no longer support a positive.
+- Continuation validity for tuned coins requires zero assignment failures and a minimum cluster weight ≥ 0.9.
+  Violations are reported.
+
+**Changelog row:** this commit, Addendum B, stricter only. It adds the κ₁% conjunct and stricter certification; nothing is
+relaxed.
