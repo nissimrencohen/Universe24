@@ -89,16 +89,18 @@ def points():
 
 
 def control():
-    """formula check: sum_c' 1/2 cot S_cc' equals tr M_c(z) / 1 at a point (both sectors)."""
+    """spinor control (amended): S.cot gradient vs independent mmat trace; equilibrium min gap in the point's own
+    chamber at lm_tensor_0 (reviewer quotes ~0.093 from F52); zero pattern and row sums of S."""
     p = np.array(json.loads((E19.OUT / 'lm_tensor_0.json').read_text())['p'])
-    C = E17.coin(p[:48]); out = {}
-    for sp in (True, False):
-        S, w, B = sector(C, sp)
-        g, _ = grad_hess(w, S)
-        tr = [np.trace(E19.mmat(B[i], w[i], [(B[j], w[j]) for j in range(len(B)) if j != i], np.array([0, 0, 1.0]))).real
-              for i in range(len(B))]
-        out['spinor' if sp else 'tensor'] = {'max|grad - trM|': float(np.abs(g - np.array(tr)).max()), 'max|trM|': float(np.abs(tr).max())}
-    return out
+    C = E17.coin(p[:48]); S, w, B = sector(C, True)
+    g, _ = grad_hess(w, S)
+    tr = [np.trace(E19.mmat(B[i], w[i], [(B[j], w[j]) for j in range(len(B)) if j != i], np.array([0, 0, 1.0]))).real
+          for i in range(len(B))]
+    order = tuple(np.argsort(np.mod(w - w[0], 2 * np.pi)))
+    _, mg, gr = maximise(order, S)
+    return {'max|grad - trM|': float(np.abs(g - np.array(tr)).max()), 'max|trM|': float(np.abs(tr).max()),
+            'own_chamber_eq_mingap': mg, 'own_chamber_grad': gr, 'S_rowsums': S.sum(1).tolist(),
+            'S': S.tolist(), 'omega': w.tolist()}
 
 
 def main():
@@ -109,7 +111,7 @@ def main():
         S, w, _ = sector(E17.coin(p[:48]), True)
         Ss.append(np.sort(S[np.triu_indices(8, 1)]))
         mg, gr, order = gstar(S)
-        res.append({'point': name, 'Gstar': mg, 'grad_at_best': gr, 'order': order, 'S_conn': bool(np.all(np.linalg.eigvalsh(np.diag(S.sum(1)) - S)[1] > 1e-9))})
+        res.append({'point': name, 'Gstar': mg, 'grad_at_best': gr, 'order': order, 'rowsums': S.sum(1).tolist(), 'nzero': int((S < 1e-12).sum() // 2 - 0), 'S_conn': bool(np.all(np.linalg.eigvalsh(np.diag(S.sum(1)) - S)[1] > 1e-9))})
         log(name, 'G* %.6f grad %.1e' % (mg, gr))
     Ss = np.array(Ss); spread = float((Ss.max(0) - Ss.min(0)).max() / Ss.max())
     log('S spread (rel)', spread, 'max G*', max(r['Gstar'] for r in res))
