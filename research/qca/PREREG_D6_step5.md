@@ -134,3 +134,14 @@ Memory is under 2 GB: the L = 256 real-space transform runs one label at a time.
    Eigenvectors are taken orthonormal via eigh of A + βB, where A and B are the commuting Hermitian parts of U(k) and β is
    the golden-ratio conjugate. Reported diagnostics: the minimum cluster weight of a selected band, the maximum relative
    slope error, and the number of assignment failures.
+4. **E17 polish stage (2026-12-13, solver only; no criterion changed).** The eigenvalue residuals are not differentiable at
+   the degenerate targets: a zero T cluster has triply degenerate eigenvalues, and the G target H1² = c²I is fourfold
+   degenerate. LM therefore converged only linearly; U1 restart 0 stalled at 1.16e−8 after 78 iterations.
+   - LM now hands off at 1e−7 to a polish stage. Its residuals are the same targets written as raw matrix entries, in a
+     basis gauge-aligned to the starting cluster bases (polar/Procrustes). These are differentiable.
+   - Polish uses Gauss–Newton/LM with a central-difference Jacobian; LM results below 1e−4 are polished.
+   - The pass test still uses the registered eigenvalue residual (≤ 1e−10), evaluated at the polished point, followed by
+     the independent step-4 certification.
+   - Test: U1 restart 0 went from 1.16e−8 to 5.3e−13 in 5 polish iterations; c = 0.16983.
+   - The four configurations were restarted with the polish stage. Their first run, killed and kept as runs/E17_*.log.killed,
+     had completed one restart.
