@@ -437,3 +437,9 @@ main conclusion" is judged against F44 (κ₁% ≈ 1e−3) and F46.
 - **Joint stall** (no run reaches 1e−8): report the per-run minimum, c, and the active gaps. This is evidence, not a
   proof, of infeasibility. Bar (a) still needs the analytic functional.
 - **Secondary stall:** non-diagnostic.
+- **Certification controls (14:45 UTC, `e24_cert.py controls`, before any joint run): both pass.**
+  - C1 (E19 start 0): Riesz-projector Cauchy and formula agree to 3.3e−12 on every cone band over SOLVE_DIRS, with
+    nonzero values up to 0.47, G3/2 eigenvalues included.
+  - C2 (lm_tensor 0): tensor cone coefficients are zero to 2.7e−12, an independent confirmation of the exact tensor
+    solution.
+  - Radius agreement is ≤ 3.3e−12.

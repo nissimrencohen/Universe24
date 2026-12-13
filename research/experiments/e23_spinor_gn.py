@@ -112,8 +112,120 @@ def run(sol, j):
     (OUT / f'gn_{sol}_{j}.json').write_text(json.dumps(out, indent=1) + '\n')
 
 
+# ---------------- amendment 4a: joint c-free Gauss-Newton (primary) ----------------
+def omegas_aligned(p, ref2):
+    """quasi-energies in ref2 order (same matching rule as E19.so_residuals)."""
+    cl = E19.clusters(E17.coin(p[:48]))
+    if len(cl) != 18:
+        return None
+    used, om = set(), []
+    for B0, w0, kind in ref2:
+        cand = [(i, k) for i, k in enumerate(cl) if k['dim'] == B0.shape[1] and i not in used]
+        i, k = max(cand, key=lambda t: np.linalg.norm(B0.conj().T @ t[1]['B']))
+        used.add(i); om.append(k['omega'])
+    return np.array(om)
+
+
+def gaps(om):
+    return {(a, b): abs(np.angle(np.exp(1j * (om[a] - om[b])))) for a in range(18) for b in range(a + 1, 18)}
+
+
+def F_joint(z, ref1, ref2, act):
+    p = z[:49]; s = z[49:]
+    r1 = E17.smooth_residuals(p, ref1)
+    r2 = E19.so_residuals(p, ref2, dirs=E19.SOLVE_DIRS)
+    om = omegas_aligned(p, ref2)
+    if r1 is None or r2 is None or om is None:
+        return None
+    g = gaps(om)
+    rg = [g[ab] - 0.25 - s[i] ** 2 for i, ab in enumerate(act)]
+    return np.concatenate([r1[E17.NGAP:], rg, r2])
+
+
+def gn_joint(z, ref1, ref2, act, maxit=300, h=1e-6, hist=None):
+    hist = [] if hist is None else hist
+    f = F_joint(z, ref1, ref2, act); hist.append(float(np.abs(f).max()))
+    win = np.linalg.norm(f)
+    for it in range(maxit):
+        J = np.empty((len(f), len(z)))
+        for a in range(len(z)):
+            e = np.zeros_like(z); e[a] = h
+            fp, fm = F_joint(z + e, ref1, ref2, act), F_joint(z - e, ref1, ref2, act)
+            J[:, a] = (fp - fm) / (2 * h)
+        step = -np.linalg.pinv(J, rcond=1e-8) @ f
+        lam = 1.0
+        while lam > 1e-4:
+            fn = F_joint(z + lam * step, ref1, ref2, act)
+            if fn is not None and np.linalg.norm(fn) < np.linalg.norm(f):
+                break
+            lam /= 2
+        else:
+            break
+        z = z + lam * step; f = fn; hist.append(float(np.abs(f).max()))
+        if hist[-1] <= 1e-13:
+            break
+        if it % 20 == 19:
+            if np.linalg.norm(f) > (1 - 1e-3) * win:
+                break
+            win = np.linalg.norm(f)
+    return z, f, hist
+
+
+def joint_start(name):
+    if name.startswith('tensor'):
+        return np.array(json.loads((E19.OUT / f'lm_{name.replace("tensor", "tensor_")}.json').read_text())['p'])
+    if name == 'base1':
+        return np.array(json.loads((E19.OUT / 'starts.json').read_text())['starts'][1]['p'])
+    if name.startswith('cf'):
+        import e21_closed_form as E21
+        c = float(name[2:])
+        cp = E21.copies(); mats = {}
+        for ir in ('E1/2', 'E5/2', 'T1', 'T2'):
+            mats[ir] = E21.mult_single(cp[ir]['W'])[0]
+        A, B, _ = E21.mult_g(cp['G3/2']['W']); mats['G3/2'] = (A, B)
+        p, err = E21.p_of(E21.build_coin(c, 'U1', cp, mats), c)
+        assert err < 1e-10, err
+        return p
+    raise ValueError(name)
+
+
+def joint(name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    p = joint_start(name)
+    ref1 = E17.roles(p, 'U1'); ref2 = E19.roles_full(p)
+    g = gaps(omegas_aligned(p, ref2))
+    act = sorted(ab for ab, v in g.items() if v < 0.30)
+    z = np.concatenate([p, [np.sqrt(max(g[ab] - 0.25, 0.0)) for ab in act]])
+    hist, restarts = [], 0
+    while True:
+        z, f, hist = gn_joint(z, ref1, ref2, act, hist=hist)
+        g = gaps(omegas_aligned(z[:49], ref2))
+        new = sorted(ab for ab, v in g.items() if v < 0.25 and ab not in act)
+        if not new or restarts >= 5:
+            break
+        restarts += 1
+        s_old = dict(zip(act, z[49:]))
+        act = sorted(act + new)
+        z = np.concatenate([z[:49], [s_old.get(ab, 0.0) for ab in act]])
+        log(name, 'restart', restarts, 'added gaps', new)
+    p = z[:49]
+    res, mask = E19.so_residuals(p, ref2, with_mask=True)
+    out = {'start': name, 'iterations': len(hist) - 1, 'restarts': restarts, 'hist': hist[::5] + hist[-1:],
+           'p': p.tolist(), 'c': 0.05 + p[48] ** 2, 'F_max': float(np.abs(f).max()),
+           'u1_residual': float(np.abs(E17.smooth_residuals(p, ref1)).max()),
+           'second_max_spinor_26': float(np.abs(res[mask]).max()), 'second_max_tensor_26': float(np.abs(res[~mask]).max()),
+           'min_gap': float(min(g.values())), 'active_gaps': [list(map(int, ab)) for ab in act]}
+    log(name, {k: v for k, v in out.items() if k not in ('p', 'hist', 'active_gaps')})
+    (OUT / f'joint_{name}.json').write_text(json.dumps(out, indent=1) + '\n')
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'check':
         check()
+    elif sys.argv[1] == 'joint':
+        joint(sys.argv[2])
+    elif sys.argv[1] == 'time':
+        p = joint_start(sys.argv[2]); ref1 = E17.roles(p, 'U1'); ref2 = E19.roles_full(p)
+        t = time.time(); f = F_joint(np.concatenate([p, [0.1]]), ref1, ref2, [(0, 1)]); log('F eval s', time.time() - t, len(f), np.abs(f).max())
     elif sys.argv[1] == 'run':
         run(int(sys.argv[2]), int(sys.argv[3]))
