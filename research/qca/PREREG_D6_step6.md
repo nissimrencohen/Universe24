@@ -474,3 +474,22 @@ main conclusion" is judged against F44 (κ₁% ≈ 1e−3) and F46.
   of 0.25 joins the slack set). Steps are otherwise halved as before.
 - **Starts:** the same 11 frozen starts. **Stopping rules, certification and interpretation:** unchanged.
 - It runs after the 4a/4b list finishes; both result sets will be reported.
+
+- **R2 joint Gauss–Newton, 4a/4b frozen list (finished 15:49 UTC): 11/11 joint stalls; bar (b) not met.** Every run
+  lowered ‖F‖ by letting a pair gap collapse while c fell toward its floor. None was a certification candidate.
+
+  | start | iterations | c | min gap | spinor k² max (DIRS26) | tensor k² max |
+  |---|---|---|---|---|---|
+  | base1 | 141 | 0.064 | 1.2e-02 | 2.1e-01 | 2.8e-01 |
+  | cf0.06 | 202 | 0.058 | 8.1e-05 | 9.1e-03 | 3.3e-02 |
+  | cf0.1 | 121 | 0.050 | 3.1e-04 | 6.3e-03 | 4.6e-02 |
+  | cf0.2 | 181 | 0.057 | 3.0e-03 | 3.8e-03 | 2.6e-02 |
+  | cf0.3 | 35 | 0.246 | 8.0e-06 | 1.4e-01 | 1.9e-01 |
+  | tensor0 | 121 | 0.078 | 3.9e-02 | 3.9e-02 | 6.4e-04 |
+  | tensor16 | 81 | 0.052 | 1.8e-02 | 4.0e-02 | 1.2e-03 |
+  | tensor18 | 81 | 0.053 | 1.8e-03 | 6.0e-02 | 1.3e-03 |
+  | tensor4 | 121 | 0.070 | 2.4e-03 | 9.1e-02 | 3.9e-04 |
+  | tensor6 | 161 | 0.141 | 4.1e-02 | 4.8e-02 | 9.8e-04 |
+  | tensor8 | 181 | 0.050 | 1.7e-02 | 3.2e-02 | 6.9e-04 |
+
+  Under 4a these are evidence, not proof. The guarded variant (4c) runs next.
