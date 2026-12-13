@@ -72,3 +72,47 @@ def weyl_data(C, dirs):
 
 if __name__ == '__main__':
     pass
+
+
+def r3prime():
+    """R3' descriptive run (amended after review 4)."""
+    from e17_descriptives import DIRS26
+    OUT.mkdir(parents=True, exist_ok=True)
+    coins = [(f'generic_{sd}', random_covariant_coin(sd)) for sd in range(4000, 4005)]
+    try:
+        import e19_second_order as E19
+        starts = json.loads((E19.OUT / 'starts.json').read_text())['starts'][:2]
+        import e17_universal_cone as E17
+        coins += [(s['name'], E17.coin(np.array(s['p'])[:48])) for s in starts]
+    except Exception as ex:
+        log('U1 coins unavailable', ex)
+    out = {}
+    from qca.dispersion import H1
+    for name, C in coins:
+        rows = []
+        for k in clusters(C):
+            ir = list(k['irreps'])[0]
+            if ir not in ('E1/2', 'E5/2'):
+                continue
+            even2, even3, even4, odd1, odd3, q = [], [], [], [], [], []
+            for kh in DIRS26:
+                e = np.linalg.eigvalsh(H1(k['B'], kh))
+                cp = band_coeffs(C, k['omega'], e[1], kh); cm = band_coeffs(C, k['omega'], e[0], kh)
+                ev, od = (cp + cm) / 2, (cp - cm) / 2
+                even2.append(ev[2]); even3.append(ev[3]); even4.append(ev[4]); odd1.append(od[1]); odd3.append(od[3])
+                q.append(np.sum(kh ** 4))
+            q = np.array(q); o3 = np.real(odd3)
+            A = np.vstack([np.ones_like(q), q]).T
+            (a, b), *_ = np.linalg.lstsq(A, o3, rcond=None)
+            rows.append({'irrep': ir, 'omega': k['omega'], 's': float(np.real(odd1[0])),
+                         'lam_mean': float(np.mean(np.real(even2))), 'lam_aniso': float(np.ptp(np.real(even2))),
+                         'even_c3_max': float(np.abs(even3).max()), 'even_c4_range': [float(np.min(np.real(even4))), float(np.max(np.real(even4)))],
+                         'odd_c1_aniso': float(np.ptp(np.abs(np.real(odd1)))), 'a': float(a), 'b': float(b),
+                         'odd_c3_fit_resid': float(np.abs(A @ [a, b] - o3).max()), 'max_imag': float(max(np.abs(np.imag(even2)).max(), np.abs(np.imag(odd3)).max()))})
+            log(name, ir, {kk: (round(v, 10) if isinstance(v, float) else v) for kk, v in rows[-1].items()})
+        out[name] = rows
+    (OUT / 'r3prime.json').write_text(json.dumps({'provenance': provenance(), **out}, indent=1, default=E15._js) + '\n')
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'r3prime':
+    r3prime()

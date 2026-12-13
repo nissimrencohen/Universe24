@@ -38,3 +38,12 @@ Full text: `qca/REVIEWS_D6_step6_review3_raw.md`. **Verdict: MET WITH CAVEATS.**
 | 4 | spec A_Σ = ±1/3 is **exact**: twirl(Σ_z P N′_z P)² = P/9 over Q(√2), for G3/2 and E1/2. The "why" can be made rigorous (SU(2) averaging; E*⊗E factorisation). | Exact check kept as `experiments/e21_exact_check.py` (re-run: True/True); the "why" rewritten as PROVED |
 | 5 | Codimension 8 marks singular points of the constraint map, not a failure. The "no rarer" sentence misuses it. | Sentence replaced: the 0.08–0.17 range was a solver limit |
 | 6 | This is a modest first-order lemma. It does not change κ₁% (about 1e−3), and R2 is unresolved. Only the rotation angles are truly closed form. | Claim phrased as "met the pre-registered bar (first-order, group-theoretic)" |
+
+## Review 4: R3′ and I1 pre-registration (fresh reviewer, 13 Dec, before any run)
+
+| # | Finding | Action |
+|---|---|---|
+| 1 | R3′ group theory is correct. xyz is forbidden under O (Sym²T1 has no T1; it is allowed under T and is exactly DP's term). Sym³T1 = A2 + 2T1 + T2, so ±(a\|k\|³ + bΣk̂_i⁴\|k\|³) is general. Extra sharp test: the even (helicity-symmetric) part has no t³ term under O. DP normalisation (c_i = cos(k_i/√3)?) could not be checked (arxiv blocked). | R3′ amended: Cauchy extraction; even/odd split; even-t³ = 0 test; DP form marked "to be checked" |
+| 2 | I1: 23 parameters against 8 conditions, so success is nearly predictable. Gate 2 fails trivially unless s(E1/2)² = s(E5/2)². The starting-coin control is dominated by λ (useless; use the log-gas coin). "LV starts at O(k⁴)" is false while the isotropic a ≠ 0. | I1 downgraded to **descriptive, low priority** (amendment below); no significance claim possible from it |
+| 3 | Finite-difference fits cannot verify 1e−8, and LM on fitted residuals is unworkable. Cauchy (complex-t) extraction is stable to about 1e−11. | Cauchy tool `e22_weyl_iso.py` adopted (built independently, same result: c₃ = −2.09918194) |
+| 4 | Novelty: removing O(k²) is explained by O vs T plus the log-gas lemma; tuning O(k³) is the standard Naik/Symanzik improvement programme. It cannot change the round-5 null. | Accepted |

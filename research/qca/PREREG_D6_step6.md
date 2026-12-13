@@ -318,3 +318,12 @@ species to third order.**
   - It would not be a universal shared cone, and not Lorentz invariance of the model.
   - Whether it "changes the main conclusion" is judged against F46 by the reviewer.
 - **Null if** no start reaches 1e−8 (report the minimum per condition), or gate 2 fails.
+
+**Amendment after review 4 (before any run).**
+- **R3′ (descriptive)** uses Cauchy extraction (`e22_weyl_iso.py`, r = 0.02, M = 16) on 5 generic coins (seeds
+  4000–4004) and on the 2 U1 coins. For each Weyl cluster and each of DIRS26 it reports:
+  - the even part (helicity-symmetric) coefficients: c₂ = λ (isotropic?), c₃ = 0 (**sharp O-versus-T test**, which must
+    hold to the Cauchy accuracy of about 1e−9), and c₄;
+  - the odd part: c₁ = ±s, and c₃ = ±(a + bΣk̂_i⁴), fitted to (a, b), with the fit residual reported.
+- **I1** is downgraded to descriptive and low priority. It is not run unless the queue is otherwise empty. No
+  significance can be claimed from it (review 4: predictable count, wrong meaning).
