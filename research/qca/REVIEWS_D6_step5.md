@@ -38,3 +38,23 @@ Raw text: `REVIEWS_D6_step5_review1_raw.md`. The reviewer could read the reposit
 
 Not yet run. It is required only before a result is called significant. A breaker-style review of the final claims is
 planned in any case: the mathematical existence of the U1 cone, and the null on significance.
+
+## Review C: critique of draft Addendum C (manifold robustness test)
+
+Raw text: `REVIEWS_D6_step5_reviewC_raw.md`.
+
+- **Verdict: do not run; stop with the null.** The test could essentially only confirm the null.
+  - The proxy S(0.01) tracks the linear term, while the gate binds at k = 0.05.
+  - S(0.05) ≈ 0.3 would remain even with the linear term removed.
+  - A 30-proposal greedy search in 37 dimensions cannot deliver the 30–65× cut needed in two orders.
+- **Implementation defects it found** (moot, since the test is not run):
+  - Part 1 had no cap on rejections;
+  - the code used one start where the text said "each" solution;
+  - the step was normalised on x only, leaving the change in c unbounded;
+  - the global-phase direction was not projected out;
+  - "Final" did not run the full recertify.
+- **New fact it found:** shifting the quasi-energies of a single irrep (C → e^{iθΠ_ρ}C) keeps every first-order equation
+  exactly satisfied (residual 9.7e−14). There are 7 such directions besides the global phase. Random shifts changed S by a
+  factor of 1–2 only. INFERRED from the reviewer's check, not re-run by us.
+- **Response:** Addendum C withdrawn before running. Round 5 declared null for significance under B1. Second-order tuning
+  is listed as a possible separate round, with the reviewer's warning that it is plausibly over-determined.

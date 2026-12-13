@@ -324,3 +324,18 @@ note 5). So far κ₁% has been measured on single points: U1 8.8e−4, U1′ 7.
   A greedy walk is not expected to cut S(0.01) by the factor of about 60 required; we expect at most about 5×.
 
 **Code and outputs:** `experiments/e17_manifold.py` → `runs/E17_universal_cone/manifold.json`.
+
+### Addendum C withdrawn (2026-12-13, before any run of it)
+
+A fresh-context reviewer (`qca/REVIEWS_D6_step5_reviewC_raw.md`) recommended not running it.
+- The proxy S(0.01) mainly measures the linear-in-k spread, but the gate binds at k = 0.05.
+- The U1 κ₁% profile fits S ≈ 11.5k + 147k², with further growth beyond. So even nulling the linear term leaves
+  S(0.05) ≈ 0.3, about 30× over the 1% gate.
+- Reaching κ₁% ≥ 0.05 would need the second- and third-order terms nulled as well, on top of 12 first-order conditions.
+  That is a counting-and-solving problem, plausibly over-determined with 49 parameters. A greedy walk cannot settle it.
+- Varying the 0.25 gap floor cannot help much. The minimum gap is at most 2π/18 ≈ 0.35, and per-irrep quasi-energy shifts,
+  which leave all first-order equations exactly satisfied, changed S by a factor of only 1–2 in the reviewer's check.
+
+Addendum C is withdrawn and was never run. `experiments/e17_manifold.py` is kept for the record, unexecuted.
+**Round 5 stops as null for significance under B1.** The registered E17 restarts and H5-obs are completed and reported
+as they finish. Any second-order tuning would be a new, separately pre-registered round.
