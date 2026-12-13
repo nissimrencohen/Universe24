@@ -38,3 +38,30 @@ The local PC owns P1 and L2. This cloud session runs A1, then C2, then I1.
 Descriptive and low priority (review 4). It runs after A1 and C2, as registered in `PREREG_D6_step6.md`.
 
 **Rules:** one reviewer for A1 and C2 now; a second only for a significance claim. Reports ≤ 5 lines.
+
+## Amendment after the review (before any computation)
+- **L1 kept.**
+  - Clarification: λ_c = tr M_c(ẑ), and N′_z alone is exact. tr(hM) is an O-invariant cubic, of which O has none,
+    so λ_c = 0 is the whole isotropic part, including for G3/2.
+  - The S-graph has 4 structural zeros (E1/2–E5/2). Chambers are taken over all orderings. A maximiser that falls on
+    an uncoupled-collision face gives a small gap and is reported as such. Connectivity is checked per point.
+- **The PROVED branch is withdrawn.** The off-diagonal row sums are 2/3 − 2c² (Weyl) and 4/3 − 4c² (G3/2), so S
+  varies with c. **A1a** (G* at the 36+ actual U1 points) is now **evidence only**. It also verifies the zero pattern
+  and the row sums.
+- **New A1b (the proof route): LP relaxation.**
+  - For c ∈ {0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 1/3}, search ω ∈ T⁷ with every spinor gap ≥ 0.25 for feasibility of
+    {S ≥ 0 symmetric, 4 zeros, row sums as above, Σ_j S_ij cot((ω_i − ω_j)/2) = 0 for all i}.
+  - The set contains every U1 S, so infeasibility for all ω proves the isotropic no-go.
+  - Search: 2×10⁵ random ω per c plus Nelder–Mead minimisation of the LP infeasibility (phase-I slack).
+  - Outcomes:
+    - feasible ω found: the relaxation is **inconclusive**, and the no-go needs realisability or anisotropic terms;
+    - none found, with minimum infeasibility bounded away from 0: **evidence (search-based)** for the no-go. It is not
+      called PROVED without a dual (Farkas) certificate covering ω-space.
+  - scipy is installed in a scratch environment only; the repo is unchanged.
+- **Controls.**
+  - Spinor: λ_c from S·cot must match the independent mmat trace (≤ 1e−10), and F52's U1_0 equilibrium min gap
+    (0.093) must be reproduced.
+  - The tensor control is dropped: flat bands are not nulled, so λ_T = 0 is not required.
+  - Tensor fit (only if A1a or A1b is feasible): use the lm_tensor ω with a free relative shift between sectors.
+- **C2 dropped.** ⟨L⟩ = N₂/(2T) holds by construction, so the bar was a tautology. The exact transfer-matrix
+  replacement costs more than its value as a method check. The PC's 4D CDT is unaffected.
