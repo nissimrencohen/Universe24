@@ -51,14 +51,17 @@ _Last update: 2026-12-13. Phase: **Phase 3, D6 round 5 complete: NULL for signif
 
 ## Next step
 
-**D6 round 6 in progress** (`qca/PREREG_D6_step6.md`; order R4, R2, R5, R3′, R1).
+**D6 round 6 complete for significance: no result changes the main conclusion** (`qca/PREREG_D6_step6.md`; order R4, R2, R5, R3′, R1).
 - R4 (Dirac mass): derivation done, registered numeric bar FAILED, not significant (F49, `qca/DERIVATION_D6_step6.md`).
 - **R1: MET its pre-registered bar** (F50). c_max = 1/3 for U1 and U1′; g* = 1/3 exactly; closed-form U1 coins for any
   c ∈ (0, 1/3]. This is a first-order, group-theoretic lemma; κ₁% is unchanged. Review 3: met, with wording caveats.
 - R5 (descriptive): W₃ = 0; exact doubler at π(1,1,1); spinor k=0 nodes chirally balanced (F51).
-- R2: in progress, bar not met so far. Tensor sector nulled exactly; spinor sector rank 13 < 15; log-gas lemma for the
-  isotropic part (F52).
-- R3′: not started.
+- R2: **bar NOT met (final, F52).** Tensor sector nulled exactly (9/20 LM runs; independent Riesz-projector check to
+  3e−12). Spinor sector not achieved in 60 LM and 22 joint Gauss–Newton runs: the residual falls only by collapsing the
+  0.25 gaps. Evidence, not proof, of incompatibility with the gap rule.
+- R3′ (descriptive, F53): O forbids the D'Ariano–Perinotti O(k²) xyz term; the leading Weyl anisotropy is O(k³),
+  b ≠ 0 in 28/28 clusters.
+- I1 (inverse search): downgraded by review 4 to descriptive and low priority; not run.
 - Round-5 tail: complete (H5-U count final, F43; substitute controls, F45).
 
 ### D6 round 5 summary
