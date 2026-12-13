@@ -189,3 +189,73 @@ Pre-registration: `qca/PREREG_D6_step6.md`, A2 and R2 implementation notes 1–3
   - The tensor sector is not, per irrep. Given W₃ = 0, compensating band touchings must exist at k ≠ 0 (not located
     here).
   - Neither statement is about the Engine.
+
+---
+
+# R1: closed-form U1 and U1′ coins, c_max = 1/3, and g* = 1/3 exactly (`experiments/e21_closed_form.py`)
+
+Registered bar: R1 in `qca/PREREG_D6_step6.md`, made stricter by Addendum A1. **Status: the bar appears met. Not
+claimed as significant until the second reviewer's report is recorded** (`qca/REVIEWS_D6_step6.md`).
+
+**Structure (DERIVED; exact constants VERIFIED to ≤ 1e−15 in three independent bases, from copies of seeds 4000, 4001
+and 4002).**
+- Each irrep ρ of multiplicity m has m copies W_a (48 × d), related by intertwiners: rep error ≤ 2e−14, isometry
+  ≤ 2e−14.
+- The first-order blocks are W_a† N′_i W_b = Σ_α (A_α)_ab T^α_i. A cluster is a unit multiplicity vector v, and its
+  generator is h_i = Σ_α ⟨v|A_α|v⟩ T^α_i.
+- **E1/2, E5/2** (one vector operator): spec A = {±1/3}.
+  - Exact reason: 2O ⊂ SU(2) and E1/2 ⊗ T1 = E1/2 ⊕ G3/2, exactly as spin ½ ⊗ 1. By Schur orthogonality, multiplication
+    by a T1 matrix coefficient has the Clebsch–Gordan weight 1/3 on the spin-½ isotypic space.
+- **T1, T2:** spec A = {−1/2, 0, 1/2}, with T^α_i ∝ the spin-1 matrices.
+- **G3/2** (two vector operators):
+  - The real span of Hermitian vector operators is 2-dimensional. It contains exactly **one** doubled-Weyl line ±Σ
+    (Σ_iΣ_j + Σ_jΣ_i = 2δ_ij): scanning 20001 angles and refining gives one exact solution (error 1e−14); the other
+    local minima have error 1.19.
+  - Write P N′_z P = Σ_z ⊗ A_Σ + Σ′_z ⊗ B. Then **spec A_Σ = spec B = {±1/3, ±1/3}** and **[A_Σ, B] = 0**, with
+    A_Σ² = 1/9 to 7e−16.
+
+**g* = 1/3 exactly.**
+- **Upper bound.** A doubled-Weyl G3/2 cluster has h = ⟨A_Σ⟩_v Σ with ⟨B⟩_v = 0, so its speed is |⟨v|A_Σ|v⟩|.
+  - The numerical range gives |⟨A_Σ⟩| ≤ 1/3 for every v.
+  - Also, by the sum rule Σ_j ⟨A_Σ⟩_{v_j} = tr A_Σ = 0, so on U1 the four clusters are (+c, +c, −c, −c). Schur–Horn then
+    gives 2c ≤ 1/3 + 1/3.
+- **Attained.** Let e₁…e₄ be the joint eigenbasis of (A_Σ, B), with signs (++, +−, −+, −−). Set p = (e₁+e₂)/√2,
+  q = (e₃+e₄)/√2, r = (e₁−e₂)/√2 and s = (e₃−e₄)/√2. The vectors
+  cos α·p + sin α·q, cos α·r + sin α·s, −sin α·p + cos α·q and −sin α·r + cos α·s
+  are orthonormal. Each has ⟨B⟩ = 0 and ⟨A_Σ⟩ = ±cos 2α/3. So **any c ∈ [0, 1/3]** is realised, including c = 1/3 at
+  α = 0.
+- **Why 1/3 (INFERRED explanation).** G3/2 ≅ E1/2 ⊗ E and Σ = σ ⊗ 1_E: the doubled Weyl node is a Weyl node with a
+  2-dimensional spectator. Its coupling carries the same spin-½ Clebsch–Gordan weight 1/3 as E1/2. Numerically
+  spec A_Σ = spec A_{E1/2}.
+
+**Closed-form U1 coin for any c ∈ (0, 1/3].**
+- E1/2 and E5/2: rotation angle θ with cos θ/3 = c, giving slopes ±c.
+- T1 and T2: angle β with cos 2β/2 = c, giving slopes (c, −c, 0).
+- G3/2: the four vectors above.
+- A1, A2, E: any basis.
+- Quasi-energies 2πj/18. Then C = P_T⁻¹ Σ_j e^{−iω_j} B_j B_j†.
+- **U1′:** the G3/2 vectors are cos α·p + sin α·q, −sin α·p + cos α·q, (r+s)/√2 and (r−s)/√2. The last two have
+  ⟨A_Σ⟩ = ⟨B⟩ = 0, the two zero clusters.
+
+**Registered checks** (Addendum B2 recertification, note-5 tolerances unchanged):
+
+| config | c | recertified | residual | speed dev (4013 dirs) | codim (smooth) |
+|---|---|---|---|---|---|
+| U1 | 0.1, 0.2, 0.3 | yes | 0.7–2.2e−15 | ≤ 1.1e−13 | 8 |
+| U1 | 1/3 − 1e−6 | yes | 2.3e−15 | 3.9e−14 | 8 |
+| U1 | 1/3 | yes | 2.7e−15 | 4.1e−14 | 5 |
+| U1′ | 0.1, 0.2, 0.3, 1/3 − 1e−6 | yes | ≤ 3.9e−15 | ≤ 5.3e−14 | 9 |
+| U1′ | 1/3 | yes | 4.1e−15 | 1.9e−14 | 7 |
+
+- In every case the validation values are V1 ≤ 5e−15, V2 ≤ 1.4e−14, V3 ≤ 1.7e−14 and V5 ≤ 5.2e−10.
+- **Basis independence.** Rebuilt from seeds 4001 and 4002, U1 and U1′ at c = 0.25 recertify (residual ≤ 2.7e−15).
+- **c_max = 1/3 for U1 and for U1′.**
+  - Upper bound: the Weyl bound (F47, PROVED). No U1 or U1′ coin has c > 1/3.
+  - Attained: the coins above.
+- **Caveat.** The smooth codimension at these closed-form points is 8 (U1) or 9 (U1′), not 12 as at the round-5
+  solver points; it is lower still at c = 1/3. The constructed coins are special, non-generic points of the solution
+  set, where some first-order conditions vanish to higher order. Certification does not depend on this, but it is
+  disclosed.
+- **Relation to round 5.** The optimizer only found c = 0.08–0.17 (2 distinct U1 coins in 20 restarts). The closed form
+  gives the whole range (0, 1/3] directly. So the U1 set is no rarer than its codimension suggests: the optimizer, not
+  the structure, was the bottleneck.
