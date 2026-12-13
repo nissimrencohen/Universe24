@@ -128,3 +128,39 @@ descriptive section below shows where the error comes from.
   - Not interacting matter.
   - Not a statement about the Engine.
 - **Doubling and chirality** (each coin has two Dirac blocks, E1/2 and E5/2, and U(k + π(1,1,1)) = −U(k)) are left to R5.
+
+---
+
+# R2: second order. The isotropic part is a log-gas equilibrium (DERIVED + VERIFIED)
+
+Pre-registration: `qca/PREREG_D6_step6.md`, A2 and R2 implementation notes 1–3. Reviews: `qca/REVIEWS_D6_step6.md`
+(review 2). Code: `experiments/e19_second_order.py`.
+
+**Setup.** The k² coefficient of band b of cluster c is ⟨b|M_c(k̂)|b⟩, with
+
+  M_c(k̂) = Σ_{c′≠c} ½ cot((ω_c − ω_c′)/2) P_c K P_c′ K P_c,  K = k̂·N′.
+
+- Review 2 confirmed this formula. It matches finite differences to about 1e−9 on every band kind of the U1 coins.
+- Clusters in different sectors (spinor and tensor, split by the central element) do not couple.
+
+**Lemma (trace part).**
+- tr M_c(k) is an O-invariant quadratic form, hence λ_c|k|². Here λ_c = Σ_{c′} ½ cot((ω_c − ω_c′)/2) S_{cc′}, with
+  S_{cc′} = tr(P_c N′_z P_c′ N′_z) = ‖P_c N′_z P_c′‖² ≥ 0.
+- Define, within one sector, the log-gas energy E(ω) = Σ_{c<c′} S_{cc′} log|sin((ω_c − ω_c′)/2)|. Then
+  **∂E/∂ω_c = λ_c exactly.**
+- E ≤ 0. It is continuous and tends to −∞ when two coupled clusters collide. log|sin(x/2)| is concave on (0, 2π), so E is
+  concave in each cell of fixed cyclic order.
+- So E attains a maximum in the interior of each cell, and there **λ_c = 0 for every cluster of the sector at once**.
+  The bases, and hence the first-order U1 conditions, are untouched, because the quasi-energies are free (F47).
+- **Consequence.** On any U1 coin, the whole isotropic (trace) part of the second-order dispersion can be removed by
+  placing the k=0 quasi-energies at the log-gas equilibrium.
+  - This covers both Weyl (E1/2, E5/2) bands completely, since there M_c = λ_c·1.
+  - It covers the common-mode band-centre shift βk² that dominated the R4 error (section 6 above).
+  - The 0.25 gap rule is **not** guaranteed: the equilibrium of coin U1_0's spinor sector has a minimum gap of 0.093.
+- **Verified:** gradient ascent on E from both U1 coins, both sectors, reaches max|λ_c| ≤ 1e−13. The row sums of S match
+  2/3 − 2c² (Weyl) and 4/3 − 4c² (G3/2), as tr(P_c N′_z²) = d_c/3 requires.
+- **Physical reading (INFERRED).**
+  - The k=0 clusters behave like charges on the quasi-energy circle that repel through their N′ couplings.
+  - Particle–hole symmetry of every massless band at order k² is the force-balance condition.
+  - Whatever obstruction R2 has must sit in the **anisotropic** second-order terms: the G3/2 doubled-Weyl blocks (spinor
+    sector) and the T helicity bands (tensor sector).
