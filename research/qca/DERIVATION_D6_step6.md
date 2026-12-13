@@ -164,3 +164,28 @@ Pre-registration: `qca/PREREG_D6_step6.md`, A2 and R2 implementation notes 1–3
   - Particle–hole symmetry of every massless band at order k² is the force-balance condition.
   - Whatever obstruction R2 has must sit in the **anisotropic** second-order terms: the G3/2 doubled-Weyl blocks (spinor
     sector) and the T helicity bands (tensor sector).
+
+---
+
+# R5: doubling and chirality (DESCRIPTIVE; `experiments/e20_chirality.py`, 10 generic coins, seeds 4000–4009)
+
+- **3D winding (PROVED).** U(k) = e^{−ik·N′} U₀ with N′ diagonal. The winding number is additive and vanishes for the
+  constant U₀. Each diagonal entry of e^{−ik·N′} depends on k only through the single 1-form n_h·dk, and that 1-form
+  wedged with itself is zero. So **W₃[U] = 0 for every coin**.
+  - In the Higashikawa–Nakagawa–Ueda accounting, the step has no Floquet chiral anomaly: chirality must balance as in a
+    static lattice (Nielsen–Ninomiya).
+- **Exact doubling (VERIFIED to 1.6e−16).** U(k + π(1,1,1)) = −U(k). Every k=0 node has a copy at π(1,1,1), shifted
+  by π in quasi-energy, with the same charges.
+- **Charges of the k=0 nodes.** These are the Berry monopole charges (FHS Chern numbers) of the top first-order band of
+  each cluster. Two degenerate clusters per coin (A1, A2) are excluded.
+  - **E1/2 and E5/2: always (+1, −1)** in 10/10 coins. This is PROVED by the sum rule: the two clusters have opposite
+    slopes s and −s, hence opposite chirality. So each Dirac block of R4 is chirally balanced; the doubler is the other
+    multiplicity copy.
+  - **G3/2: (±3, ±3, ∓3, ∓3)**, net 0 in 10/10 (VERIFIED, not proved).
+  - **T1 and T2: three clusters with charge ±2 each**, so the net charge per irrep is ±2. An odd count can never balance.
+    The tensor sector net is 0 in 7/10 coins and ±4 in 3/10.
+- **Reading (INFERRED).**
+  - The spinor sector is chirally balanced at k=0 by symmetry: no doublers are needed elsewhere for it.
+  - The tensor sector is not, per irrep. Given W₃ = 0, compensating band touchings must exist at k ≠ 0 (not located
+    here).
+  - Neither statement is about the Engine.
