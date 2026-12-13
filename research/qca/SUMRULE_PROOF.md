@@ -46,10 +46,20 @@ to the block.
 - With P_ρ = (d/48) Σ_q χ_ρ(q)* L_q, we get ⟨h|L_g P_ρ|h⟩ = (d/48) χ_ρ(g⁻¹)*, which does not depend on h.
 - By fact 1, tr(N'_i X P_ρ) = 0 for every X in the left algebra.
 - X is block-diagonal over the clusters, so this trace equals Σ_j Σ_α s_j^α tr(V^α_i V^β_i†).
-- The Gram matrix tr(V^α_i V^β_i†) is invertible, because the V^α are independent.
+- Summed over i, the Gram matrix K_αβ = Σ_i tr(V^α_i V^β_i†) is positive definite, because the V^α are linearly
+  independent T1 operators. Summing the identity over i gives Σ_α (Σ_j s_j^α) K_αβ = 0.
+  (Schur orthogonality also gives tr(V^α_i V^β_j†) = δ_ij K_αβ / 3, so the identity holds at fixed i too.)
 - **Hence Σ_j s_j^α = 0 for every α.** ∎
 
 ## Corollaries (exact, for every covariant coin with non-degenerate k=0 clusters)
+
+Scope:
+- The proof needs W_ρ to be non-degenerate and clusters of different irreps not to merge at k = 0. The 0.25 gap rule of E17
+  guarantees both.
+- If W_ρ is degenerate, the merged cluster holds several copies of ρ and the speed corollaries below need not hold. Only
+  the summed trace identity survives.
+- The existence and position of the G3/2 "doubled-Weyl" isotropic line (H1² = c²I) are not proved here. They come from
+  numerics (step 4, F38), and the feasibility of U1 depends on them.
 
 - **A1, A2, E (μ = 0):** the first-order splitting vanishes identically. These species are always quadratic
   (massive-like) at k = 0. No tuning can make them linear at first order.
