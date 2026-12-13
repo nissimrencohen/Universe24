@@ -631,3 +631,51 @@ confirmed the cone in any case.**
   - New here: the Dirac structure (spin from E1/2, particle/antiparticle from the multiplicity doublet) and c = 1/3 are
     forced by 2O covariance of the 48-slot node rather than designed.
   - Not Lorentz invariance of the whole spectrum (F44), not interacting matter, not about the Engine.
+
+**F50. R1 met its pre-registered bar (first-order, group-theoretic): c_max = 1/3 for U1 and U1′; g* = 1/3 exactly;
+closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md` (R1) and review 3.
+- **Structure.**
+  - G3/2 has exactly one doubled-Weyl operator Σ = σ ⊗ 1_E, unique by a rank-2 argument.
+  - Its multiplicity coupling A_Σ has spectrum exactly ±1/3 (twice each), as does E1/2. Checked **exactly** over Q(√2):
+    twirl(Σ_z P N′_z P)² = P/9.
+  - Reason: the SU(2) spin-½ Clebsch–Gordan weight 1/3, with E as a spectator.
+- **Bounds.** g* ≤ 1/3 (numerical range ≤ spectral norm), so c ≤ 1/3 for every U1 or U1′ coin.
+- **Construction.** Rotation angles: cos θ/3 = c (spinors), cos 2β/2 = c (T), cos 2α/3 = c (G3/2).
+  - At c = 0.1, 0.2, 0.3, 1/3 − 1e−6 and 1/3, the coins recertify under Addendum B2 with residual ≤ 4e−15 and speed
+    deviation ≤ 1.1e−13.
+  - Holds in 3 independent reference bases.
+  - Review 3 confirmed it independently with U_of_k eigenphases: 32 bands at c, 16 flat.
+- **Caveats.**
+  - The constructed points are singular points of the constraint map (smooth codimension 8 or 9, not 12).
+  - Only the rotation angles are in closed form; the reference basis is computed numerically.
+  - This is a first-order lemma about 2O. It does **not** change the emergence scale κ₁% (about 1e−3, F44) or the null
+    of round 5.
+  - The c range 0.08–0.17 found in round 5 was a limit of the optimizer, not of the structure.
+
+**F51. R5 (descriptive): doubling and chirality.**
+- W₃[U] = 0 for every coin (PROVED). U(k+π(1,1,1)) = −U(k) gives an exact doubler at π(1,1,1), shifted by π in
+  quasi-energy.
+- At k=0 the spinor sector is chirally balanced in 10/10 coins:
+  - E1/2 and E5/2 pairs are (+1, −1), PROVED by the sum rule; so each Dirac block is chirally neutral;
+  - G3/2 is (±3, ±3, ∓3, ∓3).
+- The tensor sector is not balanced per irrep: three T clusters with charge ±2 each give net ±2 per irrep, and the
+  sector total is 0 or ±4. So nodes away from k=0 must exist (INFERRED, not located).
+
+**F52. R2 (in progress): second-order nulling on U1. Registered bar NOT met so far.**
+- **Exact structure.**
+  - Spinor and tensor sectors decouple exactly.
+  - The isotropic (trace) second-order terms of a whole sector vanish at the equilibrium of a log-gas on the
+    quasi-energy circle: E = Σ S_cc′ log|sin(Δω/2)|, with ∂E/∂ω_c equal to the trace coefficient. That equilibrium
+    always exists (DERIVED; verified to 1e−13).
+  - This removes the common-mode βk² that broke R4. Any obstruction must therefore sit in the anisotropic terms.
+- **Tensor sector: exactly nullable.**
+  - LM reaches U1 residual 4e−14 with tensor k² coefficients at 1.9e−13 (finite differences ≤ 2e−9), on 2 of the 5
+    starts finished so far.
+  - The T clusters are exactly h = c·S, the spin-1 matrices. This is a Riemann–Silberstein, Weyl-form Maxwell
+    structure: helicity ±1 on the cone, a flat longitudinal mode. A unitary-CA Maxwell form is known from
+    Bialynicki-Birula (1994).
+- **Spinor sector: not nulled.**
+  - Rank on the U1 tangent is 13 against 15 attainable conditions, at all 20 starts.
+  - The LM minima of the spinor second-order residual are ≥ 3.8e−4, always off U1, and smallest at the c floor. The
+    anisotropic G3/2 terms dominate.
+  - Obstruction INFERRED; no analytic no-go, so bar (a) is not met.

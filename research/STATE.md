@@ -53,7 +53,12 @@ _Last update: 2026-12-13. Phase: **Phase 3, D6 round 5 complete: NULL for signif
 
 **D6 round 6 in progress** (`qca/PREREG_D6_step6.md`; order R4, R2, R5, R3′, R1).
 - R4 (Dirac mass): derivation done, registered numeric bar FAILED, not significant (F49, `qca/DERIVATION_D6_step6.md`).
-- Next: R2 (exact nulling of the O(k²) coefficients on U1, or a no-go), then R5, R3′, R1 (descriptive).
+- **R1: MET its pre-registered bar** (F50). c_max = 1/3 for U1 and U1′; g* = 1/3 exactly; closed-form U1 coins for any
+  c ∈ (0, 1/3]. This is a first-order, group-theoretic lemma; κ₁% is unchanged. Review 3: met, with wording caveats.
+- R5 (descriptive): W₃ = 0; exact doubler at π(1,1,1); spinor k=0 nodes chirally balanced (F51).
+- R2: in progress, bar not met so far. Tensor sector nulled exactly; spinor sector rank 13 < 15; log-gas lemma for the
+  isotropic part (F52).
+- R3′: not started.
 - Round-5 tail: complete (H5-U count final, F43; substitute controls, F45).
 
 ### D6 round 5 summary

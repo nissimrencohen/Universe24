@@ -266,3 +266,11 @@ default, with κ₁% still bounded by the cubic term (A2). It would not be new p
   - **cscan probe stopped (13:54 UTC), no result.** With first-order weight 1e3 the problem is ill-conditioned: 220 LM
     iterations at c = 0.05 lowered the spinor second-order residual only from 0.43 to 0.28. It was stopped to free a
     core. Nothing is concluded from it.
+- **R1 (13 Dec, about 14:00 UTC): MET the registered bar (R1 + A1).**
+  - Closed-form U1 coins at c = 0.1, 0.2 and 0.3 recertify.
+  - A coin at c_max − 1e−6 = 1/3 − 1e−6 recertifies.
+  - No coin exists above 1/3 (Weyl bound, now exact).
+  - g* = 1/3 exactly, both ways, with an exact Q(√2) check and an explanation.
+  - c_max(U1′) = 1/3, also constructed.
+  - Review 3 (adversarial) found the bar met, with caveats about wording only; those are applied. Scope: a first-order,
+    group-theoretic lemma.

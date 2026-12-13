@@ -25,3 +25,16 @@ repository was modified.
 | 3 | The band selection is fair (the generous reading). Also requiring flat bands is trivially negative (a₀ = α − 2q, a_± = α + q forces M = 0). Symmetry gives a₊ = a₋, so R2 nulls a common-mode βk². | Justification and caveat added (note 2) |
 | 4 | **MUST-FIX.** FD with Richardson at t = 1e−2 has truncation up to 1.2e−7. Sort-pairing of G pairs mis-assigns branches at a true solution (O(t) error). Also: np.round slope splitting; SOLVE_DIRS vs DIRS26. | Even-polynomial fit t = 1e−3 to 8e−3; G pairs via a 2×2 compressed block in a fixed basis; DIRS26 for both (note 2) |
 | 5 | Both U1 coins have every gap pinned at 0.25. The 0.25 rule across sectors is physically irrelevant. Report \|a\|/c and flag any solution at the c floor. Novelty: D'Ariano–Perinotti Weyl automata have no k² term automatically, so success would only reach the literature's default. | Re-space to the interior first; gaps < 0.25 count as a fail; \|a\|/c reported; novelty caveat (note 2) |
+
+## Review 3: try to break R1 before any significance claim (fresh adversarial reviewer, 13 Dec)
+
+Full text: `qca/REVIEWS_D6_step6_review3_raw.md`. **Verdict: MET WITH CAVEATS.** The mathematics could not be broken.
+
+| # | Finding | Action |
+|---|---|---|
+| 1 | `recert` is equivalent to Addendum B2, with tolerances unchanged. Omitting polish is stricter; rewrap is unnecessary. | None needed |
+| 2 | The coins are genuine. Independent U_of_k finite differences over 30–40 random directions give 32 bands at c and 16 flat (U1), and 24/24 (U1′). | None needed |
+| 3 | The g* ≤ 1/3 proof is valid: h is Hermitian, so the coefficients are real, and the doubled-Weyl line is unique by a rank-2 argument. The bound is numerical range ≤ spectral norm. | Uniqueness now cited by rank; Schur–Horn marked redundant |
+| 4 | spec A_Σ = ±1/3 is **exact**: twirl(Σ_z P N′_z P)² = P/9 over Q(√2), for G3/2 and E1/2. The "why" can be made rigorous (SU(2) averaging; E*⊗E factorisation). | Exact check kept as `experiments/e21_exact_check.py` (re-run: True/True); the "why" rewritten as PROVED |
+| 5 | Codimension 8 marks singular points of the constraint map, not a failure. The "no rarer" sentence misuses it. | Sentence replaced: the 0.08–0.17 range was a solver limit |
+| 6 | This is a modest first-order lemma. It does not change κ₁% (about 1e−3), and R2 is unresolved. Only the rotation angles are truly closed form. | Claim phrased as "met the pre-registered bar (first-order, group-theoretic)" |

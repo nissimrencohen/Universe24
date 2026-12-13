@@ -194,8 +194,11 @@ Pre-registration: `qca/PREREG_D6_step6.md`, A2 and R2 implementation notes 1–3
 
 # R1: closed-form U1 and U1′ coins, c_max = 1/3, and g* = 1/3 exactly (`experiments/e21_closed_form.py`)
 
-Registered bar: R1 in `qca/PREREG_D6_step6.md`, made stricter by Addendum A1. **Status: the bar appears met. Not
-claimed as significant until the second reviewer's report is recorded** (`qca/REVIEWS_D6_step6.md`).
+Registered bar: R1 in `qca/PREREG_D6_step6.md`, made stricter by Addendum A1.
+
+**Status: R1 met its pre-registered bar** (first-order, group-theoretic). Review 3, an adversarial reviewer, returned
+"met with caveats" (`qca/REVIEWS_D6_step6.md`). This is a lemma about the representation theory of 2O. It says nothing
+about the emergence scale κ₁% (about 1e−3, F44). R2 is a separate question.
 
 **Structure (DERIVED; exact constants VERIFIED to ≤ 1e−15 in three independent bases, from copies of seeds 4000, 4001
 and 4002).**
@@ -208,15 +211,18 @@ and 4002).**
     by a T1 matrix coefficient has the Clebsch–Gordan weight 1/3 on the spin-½ isotypic space.
 - **T1, T2:** spec A = {−1/2, 0, 1/2}, with T^α_i ∝ the spin-1 matrices.
 - **G3/2** (two vector operators):
-  - The real span of Hermitian vector operators is 2-dimensional. It contains exactly **one** doubled-Weyl line ±Σ
-    (Σ_iΣ_j + Σ_jΣ_i = 2δ_ij): scanning 20001 angles and refining gives one exact solution (error 1e−14); the other
-    local minima have error 1.19.
+  - The real span of Hermitian vector operators is 2-dimensional (a, b real, because h is Hermitian). It contains
+    exactly **one** doubled-Weyl line ±Σ (Σ_iΣ_j + Σ_jΣ_i = 2δ_ij).
+  - Proof of uniqueness: the traceless part of {h_i, h_j} for h = aT¹ + bT² is linear in (a², ab, b²). That map has
+    rank 2, with singular values 0.94, 0.77 and 5e−15 (review 3). So the doubled-Weyl condition fixes the ratio a : b
+    uniquely. The 20001-angle scan in e21 agrees: one exact solution.
   - Write P N′_z P = Σ_z ⊗ A_Σ + Σ′_z ⊗ B. Then **spec A_Σ = spec B = {±1/3, ±1/3}** and **[A_Σ, B] = 0**, with
     A_Σ² = 1/9 to 7e−16.
 
 **g* = 1/3 exactly.**
 - **Upper bound.** A doubled-Weyl G3/2 cluster has h = ⟨A_Σ⟩_v Σ with ⟨B⟩_v = 0, so its speed is |⟨v|A_Σ|v⟩|.
-  - The numerical range gives |⟨A_Σ⟩| ≤ 1/3 for every v.
+  - Numerical range ≤ spectral norm gives |⟨A_Σ⟩| ≤ 1/3 for every v. That alone is the bound; the Schur–Horn step
+    below is redundant.
   - Also, by the sum rule Σ_j ⟨A_Σ⟩_{v_j} = tr A_Σ = 0, so on U1 the four clusters are (+c, +c, −c, −c). Schur–Horn then
     gives 2c ≤ 1/3 + 1/3.
 - **Attained.** Let e₁…e₄ be the joint eigenbasis of (A_Σ, B), with signs (++, +−, −+, −−). Set p = (e₁+e₂)/√2,
@@ -224,9 +230,15 @@ and 4002).**
   cos α·p + sin α·q, cos α·r + sin α·s, −sin α·p + cos α·q and −sin α·r + cos α·s
   are orthonormal. Each has ⟨B⟩ = 0 and ⟨A_Σ⟩ = ±cos 2α/3. So **any c ∈ [0, 1/3]** is realised, including c = 1/3 at
   α = 0.
-- **Why 1/3 (INFERRED explanation).** G3/2 ≅ E1/2 ⊗ E and Σ = σ ⊗ 1_E: the doubled Weyl node is a Weyl node with a
-  2-dimensional spectator. Its coupling carries the same spin-½ Clebsch–Gordan weight 1/3 as E1/2. Numerically
-  spec A_Σ = spec A_{E1/2}.
+- **Why 1/3 (PROVED; exact check in Q(√2)).**
+  - For E1/2, the average of the triple product over 2O equals the SU(2) average, because spin 2 restricted to O has
+    no invariant. So the coupling is the SU(2) Clebsch–Gordan weight 1/3.
+  - For G3/2 ≅ E1/2 ⊗ E with Σ = σ ⊗ 1_E, the trivial part of E* ⊗ E factorises. So A_Σ is exactly the E1/2
+    coefficient matrix ⊗ 1, with spectrum ±1/3 twice each.
+  - Exact verification: `experiments/e21_exact_check.py`, written by review 3, uses exact rational arithmetic over Q(√2)
+    with no basis choice. For both E1/2 and G3/2 it builds Σ_z from characters (Σ_z = i Σ_g q_z(g) χ_E(g) L_g, up to
+    normalisation) and finds twirl(Σ_z P N′_z P)² = P/9 **exactly**.
+  - This also makes the F47 Weyl bound rigorous.
 
 **Closed-form U1 coin for any c ∈ (0, 1/3].**
 - E1/2 and E5/2: rotation angle θ with cos θ/3 = c, giving slopes ±c.
@@ -257,5 +269,6 @@ and 4002).**
   set, where some first-order conditions vanish to higher order. Certification does not depend on this, but it is
   disclosed.
 - **Relation to round 5.** The optimizer only found c = 0.08–0.17 (2 distinct U1 coins in 20 restarts). The closed form
-  gives the whole range (0, 1/3] directly. So the U1 set is no rarer than its codimension suggests: the optimizer, not
-  the structure, was the bottleneck.
+  gives the whole range (0, 1/3]. So that range was a limit of the solver, not of the structure.
+  - "Closed form" means closed-form rotation angles in a reference basis of copies and intertwiners that is computed
+    numerically (SVD/eigh). That basis is unique up to irrelevant unitaries.
