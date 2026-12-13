@@ -36,3 +36,24 @@ The cloud runs light items #4, #2 and #1. The local PC runs #5 and #3. Outputs g
 
 **Rules.** One reviewer reviews all three items now. A second reviewer is used only if significance is claimed.
 Reports are ≤ 5 lines.
+
+## Amendment after the review (before any registered run)
+- **Disclosed dev test:** T4 at 1 layer (25 boundary qubits) gave connected S = min-cut in 500 of 600 intervals. Every
+  mismatch had S = 3 against cut 4 at a stalled greedy cut.
+- **T4.**
+  - Hard bars: S(A) ≤ min-cut for every tested region, purity S(A) = S(Aᶜ), and the 6-leg tile tensor is perfect
+    (every 3|3 cut gives S = 3).
+  - Connected-interval equality is now **descriptive**. Each mismatch is checked for coincidence of the greedy
+    geodesics of A and Aᶜ.
+  - Bell post-selection never meets an operator already in the group (asserted), so no zero-norm projection occurs.
+- **T2.**
+  - σ = seed SD (n = 5) for the Myrheim–Meyer dimension.
+  - BD bar: the seed mean of B_ε·1 lies within 3 SE of 0, with SE from the 5 seed means.
+  - B_ε(t − t_x)² and B_ε(z − z_x)² are descriptive. They are reported against S = ερV(p,x) and against the asymptotic
+    forms −2 + 9/S and 2, because the finite past interval biases them at these sizes.
+  - Formula: B_εφ = (4/√6)√(ερ)[−φ(x) + εΣ_{y≺x} f(n,ε)φ(y)] with the review's f(n,ε).
+  - Everpresent-Λ toy: **dropped** to save budget (it was descriptive only).
+- **T1.**
+  - xyz is fitted to the helicity-odd parts and {1, Σk̂⁴ − 3/5} to the even parts of c₂ and c₃. The basis is
+    sphere-normalised (RMS 1). Fit residuals are reported.
+  - The 2T control is void if no 2T cluster shows ℓ₃ ≥ 1e−3.

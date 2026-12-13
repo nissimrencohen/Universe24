@@ -213,13 +213,19 @@ def main(layers):
     G, n, bnd, btile, adj, T, _ = build(layers, True)
     nb = len(bnd)
     log('tiles', T, 'boundary qubits', nb, 'internal edges', len(adj))
+    # perfect-tensor check (single tile, Choi 6-leg): every 3|3 cut has S = 3
+    import itertools
+    Gt = np.array([pauli_row(x + 'I', 6, range(6)) for x in FIVE] + [pauli_row('XXXXXX', 6, range(6)), pauli_row('ZZZZZZ', 6, range(6))])
+    perfect = all(entropy(Gt, 6, list(c)) == 3 for c in itertools.combinations(range(6), 3))
+    viol = 0; impure = 0
     ok = tot = 0; worst = []
     for L in range(1, nb):
         for s in range(nb):
             A = [(s + j) % nb for j in range(L)]
             inA = np.zeros(nb, bool); inA[A] = True
             SA = entropy(G, n, [bnd[i] for i in A]); mc = mincut(T, adj, btile, inA)
-            tot += 1; ok += SA == mc
+            tot += 1; ok += SA == mc; viol += SA > mc
+            impure += SA != entropy(G, n, [bnd[i] for i in range(nb) if not inA[i]])
             if SA != mc and len(worst) < 10:
                 worst.append((L, s, int(SA), int(mc)))
     rng = np.random.default_rng(0); okd = totd = 0
@@ -227,8 +233,9 @@ def main(layers):
         L1, L2 = rng.integers(1, nb // 3, 2); s1 = rng.integers(nb); g = rng.integers(1, nb - L1 - L2)
         A = sorted({(s1 + j) % nb for j in range(L1)} | {(s1 + L1 + g + j) % nb for j in range(L2)})
         inA = np.zeros(nb, bool); inA[A] = True
-        totd += 1; okd += entropy(G, n, [bnd[i] for i in A]) == mincut(T, adj, btile, inA)
-    log('connected RT', ok, '/', tot, 'disconnected', okd, '/', totd)
+        SA = entropy(G, n, [bnd[i] for i in A]); mc = mincut(T, adj, btile, inA)
+        totd += 1; okd += SA == mc; viol += SA > mc
+    log('perfect', perfect, 'S>mincut violations', viol, 'impure', impure, 'connected RT', ok, '/', tot, 'disconnected', okd, '/', totd)
     # erasure map (Choi: bulk kept)
     G2, n2, bnd2, _, _, _, bulk2 = build(layers, False)
     erase = []
@@ -244,7 +251,7 @@ def main(layers):
                 break
         erase.append(found)
     log('erasure min interval per bulk qubit (tile 0 = centre)', erase[:12], '... n =', nb)
-    res = {'layers': layers, 'tiles': T, 'boundary': nb, 'connected_ok': int(ok), 'connected_total': tot,
+    res = {'perfect_tensor': perfect, 'S_gt_mincut': int(viol), 'impure': int(impure), 'layers': layers, 'tiles': T, 'boundary': nb, 'connected_ok': int(ok), 'connected_total': tot,
            'connected_mismatch_examples': worst, 'disconnected_ok': int(okd), 'disconnected_total': totd,
            'erasure_min_interval': erase}
     (OUT / f'result_L{layers}.json').write_text(json.dumps(res, indent=1) + '\n')

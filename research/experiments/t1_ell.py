@@ -10,7 +10,10 @@ from qca.dispersion import clusters, H1
 
 OUT = RUNS / 'T1_ell'
 D = np.array(DIRS26)
-BASIS = np.vstack([np.ones(26), D[:, 0] * D[:, 1] * D[:, 2], (D ** 4).sum(1) - 0.6]).T   # l=0, l=3, l=4
+_u = np.random.default_rng(1).normal(size=(200000, 3)); _u /= np.linalg.norm(_u, axis=1)[:, None]
+N3 = 1 / np.sqrt(np.mean((_u[:, 0] * _u[:, 1] * _u[:, 2]) ** 2)); N4 = 1 / np.sqrt(np.mean(((_u ** 4).sum(1) - 0.6) ** 2))
+EVEN = np.vstack([np.ones(26), N4 * ((D ** 4).sum(1) - 0.6)]).T                 # l=0, l=4 (sphere RMS 1)
+ODD = np.vstack([np.ones(26), N3 * D[:, 0] * D[:, 1] * D[:, 2], N4 * ((D ** 4).sum(1) - 0.6)]).T   # odd part: 1, l=3, l=4
 
 
 def two_t():
@@ -49,9 +52,10 @@ def weights(C):
         row = {'omega': k['omega']}
         for n in (2, 3):
             for part, v in (('even', (cp[:, n] + cm[:, n]) / 2), ('odd', (cp[:, n] - cm[:, n]) / 2)):
-                c, *_ = np.linalg.lstsq(BASIS, v, rcond=None)
-                row[f'c{n}_{part}'] = {'l0': float(c[0]), 'l3': float(c[1]), 'l4': float(c[2]),
-                                       'resid': float(np.abs(BASIS @ c - v).max())}
+                B = ODD if part == 'odd' else EVEN
+                c, *_ = np.linalg.lstsq(B, v, rcond=None)
+                row[f'c{n}_{part}'] = {'l0': float(c[0]), 'l3': float(c[1]) if part == 'odd' else 0.0,
+                                       'l4': float(c[-1]), 'resid': float(np.abs(B @ c - v).max())}
         out.append(row)
     return out
 
