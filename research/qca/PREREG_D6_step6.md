@@ -185,3 +185,54 @@ made before any work.
 4. **Controls.**
    - The same second-order map on the 2 U1 coins before solving, and on 10 generic coins: the scale of a_b.
    - The flat and quadratic bands' coefficients at any solution, reported.
+
+## R2 implementation note 2 (13 Dec, after review 2, before any R2 run on a U1 coin; the A2 bar is unchanged)
+
+**Corrections from review 2** (`qca/REVIEWS_D6_step6.md`).
+- **The two sectors are exactly decoupled.** U(k) = U_spinor ⊕ U_tensor for every k, split by the central element of
+  2O. Counts are therefore per sector.
+  - **Spinor** (E1/2 ×2, E5/2 ×2, G3/2 ×4; all 24 states are cone states): 4 + 4·3 = 16 conditions. The sector trace
+    identity Σ tr M_c = 0 leaves 15.
+  - **Tensor** (cone clusters of T1 and T2): 8 conditions.
+  - Note 1's "≤ 28 vs 36" is withdrawn.
+- **Band selection.** Excluding the flat and quadratic bands is the generous reading: they are not massless at first
+  order. Requiring them as well forces M = 0 for the T clusters and is trivially negative.
+  - Symmetry gives a₊ = a₋ for Weyl and T bands, so R2 mainly asks whether a common-mode (particle–hole) k² shift can be
+    removed.
+- **Bar (b)** still needs all 32 cone bands, both sectors, nulled to ≤ 1e−8 by finite differences.
+- **Bar (a)** needs an analytic argument (an identity or an inequality valid on the whole U1 set) that excludes zero
+  second-order residual. Rank deficits and LM non-convergence are **not** bar (a); they are reported as INFERRED.
+  - Given the measured spinor tangent rank of 13 against 15 attainable, LM failure in the spinor sector is the expected
+    outcome.
+
+**Procedure (replaces note 1, steps 1–3).**
+1. **Starting points.**
+   - The 2 distinct recertified U1 coins, with quasi-energies re-spaced to the interior. Within each sector, use equal
+     spacing in the round-5 cluster order; across all 18, gaps of 2π/18.
+   - 18 further points from random walks along U1: tangent steps of size 0.2 in parameter space, each followed by
+     polish; seeds 6100–6117.
+2. **Generic rank** at all 20 points, per sector, on the U1 tangent. Report singular values, plus sensitivity to the
+   difference step (1e−5, 1e−6) and to the threshold (1e−5, 1e−6, 1e−7 × σ_max).
+3. **LM.**
+   - On first-order U1 residuals + gap penalty + second-order residuals for **both** sectors, on DIRS26, from all 20
+     points, maxit 400.
+   - Separately, tensor sector only and spinor sector only (first-order kept in full in both cases).
+   - Report the minimum second-order residual per sector, |a|_max / c, the active gaps, and whether c sits at the floor.
+   - At a non-zero spinor minimum, record the left-singular residual direction J^T r ≈ 0. It is the lead for an analytic
+     argument (bar a).
+4. **Certification**, for any point with combined residual ≤ 1e−10:
+   - full Addendum B U1 recertification;
+   - FD k² coefficients over DIRS26 by an even-polynomial fit of ω(t) + ω(−t) − 2ω(0) at t ∈ {1, 2, 4, 8}·1e−3
+     (Weyl and T bands);
+   - for G3/2 pairs, the 2×2 block of U(t) compressed onto the pair's spectral projector in a fixed basis aligned to
+     P_±(k̂) by polar decomposition, with its eigenvalues;
+   - FD for every band, with the same fit, if mpmath (dps 30) is needed to resolve below 1e−8;
+   - any gap < 0.25 is a fail.
+5. **Controls.**
+   - The trace identity Σ a (total and per sector) at every evaluated point.
+   - Formula against FD on T and G3/2 bands at the 2 U1 coins.
+   - The scale of a_b on 10 generic coins.
+
+**Novelty caveat (fixed before running).** D'Ariano–Perinotti Weyl automata have no k² term automatically (SU(2)-valued
+steps, odd dispersion). A positive (b) would be a feasibility result internal to Universe24-Q, matching the literature's
+default, with κ₁% still bounded by the cubic term (A2). It would not be new physics.

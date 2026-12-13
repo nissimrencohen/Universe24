@@ -12,3 +12,16 @@ Raw text: `REVIEWS_D6_step6_review1_raw.md`.
 | 4 | R3(i) is trivially negative: only 6 face neighbours, and D'Ariano–Perinotti 2014 already have the simple-cubic no-go. | Dropped and recorded as a lemma; reframed as R3′ (A3) |
 | 5 | Literature: the multifold k·p family is known; Schur–Horn is standard. The block regime and the one-condition mass are the most interesting outputs. | Accepted; R4 registered (A4) |
 | 6 | Missing: doubling U(k+π(1,1,1)) = −U(k), chirality per gap, Floquet anomaly. | R5 registered, descriptive (A5) |
+
+## Review 2: R2 implementation note 1 (fresh-context reviewer, 13 Dec, before any R2 run on a U1 coin)
+
+Full text: `qca/REVIEWS_D6_step6_review2_raw.md`. The reviewer ran short checks on U1 restarts 0 and 15. Nothing in the
+repository was modified.
+
+| # | Finding | Action |
+|---|---|---|
+| 1 | The formula is correct: the K²/2 term cancels and intra-cluster mixing enters at O(k³). Verified for all kinds (Weyl, T, G pairs) to ≤ 3e−9. Exact identity: Σ_c tr M_c = 0, also per sector. | Kept; the trace identity is added as a control (note 2) |
+| 2 | **MUST-FIX.** The count was wrong. U(k) = U_spinor(k) ⊕ U_tensor(k) exactly, because K commutes with the central element (measured coupling 2e−15). G3/2 gives 3 conditions per cluster, not 4. The correct total is ≤ 24: spinor 16 (15 after the trace identity), tensor 8. Measured rank on the U1 tangent: spinor **13** (coins 0 and 15), tensor 8. So the spinor sector is locally over-determined by about 2. The test "r₂ > tangent dimension" can never fire. | Per-sector count and a generic rank over many U1 points; LM failure is not bar (a) (note 2) |
+| 3 | The band selection is fair (the generous reading). Also requiring flat bands is trivially negative (a₀ = α − 2q, a_± = α + q forces M = 0). Symmetry gives a₊ = a₋, so R2 nulls a common-mode βk². | Justification and caveat added (note 2) |
+| 4 | **MUST-FIX.** FD with Richardson at t = 1e−2 has truncation up to 1.2e−7. Sort-pairing of G pairs mis-assigns branches at a true solution (O(t) error). Also: np.round slope splitting; SOLVE_DIRS vs DIRS26. | Even-polynomial fit t = 1e−3 to 8e−3; G pairs via a 2×2 compressed block in a fixed basis; DIRS26 for both (note 2) |
+| 5 | Both U1 coins have every gap pinned at 0.25. The 0.25 rule across sectors is physically irrelevant. Report \|a\|/c and flag any solution at the c floor. Novelty: D'Ariano–Perinotti Weyl automata have no k² term automatically, so success would only reach the literature's default. | Re-space to the interior first; gaps < 0.25 count as a fail; \|a\|/c reported; novelty caveat (note 2) |
