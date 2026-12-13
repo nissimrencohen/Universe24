@@ -166,6 +166,8 @@ def gn_joint(z, ref1, ref2, act, maxit=300, h=1e-6, hist=None):
             break
         trust[0] = min(2 * trust[0], 1.0) if lam == 1.0 else max(lam * trust[0], 1e-6)
         z = z + lam * step; f = fn; hist.append(float(np.abs(f).max()))
+        if it % 10 == 0:
+            log('it', it, 'Fmax %.3e |F| %.3e c %.4f trust %.1e lam %.1e' % (hist[-1], np.linalg.norm(f), 0.05 + z[48] ** 2, trust[0], lam))
         if hist[-1] <= 1e-13:
             break
         if it % 20 == 19:
