@@ -469,3 +469,105 @@ Sample: 200 generic covariant coins (seeds 4000–4199).
 2. Spinor species come in opposite-chirality pairs of equal speed (massless Dirac with an axial offset). A mass gap is absent in the sample.
 3. Geometry is readable from pairwise information in the scrambled 27-qubit state, more sharply over time. That reflects the law's locality, not an emergent metric.
 4. None of this is Einstein geometry, the Standard Model, or a Big Bang.
+
+## D6 round 5: universal emergent light cone (pre-registered `qca/PREREG_D6_step5.md`, a13d32a; Addenda A–C; reviews in `qca/REVIEWS_D6_step5.md`)
+
+**F42. PROVED (theorem): first-order sum rule.**
+- In every covariant Universe24-Q coin with non-degenerate k=0 clusters, the signed first-order couplings of the d clusters
+  of an irrep sum to zero: Σ_j s_j^α = 0 for each coupling α.
+- Proof: Wigner–Eckart on each isotypic block, plus tr(N'·X) = 0 for every X in the left group algebra, which follows from
+  Σ_h n_h = 0. See `qca/SUMRULE_PROOF.md`. Its exact inputs are asserted by `experiments/e17_sumrule_check.py`; all
+  defects are 0.0.
+- Corollaries, for every such coin:
+  - A1, A2 and E are quadratic (T1 does not occur in ρ⊗ρ*);
+  - the two Weyl species of an irrep have equal speed and opposite chirality. This upgrades F39 from INFERRED to proved;
+  - three spin-1 clusters cannot share a nonzero speed;
+  - **all 14 linear species can never share one speed (U0 impossible)**.
+- Numerical U0 runs are consistent: 3/3 finished restarts stall at residual 2.4e−3, 2.0e−2 and 3.0e−3, with c pinned at
+  the 0.05 floor.
+- Step-4 residuals over 200 coins were ≤ 1.2e−12, consistent with exact zero.
+- Review 1 (DOCUMENTED): this is a traceless-velocity identity related to chirality cancellation. Neat, but elementary.
+
+**F43. VERIFIED: the maximal shared cone exists at codimension 12, but at the gap floor.**
+- The richest configuration the sum rule allows is U1:
+  - 32 of 48 states move on one isotropic first-order cone of speed c;
+  - 4 helicity-0 states inside the cone clusters are flat;
+  - 6 states in two zero spin-1 clusters are flat at first order;
+  - 6 states (A1, A2, E) are quadratic.
+- Solutions found (E17 Levenberg–Marquardt, then a smooth polish, notes 1 and 4; independent recertification, Addendum B2
+  and note 5):
+
+| Solution | c | Status |
+|---|---|---|
+| U1 restart 0 | 0.16983 | recertified |
+| U1′ restart 0 | 0.11476 | recertified |
+| U1′ restart 1 | 0.20787 | converged, residual 3.6e−13 |
+| U2 restart 0 | 0.19193 | converged, residual 1.9e−13; descriptive only (A2) |
+
+- The recertified solutions pass all of the following:
+  - registered residual 1.9e−15 and 2.5e−15;
+  - max A − 1 = 1.3e−14 and 1.5e−14 over 4,013 directions;
+  - all nonzero band speeds within 1.6e−14 of c;
+  - exact species pattern; exactly one helicity-0 band per linear spin-1 cluster;
+  - V1–V3 ≤ 6e−15 and V5 ≤ 6.5e−10.
+- **The codimension is exactly 12 for both U1 and U1′**: equality-row Jacobian rank, with a singular-value gap from
+  4.8e−2 to 6.1e−9. This matches the analytic count (Weyl 2 + spin-1 4 + G3/2 6), so the solution set is 37-dimensional in
+  49 parameters.
+- Caveats:
+  - About 10 of the 153 cluster gaps sit within 1e−6 of the imposed 0.25 floor. The tuning pushes clusters toward
+    near-degeneracy.
+  - The raw solver output failed V3 covariance at 1.2–1.6e−12, against the registered 1e−12. The cause was roundoff from
+    generators of norm about 2–3e4. The same unitary was re-expressed with wrapped generator eigenvalues (coin change
+    ≤ 1e−12) and passes with tolerances unchanged (note 5). The raw failure is kept.
+- `certify` re-evaluates the same first-order algebra as the residual. It is an implementation cross-check; only V5
+  touches U(k) directly (review 1).
+- The formal H5-U count (≥ 3 distinct recertified among 20 restarts per configuration) was **still running** when this was
+  written: U1 had 1 converged of 2 finished restarts; U1′ 2 of 2; U2 1 of 1.
+
+**F44. VERIFIED: the shared cone exists only at very long wavelength (κ₁% ≈ 1e−3).**
+- The emergence scale κ₁% (spread max|v|/min|v| − 1 above 1%, over 26 directions) is **8.8e−4** for U1 and **7.6e−4** for
+  U1′. The generic direction (1,2,3) gives the same.
+- Speed spread on U1: 0.12% at k = 1e−4, 1.3% at 1e−3, 13% at 1e−2, 94% at 0.05, 520% at 0.1. This fits roughly
+  S ≈ 11.5k + 147k², with further growth beyond.
+- A generic coin (seed 4000) has spread ≥ 9 at every k.
+- INFERRED: second-order terms cause it (particle–hole asymmetry, and inter-cluster mixing across gaps pinned at 0.25).
+  Pushing κ₁% to the packet scale 0.05 would need the second- and third-order terms tuned away as well.
+  - That is plausibly over-determined with 49 parameters.
+  - It would also deepen the naturalness problem of emergent Lorentz invariance (Chadha–Nielsen; Volovik; Liberati et al.)
+    rather than solve it (review C).
+
+**F45. VERIFIED: H5-obs (registered real-space packets, L = 256, σ_k = 0.05) FAILS on the tuned coin. It could not have
+confirmed the cone in any case.**
+
+| χ seed | F_shell | R_prop |
+|---|---|---|
+| 5050 (registered) | 0.871 | 1.006 |
+| 5051 | 0.840 | 1.020 |
+| 5052 | 0.866 | 1.028 |
+
+- The bar is F_shell ≥ 0.9 and R_prop ≤ 1.02.
+- The probability shell is centred at r* = 100 = c·t (t = 588), so the packet sits on the tuned cone but is smeared by
+  second-order dispersion (F44).
+- Validity diagnostics (Addendum B4) also flag the run:
+  - wrap-zone probability (upper bound) 4.4–5.4%, above 1%;
+  - minimum continuation weight 0.883, below 0.9;
+  - zero assignment failures.
+- A disclosed generic timing run (seed 4000) gave F_shell 0.670 and R_prop 1.017. **R_prop alone does not discriminate.**
+- Ten registered generic controls, the classical shadow and matched-selection controls were still running when this was
+  written; see the addendum below when done.
+
+**F46. Round-5 verdict: NULL for significance (pre-registered bar not met).**
+- The bar, made stricter in Addenda A and B before any certification or H5-obs result, needed three things:
+  1. U1 or U1′ certified (met mathematically: F43);
+  2. H5-obs passing (**failed**: F45);
+  3. κ₁% ≥ 0.05 (**failed**: F44, 8.8e−4).
+- Addendum C (a manifold search for larger κ₁%) was withdrawn unrun on a fresh review: its proxy could not reach the gate.
+- What stands:
+  - a symmetry theorem on the multi-species spectrum (F42);
+  - the existence of a 37-dimensional family of coins in which 32 of 48 states share one isotropic cone at leading order (F43);
+  - the quantitative fact that this shared cone holds only below |k| ≈ 1e−3 (F44).
+- Novelty assessment (review 1, DOCUMENTED):
+  - the cones follow from Wigner–Eckart;
+  - the spin-3/2 family is known from multifold fermions in chiral cubic crystals;
+  - in D'Ariano–Perinotti-type automata a single c is built in, whereas here it must be tuned at codimension 12.
+- Not Lorentz invariance, not gravity, not the Standard Model.

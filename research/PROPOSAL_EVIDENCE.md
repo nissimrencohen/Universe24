@@ -78,6 +78,26 @@ Pre-registered hypotheses are reported with their registered verdicts, including
 * **DOCUMENTED.** The qualitative picture matches D'Ariano & Perinotti (PRA 90, 062106, 2014): Weyl at small k, distorted covariance at large k. Universe24-Q adds multifold cones and multiple speeds.
 * **VERIFIED, F39.** Over the whole Brillouin zone, group speeds respect the microscopic light cone (≤ 1). The fastest states move along cube axes (up to 0.90), so at short wavelength the octahedral lattice light cone, not an isotropic one, sets the limits.
 
+### 4b. Round 5: can all species share one light cone? (pre-registered; fresh-context reviews)
+
+* **PROVED, F42.** A sum rule follows from the symmetry: in every covariant coin, the signed first-order couplings in each
+  irrep block add to zero. Consequences:
+  - all 14 massless species can never share one speed;
+  - the Weyl partners always have equal speed;
+  - A1, A2 and E are always massive-like.
+* **VERIFIED, F43.** The richest shared cone that the theorem allows exists. In a 37-dimensional family (codimension 12 of
+  49 parameters), 32 of 48 states share one isotropic first-order cone. The cone was certified to 1e−14 by independent
+  checks. Caveat: the solutions sit at the imposed minimum cluster separation.
+* **VERIFIED, F44–F45.** The shared cone holds only for wavelengths above about 10⁴ sites (κ₁% ≈ 9e−4). Pre-registered
+  real-space packets at σ_k = 0.05 **fail**: F_shell 0.84–0.87 against the 0.9 bar. **Round 5 is a null for significance
+  (F46).**
+* **DOCUMENTED (review).** Novelty is modest:
+  - the cones follow from Wigner–Eckart;
+  - the spin-3/2 family is known from multifold fermions;
+  - tuning many species to one c is the known naturalness problem of emergent Lorentz invariance.
+
+  The sum-rule theorem is the cleanest new piece.
+
 ## 5. Geometry from information (step 4B, secondary)
 
 * **VERIFIED, F40.** In the 27-qubit step-2 law, pairwise mutual information between cells reconstructs the lattice adjacency at every t = 1…8:
@@ -103,6 +123,10 @@ Pre-registered hypotheses are reported with their registered verdicts, including
 
 ## What a funded next phase could test (not started)
 
-* Whether a natural coin selection principle exists, such as a symmetry or a variational criterion, that lands on the isotropic codimension-4 set and equalises the species' speeds. This is the missing ingredient for a single emergent light cone (F37–F38).
+* Whether a natural coin selection principle exists, such as a symmetry or a variational criterion, that lands on the
+  codimension-12 shared-cone set (F43) and also suppresses the second-order spread that limits it to |k| ≲ 1e−3 (F44).
+  Without one, a single emergent light cone needs fine tuning.
+  - Tuning second-order terms directly is plausibly over-determined (review C).
+  - The sum rule (F42) rules out a cone shared by all species.
 * Interacting many-body dynamics with the 48-channel cell at larger sizes. This needs new numerical methods, which is why tensor networks were proposed and deferred.
 * A quantum counterpart of the repo's capacity gate. It is absent from every result above.

@@ -76,6 +76,15 @@ all its states.
   * **4A (primary).** The single-particle spectrum has massless Weyl (±1) and spin-1 (±2) cones, exactly isotropic at leading order. But the pre-registered isotropy hypothesis **fails**: spin-3/2-type cones stay anisotropic unless 4 parameters are tuned, and the species have no common speed.
   * **4B.** Pairwise mutual information reads out the lattice adjacency in the 27-qubit law at every time, and more sharply after scrambling. This reflects the law's locality, not emergent geometry.
 
+* Round 5 (universal emergent light cone; `qca/SUMRULE_PROOF.md`, E17):
+  * Pre-registered in `qca/PREREG_D6_step5.md` (a13d32a), with notes and stricter-only addenda. Fresh-context reviews are
+    in `qca/REVIEWS_D6_step5.md`. Results are F42–F46.
+  * **Proved:** in every irrep block, first-order couplings sum to zero. So all 14 massless species can never share one
+    speed, and A1, A2 and E are always quadratic.
+  * **Found:** coins in which 32 of 48 states share one isotropic first-order cone. The set has codimension 12.
+  * **But:** the shared cone holds only for |k| ≲ 1e−3 (κ₁% ≈ 9e−4), and real-space packets fail the pre-registered test.
+  * **Round 5 is NULL for significance.**
+
 ```bash
 bash research/experiments/run_d6_step2.sh   # sequential, resumable; ~12 GB peak on a 15 GB machine, ~10 h
 python research/experiments/e08_analyze.py  # applies the pre-registered criteria
@@ -83,6 +92,10 @@ bash research/experiments/run_d6_step3.sh            # step 3 (E09–E12), then:
 bash research/experiments/run_d6_step3_addendum.sh   # E13/E14 + analyses; 13 GB guard, ~12.5 GB peak
 python research/experiments/e15_dispersion.py        # step 4A, ~3 h, <1 GB
 bash research/experiments/run_d6_step4.sh            # step 4B heavy jobs; then e16_info_geometry.py L2, e16_analyze.py
+python research/experiments/e17_sumrule_check.py     # round 5: exact inputs of the sum-rule proof (seconds)
+for c in U1 U1p U2 U0; do python research/experiments/e17_universal_cone.py $c; done   # ~1 h per restart per config
+python research/experiments/e17_universal_cone.py merge && python research/experiments/e17_universal_cone.py recertify
+python research/experiments/e17_packets.py all       # H5-obs, L=256, ~1.1 GB, ~5-10 min per coin
 ```
 
 ## Headline of the audit (details in FINDINGS.md)
