@@ -71,3 +71,31 @@ gall = max(g.values())
 check('probe reproduced: sector-resolved gap >= unresolved 1.111 rad', gall >= 1.111 - 2e-3, {k[1]: round(v, 4) for k, v in g.items()})
 print('speeds of that coin (v_rms, v_max):', [round(x, 4) for x in P.speeds(C)])
 print(f'ALL {"PASS" if ok else "FAIL"}  ({time.time() - t0:.0f} s)')
+
+# ---------------- v2 measure tests (after pre-run review 1)
+ok2 = True
+for seed in (4000, 4001):
+    C = P.coin(P.x_from_seed(seed))
+    cs, cv = P.cone_slope(C, 's'), P.cone_slope(C, 'v')
+    check(f'coin {seed}: cone slopes within F48 block maxima (s <= 2/3 incl. G3/2, v <= 1/2)', cs <= 2/3 + 1e-6 and cv <= 0.5 + 1e-9, f's {cs:.4f}, v {cv:.4f}')
+check('flat coin: cone slope 0 and sector speeds 0', P.cone_slope(P.Rh(2), 's') < 1e-9 and P.sector_speeds(P.Rh(2), 's', n=4)[1] < 1e-9, 'ok')
+Pv = P.SECT['v'] @ P.SECT['v'].conj().T; Ps = P.SECT['s'] @ P.SECT['s'].conj().T
+Ct = Pv @ P.coin(P.x_from_seed(4000)) + Ps @ P.Rh(2)
+check('review-1 trivial coin: spinor speed 0 (so the v2 bars reject it)', P.sector_speeds(Ct, 's', n=4)[0] < 1e-9 and P.cone_slope(Ct, 's') < 1e-9,
+      P.sector_speeds(Ct, 's', n=4))
+vr_all = P.speeds(P.coin(P.x_from_seed(4000)), n=6)[0]
+vs_, vv_ = P.sector_speeds(P.coin(P.x_from_seed(4000)), 's', n=6, shift=(0.37, 0.21, 0.13))[0], P.sector_speeds(P.coin(P.x_from_seed(4000)), 'v', n=6)[0]
+check('sector v_rms combine to all-band v_rms', abs(vr_all ** 2 - (vs_ ** 2 + vv_ ** 2) / 2) < 1e-9, f'{vr_all:.4f} vs {np.sqrt((vs_**2+vv_**2)/2):.4f}')
+check('phase distance: L_z R_h equals R_h up to sector phases', P.phase_distance(P.LEFT[P.Z] @ P.Rh(2), P.Rh(2), 'vs') < 1e-6,
+      P.phase_distance(P.LEFT[P.Z] @ P.Rh(2), P.Rh(2), 'vs'))
+w_, V_ = np.linalg.eigh(H)
+for eps in (0.05, 0.3):
+    C = P.Rh(2) @ ((V_ * np.exp(1j * eps * w_)) @ V_.conj().T)
+    Wg = P.bands(C, P.kgrid(24))
+    g_old = P.continuum_gaps(Wg, 24, [(0, 0, 0)])[((0, 0, 0), 'ss')]
+    g_new, g_cert = P.certified_gap_K0(C, 'ss', n=24)
+    sur = P.antipodal_surrogate(C, 'ss', n=8)
+    check(f'eps={eps}: certificate grid gap = continuum_gaps at n=24', abs(g_new - g_old) < 1e-12,
+          f'G24 {g_new:.4f} (old {g_old:.4f}), certified >= {g_cert:.4f}, surrogate {sur:.4f}, '
+          f'v_rms_s {P.sector_speeds(C, "s", n=6)[0]:.3f}, cone_s {P.cone_slope(C, "s"):.3f}')
+print(f'ALL {"PASS" if ok else "FAIL"}  ({time.time() - t0:.0f} s)')

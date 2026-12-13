@@ -20,3 +20,23 @@ Not verified by the builder: the reviewer's literature items marked "(memory)", 
 * Correction to v1: the flat-coin control value is G = π for the sector-resolved gap, not π/2. Vector bands sit at {0, π} and spinor bands at {π/2, 3π/2} for all 8 flat coins (checked directly). The review-0 value π/2 mixes the sectors.
 * Near flat coin h = 2 (ε = 0.05 toward coin 4001, K = (3,1,0)·2π/8) the sector-resolved gaps are 2.68 / 2.68 / 2.71 rad (vv / vs / ss), against 1.11 rad with the sectors mixed. That coin has v_rms = 0.017, v_max = 0.063.
 * Calibration fact for the speed bar: with this v_rms definition, generic coins 4000–4002 give v_rms = 0.21 / 0.24 / 0.30 and v_max = 0.73 / 0.61 / 0.58 (n = 8). The prereg's "F22: 0.31–0.40" is a different quantity (front-based, t = 12). To be settled with the pre-run review.
+
+## Review 1: fresh-context pre-run review of P1 v1 (2026-12-13)
+
+Reviewer scripts: scratchpad `ref1.py`–`ref6.py` (not copied; each under 30 s). Summary of the main finding: **as written, v1 passes trivially.** A coin with the vector half of a generic coin and the spinor half of a flat coin meets every v1 bar.
+
+| # | Reviewer claim | Builder check | Change in v2 |
+|---|---|---|---|
+| M1 | Trivial pass: C = P_v C_4000 + P_s R_2 is covariant, ss gap π, all-band v_rms 0.19, v_max 0.63. | **Confirmed**: unitary 1.7e−15, covariant 2.7e−15, ss gap 3.14 at K = 0 and (3,1,0); vector v_rms 0.269 but spinor v_rms 0.0 and v_max 0.0. | Speeds and cone slopes measured only in the sectors of σ, each sector separately. Registered control: this coin must fail. |
+| M2 | Phases and the pairs R_{zh} = L_z R_h make "distinct" coins trivial copies. | Confirmed: z·h pairs (2,24), (5,35), (11,27), (20,38); phase distance of L_z R_2 to R_2 is 3e−8 (rounding). | Phase distance on the σ blocks; 4 inequivalent flat starts. |
+| M3 | Flat-coin control value is π, not π/2. | Already found by my implementation test. | Done. |
+| M4 | The certificate G_48 − 2 v_max π/48 can give a false PASS (factor 2, ∞-norm, sampled v_max). Rigorous: branches are 1-Lipschitz in ‖dk‖_∞, so G_n − 4π/n. | Agreed: dU = −i(dk·N′)U and ‖dk·N′‖ = ‖dk‖_∞ because every n_g = ±e_i. | Certified = G_96 − 4π/96. The cell-cover refinement is not implemented (the plain bound is enough at n = 96). |
+| M5 | Bars and expectation rest on sector-mixed probes; v_max ≥ 0.30 as "90% of Weyl max" is a category error; F22 is a different estimator. | Agreed. My test also showed the spinor sector has cone slopes above 1/3 (0.34, 0.41), because it holds G3/2 (max 2/3). | Bars = frozen medians of the same estimator (seeds 4000–4009) and cone slope ≥ 0.25; v_max descriptive. Expectation reworded. |
+| M6 | "Max over K" is too weak for a composite. | Agreed. | Primary K = 0; other K descriptive. |
+| M7 | Cost underestimated about 100× for G over all K. | Agreed (my n = 48 certificate took 153 s on the busy CPU). | One registered K; speeds gate the certificate; surrogate in the search. |
+| S1 | Spectral flow: binding is automatic once a gap exists (finite volume). | Accepted as an argument; not proved in infinite volume. | Stated; P1b must test the composite's properties, not existence. |
+| S2–S4 | Raise the gap cap, randomise the grid, register a surrogate, a naive arm and a bunching arm; search one σ at a time. | Agreed except arm C. | Done; arm C stated as not done. |
+| S5 | Use Schur vectors for velocities. | Agreed. | `sector_speeds` uses complex Schur. |
+| S6–S8 | FAIL wording; novelty only as a fact about this law; cross-reference round 6 R5. | Agreed. | Wording added. R5 is noted here only. |
+
+Builder errors found by my own v2 tests (before any search): the spinor cone-slope bound in my test was 1/3 (should be 2/3, G3/2); the phase-distance tolerance was 1e−12 (rounding gives 3e−8). Both test expectations were corrected; the code was not changed.
