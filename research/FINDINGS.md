@@ -679,3 +679,21 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - The LM minima of the spinor second-order residual are ≥ 3.8e−4, always off U1, and smallest at the c floor. The
     anisotropic G3/2 terms dominate.
   - Obstruction INFERRED; no analytic no-go, so bar (a) is not met.
+
+**F53. R3′ (descriptive): Weyl-cluster dispersion to O(k⁴) under O symmetry. No bar; does not change the main conclusion.**
+- Method: Cauchy (complex-t) Taylor extraction of each E1/2 and E5/2 band (`e22_weyl_iso.py r3prime`), 26 directions,
+  5 generic coins (seeds 4000–4004) and 2 U1 coins, giving 28 Weyl clusters. Run output is in ignored `runs/E22_weyl_iso/`.
+- **Sharp test met in 28/28 clusters (VERIFIED).** The helicity-even t³ coefficient is ≤ 1e−10 (relative ≤ 1e−11).
+  Under O the xyz term is forbidden. That term is the O(k²) anisotropy ±k_xk_yk_z/|k| of the D'Ariano–Perinotti Weyl
+  QCA under T; its normalisation was not checked because arxiv is blocked.
+- The O(k²) term is isotropic (λ anisotropy ≤ 3e−12) and helicity-even, so it can be nulled per sector (F52 log-gas
+  lemma). The O(k) speed s is isotropic to about 1e−13.
+- **The leading anisotropy is O(k³) and helicity-odd:** ω± − ω₀ = ±(s t + (a + b Σk̂_i⁴) t³) + λt² + O(t⁴).
+  - The fit residual of the form a + bΣk̂⁴ is ≤ 9e−11, which confirms Sym³T1 = A2 + 2T1 + T2.
+  - b ≠ 0 in every cluster (|b| 0.0022 to 535, U1 coins included), so U1 does not remove it.
+- Two clusters (seed 4003 E1/2 and seed 4004 E5/2) lie 0.030 and 0.0072 from another cluster. Their values at r = 0.02
+  were outside the convergence radius. Rechecked at r = 0.004 and 0.002 with M = 32: clean, with a and b stable to
+  10 digits (4004: a = 220.4, b = −535.2). This is a tool limit, not physics.
+- Meaning: O symmetry pushes Weyl-cluster Lorentz violation from O(k²) (DP, under T) to O(k³). Tuning b to zero is
+  standard O(k³) improvement (review 4). Novelty is low, and this is unrelated to the round-5 universal-cone null,
+  which concerns all 48 bands sharing one cone.

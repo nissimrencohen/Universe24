@@ -327,3 +327,6 @@ species to third order.**
   - the odd part: c₁ = ±s, and c₃ = ±(a + bΣk̂_i⁴), fitted to (a, b), with the fit residual reported.
 - **I1** is downgraded to descriptive and low priority. It is not run unless the queue is otherwise empty. No
   significance can be claimed from it (review 4: predictable count, wrong meaning).
+- **R3′ (descriptive, run 14:28 UTC):** even-t³ = 0 sharp test holds in 28/28 Weyl clusters (≤ 1e−10). λ is isotropic. The
+  O(k³) odd part fits a + bΣk̂⁴ exactly, with b ≠ 0 everywhere. Two near-degenerate clusters were rechecked at smaller r
+  (disclosed tool limit). See FINDINGS F53.

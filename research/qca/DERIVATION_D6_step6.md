@@ -272,3 +272,12 @@ and 4002).**
   gives the whole range (0, 1/3]. So that range was a limit of the solver, not of the structure.
   - "Closed form" means closed-form rotation angles in a reference basis of copies and intertwiners that is computed
     numerically (SVD/eigh). That basis is unique up to irrelevant unitaries.
+
+## R3′: O(k³) structure of Weyl clusters (DERIVED + VERIFIED)
+- Taylor expansion along t = |k| in a fixed direction: ω±(t k̂) = ω₀ + Σ_n c_n^± t^n.
+- Under O, each coefficient is a polynomial in k̂ that transforms in Sym^n T1.
+  - Sym²T1 = A1 + E + T2. The E and T2 parts are excluded by the R1-proven Weyl form, which leaves λ isotropic.
+  - Sym³T1 = A2 + 2T1 + T2. A scalar coefficient contains A1 only through |k|² × (T1 ⊗ helicity). With helicity
+    σ·k̂ odd, the odd part of c₃ is a + bΣk̂_i⁴, and the even part of c₃ must vanish: A2 (xyz) is not an O scalar,
+    and only under T does it become a scalar.
+- Verified numerically in 28/28 clusters (FINDINGS F53).
