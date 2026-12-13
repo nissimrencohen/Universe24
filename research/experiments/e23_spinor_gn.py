@@ -142,7 +142,7 @@ def F_joint(z, ref1, ref2, act):
     return np.concatenate([r1[E17.NGAP:], rg, r2])
 
 
-def gn_joint(z, ref1, ref2, act, maxit=300, h=1e-6, hist=None):
+def gn_joint(z, ref1, ref2, act, maxit=300, h=1e-6, hist=None, guard=False):
     hist = [] if hist is None else hist
     trust = [0.1]
     f = F_joint(z, ref1, ref2, act); hist.append(float(np.abs(f).max()))
@@ -160,7 +160,11 @@ def gn_joint(z, ref1, ref2, act, maxit=300, h=1e-6, hist=None):
         while lam > 1e-4:
             fn = F_joint(z + lam * step, ref1, ref2, act)
             if fn is not None and np.linalg.norm(fn) < np.linalg.norm(f):
-                break
+                if not guard:
+                    break
+                gt = gaps(omegas_aligned((z + lam * step)[:49], ref2))       # note 4c: feasibility guard
+                if min(gt.values()) >= 0.25 - 1e-9:
+                    break
             lam /= 2
         else:
             break
@@ -170,6 +174,8 @@ def gn_joint(z, ref1, ref2, act, maxit=300, h=1e-6, hist=None):
             log('it', it, 'Fmax %.3e |F| %.3e c %.4f trust %.1e lam %.1e' % (hist[-1], np.linalg.norm(f), 0.05 + z[48] ** 2, trust[0], lam))
         if hist[-1] <= 1e-13:
             break
+        if guard and any(v < 0.25 + 1e-6 and ab not in act for ab, v in gt.items()):
+            return z, f, hist                                               # note 4c: new pair joins the slack set
         if it % 20 == 19:
             if np.linalg.norm(f) > (1 - 1e-3) * win:
                 break
@@ -195,8 +201,9 @@ def joint_start(name):
     raise ValueError(name)
 
 
-def joint(name):
+def joint(name, guard=False):
     OUT.mkdir(parents=True, exist_ok=True)
+    tag = name + ('_guarded' if guard else '')
     p = joint_start(name)
     ref1 = E17.roles(p, 'U1'); ref2 = E19.roles_full(p)
     g = gaps(omegas_aligned(p, ref2))
@@ -204,10 +211,11 @@ def joint(name):
     z = np.concatenate([p, [max(np.sqrt(max(g[ab] - 0.25, 0.0)), 0.05) for ab in act]])   # note 4b: slack floor
     hist, restarts = [], 0
     while True:
-        z, f, hist = gn_joint(z, ref1, ref2, act, hist=hist)
+        z, f, hist = gn_joint(z, ref1, ref2, act, hist=hist, guard=guard,
+                              maxit=300 - (len(hist) - 1 if hist else 0) if guard else 300)
         g = gaps(omegas_aligned(z[:49], ref2))
-        new = sorted(ab for ab, v in g.items() if v < 0.25 and ab not in act)
-        if not new or restarts >= 5:
+        new = sorted(ab for ab, v in g.items() if v < (0.25 + 1e-6 if guard else 0.25) and ab not in act)
+        if not new or restarts >= (50 if guard else 5) or (guard and len(hist) - 1 >= 300):
             break
         restarts += 1
         s_old = dict(zip(act, z[49:]))
@@ -216,20 +224,20 @@ def joint(name):
         log(name, 'restart', restarts, 'added gaps', new)
     p = z[:49]
     res, mask = E19.so_residuals(p, ref2, with_mask=True)
-    out = {'start': name, 'iterations': len(hist) - 1, 'restarts': restarts, 'hist': hist[::5] + hist[-1:],
+    out = {'start': name, 'guarded': guard, 'iterations': len(hist) - 1, 'restarts': restarts, 'hist': hist[::5] + hist[-1:],
            'p': p.tolist(), 'c': 0.05 + p[48] ** 2, 'F_max': float(np.abs(f).max()),
            'u1_residual': float(np.abs(E17.smooth_residuals(p, ref1)).max()),
            'second_max_spinor_26': float(np.abs(res[mask]).max()), 'second_max_tensor_26': float(np.abs(res[~mask]).max()),
            'min_gap': float(min(g.values())), 'active_gaps': [list(map(int, ab)) for ab in act]}
-    log(name, {k: v for k, v in out.items() if k not in ('p', 'hist', 'active_gaps')})
-    (OUT / f'joint_{name}.json').write_text(json.dumps(out, indent=1) + '\n')
+    log(tag, {k: v for k, v in out.items() if k not in ('p', 'hist', 'active_gaps')})
+    (OUT / f'joint_{tag}.json').write_text(json.dumps(out, indent=1) + '\n')
 
 
 if __name__ == '__main__':
     if sys.argv[1] == 'check':
         check()
     elif sys.argv[1] == 'joint':
-        joint(sys.argv[2])
+        joint(sys.argv[2], guard=len(sys.argv) > 3 and sys.argv[3] == 'guarded')
     elif sys.argv[1] == 'time':
         p = joint_start(sys.argv[2]); ref1 = E17.roles(p, 'U1'); ref2 = E19.roles_full(p)
         t = time.time(); f = F_joint(np.concatenate([p, [0.1]]), ref1, ref2, [(0, 1)]); log('F eval s', time.time() - t, len(f), np.abs(f).max())
