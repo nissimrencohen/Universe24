@@ -294,3 +294,33 @@ covariance defect max‖[L_q, C]‖ then equals the V3 value, about ‖H‖·ε:
 - The solutions sit on the gap boundary (smallest gaps ≈ 0.25), so the inequality rows max(0, 0.25 − gap) added rank.
 - The rank is now taken over the equality rows only. The number of gaps within 1e−6 and within 1e−3 of 0.25 is reported:
   the tuning drives clusters toward the imposed minimum separation.
+
+## Addendum C: supplementary robustness test of the κ₁% gate (2026-12-13; pre-registered before running; reviewer critique pending)
+
+**Question.** Is κ₁% ≥ 0.05 reachable anywhere on the U1 solution set? That set is 37-dimensional (codimension 12,
+note 5). So far κ₁% has been measured on single points: U1 8.8e−4, U1′ 7.6e−4. Random restarts sample the set slowly.
+
+**Method.** Start from each recertified U1 solution, beginning with restart 0.
+- *Manifold step.*
+  - Take a random unit vector in the null space of the equality-row Jacobian (np.random seed 6000 + step).
+  - Scale it to ‖Δx‖ = 0.5. ‖x‖ is about 12.7 after the rewrap, so this is about 4%.
+  - Polish (note 4, with gap rows active), then rewrap.
+  - The step is accepted only if the registered residual is ≤ 1e−10 and the B2 checks pass: species pattern and
+    helicity-0 bands.
+- *Proxy.* S(k) = max over the 26 directions of max|v|/min|v| − 1, at k = 0.01, over the continued nonzero-slope
+  massless bands (as in e17_descriptives). At restart 0, S(0.01) = 0.13.
+- *Part 1 (random walk, descriptive).* 12 accepted steps; report the distribution of S(0.01) and c.
+- *Part 2 (greedy search).* Starting from the best Part-1 point, make 30 proposals. Accept a proposal if S(0.01) decreases.
+- *Final.* Run the full registered κ₁% routine and full recertification on the point with the smallest S(0.01).
+
+**Interpretation, fixed now.**
+- If the best κ₁% < 0.05, the B1 null is robust to manifold exploration at this budget.
+- If the best κ₁% ≥ 0.05, the B1 gate is not met by the registered solutions but is reachable.
+  - H5-obs (registered pipeline) would then be run on that coin.
+  - A fresh breaker review would be required before any claim.
+  - Round 5 would still be reported as null unless the A2/B1 bar is met on certified coins.
+- *Prediction (not a criterion).* S grows linearly in k because of second-order terms: particle–hole asymmetry and
+  inter-cluster mixing, the latter through gaps pinned at the 0.25 floor. Removing it needs about 30 more conditions.
+  A greedy walk is not expected to cut S(0.01) by the factor of about 60 required; we expect at most about 5×.
+
+**Code and outputs:** `experiments/e17_manifold.py` → `runs/E17_universal_cone/manifold.json`.
