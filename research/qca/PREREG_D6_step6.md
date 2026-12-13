@@ -443,3 +443,19 @@ main conclusion" is judged against F44 (κ₁% ≈ 1e−3) and F46.
   - C2 (lm_tensor 0): tensor cone coefficients are zero to 2.7e−12, an independent confirmation of the exact tensor
     solution.
   - Radius agreement is ≤ 3.3e−12.
+
+## R2 implementation note 4b (14:52 UTC; implementation defect fixed before re-running. Bar and equations unchanged)
+- **The first joint run (tensor0, 14:46) stopped at iteration 0. This was an implementation defect, not a result.**
+  - At start, 12 gaps sit at 0.25 to about 1e−12, so the slack s ≈ 1e−6 and its Jacobian column 2s ≈ 2e−6. That is
+    above the pinv cutoff.
+  - The minimum-norm step reached norm 8e4, almost all of it in the slacks. No damping down to 1e−4 could reduce ‖F‖.
+  - Debug at that start: the U1 rows and the second-order rows agree with the linear model to 1e−11. The gap block
+    does not.
+  - The run and its log were discarded. The queue was stopped after base1 had started and been killed; no other run
+    started.
+- **Fix:**
+  - slack start s₀ = max(√(gap − 0.25), 0.05) (gaps start pushed open by at most 0.0025);
+  - trust-region cap on the Gauss–Newton step: Δ₀ = 0.1, doubled after a full step (at most 1), shrunk by the accepted
+    damping otherwise.
+- The frozen starts, the stopping rules, the certification and the interpretation (4a) are unchanged. The whole frozen
+  list re-runs from the start.

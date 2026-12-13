@@ -144,6 +144,7 @@ def F_joint(z, ref1, ref2, act):
 
 def gn_joint(z, ref1, ref2, act, maxit=300, h=1e-6, hist=None):
     hist = [] if hist is None else hist
+    trust = [0.1]
     f = F_joint(z, ref1, ref2, act); hist.append(float(np.abs(f).max()))
     win = np.linalg.norm(f)
     for it in range(maxit):
@@ -153,6 +154,8 @@ def gn_joint(z, ref1, ref2, act, maxit=300, h=1e-6, hist=None):
             fp, fm = F_joint(z + e, ref1, ref2, act), F_joint(z - e, ref1, ref2, act)
             J[:, a] = (fp - fm) / (2 * h)
         step = -np.linalg.pinv(J, rcond=1e-8) @ f
+        if np.linalg.norm(step) > trust[0]:                       # note 4b: trust-region cap
+            step *= trust[0] / np.linalg.norm(step)
         lam = 1.0
         while lam > 1e-4:
             fn = F_joint(z + lam * step, ref1, ref2, act)
@@ -161,6 +164,7 @@ def gn_joint(z, ref1, ref2, act, maxit=300, h=1e-6, hist=None):
             lam /= 2
         else:
             break
+        trust[0] = min(2 * trust[0], 1.0) if lam == 1.0 else max(lam * trust[0], 1e-6)
         z = z + lam * step; f = fn; hist.append(float(np.abs(f).max()))
         if hist[-1] <= 1e-13:
             break
@@ -195,7 +199,7 @@ def joint(name):
     ref1 = E17.roles(p, 'U1'); ref2 = E19.roles_full(p)
     g = gaps(omegas_aligned(p, ref2))
     act = sorted(ab for ab, v in g.items() if v < 0.30)
-    z = np.concatenate([p, [np.sqrt(max(g[ab] - 0.25, 0.0)) for ab in act]])
+    z = np.concatenate([p, [max(np.sqrt(max(g[ab] - 0.25, 0.0)), 0.05) for ab in act]])   # note 4b: slack floor
     hist, restarts = [], 0
     while True:
         z, f, hist = gn_joint(z, ref1, ref2, act, hist=hist)
@@ -206,7 +210,7 @@ def joint(name):
         restarts += 1
         s_old = dict(zip(act, z[49:]))
         act = sorted(act + new)
-        z = np.concatenate([z[:49], [s_old.get(ab, 0.0) for ab in act]])
+        z = np.concatenate([z[:49], [s_old.get(ab, 0.05) for ab in act]])
         log(name, 'restart', restarts, 'added gaps', new)
     p = z[:49]
     res, mask = E19.so_residuals(p, ref2, with_mask=True)
