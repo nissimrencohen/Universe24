@@ -15,7 +15,7 @@ DIRS3 = [np.array(d, float) / np.linalg.norm(d) for d in ([0, 0, 1], [1, 1, 0], 
 
 def tclusters(C):
     ks = [k for k in clusters(C) if not E19.is_spinor(k['B']) and k['dim'] == 3 and list(k['irreps'])[0] in ('T1', 'T2')]
-    ks = [k for k in ks if np.abs(np.linalg.eigvalsh(H1(k['B'], np.array([0, 0, 1.0])))).max() > 1e-3]   # cone (vec) clusters only
+    ks = [k for k in ks if np.abs(np.linalg.eigvalsh(H1(k['B'], np.array([0, 0, 1.0])))).max() > 0.03]   # cone (vec) clusters only (slope = c >= 0.05; vec0 slopes ~ U1 residual)
     return sorted(ks, key=lambda k: k['omega'])
 
 

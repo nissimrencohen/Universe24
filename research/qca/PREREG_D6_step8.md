@@ -515,3 +515,7 @@ Review verdict: OK with amendments. All are adopted.
 - **Node 16 is unusable for N6.** After the guard, its restart stopped at iteration 0: the cone-cluster count changes
   under the 1e−4 FD step. It is replaced by node 8 (rank 5, c = 0.1547), the next start by the registered rule. This
   is recorded before node 8's results.
+- **Root cause (node 8 failed the same way at iteration 0).** The cone-cluster test used slope > 1e−3. LM steps
+  perturb U1 at ~1e−3, so vec0 (flat) clusters crossed the threshold. The threshold is now 0.03 (cone slope = c ≥ 0.05).
+  Nodes 16 and 8 are rerun with it. Nodes 14, 18 and 12 are unaffected: their counts stayed at 4, since they did not
+  crash.
