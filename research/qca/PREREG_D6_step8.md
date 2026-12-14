@@ -1446,3 +1446,13 @@ Review verdict: OK with amendments. All are adopted.
      distance (F72).
   6. **Frozen:** sha256 `e40_n21_lockmap.py` = cb42d5c417d49ab1885ee61ab9d0ae66fb657dced94882a4ef34766f3038f69e. N23's running process loaded the earlier frozen version, and its
      `analyse_n23` step will load this file. That function's code is unchanged.
+
+## N23 result (`runs/E26_tnodes/n23.json`, `n23_n10b.json`): **bar met**
+- 9 probes + base, 0 rejects. c = 0.057–0.062. Base accept checks passed (gap 0.15000017, Cauchy 2.0e−9).
+- **Pooled median 0.0077** (bar ≤ 0.018); p90 0.039.
+- **Per cluster (N23 vs N21 median):** cl1 0.0117 vs 0.0167; cl2 **0.0386 vs 0.0253** (higher); cl3 0.0035 vs
+  0.0146; cl4 0.0037 vs 0.0162. 3 of 4 clusters are below (bar ≥ 3 ✓).
+- **Reading.** At c ≈ 0.06 the lock tightens for clusters 1, 3 and 4 (cl3–4 by ~4×), as F72's trend predicts.
+  Cluster 2 goes the other way (1.5× looser). It is also the cluster whose axial c₃/c stays 0.04 off −1/6 (F72).
+- **Confound:** gap floor 0.15 here vs 0.25 in N21. N23 ran from the frozen e40 (sha c1cbb… + N23 amendments,
+  recorded); `analyse_n23` was unchanged by the later N24 edit.

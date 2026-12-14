@@ -874,3 +874,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - The top 3 units carry only 28–54% of the gradient (prediction ≥ 80% not met) and do not self-cancel (0.23–0.35).
 - So no few-pair reduced model explains the lock (in this frozen attribution convention). F67 stands as a collective
   near-degeneracy, supported by F70/F72, but without an analytic mechanism.
+
+## F74 — N23: at c ≈ 0.06 the axial lock tightens for three of four cone clusters
+- Near the N10b endpoint (c = 0.057–0.062, gap floor 0.15), the pooled median family/full ratio is 0.0077, vs 0.018
+  at c = 0.11–0.21 (N21).
+- Clusters 3 and 4 tighten ~4× (to 0.0035 and 0.0037) and cluster 1 1.4×. Cluster 2 loosens (0.025 → 0.039).
+- Consistent with F72's c trend for three clusters. Cluster 2 is the exception both here and in its offset from −1/6.
+  The gap-floor difference confounds the comparison.
