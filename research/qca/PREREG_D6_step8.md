@@ -463,3 +463,37 @@ Review verdict: OK with amendments. All are adopted.
   (tensor6, tensor0), with c set by a single projection step.
 - Report Φ*(c) and Φ*(c)/c⁴. No bar.
 - Question: does the obstruction shrink only as c → 0 (lattice artefact scaling)?
+
+### N6/N7 amendment after review (before any registered run)
+Review verdict: OK with amendments. All are adopted.
+- **(a) Count corrected.**
+  - There are 6 T clusters, but 2 of them are vec0 (h ≡ 0, flat). Only **4 cone (vec) clusters** remain. My first
+    timing evaluation showed the same thing.
+  - So: 24 residuals (4 clusters × 2 bands × 3 directions), **8 independent** (a, b per cluster), rank gate 8.
+  - Helicity-even c₃ = 0 is **derived and checked**. c₃₊(−n̂) = −c₃₋(n̂), so the even part is odd on the sphere, and
+    the lowest odd O-invariant has degree 9. Numerically the ± pairs are exactly opposite, and a + bΣk̂⁴ holds to 4
+    digits.
+- **(b) Spot check disclosed.**
+  - The reviewer computed J₃K at node 0: rank **5 of 8** (singular values 4.6e−2 … 1.2e−3, then ≤ 1.9e−6), with 8.3%
+    of r₃ outside the range.
+  - **Rank < 8 is not a no-go** (F52 note 4a): it is first-order only.
+  - **Step 2 runs regardless.** The rank only shapes the reading. The 3 deficit directions are reported (possible
+    sum-rule identities).
+- **(c) Residual and step.** The residual is Re c₃ (|c₃| is not smooth). Jacobian step t = 1e−4.
+  - Accuracy: (r, M) = (0.02, 16), (0.01, 32) and (0.005, 32) agree to ≤ 9e−10.
+- **(d) k⁴ check.**
+  - Residual |ω − ω₀ ∓ c₁k|, with each band's own Cauchy c₁.
+  - Float floor: points with residual < 1e−13 are dropped; a fit needs ≥ 2 points.
+  - The control slope at node 0 is ≈ 3.00.
+- **(e) Meaning narrowed.** A pass means "four helicity-±1 cone-band pairs (8 of the 24 tensor bands) linear to
+  O(k³)".
+  - The longitudinal, vec0 and A/E bands keep O(k²) curvature, and "transverse" holds only at O(k).
+  - With ~20 free directions against 8 conditions, success is generic O(k³) improvement: **low novelty.**
+  - U1 includes flat bands; the U1 sentence is corrected accordingly.
+- **Step 2 details.**
+  - Starts: the 4 nodes with the highest rank(J₃K) (ties broken by spread in c).
+  - LM on [smooth_residuals (gap penalty + U1); tensor second order DIRS26; 24 Re c₃]. maxit 80, 4 parallel.
+- **(f) N7.**
+  - Warm-started continuation in c (from c = 0.10 up and down).
+  - Stationarity s reported at each c, plus Φ/c² and Φ/c⁴. Gap compatibility is checked at c = 0.25–0.30.
+  - N7 does not change F59.
