@@ -835,4 +835,4 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   0.005–0.014 (1–2%).
 - So the max component (≈ 1/6, at the lattice baseline) is nearly frozen on the family. This explains F60, F62 and
   F65.
-- Not an exact identity, but third-order nulling would need ~60–100 units of family motion along z.
+- Not an exact identity, but third-order nulling would need ~12–33 units of family motion along z (linear extrapolation; explored scale ≲ 4).

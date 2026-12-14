@@ -1029,6 +1029,6 @@ Review verdict: OK with amendments. All are adopted.
   - The max component (z-band ≈ 1/6) cannot be reduced on the family without leaving it.
   - That explains why every family-constrained descent (N8, N8b, N10, N10b) stays at max|c₃|/c ≈ 1/6, and why
     unconstrained LM (N6) lowered c₃ only by breaking U1 and tensor second order.
-  - Third-order nulling on the tensor-null family therefore needs ~60–100 units of family motion in the z-components
-    (|y| ≈ 0.17 at gradient ≈ 0.01), far outside the explored scale.
+  - Third-order nulling on the tensor-null family therefore needs ~12–33 units of family motion in the z-components (linear extrapolation)
+    (|y| ≈ 0.17 at gradient 0.005–0.014), far outside the explored scale.
   - This is strong evidence, not proof, that it is unreachable on this family.
