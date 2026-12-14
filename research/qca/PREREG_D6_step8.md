@@ -174,3 +174,23 @@ Context: R2, A1 and I1 all stall at the 0.25 gap wall. The tensor-null set aroun
   i.e. near-degeneracy.
   - It does not by itself change the main conclusion (the gap rule is our registered practice).
   - A second reviewer is required before any significance claim.
+
+## T-nodes results (descriptive; `e26_tnodes.py`, `e26b_continue.py`, `runs/E26_tnodes/`)
+- **9 distinct points** (U1_0 basin only). They differ in c (0.146–0.207) and in their S matrices by type: for
+  example, the G3/2–G3/2 entries are 0.0949 / 0.0818 / 0.0960. All sit on the gap wall with 5–8 active gaps.
+- **Dimension.**
+  - U1 tangent: 37 of 49 parameters.
+  - Tensor second-order rank: 8, so the tensor kernel is 29.
+  - With the active gap equalities the kernel is **21–24**, varying with the number of active gaps.
+  - Robust: identical at h = 1e−5 and 1e−6 and at thresholds 1e−5 to 1e−7. Singular-value gap ~2e−2 against ~4e−9.
+- **Continuation (lm_tensor_0, kernel dim 21; 3 random directions × t ∈ {1e−3, 3e−3, 1e−2}).**
+  - Every step re-solves (U1 and tensor ≤ 1e−12) in 2–4 LM iterations.
+  - Off-kernel drift: 1.2–1.7e−7 at t = 1e−3 (LM floor), 4.5–7.0e−7 at t = 3e−3, 4.5–7.5e−6 at t = 1e−2. The last
+    ratio is ≈ ×10 for ×3.3 in t, close to t².
+  - Reading: the tensor-null set is locally a smooth manifold of dimension ≈ 21 (upper bound: Zariski tangent).
+    Every tested kernel direction continues.
+- **Global phase** is one of these directions (not quotiented). Other continuous symmetries are not identified.
+- **A1 joint gap at the 9 nodes:** 0.120–0.137, all < 0.25.
+- **Answer.**
+  - Within this basin, the nodes are not isolated: there is a smooth ~21-dim family of exact tensor-nulling U1 coins.
+  - The 9 points are samples of it, not one node up to symmetry.

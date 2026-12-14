@@ -751,3 +751,12 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - These are non-Lorentz O(k²) lattice terms. They fully account for F49's error: the R4 bar of 1e−3 is met at
     m = 1e−3 with zero fitted parameters.
 - F49 stays FAIL. This explains it but does not overturn it. Does not change the main conclusion. E5/2 untested.
+
+**F57. T-nodes (descriptive): R2's exact tensor-nulling U1 coins form a smooth family of dimension ≈ 21, not isolated nodes.**
+- The 9 exact points (U1_0 basin) are distinct: c = 0.146–0.207.
+- The kernel of [U1 first order; tensor second order; active gaps] is 21–24, robust across step size and threshold.
+- Random kernel steps re-solve to 1e−13, with off-kernel drift ∝ t². One of these directions is the global phase.
+- A1's joint 18-cluster gap at the nodes is 0.12–0.14.
+- Meaning: tensor nulling is cheap (8 conditions). Spinor nulling (F52) fails despite ~21 free directions, which is the
+  input to N4.
+- Does not change the main conclusion.
