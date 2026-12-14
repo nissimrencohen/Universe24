@@ -59,11 +59,23 @@ Updated 2026-12-14 17:20 UTC. Branch: `research/audit` (push only here; never ma
   - **N8:** family-constrained c₃/c descent. 4 starts converge to one point: c = 0.113, max|c₃|/c = 0.1666, near the
     lattice baseline −Σk̂⁴/6 (F62).
   - **N8b:** jams at a nonsmooth corner of the gap walls (s₃ = 0.07).
-  - **N9 (running):** sum-rule test, amended after review. 5 held-out nodes × 30 probes, with frozen normals
-    (`n9_normals.json`). Analyse with `e33_n9_sumrule.py analyse`.
-  - **N10 (registered, reviewer pending):** the same descent with gap floor 0.20 and 0.15, a diagnostic of whether
-    the gap rule is binding. Script: `e32_n8_family.py` with E17.GAP set by a wrapper (not yet written).
-  - Scripts: e29 (N6), e30 (N7), e31 (N6-KKT, unused), e32 (N8/N8b), e33 (N9). The scratch env with scipy is needed
+  - **N9:** inconclusive. The coverage is degenerate, but a + bΣk̂⁴ is exact to 7e−10 (F63).
+  - **N10/N10b:** gap floor 0.20/0.15 and CMIN 0.06 leave max|c₃|/c at 0.165–0.167. c runs to its floor (F65).
+  - **N11:** single-component KKT descent. H11 rejected; one cone component was driven to 1.8e−5 (F64).
+  - **N13:** the coin correction to c₃/c is O(1) (F66).
+  - **N14:** the family nearly locks the axial c₃ (family/full gradient ratio 1–2%) (F67).
+  - **N15:** the exact formula c₃ = ⅓Re(⟨ψ″|D|ψ⟩ + ⟨ψ′|D|ψ′⟩) is verified to 9e−11. The axial lock is an out /
+    ⟨ψ′|D|ψ′⟩ cancellation, and in-cluster ψ′ = 0 on the family (F69).
+  - **N16 (running):** Pareto front of ‖c₃/c‖ vs ‖t₂/c‖ in the U1 tangent (`n16_chain.log` and `n16_0.log`; outputs
+    `n16_<lam>.json`). Record the results as achieved upper bounds.
+  - **N17:** an eigenphase k⁴ fit confirms the N11 zero (slope 4.03) (F68).
+  - **N18–N20 (running, e39):**
+    - N18 is a lemma: tensor c₂ = 0 ⇒ the cluster M commutes with h ⇒ in-cluster ψ′ = 0.
+    - N19 asks whether the lock is axial-specific.
+    - N20 asks whether there is a fifth-order lock. The reviewer saw N8end failing that bar before the run (disclosed).
+    - Logs: `runs/E26_tnodes/n18–20.log`.
+  - Scripts: e29 (N6), e30 (N7), e31 (N6-KKT, unused), e32 (N8/N8b), e33 (N9), e34 (N10), e35 (N11), e36 (N17),
+    e37 (N16), e38/e38b (N15), e39 (N18–N20). The scratch env with scipy is needed
     for e28c and e30.
 
 **Key code.**
