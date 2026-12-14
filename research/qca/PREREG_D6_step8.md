@@ -846,3 +846,19 @@ Review verdict: OK with amendments. All are adopted.
   - No single-hyperplane sum rule is supported. The family's c₃ image is thin (rank ~4 at the scale of the probes),
     so plain sampling cannot separate a curved 4-dim image from additional flat constraints.
   - The structural question is open, but N9 found no linear rule.
+- **N9 descriptive addendum (post-hoc, from the same 155 points; not a registered outcome).** Per-direction
+  c₃/c (+ band):
+
+  | cluster | z | 110 | 111 |
+  |---|---|---|---|
+  | 1 | −0.143 … −0.132 | −0.215 … −0.160 | −0.242 … −0.167 |
+  | 2 | −0.126 … −0.121 | −0.205 … −0.150 | −0.232 … −0.159 |
+  | 3 | −0.199 … −0.171 | −0.100 … −0.095 | −0.075 … −0.060 |
+  | 4 | −0.202 … −0.172 | −0.133 … −0.111 | −0.119 … −0.090 |
+
+  - **Every component keeps one sign and stays ≥ 0.06 from zero** over the sampled family.
+  - Lattice baseline magnitudes: 0.167, 0.083, 0.056.
+  - At the N8 and N10 endpoints the z-components of clusters 3 and 4 sit at |c₃/c| = 0.166–0.167, i.e. at the
+    lattice baseline.
+  - A sign-definite bound would be a structural no-go for third-order nulling. This is a hypothesis for a future
+    pre-registration, not a result.
