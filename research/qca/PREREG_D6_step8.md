@@ -662,3 +662,8 @@ Review verdict: OK with amendments. All are adopted.
   - Φ* is flat (~0.008) from c = 0.06 to 0.20, and **Φ/c² grows ~10× as c → 0.06**. So within this optimizer's
     reach the obstruction does **not** shrink like a lattice artefact (c² or c⁴) as c → 0.
   - This is descriptive only, with non-stationary points below 0.25. It does not change F59.
+- **N8 implementation error (recorded).** The node 0 run reached maxit = 60, then crashed in the final `json.dumps` on a
+  numpy bool. Its final p and the structural test were lost. Its log is kept as `n8_0_crashed.log`.
+  - Last logged values: ‖r̃‖ 0.5212, max|c₃|/c 0.1666, c 0.1131, rank 7, s₃ 0.070.
+  - Nodes 14, 4 and 6 had the same bug and were stopped. The serialiser is fixed (numpy scalars → Python). All four
+    nodes are rerun with the identical registered settings.

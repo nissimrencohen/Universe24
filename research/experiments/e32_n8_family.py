@@ -125,7 +125,7 @@ def run(i, maxit=60):
                'd_rank': rka, 'kernel_dim': int(K.shape[1]), 'start_slopes': slopes(p)})
     log('N8 preflight', i, pf)
     if not pf['a_ok']:
-        out['status'] = 'preflight (a) failed'; (OUT / f'n8_{i}.json').write_text(json.dumps(out, indent=1) + '\n'); return
+        out['status'] = 'preflight (a) failed'; (OUT / f'n8_{i}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n'); return
     U0perp = None; delta = 1e-3; status = 'maxit'; path = 0.0; first = True
     r0 = r.copy()
     out['start'] = {'norm_rt': float(np.linalg.norm(r)), 'max_c3': float(np.abs(r).max() * cval(p)), 'c': cval(p)}
@@ -189,7 +189,7 @@ def run(i, maxit=60):
                 'probes': probes, 'final': {'norm_rt': float(np.linalg.norm(r)), 'max_c3': float(np.abs(r).max() * cval(p)),
                 'max_c3_over_c': float(np.abs(r).max()), 'c': cval(p), 'T_slopes': slopes(p), 'min_gap': float(gaps(p).min()),
                 'n_gaps_at_wall': int(np.sum(gaps(p) < 0.25 + 1e-4))}, 'p': p.tolist(), 'secs': time.time() - t0})
-    (OUT / f'n8_{i}.json').write_text(json.dumps(out, indent=1) + '\n')
+    (OUT / f'n8_{i}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
     log('N8 DONE', i, status, 'structural', struct, out['final'], 'perp %.2e -> %.2e' % (perp_start, perp_end))
 
 
