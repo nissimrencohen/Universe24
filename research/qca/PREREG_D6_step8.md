@@ -1518,3 +1518,22 @@ Review verdict: OK with amendments. All are adopted.
   described as such.
 - **Descriptive:** Weyl y₃ vs the lattice value −1/6 + c²/6.
 - Script: `experiments/e43_n26_weyl.py`.
+
+### Review of N26 (one fresh reviewer) and amendments (before the registered run)
+- **Verdict: OK with amendments.**
+- **Reviewer checks.**
+  - The family leaves spinor second order free: spinor residual max 0.29 / 0.19 / 0.46 at N8end / T8 / n10b, varying
+    1.1–1.3 per unit along K, while tensor residuals vary 2e−9.
+  - Weyl numerics are safe: the + band is nondegenerate; Cauchy r = 0.01 vs 0.02 agree to ≤ 4.5e−10; the nearest other
+    cluster is ≥ 0.15 away.
+  - The 0.05 and 0.2 thresholds are sensible.
+- **Amendments (all applied).**
+  1. **Logic text corrected.** For any coin, the 2-dim Weyl clusters already have in-cluster ψ′ = 0 (≤ 1e−13; reviewer
+     measured at 3 points and 2 generic coins, along z and (1,2,3)), because O-covariance forces M ∝ I on a 2-dim
+     spinor irrep. So the F70 zero holds here without the tensor condition. **Pre-stated interpretation:** "no lock"
+     would show that the in-cluster zero is not sufficient for the lock. "Lock present" would point to U1 or global
+     origin.
+  2. A None result under FD is recorded, not a crash (a point with any None column is reported as failed).
+  3. Report the null √(dim K/49) per point and, descriptively, the family/full ratio of the Weyl + band's c₂.
+  4. Ratios in 0.05–0.2 are labelled "intermediate" per cluster.
+- **Frozen:** sha256 `e43_n26_weyl.py` = 05d0559121383740c03e85de33325196dfbb114540088cabfea200390b1a6807.
