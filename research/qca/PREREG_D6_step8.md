@@ -1309,3 +1309,24 @@ Review verdict: OK with amendments. All are adopted.
   6. **Scope:** a pass establishes the lock only within t ≤ 0.4 kernel neighbourhoods (distance ≲ 0.3) of the 6 bases,
      not on the whole family. The effective sample size is ~6 bases × 4 clusters.
 - **Frozen:** sha256 `e40_n21_lockmap.py` = c1cbb510…31ec7b.
+
+## N22 (own idea; descriptive with a stated prediction): which cluster pairs carry the axial-lock cancellation?
+- **Decomposition (exact, gauge-free).** For a cone + band b (z), 3·c₃ = Σ over unordered cluster pairs {M, N} of
+  projector terms:
+  - gauge −s‖P_Mψ′‖²;
+  - ⟨ψ′|P_M D P_N|ψ′⟩;
+  - the out pieces Re[conj(g_M·x)⟨·|P_M D b⟩], with g_M = 1/(λ_M − λ₀), for x = 2λ′ψ′, λ₀D P_N D b and
+    2iλ_N D P_N ψ′.
+  - Implementation smoke check (pre-review): the sum of the pair terms equals e38 c₃ to **2.2e−16** at T8 and N8end
+    (4 clusters × 3 directions × 2 bands).
+- **Measure.** At N8end and T8, for each of the 4 clusters (z, + band):
+  - family (kernel_nogap) and full gradients of every pair term /c (central FD, h = 1e−5; clusters labelled by
+    nearest base ω);
+  - the cancellation factor Σ_pairs‖P_K∇T‖ / ‖P_K∇ΣT‖;
+  - the top-8 pairs.
+- **Prediction (H22, falsifiable).** For every cluster at both points:
+  - the top 3 pairs by ‖P_K∇T‖ carry ≥ 80% of Σ_pairs‖P_K∇T‖, and
+  - they self-cancel: ‖P_K∇(T₁ + T₂ + T₃)‖ ≤ 0.2·Σ‖P_K∇T_i‖.
+- **Reading.** A pass means the lock is a few-cluster (localized) cancellation that a reduced model can target. A fail
+  means the cancellation is diffuse.
+- Script: `experiments/e41_n22_pairs.py`.
