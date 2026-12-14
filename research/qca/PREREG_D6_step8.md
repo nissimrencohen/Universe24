@@ -536,3 +536,19 @@ Review verdict: OK with amendments. All are adopted.
   registration. It is needed because N5b's acceptance requires a feasible iterate.
 - s uses the KKT NNLS of e28b with the gradient restricted to the 48 free coordinates.
 - Starts tensor6 and tensor0 (N5b start-mode endpoints, c ≈ 0.104).
+
+## N6-KKT (own idea; pre-registered before running; reviewer pending)
+- **Question.** Are the N6 LM endpoints (nodes 16, 8, 18, 14 and 12 when done) stationary points of the N6 objective?
+  N6 has no hard constraints (gaps enter as a penalty), so the test is unconstrained.
+- **Measures, at each endpoint p (`n6_lm_{i}.json`).**
+  - J by central FD (h = 1e−4, as in N6) of the full N6 residual. s = ‖Jᵀr‖/(‖J‖_F‖r‖), plus ‖Jᵀr‖/‖r‖.
+  - Gauss–Newton model decrease: the predicted decrease of the min-norm LS step, relative to Φ.
+  - 20 random unit probes at 1e−4 in the 49-dim p-space, with the fraction that decrease Φ.
+  - Block shares of Φ (U1/gap, tensor2, c₃).
+  - Endpoints are taken as they are, even when FD hit the cluster-merge edge.
+- **Bar.**
+  - **"Local minimum"**: s ≤ 1e−3 and no decreasing probe.
+  - **"Optimizer stall"**: s ≥ 0.1, or a GN predicted decrease ≥ 10% of Φ.
+  - Anything else: inconclusive.
+- **Meaning.** Even "local minimum" does not mean the c₃ = 0 target is impossible: it is local to the family branch.
+  It does not change F59.
