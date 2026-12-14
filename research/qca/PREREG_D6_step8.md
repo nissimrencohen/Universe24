@@ -1271,3 +1271,21 @@ Review verdict: OK with amendments. All are adopted.
 - y₅ values: N8end +0.0033, +0.0025, −0.0055, −0.0055; sin-law 0.0073. T8: +0.0018, +0.0024, −0.022, −0.022; sin-law
   0.0064. y₅ is not at the sin-law value.
 - (The reviewer had already seen the N8end ratios; disclosed above.)
+
+## N21 (own idea; bar): is the axial lock generic across the family, and does it scale with c?
+- **Sample.** Bases: T-nodes 8, 10, 12, 16, 18 and N8end. From each base:
+  - 2 random kernel_nogap directions at each t ∈ {0.1, 0.2, 0.4} (rng seed 2100 + node; N8end = 2199);
+  - retraction `e32.retract`; accept as in N9 (U1 and tensor ≤ 1e−10, 4 matched T clusters, c ≥ 0.06, min gap
+    ≥ 0.15);
+  - rejects are counted; up to 20 tries per t.
+  - This gives up to 36 probes plus the 6 bases.
+- **Measure.** At each point and each cluster, the z + band y₃ = c₃/c (cplus, r = 0.02, M = 16):
+  - family/full gradient ratio (central FD, h = 1e−5, family = kernel_nogap at that point);
+  - c and min gap.
+- **Bar (H21, "the lock is generic on the family").** Over all accepted points × 4 clusters:
+  - median ratio ≤ 0.05, and
+  - 90th percentile ≤ 0.10.
+- **Descriptive.**
+  - Spearman correlation of ratio with c, and the log-log slope α of ratio against c (pooled over clusters).
+  - Null ratio √(dim K/49).
+- Runs on 2 cores, with bases split {8, 10, 12} and {16, 18, N8end}.
