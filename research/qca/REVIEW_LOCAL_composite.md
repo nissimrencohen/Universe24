@@ -78,3 +78,16 @@ to the true gap), the outcome is a predictable FAIL: composites in this law are 
 the bound "typical slope ≲ W_b/2" is a heuristic, not a theorem (a band could have a short steep segment).
 What would change this: a coin whose two-particle gap window moves with K, which needs a gap not inherited from
 single-particle gaps. Not searched.
+
+## H-W pre-run review (fresh reviewer, 2026-12-14) and what I changed
+Verdict: RUN WITH FIXES. The trade-off algebra was checked as correct; the answer is not known in advance.
+- MUST-FIX 1 (FAIL is not a family-wide no-go; no interaction defined): **accepted.** The no-go claim is removed; the
+  outcome is PASS or "not found by this search".
+- MUST-FIX 2 (π/3 compares two upper bounds): **accepted.** π/3 is kept only as a sufficient PASS bar. The frontier is
+  now the ratio window / (W_max/2) vs v_rms.
+- MUST-FIX 3 (0.6 no-go bar not derived, likely beaten): **accepted.** The bar is dropped.
+- MUST-FIX 4 (no all-K certificate): **accepted and checked.** The U² phases are 2-Lipschitz in the inf-norm (the U
+  phases are 1-Lipschitz, the P1 certificate). Implemented `cert_window` (n = 96, +4π/n per sector arc); it is the PASS gate.
+- SHOULD-FIX 1 (arm B uninformative): kept for P1 comparability, labelled as uninformative.
+- SHOULD-FIX 2 (prior work): cited (Ahlbrecht et al. 2012; Winkler et al. 2006).
+- SHOULD-FIX 3 (speed grid): search uses n = 6 only to steer; certification and the calibration median both use n = 8.
