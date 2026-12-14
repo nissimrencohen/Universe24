@@ -1394,3 +1394,22 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** The axial lock is a cancellation spread across many T-cluster pair couplings and sub-terms. No
   few-pair reduced model explains it within this attribution convention. With F70 (no in-cluster terms), this leaves
   F67 a collective near-degeneracy of the family, not a local mechanism.
+
+### Review of N23 (one fresh reviewer): **BLOCK**, then amendments (before any registered run)
+- **Blocking bug.** e40 never set E17.GAP = 0.15, so `retract` enforced the 0.25 gap hinge. In the reviewer's smoke
+  test (not seed 2300), the probes jumped to gap 0.25 and c ≈ 0.087, leaving the N10b sector. With GAP = 0.15 they
+  stayed at c ≈ 0.057–0.060.
+- **Amendments (all applied).**
+  1. Env `N21_GAP=0.15` sets E17.GAP before `kernel_nogap` and `retract`.
+  2. Probe accept threshold `N21_GAPACC=0.149999` (gap ≥ 0.15 − 1e−6), because retracted probes sit on the wall.
+     N21's default (0.15) is unchanged.
+  3. The base's accept tests are recorded (not gating): base c = 0.0600, min gap 0.15000017, Cauchy 2.0e−9.
+  4. c ≥ 0.04 can never bind (c = 0.05 + p₄₈² ≥ 0.05); expected c ≈ 0.055–0.06.
+  5. Coded and frozen analysis `analyse_n23`. **Decision:** pooled median ≤ 0.018 **and** ≥ 3 of 4 clusters with a
+     median below their own N21 median (labels via ref_clusters). Inconclusive if fewer than 6 probes.
+  6. The per-cluster rule is added because F72's per-cluster slopes (0.7–3.2) each predict at least a 2× drop at
+     c = 0.06.
+  7. **Confound:** the gap floor here is 0.15 vs 0.25 in N21, so a failure does not cleanly refute the c trend.
+- Run: `N21_PER=3 N21_CMIN=0.04 N21_SEED=2300 N21_TAG=n23 N21_GAP=0.15 N21_GAPACC=0.149999 e40 n10b`, then
+  `analyse_n23`.
+- **Frozen:** sha256 `e40_n21_lockmap.py` = d55dd96c23f7a63eb513b473a1e5d8cb4f69260f8b0704576944abc1a385ec5a.

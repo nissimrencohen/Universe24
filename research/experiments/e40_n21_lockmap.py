@@ -9,6 +9,9 @@ from e32_n8_family import OUT, kernel_nogap, cval, retract, gaps
 
 TS, PER, MAXTRY, H = (0.1, 0.2, 0.4), int(os.environ.get('N21_PER', 2)), 20, 1e-5
 CMIN = float(os.environ.get('N21_CMIN', 0.06)); TAG = os.environ.get('N21_TAG', 'n21')
+if 'N21_GAP' in os.environ:                                   # N23 amendment 1: retraction / kernel gap floor
+    E17.GAP = float(os.environ['N21_GAP'])
+GAPACC = float(os.environ.get('N21_GAPACC', 0.15))            # N23 amendment 2: probe accept threshold (N21 default 0.15)
 
 
 def log(*a):
@@ -59,6 +62,9 @@ def run(b):
     m = measure(p0)
     if m is None:
         out['base_failed'] = True; (OUT / f'{TAG}_{b}.json').write_text(json.dumps(out, indent=1) + '\n'); log('N21 DONE', b, 'base measure failed'); return
+    g0 = gaps(p0); ok0, dc0 = cauchy_ok(p0)
+    out['base_accept'] = {'c': cval(p0), 'min_gap': None if g0 is None else float(g0.min()), 'gap_ok': bool(g0 is not None and g0.min() >= GAPACC),
+                          'c_ok': bool(cval(p0) >= CMIN), 'cauchy_diff': dc0, 'cauchy_ok': bool(ok0)}   # N23 amendment 3 (recorded only)
     m.update({'t': 0.0}); out['points'].append(m); log('N21', b, 'base', np.round(m['ratio'], 4), 'c %.4f' % m['c'])
     K0 = kernel_nogap(p0); rng = np.random.default_rng(int(os.environ['N21_SEED']) if 'N21_SEED' in os.environ else 2199 if b == 'n8end' else 2100 + int(b))
     for t in TS:
@@ -74,7 +80,7 @@ def run(b):
                 cause = 'clusters'
             else:
                 g = gaps(q)
-                if g is None or g.min() < 0.15:
+                if g is None or g.min() < GAPACC:
                     cause = 'gap'
             if not cause:
                 ok, dc = cauchy_ok(q)
@@ -131,9 +137,28 @@ def analyse():
     (OUT / 'n21.json').write_text(json.dumps(res, indent=1) + '\n'); log('N21 ANALYSE', res)
 
 
+def analyse_n23():
+    """N23 decision (frozen before run): pooled median (base + probes x 4 clusters) <= 0.018 AND >= 3 of 4 clusters with
+    median below their own N21 median; inconclusive if < 6 probes accepted."""
+    d = json.loads((OUT / 'n23_n10b.json').read_text()); pts = d['points']
+    B = ('8', '10', '12', '16', '18', 'n8end')
+    n21 = [m for b in B for m in json.loads((OUT / f'n21_{b}.json').read_text())['points']]
+    ref = [float(np.median([m['ratio'][j] for m in n21])) for j in range(4)]
+    per = [float(np.median([m['ratio'][j] for m in pts])) for j in range(4)]
+    r = [x for m in pts for x in m['ratio']]; nprobe = sum(1 for m in pts if m['t'] > 0)
+    below = sum(per[j] < ref[j] for j in range(4)); med = float(np.median(r))
+    res = {'n_points': len(pts), 'n_probes': nprobe, 'inconclusive': nprobe < 6, 'pooled_median': med,
+           'pooled_p90': float(np.percentile(r, 90)), 'per_cluster_median': per, 'n21_per_cluster_median': ref,
+           'clusters_below_n21': int(below), 'c_values': [m['c'] for m in pts], 'base_accept': d.get('base_accept'), 'rejects': d['rejects'],
+           'bar_met': bool(nprobe >= 6 and med <= 0.018 and below >= 3)}
+    (OUT / 'n23.json').write_text(json.dumps(res, indent=1) + '\n'); log('N23 ANALYSE', res)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'analyse':
         analyse()
+    elif sys.argv[1] == 'analyse_n23':
+        analyse_n23()
     else:
         for b in sys.argv[1:]:
             run(b)
