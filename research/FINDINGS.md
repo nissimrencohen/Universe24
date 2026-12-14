@@ -790,3 +790,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - So N6 is a null with an artefactual trajectory, not evidence for or against third-order nulling.
 - **Rank.** rank(J₃K) is 4–6 against 8 conditions, with 84–95% of c₃ first-order removable.
 - **Follow-up.** N8 (family-constrained descent with U1 = 0 exactly). N6-KKT was withdrawn before running.
+
+## F61 — N7: fixed-c profile of the best second-order residual (descriptive)
+- Φ*(c) ≈ 0.008 for c = 0.06–0.20 (upper bounds, s = 0.09–0.53). At c = 0.25 and 0.30 it is stationary at 0.0145 and
+  0.035. Two starts agree.
+- Φ/c² grows as c → 0, so no sign of lattice-artefact scaling.
+- This does not change F59.

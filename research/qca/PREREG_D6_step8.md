@@ -642,3 +642,23 @@ Review verdict: OK with amendments. All are adopted.
   that figure was for the gap-pinned kernel. The rank is recorded as found. The structural-outcome condition
   "rank ≤ 6" therefore already fails at node 14 unless the rank drops along the path.
 - First trial step at Δ = 1e−3: 5 gaps pinned, predicted decrease 6e−4 of Φ̃.
+
+## N7 result (`runs/E23_spinor_gn/n7_{tensor6,tensor0}.json`; descriptive, no bar)
+
+| c | Φ* (tensor6 / tensor0) | max\|R\| | s | Φ/c² |
+|---|---|---|---|---|
+| 0.06 | 0.0085 / 0.0081 | 0.03 | 0.09–0.11 | 2.3 |
+| 0.10 | 0.0075 / 0.0075 | 0.03 | 0.10 | 0.75 |
+| 0.15 | 0.0085 / 0.0083 | 0.02 | 0.29 | 0.37 |
+| 0.20 | 0.0081 / 0.0080 | 0.03 | 0.51–0.53 | 0.20 |
+| 0.25 | 0.0145 / 0.0145 | 0.03 | 0.0004–0.0016 | 0.23 |
+| 0.30 | 0.0350 / 0.0350 | 0.06 | 0.005 | 0.39 |
+
+- All points ended at maxit, feasible, with min gap 0.25 at the wall. No restoration step was needed. The two starts
+  agree to ≤ 5%.
+- **Reading.**
+  - For c ≤ 0.20, s = 0.09–0.53, so these Φ* are **upper bounds** (not stationary). For c ≥ 0.25 the endpoints are
+    stationary (s ≤ 0.006) with Φ* = 0.0145 and 0.035.
+  - Φ* is flat (~0.008) from c = 0.06 to 0.20, and **Φ/c² grows ~10× as c → 0.06**. So within this optimizer's
+    reach the obstruction does **not** shrink like a lattice artefact (c² or c⁴) as c → 0.
+  - This is descriptive only, with non-stationary points below 0.25. It does not change F59.
