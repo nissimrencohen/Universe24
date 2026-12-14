@@ -1537,3 +1537,19 @@ Review verdict: OK with amendments. All are adopted.
   3. Report the null √(dim K/49) per point and, descriptively, the family/full ratio of the Weyl + band's c₂.
   4. Ratios in 0.05–0.2 are labelled "intermediate" per cluster.
 - **Frozen:** sha256 `e43_n26_weyl.py` = 05d0559121383740c03e85de33325196dfbb114540088cabfea200390b1a6807.
+
+## N26 result (`runs/E26_tnodes/n26.json`): prediction H26 ("no lock") **met**. The Weyl cones are not locked.
+- **Family/full ratios of the Weyl + band axial c₃/c** (null 0.77):
+  - N8end: 0.37, 0.78, 0.27, 0.46;
+  - T8: 0.40, 0.81, 0.22, 0.61;
+  - N10b: 0.50, 0.94, 0.28, 0.42.
+  - All 12 are "unlocked" (≥ 0.2). No FD failures; Cauchy cross-check ≤ 3.7e−9.
+- Weyl c₂ ratios are 0.23–0.88 (unconstrained, as expected).
+- **Weyl axial c₃/c values:** −0.17 to −0.45 for three clusters and **−1.85 / −1.91 / −4.44** for the second (E-irrep)
+  cluster. All are far from the lattice value −1/6 + c²/6 except one (−0.174 at N8end).
+- **Reading (as pre-stated).**
+  - The Weyl clusters have in-cluster ψ′ = 0 for any coin, but no lock. So the in-cluster zero (F70) is **not
+    sufficient** for the lock.
+  - The lock is specific to the tensor-constrained vector cones. It is tied to the tensor second-order conditions, not
+    to U1 alone.
+  - Side observation: the unconstrained spinor cones carry large third-order dispersion on the family (|c₃/c| up to 4.4).

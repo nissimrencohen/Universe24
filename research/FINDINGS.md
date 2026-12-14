@@ -888,3 +888,11 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   value failed at all 7 points.
 - For clusters 1 and 2 the partner gives ≤ 0.05. The lattice-like value of the axial c₃ is a multi-cluster effect,
   consistent with F73.
+
+## F76 — N26: the axial lock is absent for the spinor (Weyl) cones; it is tied to the tensor second-order conditions
+- On the family, the 4 Weyl cones' axial c₃/c have family/full gradient ratios 0.22–0.94 at three points, vs
+  0.006–0.05 for the vector cones (F67, F72). Their second order is not constrained by the family.
+- The Weyl clusters also have in-cluster ψ′ = 0 (by symmetry), so F70's zero is not sufficient. The lock follows from
+  the tensor c₂ = 0 constraints of the family.
+- The unconstrained spinor cones show large third-order terms (|c₃/c| = 0.17–4.4). Any physical reading of the family
+  must address the spinor sector separately.
