@@ -30,13 +30,14 @@ def c3_res(p, info=False, r=0.02, M=16, dirs=DIRS3):
     return (np.array(out), meta) if info else np.array(out)
 
 
-def rank(i, t=1e-5):
+def rank(i, t=1e-4):
     p = np.array(json.loads((E19.OUT / f'lm_tensor_{i}.json').read_text())['p'])
     t0 = time.time(); r, meta = c3_res(p, True); te = time.time() - t0
     Kb, _ = kernel(p)
     D = np.array([(c3_res(p + t * Kb[:, j]) - c3_res(p - t * Kb[:, j])) / (2 * t) for j in range(Kb.shape[1])]).T
-    sv = np.linalg.svd(D, compute_uv=False); rk = int(np.sum(sv > 1e-6 * sv[0]))
-    proj = D @ np.linalg.lstsq(D, r, rcond=1e-8)[0]
+    U, sv, _ = np.linalg.svd(D, full_matrices=False)
+    rk = int(np.argmax(np.log(sv[:-1] / np.maximum(sv[1:], 1e-300))) + 1)          # largest singular-value gap (amended)
+    proj = U[:, :rk] @ (U[:, :rk].T @ r)
     f = float(np.linalg.norm(r - proj) / np.linalg.norm(r))
     # helicity structure: pairs (+s,-s) per cluster/dir -> even part should vanish
     rr = r.reshape(-1, 2); even = float(np.abs(rr.sum(1) / 2).max()); odd = float(np.abs((rr[:, 1] - rr[:, 0]) / 2).max())
@@ -50,3 +51,53 @@ def rank(i, t=1e-5):
 if __name__ == '__main__':
     if sys.argv[1] == 'rank':
         rank(int(sys.argv[2]))
+
+
+def lm_step2(i, maxit=80, h=1e-4):
+    """N6 step 2: LM on [smooth_residuals (gap penalty + U1); tensor second order DIRS26; 24 Re c3] from node i."""
+    p = np.array(json.loads((E19.OUT / f'lm_tensor_{i}.json').read_text())['p'])
+    ref1 = E17.roles(p, 'U1'); ref2 = E19.roles_full(p)
+
+    def f(q):
+        r1 = E17.smooth_residuals(q, ref1)
+        r2 = E19.so_residuals(q, ref2, with_mask=True)
+        if r1 is None or r2 is None:
+            return None
+        r2, mask = r2
+        return np.concatenate([r1, r2[~mask], c3_res(q)])
+    n1 = len(E17.smooth_residuals(p, ref1)); r = f(p); n2 = n1 + int((~E19.so_residuals(p, ref2, with_mask=True)[1]).sum())
+    lam, hist, t0 = 1e-3, [], time.time()
+    blk = lambda r: (float(np.abs(r[:n1]).max()), float(np.abs(r[n1:n2]).max()), float(np.abs(r[n2:]).max()))
+    for it in range(maxit):
+        J = np.empty((len(r), len(p)))
+        for a in range(len(p)):
+            e = np.zeros_like(p); e[a] = h
+            rp, rm = f(p + e), f(p - e)
+            if rp is None or rm is None:
+                return finish(i, p, r, blk, hist, 'cluster count changed', t0)
+            J[:, a] = (rp - rm) / (2 * h)
+        g, A = J.T @ r, J.T @ J; ok = False
+        for _ in range(14):
+            d = np.linalg.lstsq(A + lam * np.diag(np.diag(A) + 1e-14), -g, rcond=None)[0]
+            rn = f(p + d)
+            if rn is not None and rn @ rn < r @ r:
+                p, r, lam, ok = p + d, rn, max(lam / 3, 1e-14), True; break
+            lam *= 10
+        hist.append(blk(r))
+        print(time.strftime('%H:%M:%S'), 'N6 node', i, 'it', it, 'U1/gap %.2e tensor2 %.2e c3 %.2e c %.4f' % (*hist[-1], 0.05 + p[48] ** 2), flush=True)
+        if not ok:
+            return finish(i, p, r, blk, hist, 'no decrease', t0)
+        if max(hist[-1]) < 1e-11:
+            return finish(i, p, r, blk, hist, 'converged', t0)
+    return finish(i, p, r, blk, hist, 'maxit', t0)
+
+
+def finish(i, p, r, blk, hist, status, t0):
+    res = {'node': i, 'status': status, 'iters': len(hist), 'final_blocks_U1gap_tensor2_c3': blk(r), 'c': float(0.05 + p[48] ** 2),
+           'hist': hist, 'p': p.tolist(), 'secs': time.time() - t0}
+    (OUT / f'n6_lm_{i}.json').write_text(json.dumps(res, indent=1) + '\n')
+    print(time.strftime('%H:%M:%S'), 'N6 DONE', i, status, blk(r), flush=True)
+
+
+if __name__ == '__main__' and sys.argv[1] == 'lm':
+    lm_step2(int(sys.argv[2]))

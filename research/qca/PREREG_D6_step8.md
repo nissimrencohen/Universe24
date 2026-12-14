@@ -497,3 +497,14 @@ Review verdict: OK with amendments. All are adopted.
   - Warm-started continuation in c (from c = 0.10 up and down).
   - Stationarity s reported at each c, plus Φ/c² and Φ/c⁴. Gap compatibility is checked at c = 0.25–0.30.
   - N7 does not change F59.
+
+## N6 step 1 result (`runs/E26_tnodes/n6_rank_*.json`)
+- **Code error, recorded.** The code's rank cut (1e−6·σ₁ ≈ 5e−8) sat below the finite-difference noise (~2e−6), giving
+  impossible ranks of 21–23. The rank is read from the **singular-value gap**: ~1e−3 down to ~2e−6, i.e. 3 decades.
+  The code now uses the largest log-gap.
+- **rank(J₃K):** 5 at nodes 0, 4, 6, 8, 12, 16, 18; 4 at node 10; 6 at node 14. Always < 8, which matches the
+  reviewer's spot check at node 0.
+  - Even part ≤ 5e−11, Im c₃ ≤ 8e−11, max odd c₃ 0.032–0.036.
+  - f (outside range) with the gap rank will be recomputed when a core is free; the logged f used the wrong cut.
+- **Reading (as amended):** first-order rank deficit of 2–4 against 8 conditions. Not a no-go.
+- **Step 2:** launched from nodes 14 (rank 6), 16, 18 and 12, spanning c = 0.146–0.177.
