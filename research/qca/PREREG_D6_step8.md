@@ -421,3 +421,45 @@ Review verdict: OK with amendments. All are adopted.
 - **Descriptive (not a registered claim).** Four N5b endpoints look like genuine constrained stationary points on the
   gap wall with Φ ≈ 0.1–0.3. The lowest residuals (Φ ≈ 0.008) sit near c ≈ 0.10–0.14.
 - As registered, **no further solver variants this round.**
+
+## N6: third-order Lorentz nulling of the tensor (Maxwell-like) sector on the tensor-null family (registered before any run)
+- **Why.**
+  - F52/F57: the tensor sector (T clusters, h = c·S, helicity ±1 cone plus a flat longitudinal band) is exactly
+    nullable at second order, on a smooth ~21-dim family.
+  - The spinor line is closed (F59).
+  - Open question: can the photon-like sector also have zero O(k³) dispersion, so that Lorentz violation starts at
+    O(k⁴)?
+- **Conditions.** For each T-type tensor cluster (6 expected), each of its two cone bands (slope ±c) and k̂ ∈ {z, (110),
+  (111)}: the Cauchy third-order coefficient c₃ (`e22.band_coeffs`, r = 0.02, M = 16) must be 0. That is 36
+  eigenvalue-based, gauge-free residuals.
+  - By O symmetry (F53 analogue): helicity-odd c₃ = ±(a + bΣk̂⁴), helicity-even c₃ = 0. So there are 12 independent
+    conditions; the third direction is a check.
+- **Step 1 (cheap): rank test at the 9 nodes.**
+  - Directional derivatives of the 36 residuals along the orthonormal kernel K (dim 21–24) of [U1 first; tensor
+    second; active gaps], by central differences (t = 1e−5).
+  - Report the rank (singular-value gap), the effective number of independent conditions at the node (rank of the
+    residual set), and f = the part of r₃ outside range(J₃K).
+- **Step 2 (if rank(J₃K) ≥ 12 at ≥ 1 node).**
+  - LM (e19 style, central-difference Jacobian over the 49 parameters) on [U1 first order; tensor second order
+    (DIRS26); 36 c₃ residuals; gap penalty as `smooth_residuals`]. The spinor sector is ignored.
+  - Starts: the 4 nodes with the largest rank margin. maxit 80, 4 parallel.
+- **Bar ("photon sector Lorentz to O(k³)"; a second reviewer is needed for significance):**
+  - at ≥ 1 endpoint: U1 ≤ 1e−10, tensor second order ≤ 1e−10 (DIRS26), and all c₃ ≤ 1e−8 on z/(110)/(111);
+  - min gap ≥ 0.25;
+  - independent check: c₃ re-extracted with r = 0.01, M = 32 on all DIRS26 directions ≤ 1e−7;
+  - a direct eigenphase fit at |k| ∈ {0.005, 0.01, 0.02} along DIRS26 shows |ω ∓ c|k|| / |k|³ → 0, i.e. the
+    residual scales as k⁴ (log-slope ≥ 3.8).
+- **Control.** At the start node (c₃ ≠ 0), the same fit must show a k³ slope (2.8–3.2).
+- **Meaning if met.**
+  - The O-covariant automaton admits a Maxwell-like (helicity ±1, transverse) sector whose dispersion is linear to
+    O(k³), with Lorentz violation first at O(k⁴), while the U1 first-order cone holds for all bands.
+  - Not Lorentz invariance of the model (spinors still fail at O(k²)), not dynamics, not about the Engine.
+  - Novelty: compare with the QCA theory of light (Bisio–D'Ariano–Perinotti 2016–17) and DP's Weyl-automaton O(k³)
+    corrections.
+- **Null:** no endpoint reaches the bar → report the minimum residual per block.
+
+## N7 (secondary, descriptive): fixed-c profile of the best second-order residual
+- After N6: N5b's GN-SQP with c frozen at c ∈ {0.06, 0.10, 0.15, 0.20, 0.25, 0.30}, from the 2 best N5b endpoints
+  (tensor6, tensor0), with c set by a single projection step.
+- Report Φ*(c) and Φ*(c)/c⁴. No bar.
+- Question: does the obstruction shrink only as c → 0 (lattice artefact scaling)?
