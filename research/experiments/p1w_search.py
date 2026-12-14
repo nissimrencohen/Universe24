@@ -10,6 +10,25 @@ os.environ['OPENBLAS_NUM_THREADS'] = '1'
 os.environ['MKL_NUM_THREADS'] = '1'
 import sys, json
 import multiprocessing as mp
+
+
+def _high_qos():
+    """Windows 11 puts background processes in EcoQoS, so they run only on the E-cores of a hybrid CPU.
+    Opt this process out (per-process flag, no system setting). No-op elsewhere."""
+    if sys.platform != 'win32':
+        return
+    import ctypes
+    from ctypes import wintypes
+
+    class PPTS(ctypes.Structure):
+        _fields_ = [('Version', wintypes.ULONG), ('ControlMask', wintypes.ULONG), ('StateMask', wintypes.ULONG)]
+    k32 = ctypes.WinDLL('kernel32')
+    k32.SetProcessInformation.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+    st = PPTS(1, 0x1, 0x0)
+    k32.SetProcessInformation(wintypes.HANDLE(-1), 4, ctypes.byref(st), ctypes.sizeof(st))
+
+
+_high_qos()
 import numpy as np
 import p1_search as S
 import p1_composite as P
