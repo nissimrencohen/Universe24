@@ -525,3 +525,14 @@ Review verdict: OK with amendments. All are adopted.
 - **Node 16 (rerun).** It stalled at iterations 8–11 (no accepted step; c₃ 1.03e−2, U1 9.7e−3, tensor2 2.2e−3). It
   then stopped on "cluster count changed" inside the FD Jacobian (h = 1e−4), i.e. a cluster-merge edge next to the
   stall point. Recorded as a stall, far from the bar.
+- **f with the gap rank (rank rerun, `n6_rank_b.log`).** The fraction of c₃ outside range(J₃K) is 0.08–0.14 at all
+  nodes, i.e. 86–92% of c₃ is first-order removable. Ranks are unchanged.
+
+## N7 implementation notes (before results)
+- Script `experiments/e30_n7_cprofile.py`. It is N5b's GN-SQP unchanged (same Prob, residuals, FD, SOC, ε schedule,
+  final ε = 0 phase) with d[48] = 0, so c is frozen. Per c: maxit 100 + 30 final iterations.
+- c is set by one projection of p[48]. If that leaves the gaps infeasible, a **restoration step** (box LP maximising
+  the linearised min gap, accepted only if the true min gap increases) runs before any Φ step. This was not in the
+  registration. It is needed because N5b's acceptance requires a feasible iterate.
+- s uses the KKT NNLS of e28b with the gradient restricted to the 48 free coordinates.
+- Starts tensor6 and tensor0 (N5b start-mode endpoints, c ≈ 0.104).
