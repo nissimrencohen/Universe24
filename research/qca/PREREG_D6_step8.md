@@ -194,3 +194,49 @@ Context: R2, A1 and I1 all stall at the 0.25 gap wall. The tensor-null set aroun
 - **Answer.**
   - Within this basin, the nodes are not isolated: there is a smooth ~21-dim family of exact tensor-nulling U1 coins.
   - The 9 points are samples of it, not one node up to symmetry.
+
+### Amendment after the own-ideas review (before any run)
+**N3** is OK with amendments.
+- The block structure is verified for E5/2 by the reviewer (τ algebra 2e−16, form {0, 0, 2/9}).
+- The irrep is now a parameter in `e25`.
+- Float floor:
+  - cells at x ∈ {1, 10} must keep all 3 points;
+  - a cell with < 2 points is **INCONCLUSIVE**, not a pass;
+  - dropped points are reported.
+- Meaning: a pass is a consistency check, low information.
+
+**N4 is replaced by N4-KKT.** The reviewer showed f is predetermined: the sectors decouple, and the step is
+non-local (‖δ‖ ~ O(1)).
+- **Points:** the 11 guarded stall points of R2 (`runs/E23_spinor_gn/joint_*_guarded.json`):
+  - 5 that ran 12–21 iterations;
+  - 6 that stopped at iteration 0 on the wall.
+- **Objective:** Φ(p) = ½‖R‖², with R = [U1 first-order rows; second-order rows of both sectors on SOLVE_DIRS]. This is
+  e23's joint objective without slack.
+- **Constraints:** gaps g_ab(p) ≥ 0.25 for the active pairs (gap < 0.25 + 1e−4). The set with 1e−3 is reported too.
+- **Method:**
+  - central finite-difference gradients, h = 1e−6;
+  - μ* = argmin_{μ≥0} ‖∇Φ − Gμ‖ (NNLS, scipy, scratch env);
+  - s = ‖∇Φ − Gμ*‖ / ‖∇Φ‖.
+  - d = −(∇Φ − Gμ*) is then a first-order feasible descent direction (complementarity). A line search along d,
+    checking Φ and all gaps ≥ 0.25, verifies it.
+- **Readings:**
+  - s ≤ 0.05: **KKT point.** The gap wall locally stops descent, which supports N1's hypothesis.
+  - s ≥ 0.3 **and** the line search lowers Φ while staying feasible: **optimizer stall, not the wall.**
+  - Otherwise: mixed.
+
+**N1** (only if N4-KKT gives KKT at ≥ 6 of 11) is amended per the review.
+- **Floors:** within-sector gaps stay ≥ 0.25. Only the cross-sector (spinor–tensor) floor g_x ∈ {0.20, 0.15, 0.10, 0.05}
+  is lowered. The sectors decouple exactly, so crossings are true crossings.
+- **Exclusions and starts:**
+  - a solution within 1e−3 of the c = 0.05 floor does not count;
+  - "≥ 2 starts" means ≥ 2 endpoints that differ in invariant distance;
+  - maxit 300; the g_x values run independently.
+- **Certification:** `e24` with window < g_x/2, a sector-restricted projector (1 ∓ L_CEN)/2, radii < g_x/(4c), and the
+  threshold cone residual and radius difference ≤ 1e−9.
+- **Bar:** max residual ≤ 1e−10 including the U1 rows and a hard check that the min cross gap is ≥ g_x.
+- **Three-way reading:**
+  - success at g_x ≥ 0.10;
+  - success only at 0.05;
+  - none. "None" is read as an **optimizer null**, not as "the gap rule is not the obstruction", because the unguarded
+    E23 runs never nulled.
+- **Report:** κ₁% at any success point against the T-nodes. F44 and F46 are unchanged. Cost is ~13 CPU-h.
