@@ -978,3 +978,12 @@ Review verdict: OK with amendments. All are adopted.
   runs from 0.146 to 0.060, and ‖r̃‖ improves only 0.75 → 0.50.
   - So c₃ ∝ c with a ratio near the lattice baseline 1/6: no sign of c₃/c → 0 at any c in reach.
   - Lowering the gap or c floors does not change this.
+
+## N13 (descriptive, no bar; registered before computing): coin correction to c₃/c versus c
+- **Data.** Saved family points only, no new descent: T-nodes 0, 4, 6, 8, 10, 12, 14, 16, 18 (c = 0.146–0.207) and the
+  N8, N10 and N10b endpoints (c = 0.113, 0.104, 0.100, 0.060).
+- **Per point.** All 12 + band c₃/c values (clusters matched as in N9), and their deviation from the lattice baseline
+  −Σk̂⁴/6 + c²/6 (the reviewer's lattice term).
+- **Report.** max and rms deviation against c, with a log–log slope. A slope ≈ 2 would mean the coin correction to
+  c₃/c is O(c²), so c₃/c → −Σk̂⁴/6 ≠ 0 as c → 0. That would make third-order nulling impossible near the continuum
+  limit on this family.
