@@ -1224,3 +1224,50 @@ Review verdict: OK with amendments. All are adopted.
   4. The y₃ control is coded: against n14.json at N8end, and against the N15 step-2 T8 total ratios at T8.
   5. Report the null ratio.
 - **Frozen before the run:** sha256 `e39_n18_20.py` = dba10608…f71ff440b and `e38_n15_c3exact.py` = 429913c4…6f3f04.
+
+## N18 result (`runs/E26_tnodes/n18.json`): registered bar **not met** (implementation errors in the check). The lemma's family items pass.
+- **Family points (5 × 4 clusters × DIRS26).**
+  - ‖[M,h]‖/(‖M‖‖h‖) ≤ **2.9e−11** (bar 1e−9 ✓).
+  - 3-invariant fit residual ≤ **1.6e−12** (✓).
+  - γ/β (coefficient on Σd_i²H_i² relative to h²) ≤ 6e−11.
+  - In-cluster ψ′ share ≤ 7.5e−13.
+  - max|t₂| ≤ 7e−14 at each point; fit imaginary parts ≤ 1.8e−11.
+- **Generic coins (5 × 6 T clusters).**
+  - Commutator **0.018–1.32**; γ/β **0.04–81**; in-cluster share 0.03–1.0.
+  - Fit residual about 1e−14, so the 3-invariant covariant form holds for any coin (claim B premise ✓).
+- **Claim A as registered: max 0.163 (bar 1e−9 ✗).** Post-hoc diagnosis (implementation error in `lemma_cluster`,
+  recorded):
+  - The prediction used eigenvectors of `E19.h_of`, but e38 uses `qca.dispersion.H1`. The matrices agree to 1e−17,
+    yet `eigh` returned eigenvectors differing by phase (max|W_H1 − W_hof| = 1.89 at 2 of the 30 clusters).
+  - Recomputed with the H1 basis for both (diagnostic, not the registered run): claim A holds to **3.6e−13** on all 30
+    generic clusters × DIRS26.
+- **Amendment-3 check (generic e38 c₃ vs Cauchy r = 0.02): max diff 1.79 (✗).** Post-hoc diagnosis:
+  - The single outlier is coin 1, cluster 11, 111 direction, where the H1 splitting is 0.046 and c₃ = ±2.42. There
+    r = 0.02 lies outside the Cauchy convergence radius (4.207).
+  - Cauchy at r = 0.005, M = 32 gives **2.41997**, equal to the exact formula. All other generic cases agree to ≤ 1e−6.
+- **Reading.**
+  - The lemma (tensor c₂ = 0 ⇒ M ∝ I − h²/c² ⇒ [M,h] = 0 ⇒ in-cluster ψ′ = 0) is supported analytically (reviewer
+    confirmed claim B) and numerically on the family.
+  - The registered generic claim-A bar failed because of my check code; the corrected diagnostic passes.
+  - The lemma explains F69's structural zero. It does not prove F67.
+
+## N19 result (`n19.json`): registered prediction **not met** (by one cluster). Descriptive: the lock is near-axial.
+- argmin_s ratio:
+  - N8end: 1.0, 1.0, 0.967, 1.0;
+  - T8: 0.967, 1.0, **0.867**, 1.0.
+  - None is flat-unresolved. dim K = 29; null ratio √(29/49) = 0.77.
+- ratio at s = 1: 0.006–0.025. At s = 1/3 (111): 0.04–0.36. For T8 cl3 the minimum is 0.0137 at s = 0.867 vs 0.0149
+  at s = 1.
+- a and b separately are not locked (ratio_a 0.07–0.33, ratio_b 0.02–0.41). The locked combination is a + b·s with s
+  at or near 1, i.e. essentially the axial one.
+- Controls: the s = 1 and s = 1/3 ratios reproduce N14 (N8end z: 0.0122/0.0221/0.0062/0.0068).
+
+## N20 result (`n20_N8end.json`, `n20_T8.json`): bar **not met**. The axial lock does not extend to fifth order.
+- Cross-check r = 0.05 vs 0.04: 1.8e−8 and 9.9e−9 (≤ 1e−6 ✓). Control y₃ ratios reproduce N14/N15 to 10% (✓ both).
+- y₅ family/full ratios:
+  - N8end: 0.089, 0.056, 0.296, 0.295;
+  - T8: 0.106, 0.049, 0.279, 0.282 (bar ≤ 0.05).
+  - Below the null ratio 0.77 but far above the y₃ lock (0.006–0.025).
+- y₅ values: N8end +0.0033, +0.0025, −0.0055, −0.0055; sin-law 0.0073. T8: +0.0018, +0.0024, −0.022, −0.022; sin-law
+  0.0064. y₅ is not at the sin-law value.
+- (The reviewer had already seen the N8end ratios; disclosed above.)

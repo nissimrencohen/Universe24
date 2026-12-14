@@ -847,3 +847,16 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   space 0.05–0.32) with opposite sign. The total varies 0.006–0.025. The gauge piece varies ≤ 0.04.
 - In-cluster ψ′ is ≤ 7e−13 at five family points, vs 0.45–0.94 at five generic coins. This is a structural property of
   the tensor-null family, a lead for an analytic proof of F67 (see PREREG N15 result). Not yet a proof.
+
+## F70 — N18: on the tensor-null family the cone clusters' second-order operator commutes with first order (lemma), so in-cluster ψ′ = 0
+- O-covariance gives M(k̂) = α·I + β·h² + γ·Σk̂_i²H_i² for any coin (fit residual ~1e−13).
+- Tensor c₂ = 0 on the cone bands forces γ = 0 and α = −βc², so M ∝ (I − h²/c²) and [M, h] = 0. On the family:
+  ‖[M,h]‖ ≤ 3e−11 and γ/β ≤ 6e−11. At generic coins: 0.02–1.3 and 0.04–81.
+- With ψ′_{b′} = M_{b′b}/(s − s′) (verified to 4e−13 after correcting a basis-phase bug in the check; the registered
+  bar failed on that bug), in-cluster ψ′ vanishes. This explains F69's zero; it is **not** a proof of F67.
+
+## F71 — N19/N20: the third-order lock is near-axial and does not extend to fifth order
+- The family/full gradient ratio of a + b·s is minimal at s = Σk̂⁴ ≈ 1 (6 of 8 at s = 1, others 0.967, 0.867).
+  At 111 it rises to 0.04–0.36. a and b alone are not locked.
+- Fifth-order axial y₅: ratio 0.05–0.30 (bar 0.05, not met), vs 0.006–0.025 for y₃. y₅ is not at the sin-law value.
+- The lock is a third-order, axial near-degeneracy, not an all-orders axial structure.
