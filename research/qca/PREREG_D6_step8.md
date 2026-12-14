@@ -1074,3 +1074,32 @@ Review verdict: OK with amendments. All are adopted.
     part is −s‖ψ′‖².
   - At the N8 endpoint, clusters 1–2 × 3 directions: c₃ matches `band_coeffs` to **≤ 7e−11**; c₂ comes out at float
     zero (≤ 2e−15).
+
+### Review of N15–N17 (one fresh reviewer for the batch) and amendments (before any registered run)
+- **N15: OK with amendments.**
+  1. The **prereg text's off-cluster factor was wrong.** The correct form is
+     ⟨m|ψ′⟩ = −i⟨m|D|ψ⟩/(1 − e^{−iθ_m}) = (−½cot(θ_m/2) − i/2)⟨m|D|ψ⟩. The code (`e38`) already uses the equivalent
+     i·l₀⟨m|D|b⟩/(λ_m − l₀); the reviewer's independent implementation also matches Cauchy, to 8.6e−11.
+  2. The gauge is stated as parallel transport: ⟨ψ|ψ′⟩ = 0 and ⟨ψ|ψ″⟩ = −‖ψ′‖².
+  3. ψ″ off-cluster from R₂. The in-cluster ψ″ drops out of c₃. In-cluster ψ′_j = ⟨j|M|ψ⟩/(λ_ψ − λ_j) (e19 mmat).
+  4. The r = 0.01 vs 0.02 extraction is logged.
+  5. **Step 2 redefined.**
+     - The "lattice term" is **not** a separate piece of the formula, so it is dropped.
+     - Step 2 now reports, for the z components, the family gradient vs the full gradient (as in N14) of the three
+       registered pieces: gauge −s‖ψ′‖²/3, out Re Σ conj⟨m|ψ″⟩⟨m|D|b⟩/3, and ⟨ψ′|D|ψ′⟩/3.
+     - Plus a structural test of whether in-cluster ψ′ ≈ 0 (3e−13 at N11) holds for a generic coin (5 random p) or
+       only on the family.
+- **N16: OK with amendments.**
+  1. `lm_combined(sectors=())` crashes on `.max()` of an empty array. Fixed in e19 (hist line) and e32 `retract` with
+     `.max(initial=0.0)`; this does not change behaviour for non-empty arrays.
+  2. λ grid 1e3, 1e2, 10, 1, 0.1, 1e−2, 1e−3, warm-started down. **λ = 0 runs separately** from the N8 endpoint.
+     maxit 30 per λ (time budget, declared).
+  3. Weight **t₂/c** (pairs with c₃/c).
+  4. Accept on the combined objective. LM step via SVD with a relative cutoff 1e−6·σ₁. Per λ report c, s, the cone
+     check and max|t₂| (tensor so_residuals on DIRS26). Points are "achieved", i.e. upper bounds on the front.
+- **N17: OK with amendments.**
+  1. Add a fit of r/k³ = c₃ + c₄k + c₅k²; its c₃ must match Cauchy c₃ to 10% (the slope bar alone only bounds
+     c₃/c ≲ 5e−5).
+  2. Report k* = |c₃/c₄|; the slope test is valid only for k* < k_min.
+  3. c₁ and c₂ are the band's own Cauchy values (already so).
+  4. Log the band-tracking gap. This checks one component, not full nulling.

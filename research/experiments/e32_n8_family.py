@@ -87,7 +87,7 @@ def tr_step(J, r, delta, E=None):
 
 def retract(q):
     q2, r, n1, it, _ = E19.lm_combined(q.copy(), sectors=('tensor',), maxit=200)
-    return q2, float(np.abs(r[:n1]).max()), float(np.abs(r[n1:]).max())
+    return q2, float(np.abs(r[:n1]).max()), float(np.abs(r[n1:]).max(initial=0.0))
 
 
 def trial(p, K, J, r, g, G, delta):

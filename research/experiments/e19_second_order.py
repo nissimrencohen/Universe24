@@ -166,7 +166,7 @@ def lm_combined(p, sectors=('spinor', 'tensor'), dirs=DIRS26, maxit=400, tol=1e-
             lam *= 10
         best.append(np.sum(r ** 2))
         if it % 10 == 0:
-            hist.append((it, float(np.abs(r[:n1]).max()), float(np.abs(r[n1:]).max()), float(np.sqrt(best[-1]))))
+            hist.append((it, float(np.abs(r[:n1]).max()), float(np.abs(r[n1:]).max(initial=0.0)), float(np.sqrt(best[-1]))))
             if logf:
                 logf(it, 'first', f'{hist[-1][1]:.2e}', 'second', f'{hist[-1][2]:.2e}', 'norm', f'{hist[-1][3]:.3e}',
                      'c', round(0.05 + p[48] ** 2, 5))
