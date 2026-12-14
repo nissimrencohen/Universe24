@@ -343,3 +343,19 @@ Verdict: OK with amendments. All are adopted.
 - **Obstruction evidence** requires s ≤ 0.05 (or absolute ≤ 1e−6) and Φ > 1e−6 at ≥ 6 of the non-floor-limited
   endpoints.
 - Endpoints with 1e−11 < max|R| ≤ 1e−4 and no further GN-SQP progress get an e23 guarded-GN polish on the active set.
+
+### N5b (new registration, written after seeing 6/22 N5 runs; N5 continues unchanged as registered)
+- **Observation that motivated it.** In all 6 finished N5 runs the trust radius collapsed to 1e−5 to 5e−5 with
+  min gap = 0.25. Status is maxit or "trust region collapsed", with Φ reduced only from 2.4 → 2.0 (base1) and
+  16.9 → 8.3 (cf0.06).
+  - Diagnosis: the strict acceptance (true gap ≥ 0.25 − 1e−9) against second-order gap curvature caps steps at
+    ~√(1e−9/κ). This is a Maratos-type effect, an optimizer limit.
+- **Change** (everything else exactly as N5):
+  - (i) **interior margin:** the QP uses g + G d ≥ 0.25 + ε, with ε = 1e−4;
+  - (ii) **one second-order correction:** if a trial step fails only the gap test, re-linearise the gaps at p + d,
+    re-solve the QP from p with the shifted constraint g + G d ≥ 0.25 + ε − (g(p + d) − g − G d), and re-test;
+  - (iii) acceptance is unchanged: true Φ decreases and the true min gap is ≥ 0.25 − 1e−9.
+- **Runs:** the same 22 starts, after N5 completes (4 cores).
+- **Bar and readings:** as N5. The final gaps may sit up to 1e−4 above 0.25, which is irrelevant to the bar.
+- If N5b also stalls (Δ < 1e−6 with s > 0.05), it is read as the third optimizer null. No further solver variants in
+  this round.
