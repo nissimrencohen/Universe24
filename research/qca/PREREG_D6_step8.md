@@ -131,3 +131,46 @@ Review verdict: not OK as written. All points are adopted.
 - The near-mass coin (cos φ = 1e−3) gives slopes 1.67 / 2.00 / 2.00. The low x = 0.1 value is the same floor.
 - The M2′ fit and its synthetic-recovery check were **not run**: the zero-parameter prediction supersedes them.
 - E5/2 was not tested.
+
+## Own ideas (registered before any run; one reviewer for all three)
+
+Context: R2, A1 and I1 all stall at the 0.25 gap wall. The tensor-null set around R2's nodes has a kernel of dimension
+21–24 with the active gaps included (T-nodes, below).
+
+### N3 (cheapest): the E5/2 Dirac block, the same zero-parameter P2
+- Same as R4′ with 'E5/2' in place of 'E1/2': same coins, m-grid, x-grid and controls.
+- **Float-floor exemption, registered now:** points with P2 error < 1e−10 are dropped from slope fits. A slope needs
+  ≥ 2 points.
+- **Bar:**
+  - P2 slope ≥ 1.8 at every (coin, x) with ≥ 2 points;
+  - M0 slope ≤ 1.2;
+  - no-ν slope ≤ 1.2 at x = 10 on ≥ 1 coin.
+- **Meaning.** The second spinor irrep has the same Dirac + O(k²) structure. Completes F56. It does not change the
+  main conclusion.
+
+### N4: is spinor nulling locally obstructed on the tensor-null manifold?
+- At each of the 9 nodes:
+  - K = orthonormal kernel basis of [tensor second-order; active-gap equalities] within the U1 tangent (as in T-nodes);
+  - J_s = Jacobian of the spinor second-order residual r_s (DIRS26);
+  - **report:** rank(J_s K) with singular-value gap; dim K; the number of spinor rows of effective rank;
+    f = ‖r_s − J_s K (J_s K)⁺ r_s‖ / ‖r_s‖, the part of r_s that no first-order move along the manifold can reduce.
+- **Registered readings:**
+  - f ≤ 1e−6 at all 9 nodes: **no first-order local obstruction.** The stalls are then inequality-driven (gap wall) or
+    global.
+  - f ≥ 0.1 at all 9 nodes: **local codimension obstruction.** Spinor nulling is not reachable to first order from the
+    tensor-null manifold.
+  - Otherwise: mixed, reported per node.
+- Not a proof either way: first order only. Low cost.
+
+### N1: is the 0.25 gap rule the whole obstruction? (only if N4 gives "no local obstruction")
+- Joint LM: U1 + both sectors' second order. Starts: the 9 T-nodes. Gap floor g ∈ {0.20, 0.15, 0.10, 0.05}, as the
+  e17 GAP constant, overridden.
+- **Bar for "the gap rule is the obstruction":**
+  - full nulling (max residual ≤ 1e−10, both sectors and U1) at some g ≥ 0.10 from ≥ 2 starts;
+  - Riesz-certified by `e24_cert.py` (an independent method);
+  - the achieved min gap is reported, together with the largest g that succeeds.
+- **Null:** no success at g ≥ 0.05.
+- **Meaning if met.** Universal second-order nulling is possible only by crowding the quasi-energy circle below 0.25,
+  i.e. near-degeneracy.
+  - It does not by itself change the main conclusion (the gap rule is our registered practice).
+  - A second reviewer is required before any significance claim.
