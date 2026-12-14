@@ -12,8 +12,9 @@ import numpy as np
 P, S = W.P, W.S
 OUT = W.OUT
 BAR = W.WIN_BAR
-CHUNK = 1 << 16                 # k-points per task
+CHUNK = 4096                    # k-points per task (review MUST-FIX 1: 65536 needs ~5 GB per process)
 LIP_PAIRS = 2000                # sanity check of the 2-Lipschitz claim (descriptive)
+STAGE = 1
 
 
 def coin_list():
@@ -58,7 +59,7 @@ def window_from(occ_bits, sig, n):
     Wd = {}
     for s, bits in occ_bits.items():
         b = np.flatnonzero(np.unpackbits(bits)[:P.NBIN])
-        empty = (np.diff(np.concatenate([b, [b[0] + P.NBIN]])) - 1).max() * P.TWO_PI / P.NBIN
+        empty = ((np.diff(np.concatenate([b, [b[0] + P.NBIN]])) - 1).max() - 1) * P.TWO_PI / P.NBIN  # SHOULD-FIX 5: -1 bin
         Wd[s] = min(P.TWO_PI, P.TWO_PI - empty + 4 * np.pi / n)
     return float(np.pi - (Wd[sig[0]] + Wd[sig[1]]) / 2), {s: float(w) for s, w in Wd.items()}
 
@@ -74,19 +75,23 @@ def lip_check(c, seed=7):
         A = P.sector_block(P.U_of_k(k, C), s); B = P.sector_block(P.U_of_k(k + dk, C), s)
         pa = np.sort(np.mod(np.angle(np.linalg.eigvals(A @ A)), P.TWO_PI), -1)
         pb = np.sort(np.mod(np.angle(np.linalg.eigvals(B @ B)), P.TWO_PI), -1)
-        d = np.abs(pa - pb); d = np.minimum(d, P.TWO_PI - d)
-        ok = d.max(-1) < 0.5                                   # skip pairs where sorting wraps at 0 / 2pi
-        worst = max(worst, float((d.max(-1)[ok] / np.abs(dk[ok]).max(-1)).max()))
+        best = np.full(len(k), np.inf)                         # SHOULD-FIX 4: wrap-aware, best cyclic matching
+        for r in range(pa.shape[-1]):
+            d = np.abs(pa - np.roll(pb, r, -1)); d = np.minimum(d, P.TWO_PI - d)
+            best = np.minimum(best, d.max(-1))
+        worst = max(worst, float((best / np.abs(dk).max(-1)).max()))
     return worst
 
 
 def plan(coins, smoke):
-    """Registered grids: n = 192 (unshifted) for all coins; n = 384 and n = 192 shifted by half a step for the top 5."""
+    """Stage 1: n = 192 for all coins, plus n = 192 shifted by half a step for the top 5.
+    Stage 2 (only if stage 1 is NOT FOUND; review SHOULD-FIX 6): n = 384 for the top 5."""
     jobs = []
     for ci, c in enumerate(coins):
-        grids = [(192, (0., 0., 0.))]
-        if ci < 5:
-            grids += [(384, (0., 0., 0.)), (192, (0.5, 0.5, 0.5))]
+        if STAGE == 1:
+            grids = [(192, (0., 0., 0.))] + ([(192, (0.5, 0.5, 0.5))] if ci < 5 else [])
+        else:
+            grids = [(384, (0., 0., 0.))] if ci < 5 else []
         if smoke:
             grids = [(24, (0., 0., 0.))]
         for n, sh in grids:
@@ -117,30 +122,52 @@ def run(procs, smoke=False):
         win, Wd = window_from(occ, c['sig'], n)
         res.append({'coin': ci, 'idx': c['idx'], 'sig': c['sig'], 'n': n, 'shift': list(sh), 'win_cert': win,
                     'W_cert': Wd, 'win96': c['win96']})
-    lip = [lip_check(c) for c in coins[:5]]
+    lip = [lip_check(c) for c in coins[:5]] + [lip_check(c) for c in coins[5:] if c['sig'] != 'ss']  # + vv coin
     out = {'results': res, 'max_unitarity_defect': unit, 'lipschitz_ratio_top5': lip}
-    (OUT / ('w2_smoke.json' if smoke else 'w2_refine.json')).write_text(json.dumps(out, indent=1))
+    (OUT / ('w2_smoke.json' if smoke else f'w2_refine_s{STAGE}.json')).write_text(json.dumps(out, indent=1))
     S.log('H-W2 saved', len(res))
 
 
 def analyze(smoke=False):
-    d = json.loads((OUT / ('w2_smoke.json' if smoke else 'w2_refine.json')).read_text())
+    files = [OUT / 'w2_smoke.json'] if smoke else [f for f in (OUT / 'w2_refine_s1.json', OUT / 'w2_refine_s2.json') if f.exists()]
+    ds = [json.loads(f.read_text()) for f in files]
+    results = [r for d in ds for r in d['results']]
     best = {}
-    for r in d['results']:
+    for r in results:
         best[r['coin']] = max(best.get(r['coin'], -9), r['win_cert'])
-    top = max(d['results'], key=lambda r: r['win_cert'])
+    top = max(results, key=lambda r: r['win_cert'])
+    # review SHOULD-FIX 3: raw arcs (W - 4pi/n) must not shrink on nested grids, and no raw arc may exceed any certified W
+    cert96 = json.loads((OUT / 'certify.json').read_text())
+    viol = []
+    for ci in sorted(best):
+        rows = [r for r in results if r['coin'] == ci]
+        idx = rows[0]['idx']
+        grids = [(96, [0, 0, 0], cert96[idx]['W_cert'])] + [(r['n'], r['shift'], r['W_cert']) for r in rows]
+        raw = [(n, sh, {s: w - 4 * np.pi / n for s, w in Wd.items()}) for n, sh, Wd in grids]
+        for n1, sh1, r1 in raw:
+            for n2, sh2, Wd2 in grids:
+                for s in r1:
+                    if r1[s] > Wd2[s] + 1e-9:
+                        viol.append(['raw>cert', ci, n1, sh1, n2, sh2, s])
+            for n2, sh2, r2 in raw:
+                if sh1 == sh2 == [0, 0, 0] and n2 > n1 and n2 % n1 == 0:
+                    for s in r1:
+                        if r2[s] < r1[s] - 2 * P.TWO_PI / P.NBIN:   # allow the one-bin change of SHOULD-FIX 5
+                            viol.append(['nest', ci, n1, n2, s])
     verdict = 'PASS (pending break-it review)' if top['win_cert'] >= BAR else 'NOT FOUND (not a no-go)'
     out = {'bar': BAR, 'best': top, 'best_per_coin': best, 'n_coins_at_bar': sum(v >= BAR for v in best.values()),
-           'max_unitarity_defect': d['max_unitarity_defect'], 'lipschitz_ratio_top5': d['lipschitz_ratio_top5'],
-           'H_W2': verdict}
+           'max_unitarity_defect': max(d['max_unitarity_defect'] for d in ds),
+           'lipschitz_ratio': [d['lipschitz_ratio_top5'] for d in ds], 'consistency_violations': viol,
+           'stages': [f.name for f in files], 'H_W2': verdict}
     (OUT / ('w2_analysis_smoke.json' if smoke else 'w2_analysis.json')).write_text(json.dumps(out, indent=1))
-    S.log('H-W2', verdict, round(top['win_cert'], 4), 'n', top['n'], 'coin', top['coin'])
+    S.log('H-W2', verdict, round(top['win_cert'], 4), 'n', top['n'], 'coin', top['coin'], 'violations', len(viol))
 
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
     procs = int(sys.argv[2]) if len(sys.argv) > 2 else 16
     if cmd == 'run':
+        STAGE = int(sys.argv[3]) if len(sys.argv) > 3 else 1
         run(procs)
     elif cmd == 'analyze':
         analyze()

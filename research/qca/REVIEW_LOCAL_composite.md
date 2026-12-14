@@ -91,3 +91,15 @@ Verdict: RUN WITH FIXES. The trade-off algebra was checked as correct; the answe
 - SHOULD-FIX 1 (arm B uninformative): kept for P1 comparability, labelled as uninformative.
 - SHOULD-FIX 2 (prior work): cited (Ahlbrecht et al. 2012; Winkler et al. 2006).
 - SHOULD-FIX 3 (speed grid): search uses n = 6 only to steer; certification and the calibration median both use n = 8.
+
+
+## H-W2 pre-run review (fresh reviewer, 2026-12-14 ~19:25)
+Verdict: RUN WITH FIXES. The bound checked valid: every n_g is ±e_i (2π-periodic, grid covers the torus, also shifted);
+generator of U² is H1 + U H1 U†, norm ≤ 2‖dk‖_inf; bins conservative; window ≥ π − (W_a+W_b)/2 at every K.
+- MUST-FIX 1 memory (CHUNK 65536 → ~5 GB per process, 80 GB for 16): accepted, checked by array size (2.4 GB per U), CHUNK = 4096.
+- MUST-FIX 2 state the expected result (≈1.109, upper bound 1.175; near-certain verification): accepted, in prereg.
+- SHOULD-FIX 3 nested-grid and raw-vs-cert consistency check: accepted, in analyze(); violations void a PASS.
+- SHOULD-FIX 4 wrap-aware Lipschitz check, include vv: accepted (best cyclic matching, no pairs dropped).
+- SHOULD-FIX 5 subtract one bin for rounding: accepted.
+- SHOULD-FIX 6 n = 384 conditional: accepted, stage 2 only if stage 1 is NOT FOUND.
+- SHOULD-FIX 7 speeds n = 8 only, post-hoc coins: accepted, stated in prereg; break-it review will re-check speeds.
