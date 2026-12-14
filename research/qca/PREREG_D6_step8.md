@@ -525,8 +525,8 @@ Review verdict: OK with amendments. All are adopted.
 - **Node 16 (rerun).** It stalled at iterations 8–11 (no accepted step; c₃ 1.03e−2, U1 9.7e−3, tensor2 2.2e−3). It
   then stopped on "cluster count changed" inside the FD Jacobian (h = 1e−4), i.e. a cluster-merge edge next to the
   stall point. Recorded as a stall, far from the bar.
-- **f with the gap rank (rank rerun, `n6_rank_b.log`).** The fraction of c₃ outside range(J₃K) is 0.08–0.14 at all
-  nodes, i.e. 86–92% of c₃ is first-order removable. Ranks are unchanged.
+- **f with the gap rank (rank rerun, `n6_rank_b.log`).** The fraction of c₃ outside range(J₃K) is 0.05–0.16 (node 14: 0.046; node 10: 0.159) at all
+  nodes, i.e. 84–95% of c₃ is first-order removable. Ranks are unchanged.
 
 ## N7 implementation notes (before results)
 - Script `experiments/e30_n7_cprofile.py`. It is N5b's GN-SQP unchanged (same Prob, residuals, FD, SOC, ε schedule,
