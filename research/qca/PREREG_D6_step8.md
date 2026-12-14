@@ -1006,3 +1006,11 @@ Review verdict: OK with amendments. All are adopted.
   - The pooled log–log slope of 0.80 mixes two regions (T-nodes vs the descent path) and is not meaningful.
   - The family's coin part does not vanish as c → 0, and it never cancels the lattice baseline in all components
     together. The max component (a z-band at ≈ 1/6) is the one the coin barely touches.
+
+## N14 (descriptive, no bar; registered before computing): coin sensitivity of each cone c₃/c component
+- **Question.** The z-bands of clusters 3 and 4 sit at the lattice value ≈ 1/6 through every descent. Is that because
+  they are insensitive to the coin altogether, or only within the family?
+- **Method.** At the N8 endpoint and T-node 14, for all 12 + band components y_j = c₃,ⱼ/c, compare:
+  - ‖∂y_j/∂p‖ over the full 49-dim parameter space (central FD, h = 1e−5);
+  - ‖P_K ∂y_j/∂p‖ within the family kernel.
+- **Report.** Both norms per component and their ratio.
