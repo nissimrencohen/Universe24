@@ -580,3 +580,24 @@ Review verdict: OK with amendments. All are adopted.
 - **Bar.** As N6: max|c₃| ≤ 1e−8 on the family, then the registered k⁴ slope check (≥ 3.8), plus a second reviewer.
 - **Report.** The c₃ trajectory, kernel dimension, c, and whether descent stalls with s₃ = ‖(J₃K)ᵀr₃‖/(‖J₃K‖‖r₃‖)
   small (a family-local minimum) or large.
+
+### N6-KKT review (fresh reviewer) and decision
+- **Verdict.** OK with amendments, but the reviewer's own 0.2 s check changes the reading of N6.
+  - At the node 16 and 14 endpoints, one cone T cluster has slope **0.0300**, exactly the `tclusters` cutoff, and a
+    second is at 0.0304.
+  - The U1/gap block (9.74e−3 at node 16) ≈ c² − 0.03². LM gave up the U1 cone to flatten a cone band, which shrinks
+    its c₃.
+  - The "cluster count changed" stops are the cone count dropping 4 → 3 at the cutoff (6/98 and 13/98 ±h
+    evaluations). The 18-cluster count did not change and no omegas merge.
+  - Min dω is 0.247–0.249 < 0.25, so 6–7 hinge-penalty terms are active.
+  - Correction: `lm_step2` returns at the first rejected step, so the logged iterations were accepted creeping steps
+    at large λ, not "no accepted step".
+- **Decision.** N6-KKT is **withdrawn before running**. Its endpoints sit on a heuristic classification wall, so no
+  stationarity reading would be meaningful (the reviewer's point 7). The design question passes to N8, which keeps
+  U1 = 0 exactly, so every cone slope equals c ≥ 0.05, well clear of 0.03.
+- **N6 result reading corrected.** Part of the c₃ "reduction" in N6 comes from degrading a cone (smaller slope), not
+  from third-order nulling. N6 is a null with an artefactual trajectory.
+- **Amendments carried into N8.**
+  - (i) Report c₃/c alongside c₃.
+  - (ii) Cone criterion: slope ≥ c/2, checked at every accepted point.
+  - (iii) Report all 6 T-cluster slopes, min dω and the active-gap count at the endpoint.
