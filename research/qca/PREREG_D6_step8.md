@@ -882,3 +882,32 @@ Review verdict: OK with amendments. All are adopted.
   - Otherwise inconclusive.
 - **Limits.** Local search on one connected family branch. "Supported" is not a proof. The c and gap floors are
   reported as possible confounds, as in N10.
+
+### N11 review (fresh reviewer) and amendment (before any run). All adopted, except where noted.
+1. **(Blocking) Stationarity.** For a scalar residual s ≡ 1, so the planned test was empty.
+   - Replaced by a KKT test. The free-subspace gradient ‖P_free∇_K(c₃ⱼ/c)‖ must be ≤ 1e−2 × its start value. P_free
+     is the kernel minus the pinned gap and c rows.
+   - NNLS multipliers are reported for the pinned gaps and the c bound.
+   - Trust-region collapse alone is **not** stationarity.
+2. **(Blocking) Floors.** Every run is done at floors A (gap 0.25, CMIN 0.10) and B (gap 0.15, CMIN 0.06); the
+   parametrisation keeps c ≥ 0.05.
+   - New outcome **"floor-bound"**: the support level is met only with floors A, or the minimiser sits on a floor.
+   - **"Supported"** only if |c₃ⱼ/c| ≥ 0.03 at a KKT point under floors B. Even then it is stated as local, for
+     c ≥ 0.05.
+3. **Rejection.**
+   - H11 is also rejected on a sign change between accepted points, confirmed by bisection along the retracted
+     segment to |value| ≤ 1e−3.
+   - Clusters are tracked with N9's `matched` (irrep + ω continuity). The cone check is kept. The endpoint is checked
+     with `band_coeffs` at r = 0.02 vs 0.01.
+4. **Start values** (the −0.060/−0.090/−0.095 came from probe points whose p was not saved) are replaced by
+   amendment 5.
+5. **Selection.**
+   - The linearised distance |rⱼ|/‖P_free∇rⱼ‖ is computed for all 12 components at nodes 8, 10, 12, 16, 18 and the
+     N8 endpoint, and saved before any descent run (`n11_select.json`).
+   - The 3 components with the smallest distance are run, each from its 2 nearest nodes, under both floor settings:
+     12 runs.
+6. **Analytic note (reviewer, hand derivation, not FD-checked).** The coin contribution splits into the lattice term
+   (s³ − ⟨K³⟩)/6, a negative-definite csc² term, and an indefinite remainder that cancels 35–65% of it. So there is no
+   sum-of-squares sign argument. Logging the three parts along paths is **not implemented**: the formula is not
+   verified. This is noted as a deviation.
+7. **Risk acknowledged:** toward "supported". It is controlled by 1, 2 and 5.
