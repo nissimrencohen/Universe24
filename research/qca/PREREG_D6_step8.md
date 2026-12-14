@@ -1190,3 +1190,37 @@ Review verdict: OK with amendments. All are adopted.
     (ψ′_{b′} = M_{b′b}/(s − s′)), and the 3-invariant fit residual is ≤ 1.1e−13.
   - At N8end cluster 1: commutator 1.8e−14 and γ/β = 3e−14. At the generic coin: γ/β = 0.36–4.6.
   - e38 now also returns the `in1` vector (an additive change).
+
+### Review of N18–N20 (one fresh reviewer for the batch) and amendments (before any registered run)
+- **Disclosure (result exposure).** To size the finite-difference noise, the reviewer computed the N20 gradients at
+  N8end.
+  - z / + band y₅ family/full ratios: 0.089, 0.056, 0.30, 0.29 (the bar would fail at N8end).
+  - y₃ control: 0.012, 0.022, 0.006, 0.007 (matches N14).
+  - The registered bar (prereg commit 98c2bfd) is **not** changed; N20 runs as registered. Its N8end outcome was known
+    to the reviewer, and now to me, before the run.
+- **N18: OK with amendments.**
+  1. Claim A wording corrected. The e38 source is ⟨b′|D²|b⟩ + Σ_m(−1 − i·cot(θ_m/2))⟨b′|D|m⟩⟨m|D|b⟩. The **−1 part**
+     cancels D² (not a −i/2 part). So t = 2i·M_{b′b} and ψ′_{b′} = +M_{b′b}/(s − s′), with no phase.
+  2. The claim-A metric uses ‖got − pred‖ only (the sign is fixed at +); this was already the case after the smoke fix.
+  3. Added: e38 c₃ vs Cauchy at the 5 generic coins. N15 validated the in-cluster block only where in1 ≈ 0; the
+     reviewer found ~1e−10 with in1 = O(1).
+  4. Added: the imaginary parts of the fit coefficients and max|t₂| at each family point.
+  5. Claim B confirmed by the reviewer:
+     - the matched clusters are T1, T2, T1, T2, all 'vec';
+     - h has spectrum (+c, 0, −c);
+     - the sectors decouple;
+     - the cone diagonal is α + β_E(s − 1/3)/2 + β_T(1 − s)/2, so β_E = β_T and α = −β/3;
+     - the fit span {I, h², Σd_i²H_i²} is gauge-independent.
+- **N19: OK with amendments.**
+  1. The reconstruction is valid; it predicts the 110 values from a and b to ≤ 1e−9.
+  2. No helicity issue.
+  3. Cauchy settings: r = 0.02, M = 16 (`cplus`).
+  4. **Flatness rule:** if max_s ratio / min_s ratio < 2, the location is "unresolved" and excluded from pass or fail.
+  5. Report dim K and the random null ratio √(dim K/49) ≈ 0.77.
+- **N20: OK with amendments.**
+  1. Feasibility confirmed: c₅ is stable for r = 0.03–0.2, and noise is ~1e−8.
+  2. Gradients are stable to ~1% across r and h.
+  3. The sin-law c₅/c = 1/120 − c²/12 + 3c⁴/40 is checked.
+  4. The y₃ control is coded: against n14.json at N8end, and against the N15 step-2 T8 total ratios at T8.
+  5. Report the null ratio.
+- **Frozen before the run:** sha256 `e39_n18_20.py` = dba10608…f71ff440b and `e38_n15_c3exact.py` = 429913c4…6f3f04.

@@ -65,6 +65,25 @@ def lemma():
         ks = [k for k in allcl if not E19.is_spinor(k['B']) and k['dim'] == 3 and list(k['irreps'])[0] in ('T1', 'T2')]
         out['generic'].append([lemma_cluster(C, k, allcl) for k in ks])
         log('N18 generic', [{q: (round(v, 6) if isinstance(v, float) else None) for q, v in r.items() if q != 'coef'} for r in out['generic'][-1]])
+    # amendment 3: e38 c3 vs Cauchy at the generic coins (in1 = O(1) there)
+    rng = np.random.default_rng(7); gd = 0.0
+    for _ in range(5):
+        C = E17.coin(rng.normal(size=48))
+        for k in clusters(C):
+            if E19.is_spinor(k['B']) or k['dim'] != 3 or list(k['irreps'])[0] not in ('T1', 'T2'):
+                continue
+            for d in DIRS:
+                e = np.linalg.eigvalsh(H1(k['B'], d))
+                if np.min(np.diff(e)) > 0.03:
+                    for band in (0, 2):
+                        gd = max(gd, abs(X.c123(C, k, d, band)['c3'] - band_coeffs(C, k['omega'], e[band], d, r=0.02, M=16)[3].real))
+    out['generic_c3_exact_vs_cauchy'] = gd; log('N18 generic c3 exact vs Cauchy max diff %.2e' % gd)
+    out['max_t2'] = {}
+    for lab in PTS:
+        p = loadp(lab); r2, mask = E19.so_residuals(p, E19.roles_full(p), with_mask=True)
+        out['max_t2'][lab] = float(np.abs(r2[~mask]).max())
+    out['fit_imag_max'] = float(max(abs(c.imag) for v in list(out['family'].values()) + out['generic'] for r in v for c in r['coef']))
+    log('N18 max_t2', out['max_t2'], 'fit imag max %.2e' % out['fit_imag_max'])
     fam = [r for v in out['family'].values() for r in v]
     out['bar'] = {'comm_max': max(r['comm'] for r in fam),
                   'claimA_max': max(r['claimA'] for v in out['generic'] for r in v),
@@ -93,11 +112,14 @@ def n19(pts=('N8end', 'T8'), h=1e-5):
             ratio = [float(np.linalg.norm((ga + s * gb) @ K) / np.linalg.norm(ga + s * gb)) for s in ss]
             cl[f'cl{j+1}'] = {'a': float((3 * y[2 * j + 1] - y[2 * j]) / 2), 'b': float(3 * (y[2 * j] - y[2 * j + 1]) / 2),
                               'ratio': ratio, 's_argmin': float(ss[int(np.argmin(ratio))]),
+                              'flat_unresolved': bool(max(ratio) / min(ratio) < 2),
                               'ratio_a': float(np.linalg.norm(ga @ K) / np.linalg.norm(ga)),
                               'ratio_b': float(np.linalg.norm(gb @ K) / np.linalg.norm(gb))}
-        res[lab] = cl
+        res[lab] = cl; res[lab + '_dimK'] = int(K.shape[1]); res['null_ratio'] = float(np.sqrt(K.shape[1] / 49))
         log('N19', lab, {q: (round(v['s_argmin'], 3), round(min(v['ratio']), 4), round(v['ratio'][-1], 4), round(v['ratio'][0], 4)) for q, v in cl.items()})
-    res['prediction_met'] = bool(all(v['s_argmin'] >= 0.9 for lab in pts for v in res[lab].values()))
+    cls = [v for lab in pts for v in res[lab].values()]
+    res['unresolved'] = [bool(v['flat_unresolved']) for v in cls]
+    res['prediction_met'] = bool(all(v['s_argmin'] >= 0.9 for v in cls if not v['flat_unresolved']))
     (OUT / 'n19.json').write_text(json.dumps(res, indent=1, default=JD) + '\n')
     log('N19 DONE prediction', res['prediction_met'])
 
@@ -134,10 +156,20 @@ def n20(lab, h=1e-4):
                            'ratio_y3': float(np.linalg.norm(J[2 * j] @ K) / np.linalg.norm(J[2 * j])),
                            'ratio_y5': float(np.linalg.norm(J[2 * j + 1] @ K) / np.linalg.norm(J[2 * j + 1])),
                            'full_y5': float(np.linalg.norm(J[2 * j + 1])), 'family_y5': float(np.linalg.norm(J[2 * j + 1] @ K))}
+    ref = {'N8end': [json.loads((OUT / 'n14.json').read_text())['N8end'][q][3 * j] for j in range(4) for q in ('family', 'full')],
+           'T8': None}
+    if lab == 'N8end':
+        ctl = [ref['N8end'][2 * j] / ref['N8end'][2 * j + 1] for j in range(4)]
+    else:
+        s2 = json.loads((OUT / 'n15.json').read_text())['step2']['T8']
+        ctl = [s2[f'cl{j+1}']['family'][3] / s2[f'cl{j+1}']['full'][3] for j in range(4)]
+    out['control_ref_y3'] = ctl
+    out['control_ok'] = bool(all(abs(out[f'cl{j+1}']['ratio_y3'] / ctl[j] - 1) <= 0.10 for j in range(4)))
+    out['dimK'] = int(K.shape[1]); out['null_ratio'] = float(np.sqrt(K.shape[1] / 49))
     out['bar_point'] = bool(all(out[f'cl{j+1}']['ratio_y5'] <= 0.05 for j in range(4)))
     (OUT / f'n20_{lab}.json').write_text(json.dumps(out, indent=1, default=JD) + '\n')
     log('N20', lab, {f'cl{j+1}': [round(out[f"cl{j+1}"][q], 4) for q in ('y5', 'ratio_y5', 'ratio_y3')] for j in range(4)}, 'sinlaw y5 %.5f' % base5)
-    log('N20 DONE', lab, 'bar_point', out['bar_point'])
+    log('N20 DONE', lab, 'bar_point', out['bar_point'], 'control_ok', out['control_ok'], ctl)
 
 
 if __name__ == '__main__':
