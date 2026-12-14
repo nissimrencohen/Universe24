@@ -1067,3 +1067,10 @@ Review verdict: OK with amendments. All are adopted.
   eigenphases of U(k) (`qca.dispersion.U_of_k`) for k = 10^{−3…−1.5}, using that band's own Cauchy c₁ and c₂.
 - **Bar.** log–log slope ≥ 3.8 for the target band. The control band (cluster 1 / z, c₃/c ≈ −0.149) must give a
   slope of 2.8–3.2. Points below 1e−13 are dropped (float floor).
+- **N15 implementation note (smoke test before review; not counted toward the bar).**
+  - Verified U(k) = e^{−iκD}U₀ with D diagonal (|Δ| = 6e−17), and D³ = Σk̂⁴·D for the face shifts (8e−17).
+  - `experiments/e38_n15_c3exact.py` implements c₁, c₂ and c₃ from ω′ = ⟨ψ|D|ψ⟩ with the parallel-transport gauge.
+    ψ′ off-cluster comes from order 1, in-cluster from order-2 solvability; ψ″ off-cluster from order 2, and the gauge
+    part is −s‖ψ′‖².
+  - At the N8 endpoint, clusters 1–2 × 3 directions: c₃ matches `band_coeffs` to **≤ 7e−11**; c₂ comes out at float
+    zero (≤ 2e−15).
