@@ -57,3 +57,15 @@ Branch research/local-composite. Written 2026-12-14 ~19:20 local, before any H-W
 - p1w2_refine.py, 16 processes, 4096 k-points per task (review MUST-FIX 1: 65536 would need ~80 GB), EcoQoS opt-out.
   Stage 1 about 9 CPU-hours, about 1 h wall time.
 - Outputs in ignored runs/P1W_composite/w2_*.json.
+
+## Result, stage 1 (2026-12-14, run 19:21–22:49 local, 41472 tasks, rc 0)
+- **H-W2 stage 1: PASS (pending break-it review).** 9 of 19 coins have a certified all-K window ≥ π/3.
+- Best: coin 0 (certify.json index 46, ss), certified window **1.1073** at n = 192 (W_cert 2.0343); expected ≈ 1.109.
+  Top 5: 1.1073, 1.1027, 1.1019, 1.0942, 1.0927. The vv coin: 0.8603.
+- Shifted n = 192 grid gives the same W_cert as the unshifted grid for all top 5 (to every digit). Checked: W is counted in
+  whole bins (7.7e-4); the arc edges are smooth extrema (only ~0.1 % of random k come within 1e-3 of an edge), so half a
+  step moves the edge phase by less than one bin. 20000 random k give raw arc 1.96671, equal to the grid raw arc.
+- Sanity: unitarity defect 3.2e-15; Lipschitz ratios 0.91–0.98 (claim ≤ 2), vv included, no pairs dropped;
+  consistency violations 0. Stage 2 (n = 384) not needed and not run.
+- As registered, this is a near-certain verification, not new evidence. Not yet called significant: the break-it review
+  comes next (independent bound, speeds at n = 16 and other shifts).
