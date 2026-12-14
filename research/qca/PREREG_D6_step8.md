@@ -724,3 +724,40 @@ Review verdict: OK with amendments. All are adopted.
 - **Report.** Final ‖r̃‖, max|c₃|/c, c, s₃ trajectory and status. No bar.
   - **Local minimum:** s₃ ≤ 1e−3 or "trust region collapsed" with s₃ ≤ 1e−2.
   - **Still creeping:** otherwise.
+
+### N9 review (fresh reviewer) and amendment (before any N9 run). All amendments adopted.
+- **Reviewer findings (its own checks, scratch scripts).**
+  - At all 4 N8 points: helicity-even ≤ 5e−10 and the (a, b) fit residual ≤ 4e−10. So U⊥ = 16 trivial directions
+    plus one normal n, and "perp" is |n·r̃|.
+  - J in x-space: σ = 0.56, 0.29, 0.067, 0.026, 0.008, 0.006, **6e−4** (2.75e−4 at node 4), then 2e−6. That is
+    effectively a 2D near-null plane.
+  - The four N8 runs are **one chord**: starts are 0.01 apart in x, ends 5e−4 apart. Their start normals differ by
+    ~23° within the plane. The "invariance" is that this chord is nearly orthogonal to the plane, **not** evidence of a
+    single hyperplane.
+  - Shared direction (within 1.7°): w·x 0.02929 → 0.02946, offset ratio **0.077** (< 0.1). Σ_j c₃,z/c goes
+    −0.6101 → −0.6093 (near-invariant, not exact).
+  - **Analytic.** Unit face shifts give D³ = Σk̂⁴·D along z, 110 and 111, i.e. a **lattice baseline
+    c₃/c = −Σk̂⁴/6** (a = 0, b = −1/6). The endpoint mean b is −0.169.
+    - This explains my earlier "1/6" note: the family endpoint sits near the pure-lattice value.
+    - det U gives Σ_bands c₃ = 0 (helicity-even only), so it cannot bind x. No exact cone-only rule was found. The
+      identity od_z − 4·od_110 + 3·od_111 = 0 is homogeneous (w₀ = 0).
+- **Amended N9 design.**
+  1. **Prespecified normals, frozen before probes.** n₀ and n₄ are the x-space left-null directions (7th left
+     singular vector) of J at the node 0 and node 4 N8 starts, recomputed in the script before any probe. Test
+     statistic per normal: std(w·x)/rms‖x − x̄‖ over held-out probes.
+  2. **Data independence.** Probes come only from nodes 8, 10, 12, 16 and 18 (not 0, 4, 14 or 6, which were N8
+     starts). Near-duplicate nodes in x are reported first.
+  3. **Probes.** t ∈ {0.05, 0.1, 0.2}, 10 accepted per (node, t), i.e. 150 total.
+     - Accepted if U1 and tensor2 ≤ 1e−10, 4 cone clusters, and c ≥ 0.10. No gap requirement (an identity does not
+       need it); gaps are reported. The reject rate is reported.
+     - Cluster identity by irrep label plus circular-ω continuity from the base node.
+  4. **Cloud SVD.** All σ₁…σ₈ are reported. Coverage requires σ₆/σ₁ ≥ 1e−2; otherwise sampling is degenerate and the
+     result inconclusive.
+  5. **Outcomes.**
+     - **H9 supported (for a prespecified normal):** statistic ≤ 1e−3 and |mean w·x| ≥ 100·std(w·x).
+     - **H9 rejected:** statistic ≥ 1e−2 for both n₀ and n₄, **and** σ₈/σ₁ ≥ 1e−2 (no other flat direction).
+     - Otherwise inconclusive; the plain-SVD σ₇ and σ₈ normals are reported descriptively.
+  6. **Descriptive.**
+     - Per-cluster deviation of (a, b)/c from the lattice baseline (0, −1/6) over the cloud.
+     - A fourth direction (1, 2, 3)/√14 (Σk̂⁴ = 1/2), checking a + bΣk̂⁴ beyond the 3 symmetric rays.
+     - The bound converted to max over directions of |a + bΣk̂⁴|.
