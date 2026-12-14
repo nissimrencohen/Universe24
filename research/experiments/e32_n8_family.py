@@ -110,9 +110,9 @@ def accept_ok(q, u1, t2):
     return ok, r, g
 
 
-def run(i, maxit=60):
-    t0 = time.time(); out = {'node': i, 'hist': [], 'preflight': {}}
-    p = np.array(json.loads((E19.OUT / f'lm_tensor_{i}.json').read_text())['p'])
+def run(i, maxit=60, start=None, tag=''):
+    t0 = time.time(); out = {'node': i, 'hist': [], 'preflight': {}, 'start_file': start}
+    p = np.array(json.loads(((OUT / start) if start else (E19.OUT / f'lm_tensor_{i}.json')).read_text())['p'])
     # preflight (a), (b), (d)
     q0, u0, t20 = retract(p); pf = out['preflight']
     pf['a_move'] = float(np.linalg.norm(q0 - p)); pf['a_dc'] = float(abs(cval(q0) - cval(p))); pf['a_ok'] = pf['a_move'] <= 1e-10
@@ -125,7 +125,7 @@ def run(i, maxit=60):
                'd_rank': rka, 'kernel_dim': int(K.shape[1]), 'start_slopes': slopes(p)})
     log('N8 preflight', i, pf)
     if not pf['a_ok']:
-        out['status'] = 'preflight (a) failed'; (OUT / f'n8_{i}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n'); return
+        out['status'] = 'preflight (a) failed'; (OUT / f'n8{tag}_{i}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n'); return
     U0perp = None; delta = 1e-3; status = 'maxit'; path = 0.0; first = True
     r0 = r.copy()
     out['start'] = {'norm_rt': float(np.linalg.norm(r)), 'max_c3': float(np.abs(r).max() * cval(p)), 'c': cval(p)}
@@ -189,9 +189,10 @@ def run(i, maxit=60):
                 'probes': probes, 'final': {'norm_rt': float(np.linalg.norm(r)), 'max_c3': float(np.abs(r).max() * cval(p)),
                 'max_c3_over_c': float(np.abs(r).max()), 'c': cval(p), 'T_slopes': slopes(p), 'min_gap': float(gaps(p).min()),
                 'n_gaps_at_wall': int(np.sum(gaps(p) < 0.25 + 1e-4))}, 'p': p.tolist(), 'secs': time.time() - t0})
-    (OUT / f'n8_{i}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
+    (OUT / f'n8{tag}_{i}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
     log('N8 DONE', i, status, 'structural', struct, out['final'], 'perp %.2e -> %.2e' % (perp_start, perp_end))
 
 
 if __name__ == '__main__':
-    run(int(sys.argv[1]))
+    a = sys.argv[1:]
+    run(int(a[0]), int(a[1]) if len(a) > 1 else 60, a[2] if len(a) > 2 else None, a[3] if len(a) > 3 else '')

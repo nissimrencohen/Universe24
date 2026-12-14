@@ -716,3 +716,11 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** A fifth optimizer-type null. But family-constrained descent from 4 different starts reaches **one
   common point** with c₃/c far from 0. And the start-deficit component of r̃ is conserved to ≤ 3e−3 relative along
   every path. Whether this is a real sum rule is tested by N9 (pre-registered, under review).
+
+## N8b (descriptive extension; registered before running)
+- **Question.** Is the common N8 endpoint a family-local minimum of ‖r̃‖, or did the descent only stop at maxit?
+- **Method.** The same code continues from `n8_14.json` and `n8_6.json` endpoints with maxit = 300. The CLI gains
+  only a start file and maxit; the method is unchanged. Preflight and the structural test are recomputed there.
+- **Report.** Final ‖r̃‖, max|c₃|/c, c, s₃ trajectory and status. No bar.
+  - **Local minimum:** s₃ ≤ 1e−3 or "trust region collapsed" with s₃ ≤ 1e−2.
+  - **Still creeping:** otherwise.
