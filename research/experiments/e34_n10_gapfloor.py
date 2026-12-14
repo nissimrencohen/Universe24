@@ -6,5 +6,10 @@ import e17_universal_cone as E17
 import e32_n8_family as N8
 
 floor, which = float(sys.argv[1]), sys.argv[2]
+cmin = float(sys.argv[3]) if len(sys.argv) > 3 else None
+maxit = int(sys.argv[4]) if len(sys.argv) > 4 else 60
 E17.GAP = floor
-N8.run(14, 60, 'n8_14.json' if which == 'end' else None, f'_g{floor:g}_{which}')
+tag = f'_g{floor:g}_{which}'
+if cmin is not None:
+    N8.CMIN = cmin; tag = f'_g{floor:g}_c{cmin:g}_{which}'
+N8.run(14, maxit, 'n8_14.json' if which == 'end' else None, tag)

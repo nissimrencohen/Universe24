@@ -935,3 +935,36 @@ Review verdict: OK with amendments. All are adopted.
   descent jamming at ‖r̃‖ ≈ 0.51–0.52.
   - The third-order question stays open: no optimizer reached it, and neither N9 nor N11 found a structural
     obstruction.
+
+## N10 result (`runs/E26_tnodes/n8_g{0.25,0.2,0.15}_{end,start}_14.json`)
+
+| floor | start | status | c | ‖r̃‖ | max\|c₃\|/c | s₃ | walls at end | rejects |
+|---|---|---|---|---|---|---|---|---|
+| 0.25 (control) | end | TR collapsed | 0.1130 | 0.5211 | 0.1666 | 0.069 | – | reproduces N8b |
+| 0.25 (control) | start | maxit | 0.1130 | 0.5211 | 0.1666 | 0.070 | – | reproduces N8 node 14 exactly |
+| 0.20 | end | maxit | 0.1041 | 0.5100 | 0.1668 | 0.034 | 0 | no decrease 12 |
+| 0.20 | start | maxit | 0.1040 | 0.5100 | 0.1668 | 0.034 | 0 | no decrease 10, c<CMIN 1 |
+| 0.15 | end | TR collapsed | 0.1000 | 0.5034 | 0.1674 | 0.017 | 1 | **c<CMIN 17** |
+| 0.15 | start | TR collapsed | 0.1000 | 0.5033 | 0.1674 | 0.019 | 1 | **c<CMIN 16** |
+
+- Extraction check at a 0.15 endpoint: r = 0.01 vs 0.02 differ by 3.0e−10.
+- **Registered verdict: inconclusive.**
+  - "Binding" fails: 0.1668 > 0.08 at floor 0.20, with no dose response.
+  - "Not binding" lacks stationarity at 0.20 (creeping, s₃ = 0.034, no gap at the wall) and is **c-floor confounded**
+    at 0.15 (c = 0.1000, rejects all c < CMIN).
+- **Descriptive.**
+  - Lowering the gap floor does **not** lower max|c₃|/c at all (0.1666 → 0.1668 → 0.1674). ‖r̃‖ falls slightly
+    (0.521 → 0.510 → 0.503).
+  - At floor 0.20 no gap is at the wall, yet descent still creeps. So the jam seen in N8b is not only the gap corner.
+  - The max component stays at the lattice-baseline z-band of clusters 3 and 4.
+
+## N10b (extension of N10; registered before running)
+- **Purpose.** Remove the c-floor confound at gap floor 0.15.
+- **Method.**
+  - Identical to N10 (reviewed design) with CMIN = 0.06, i.e. N11 review floor setting B; the parametrisation keeps
+    c ≥ 0.05.
+  - **maxit 150** instead of 60 to address creeping. This is declared before running.
+  - Starts: end and start (node 14). Wrapper `e34_n10_gapfloor.py 0.15 <end|start> 0.06 150`, tag
+    `_g0.15_c0.06_<which>`.
+- **Readings.** As N10: "binding" if max|c₃|/c ≤ 0.08; "not binding" if ≥ 0.15 with stationarity and c not at its
+  floor. Otherwise inconclusive.

@@ -818,3 +818,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - Cluster 1, 111, + band: 0.0075 → 1.8e−5 at an accepted family point (c = 0.117).
 - So there is no per-component sign-definite obstruction. The joint question (all 8 coefficients) remains open; the
   descents jam at ‖r̃‖ ≈ 0.51.
+
+## F65 — N10: lowering the gap floor does not lower max|c₃|/c (inconclusive by registered rule)
+- max|c₃|/c stays at 0.1666–0.1674 for gap floors 0.25, 0.20 and 0.15. ‖r̃‖ falls only 0.521 → 0.503.
+- At floor 0.20 the descent creeps with no gap at the wall. At 0.15 it is c-floor confounded. N10b removes the
+  confound.
