@@ -564,3 +564,19 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** No third-order-null point was found on or near the family. First-order removability is 84–95%
   (f = 0.05–0.16), but LM could not exploit it without breaking U1 and tensor second order.
   - This is not an obstruction proof (fourth optimizer-type null). N6-KKT asks whether the endpoints are stationary.
+
+## N8 (own idea; pre-registered before running; reviewer pending): family-constrained c₃ descent
+- **Motivation.** N6's unconstrained LM lowered c₃ only by leaving the tensor-null family (F60). N8 keeps U1 = 0 and
+  tensor second order = 0 exactly, and moves only along the family.
+- **Method.** Projected Gauss–Newton with retraction. At each iteration:
+  1. K = orthonormal kernel of [tensor second order; active gaps] within the U1 tangent (e26b `kernel`, dim ~21).
+  2. J₃K by central FD along K (t = 1e−4), as in N6 rank.
+  3. z = −lstsq(J₃K, r₃), clipped to ‖z‖ ≤ Δ (Δ₀ = 0.02).
+  4. Retract q = p + Kz onto the family with e19 `lm_combined(sectors=('tensor',), maxit=200)`.
+  5. Accept if the retraction gives U1 and tensor2 ≤ 1e−10, all gaps ≥ 0.25 and max|c₃| decreases. Then Δ ← 2Δ (cap
+     0.2); otherwise Δ ← Δ/4.
+  - Stop at max|c₃| ≤ 1e−8, Δ < 1e−6, 60 iterations, or a change in the cone-cluster count.
+- **Starts.** Nodes 14 (rank 6) and 0 (control node); nodes 4 and 6 if cores are free.
+- **Bar.** As N6: max|c₃| ≤ 1e−8 on the family, then the registered k⁴ slope check (≥ 3.8), plus a second reviewer.
+- **Report.** The c₃ trajectory, kernel dimension, c, and whether descent stalls with s₃ = ‖(J₃K)ᵀr₃‖/(‖J₃K‖‖r₃‖)
+  small (a family-local minimum) or large.
