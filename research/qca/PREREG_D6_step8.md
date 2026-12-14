@@ -1361,3 +1361,22 @@ Review verdict: OK with amendments. All are adopted.
   - Also report per-cluster medians, and compare with each cluster's N21 median.
 - Implementation: e40 is extended with base 'n10b' and an environment override for the c floor and per-t count
   (`N21_CMIN`, `N21_PER`, `N21_SEED`). It writes `n23_n10b.json`.
+
+### Review of N22 (one fresh reviewer) and amendments (before the registered run)
+- **Verdict: OK with amendments.**
+- **Reviewer checks.** The algebra is correct and gauge-free; skipping the own cluster in "out" is correct. Labels are
+  safe: 18 clusters, min gap 0.25, also at p ± h. FD noise is ~5e−11; vec() takes 0.025 s.
+- **Amendments (all applied).**
+  1. Only 20 of 171 pairs are nonzero (among the six T1/T2 clusters). Report the count, and the uniform-null top-3
+     share 3/(number of units).
+  2. Exactly one opposite-sign tie per cluster is structural (e.g. (3,17) = −(17,17)).
+     - (a) Report whether the family gradients are also exactly opposite.
+     - (b) If they are, merge the two pairs into one unit before ranking (decisive test).
+  3. If ranks 3 and 4 tie (relative difference < 1e−6), both choices must pass.
+  4. H22 refers only to this frozen attribution convention: D²b split through P_N, sub-terms summed within a pair.
+     Also report, descriptively, each top unit's family gradient split by sub-term type (gauge, ⟨ψ′|D|ψ′⟩, out_2λ′,
+     out_D²b, out_2iDU₀ψ′).
+  5. Write each label's ω, irrep and dim to the JSON.
+  6. Record a None result under FD instead of crashing. T8 and N8end are in-sample (F67/F69).
+- After the amendments, the decomposition check still gives 2.2e−16.
+- **Frozen:** sha256 `e41_n22_pairs.py` = 8414c104e63c7d497fd307aa19cbafe591db4968be41a545fd2a584f8645eb0c.
