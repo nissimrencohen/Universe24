@@ -1456,3 +1456,16 @@ Review verdict: OK with amendments. All are adopted.
   Cluster 2 goes the other way (1.5× looser). It is also the cluster whose axial c₃/c stays 0.04 off −1/6 (F72).
 - **Confound:** gap floor 0.15 here vs 0.25 in N21. N23 ran from the frozen e40 (sha c1cbb… + N23 amendments,
   recorded); `analyse_n23` was unchanged by the later N24 edit.
+
+## N25 (own idea, motivated post hoc by N22/N23; bar): is each cone cluster's axial c₃ set by its nearest opposite-irrep T partner?
+- **Post-hoc observation (exploratory, from n22 data).**
+  - Clusters 3 and 4 (T1 at ω ≈ 1.51 and T2 at ω ≈ 2.29) are each other's nearest opposite-irrep T partner
+    (Δω ≈ 0.8). The largest pair term of each is the partner's self-term (−0.075), and their y₃ sits at −1/6 + c²/6.
+  - Cluster 2's nearest T partner is closer (Δω ≈ 0.5–0.6), and its y₃ is 0.04 off.
+- **Test.** At the 6 N21 bases + N10b, for each cone cluster:
+  - y₃_red = (1/3c)·Σ of e41 pair terms with both labels in {own, partner}. The partner is the nearest T cluster in ω
+    of the opposite irrep (T1 ↔ T2).
+  - Compare y₃_red with the full y₃ and with the lattice value −1/6 + c²/6.
+- **Prediction (H25).** For clusters 3 and 4 at all 7 points, |y₃_red − (−1/6 + c²/6)| ≤ 0.01: the two-cluster
+  subsystem alone gives the lattice value. Clusters 1–2 are descriptive.
+- Script: `experiments/e42_n25_twocluster.py` (no FD; under a minute).
