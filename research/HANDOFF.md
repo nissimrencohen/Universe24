@@ -1,6 +1,6 @@
-# Handoff note (research audit, D6 rounds 5–6). Read this first after a context reset
+# Handoff note (research audit, D6 rounds 5–8). Read this first after a context reset
 
-Updated 2026-12-14 02:50 UTC. Branch: `research/audit` (push only here; never main or upstream; no PRs).
+Updated 2026-12-14 17:20 UTC. Branch: `research/audit` (push only here; never main or upstream; no PRs).
 
 **Rules.**
 - The Engine is never modified. Experiments live in `research/`, and outputs go to the ignored `runs/`.
@@ -46,6 +46,25 @@ Updated 2026-12-14 02:50 UTC. Branch: `research/audit` (push only here; never ma
   - **I1:** done, null (F55): 10/10 hit maxit, wall-pinned; best max|λ| = 2e−3.
   - The cloud queue from the 22:23 plan is empty.
   - The PC owns P1, L2, #5 and #3-4D.
+
+- **Round 8 (`qca/PREREG_D6_step8.md`; FINDINGS F56–F62). User's 10:42 standing instruction:** never leave the
+  cloud idle. Queue: R4′, then T-nodes, then my own ideas, each with a reviewer at pre-registration.
+  - **R4′:** P2 slopes are about 2, but this is a registered FAIL on the float floor. N3 (E5/2) passes (F56).
+  - **T-nodes:** a ~21-dim tensor-null family (F57).
+  - **N4-KKT:** stalls are not KKT points (F58).
+  - **N5/N5b:** GN-SQP, a third optimizer null (F59).
+  - **N6:** third-order c₃ nulling, null. The trajectory is an artefact: a cone was flattened to the 0.03 cutoff
+    (F60). N6-KKT was withdrawn.
+  - **N7:** Φ*(c) is flat at ~0.008 for c = 0.06–0.20, so no lattice-artefact scaling (F61).
+  - **N8:** family-constrained c₃/c descent. 4 starts converge to one point: c = 0.113, max|c₃|/c = 0.1666, near the
+    lattice baseline −Σk̂⁴/6 (F62).
+  - **N8b:** jams at a nonsmooth corner of the gap walls (s₃ = 0.07).
+  - **N9 (running):** sum-rule test, amended after review. 5 held-out nodes × 30 probes, with frozen normals
+    (`n9_normals.json`). Analyse with `e33_n9_sumrule.py analyse`.
+  - **N10 (registered, reviewer pending):** the same descent with gap floor 0.20 and 0.15, a diagnostic of whether
+    the gap rule is binding. Script: `e32_n8_family.py` with E17.GAP set by a wrapper (not yet written).
+  - Scripts: e29 (N6), e30 (N7), e31 (N6-KKT, unused), e32 (N8/N8b), e33 (N9). The scratch env with scipy is needed
+    for e28c and e30.
 
 **Key code.**
 - `experiments/e17_universal_cone.py`: U1 residuals and recertify.
