@@ -1014,3 +1014,21 @@ Review verdict: OK with amendments. All are adopted.
   - ‖∂y_j/∂p‖ over the full 49-dim parameter space (central FD, h = 1e−5);
   - ‖P_K ∂y_j/∂p‖ within the family kernel.
 - **Report.** Both norms per component and their ratio.
+
+## N14 result (`runs/E26_tnodes/n14.json`; descriptive)
+- **Axial (z) components, all 4 clusters, at both points:**
+  - full-space ‖∂y/∂p‖ = **0.58–0.83**, the largest of all 12 components;
+  - within the family **0.005–0.014**, i.e. ratio **0.01–0.02**.
+- **110 and 111 components:** family/full ratio 0.03–0.36 (largest for clusters 1 and 2).
+- **Reading.**
+  - The constraints that define the family (U1 + tensor second order = 0) almost **lock the axial third-order
+    coefficients**. The coin moves them strongly in general, but hardly at all along the family.
+  - Consistent with the N9 cloud: z spans are only 0.005–0.030.
+  - Not an exact identity: the ratio is 1–2%, not 0. So it is a near-degeneracy.
+- **Consequence.**
+  - The max component (z-band ≈ 1/6) cannot be reduced on the family without leaving it.
+  - That explains why every family-constrained descent (N8, N8b, N10, N10b) stays at max|c₃|/c ≈ 1/6, and why
+    unconstrained LM (N6) lowered c₃ only by breaking U1 and tensor second order.
+  - Third-order nulling on the tensor-null family therefore needs ~60–100 units of family motion in the z-components
+    (|y| ≈ 0.17 at gradient ≈ 0.01), far outside the explored scale.
+  - This is strong evidence, not proof, that it is unreachable on this family.

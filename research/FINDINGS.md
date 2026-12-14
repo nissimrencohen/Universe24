@@ -829,3 +829,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 ## F66 — N13: the coin correction to cone c₃/c is O(1) in c along the descent path
 - rms deviation from the lattice term is 0.041–0.042 for c = 0.113 → 0.060.
 - The max component stays at the lattice-baseline z-band ≈ 1/6.
+
+## F67 — N14: the family nearly locks the axial third-order coefficients
+- The z-components of cone c₃/c have full-space gradients of 0.6–0.8, but within the tensor-null family only
+  0.005–0.014 (1–2%).
+- So the max component (≈ 1/6, at the lattice baseline) is nearly frozen on the family. This explains F60, F62 and
+  F65.
+- Not an exact identity, but third-order nulling would need ~60–100 units of family motion along z.
