@@ -805,3 +805,11 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **Structural outcome.** No by the registered rule (rank 7 > 6). But the start-deficit projection of r̃ is conserved
   along each path.
 - **Follow-up.** N9 (sum-rule test).
+
+## F63 — N9: no linear sum rule on cone c₃/c found; the family image is thin (~4-dim)
+- **Data.** 150 held-out family probes (5 nodes). The prespecified normals from N8 are not invariant (statistic
+  0.02–0.05 ≫ 1e−3).
+- **Image shape.** Cloud σ/σ₁: 1, 0.80, 0.21, 0.12, then ≤ 3.7e−3. The coverage gate fails, so the registered verdict
+  is "inconclusive".
+- **Form of c₃.** a + bΣk̂⁴ is exact to 7e−10, including on a generic direction.
+- **Lower envelope.** The smallest max|c₃|/c seen is 0.173, compared with 0.1666 at the N8 point.

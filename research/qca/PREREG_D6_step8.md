@@ -825,3 +825,24 @@ Review verdict: OK with amendments. All are adopted.
     0.550.
 - **Extraction check:** at the endpoint with the smallest gaps, c₃ is compared between `band_coeffs` r = 0.01 and
   r = 0.02.
+
+## N9 result (`runs/E26_tnodes/n9_result.json`; 150 held-out probes from nodes 8, 10, 12, 16 and 18)
+- **Registered verdict: inconclusive (coverage).**
+  - Cloud σ/σ₁ = 1, 0.80, 0.21, 0.12, **3.7e−3, 3.2e−3, 2.0e−3, 4.0e−4**. The coverage condition σ₆/σ₁ ≥ 1e−2 fails
+    (3.2e−3). At probe steps t ≤ 0.2 the family's image in x-space is effectively **4-dimensional**, with 4 thin
+    directions.
+  - Reject rate: 3 of 153 (retraction). Nearest pair of base nodes: Δx = 0.040.
+- **Prespecified normals** (std(w·x)/rms Δx):
+  - n₇@0: 0.054; n₈@0: 0.021; n₇@4: 0.042; n₈@4: 0.042. All > 1e−3, so **none is invariant** over independent nodes.
+  - The N8 "perp invariance" is therefore path-specific, as the reviewer read it.
+  - "Rejected" is not reached: it also requires σ₈/σ₁ ≥ 1e−2, and σ₈/σ₁ = 4e−4.
+- **Descriptive.**
+  - The a + bΣk̂⁴ form holds to ≤ 5.4e−10 on the 3 symmetric rays, and to **≤ 6.8e−10 on the generic direction
+    (1, 2, 3)/√14**. This confirms F53's form beyond the fitted rays.
+  - Cluster means (a/c, b/c): (−0.218, 0.079), (−0.229, 0.106), (−0.016, −0.163), (−0.068, −0.113). Clusters 3 and
+    4 lie near the lattice baseline (0, −1/6); clusters 1 and 2 are far from it.
+  - The smallest max|c₃|/c over all probes is **0.173**; no probe beats N8's 0.1666.
+- **Reading.**
+  - No single-hyperplane sum rule is supported. The family's c₃ image is thin (rank ~4 at the scale of the probes),
+    so plain sampling cannot separate a curved 4-dim image from additional flat constraints.
+  - The structural question is open, but N9 found no linear rule.
