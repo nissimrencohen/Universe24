@@ -1139,3 +1139,47 @@ Review verdict: OK with amendments. All are adopted.
   - In-cluster ψ′ vanishes on the family but not for generic coins. Analytic route for the F67 proof: in-cluster ψ′ is
     fixed by second-order solvability, ψ′_j ∝ ⟨j|M₂|ψ⟩ within the cluster, so tensor c₂ = 0 plausibly forces it to
     zero. With it gone, c₃ on the family is a purely off-cluster expression. This is to be derived, not assumed.
+
+## Round 8, batch after N15: N18 (analytic lemma for F67/F69), N19 and N20 (own ideas). Pre-registered before running; one reviewer for the batch.
+
+### N18 (analytic): tensor c₂ = 0 forces in-cluster ψ′ = 0 on the vector (cone T) clusters
+- **Claim A (algebraic identity, any coin).**
+  - Take a cone band b of a T cluster, with first-order eigenvalue s of h = P D P, all three h eigenvalues distinct.
+  - The in-cluster first-derivative component toward band b′ (h eigenvalue s′) is ψ′_{b′} = M_{b′b}/(s − s′)·(phase).
+  - M is the Hermitian second-order operator `E19.mmat` (Σ_m ½cot(θ_m/2) P D|m⟩⟨m|D P).
+  - Reason: in e38 the in-cluster source is ⟨b′|D²|b⟩ + Σ_m (−½cot − i/2)·2·⟨b′|D|m⟩⟨m|D|b⟩. The −i/2 part sums to
+    −i(⟨b′|D²|b⟩ − Σ_{j∈cl}⟨b′|D|j⟩⟨j|D|b⟩), and the in-cluster sum vanishes for b′ ≠ b because h is diagonal. So the
+    D² term cancels exactly and only the Hermitian cot part survives.
+- **Claim B (representation counting).**
+  - M(k̂) is quadratic in k̂ and O-covariant on a 3-dim irrep. Sym²(k) = A1 ⊕ E ⊕ T2; Herm(T) = A1 ⊕ T1 ⊕ E ⊕ T2. So
+    M(k̂) = α k̂²·I + β_E Q_E(k̂) + β_T Q_T(k̂): three real invariants.
+  - Requiring the cone-band diagonals ⟨±|M|±⟩ = 0 in all directions (the tensor c₂ = 0 rows) imposes two conditions
+    (the isotropic and the Σk̂⁴ parts). This leaves M = β(k̂² − (k̂·S)²) in the spin-1 form (β_E = β_T), which commutes
+    with h ∝ k̂·S. Hence M_{b′b} = 0 and, by A, in-cluster ψ′ = 0.
+- **Numeric check (bar).** At the 5 N15 family points, all 4 matched T clusters × DIRS26:
+  1. ‖[M, h]‖/(‖M‖‖h‖) ≤ 1e−9.
+  2. At the 5 N15 generic coins, the e38 in-cluster ψ′ equals the A-formula to ≤ 1e−9 relative.
+  3. Report the fit of M(k̂) to the 3-invariant form (relative residual), both at family points and at generic coins.
+     Must be ≤ 1e−9 everywhere, or B's covariance premise fails.
+- **What this does and does not show.** It explains the F69 structural zero. It does **not** prove F67: the axial lock
+  is approximate (1–2%), so no exact identity can hold. With in-cluster ψ′ = 0, c₃ on the family is a purely off-cluster
+  expression (recorded as the reduced formula).
+
+### N19 (own idea, descriptive with a stated prediction): is the lock axial-specific?
+- c₃/c = a + b·s, with s = Σk̂⁴ ∈ [1/3, 1] (F63; exact).
+- At N8end and T8, for each cluster's + band:
+  - a = (3y₁₁₁ − y_z)/2 and b = 3(y_z − y₁₁₁)/2;
+  - full-space and family (kernel_nogap) gradients of a and b by central FD, h = 1e−5;
+  - ratio(s) = ‖P_K∇(a + bs)‖/‖∇(a + bs)‖ on a grid s = 1/3 … 1 (21 points).
+- **Prediction (falsifiable).** argmin_s ratio ≥ 0.9 for all 4 clusters at both points: the lock is axial, consistent
+  with D³ = D along the axes. Otherwise the prediction fails, and the locked combination is reported.
+- Control: y_z and y₁₁₁ at s = 1 and 1/3 must reproduce N14's ratios to 10%.
+
+### N20 (own idea; bar): does the axial lock extend to fifth order?
+- At N8end and T8, the z-direction + band of each cluster, y₅ = c₅/c from `band_coeffs` index 5.
+  - Use r = 0.05, M = 32, cross-checked against r = 0.04, M = 32 (agreement ≤ 1e−6 required, else r is changed and
+    recorded before gradients).
+  - Full and family gradients as N14 (central FD, h = 1e−4).
+- Also report y₅ against the sin-law baseline (arcsin(c·sin κ) series coefficient /c) and against y₃.
+- **Bar.** Family/full ratio ≤ 0.05 for all 4 clusters at both points ⇒ "the axial lock extends to fifth order". The
+  ratio for y₃ (z) is the control and must reproduce N14 to 10%.
