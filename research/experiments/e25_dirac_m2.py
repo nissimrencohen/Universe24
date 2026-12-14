@@ -112,11 +112,14 @@ def main_n3():
     res = {'coins': []}
     for seed in (4000, 4001, 4002):
         r = run_coin(seed, np.pi / 2, 'E5/2', 1e-10); r['seed'] = seed
-        P2 = [s for s in r['slopes']['P2'] if s is not None]
-        r['barA'] = bool(P2) and min(P2) >= 1.8
+        E2 = np.array(r['errors']['P2']); r['dropped'] = [[XS[i], MS[j]] for i in range(3) for j in range(3) if E2[i, j] < 1e-10]
+        full_hi = all(E2[i, j] >= 1e-10 for i in (1, 2) for j in range(3))
+        P2 = r['slopes']['P2']
+        r['inconclusive'] = (not full_hi) or any(s is None for s in P2)
+        r['barA'] = (not r['inconclusive']) and min(P2) >= 1.8
         r['barB'] = max(s for s in r['slopes']['M0'] if s is not None) <= 1.2
         res['coins'].append(r)
-        log(seed, 'E5/2 slopes P2', r['slopes']['P2'], 'M0', r['slopes']['M0'], 'noNu', r['slopes']['noNu'],
+        log(seed, 'E5/2 slopes P2', r['slopes']['P2'], 'dropped', r['dropped'], 'inconcl', r['inconclusive'], 'M0', r['slopes']['M0'], 'noNu', r['slopes']['noNu'],
             'err@1e-3', np.round(np.array(r['errors']['P2'])[:, 1], 9).tolist())
     res['barC'] = any(c['slopes']['noNu'][2] is not None and c['slopes']['noNu'][2] <= 1.2 for c in res['coins'])
     res['PASS'] = all(c['barA'] and c['barB'] for c in res['coins']) and res['barC']

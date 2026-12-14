@@ -750,7 +750,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - There is a coin-dependent common mode β and a helicity splitting ν ≈ −0.033 (seed 4000).
   - These are non-Lorentz O(k²) lattice terms. They fully account for F49's error: the R4 bar of 1e−3 is met at
     m = 1e−3 with zero fitted parameters.
-- F49 stays FAIL. This explains it but does not overturn it. Does not change the main conclusion. E5/2 untested.
+- F49 stays FAIL. This explains it but does not overturn it. Does not change the main conclusion.
+- **N3 (E5/2, same test, float-floor rule registered): PASS.** Slopes 1.99–2.00; M0 ≈ 1.0, no-ν ≈ 1.0–1.07.
 
 **F57. T-nodes (descriptive): R2's exact tensor-nulling U1 coins form a smooth family of dimension ≈ 21, not isolated nodes.**
 - The 9 exact points (U1_0 basin) are distinct: c = 0.146–0.207.

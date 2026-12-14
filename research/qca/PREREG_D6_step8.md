@@ -240,3 +240,11 @@ non-local (‖δ‖ ~ O(1)).
   - none. "None" is read as an **optimizer null**, not as "the gap rule is not the obstruction", because the unguarded
     E23 runs never nulled.
 - **Report:** κ₁% at any success point against the T-nodes. F44 and F46 are unchanged. Cost is ~13 CPU-h.
+
+## N3 result (`e25_dirac_m2.py n3`, `runs/E25_dirac_m2/n3_e52.json`): PASS (consistency check)
+- **E5/2 P2 slopes:** 1.988–2.001 at all 9 (coin, x) cells. One point was dropped per coin, (x = 0.1, m = 1e−4), at the
+  floor. No cell is inconclusive.
+- **Controls:** M0 slopes 0.994–0.997; no-ν slopes 1.01–1.07.
+- **P2 absolute error at m = 1e−3:** ≤ 5.5e−5.
+- **Reading.** Both spinor irreps are Dirac at leading order, plus exactly predicted non-Lorentz O(k²) lattice terms.
+  Low information, as registered. Does not change the main conclusion.
