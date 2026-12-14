@@ -13,10 +13,10 @@ OUT = RUNS / 'E25_dirac_m2'
 MS = (1e-4, 1e-3, 1e-2); XS = (0.1, 1.0, 10.0)
 
 
-def parts(seed, m, phi):
+def parts(seed, m, phi, ir='E1/2'):
     """replicates e18_dirac_mass.build, returning the pieces."""
     cl = clusters(random_covariant_coin(seed))
-    (i1, i2), P, taus = block_paulis(cl, 'E1/2')
+    (i1, i2), P, taus = block_paulis(cl, ir)
     a, _ = axis(P, taus)
     perp = np.cross(a, [1, 0, 0] if abs(a[0]) < 0.9 else [0, 1, 0]); perp /= np.linalg.norm(perp)
     n = np.cos(phi) * a + np.sin(phi) * perp
@@ -66,10 +66,10 @@ def slope(errs):
     return float(np.polyfit(np.log(MS), np.log(np.maximum(errs, 1e-300)), 1)[0])
 
 
-def run_coin(seed, phi):
+def run_coin(seed, phi, ir='E1/2', floor=0.0):
     E = {key: np.zeros((len(XS), len(MS))) for key in ('P2', 'M0', 'noNu')}; desc = []
     for j, m in enumerate(MS):
-        C, P, Qp, Qm, oth, taus, a, n = parts(seed, m, phi)
+        C, P, Qp, Qm, oth, taus, a, n = parts(seed, m, phi, ir)
         for i, x in enumerate(XS):
             for d in DIRS:
                 kv = x * m * d; got = bands(C, kv)
@@ -81,7 +81,10 @@ def run_coin(seed, phi):
                     E[key][i, j] = max(E[key][i, j], relerr(got, pr))
                 if i == 2:
                     desc.append({'m': m, 'dir': d.tolist(), **info})
-    sl = {key: [slope(E[key][i]) for i in range(len(XS))] for key in E}
+    def fslope(e):
+        ok = e >= floor
+        return float(np.polyfit(np.log(np.array(MS)[ok]), np.log(e[ok]), 1)[0]) if ok.sum() >= 2 else None
+    sl = {key: [fslope(E[key][i]) for i in range(len(XS))] for key in E}
     return {'errors': {k: v.tolist() for k, v in E.items()}, 'slopes': sl, 'desc': desc}
 
 
@@ -103,5 +106,24 @@ def main():
     (OUT / 'result.json').write_text(json.dumps({'provenance': provenance(), **res}, indent=1) + '\n')
 
 
+def main_n3():
+    """N3 (PREREG_D6_step8 own ideas): E5/2 block, float-floor exemption 1e-10."""
+    import sys
+    res = {'coins': []}
+    for seed in (4000, 4001, 4002):
+        r = run_coin(seed, np.pi / 2, 'E5/2', 1e-10); r['seed'] = seed
+        P2 = [s for s in r['slopes']['P2'] if s is not None]
+        r['barA'] = bool(P2) and min(P2) >= 1.8
+        r['barB'] = max(s for s in r['slopes']['M0'] if s is not None) <= 1.2
+        res['coins'].append(r)
+        log(seed, 'E5/2 slopes P2', r['slopes']['P2'], 'M0', r['slopes']['M0'], 'noNu', r['slopes']['noNu'],
+            'err@1e-3', np.round(np.array(r['errors']['P2'])[:, 1], 9).tolist())
+    res['barC'] = any(c['slopes']['noNu'][2] is not None and c['slopes']['noNu'][2] <= 1.2 for c in res['coins'])
+    res['PASS'] = all(c['barA'] and c['barB'] for c in res['coins']) and res['barC']
+    log('N3 A', [c['barA'] for c in res['coins']], 'B', [c['barB'] for c in res['coins']], 'C', res['barC'], 'PASS', res['PASS'])
+    (OUT / 'n3_e52.json').write_text(json.dumps({'provenance': provenance(), **res}, indent=1) + '\n')
+
+
 if __name__ == '__main__':
-    main()
+    import sys
+    main_n3() if 'n3' in sys.argv[1:] else main()
