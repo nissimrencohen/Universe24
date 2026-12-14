@@ -911,3 +911,14 @@ Review verdict: OK with amendments. All are adopted.
    sum-of-squares sign argument. Logging the three parts along paths is **not implemented**: the formula is not
    verified. This is noted as a deviation.
 7. **Risk acknowledged:** toward "supported". It is controlled by 1, 2 and 5.
+- **N11 selection (`n11_select.json`, before any descent run).** The plan is components 2 (cluster 1, 111), 5
+  (cluster 2, 111) and 4 (cluster 2, 110), each from n8end and node 8 or 16. Minimum linearised distances: 0.080,
+  0.093, 0.246.
+- **Disclosed before descent: the addendum's sign claim does not hold globally.**
+  - At the N8 endpoint, components 2 and 5 are **+0.0075 and +0.0117**. In the N9 cloud they were −0.24 … −0.17.
+    So the N8 path (a chain of accepted family points) already crossed zero in these components. The N9 cloud never
+    visited that region.
+  - I missed this in the earlier N8/N10 printout (the e[0] band showed −0.0075). The addendum's "every component
+    keeps one sign" is true only of the N9 cloud.
+  - The registered N11 runs go ahead unchanged. Rejection of H11 (one component reaching |y| ≤ 1e−3) is now
+    expected; one zero component does not imply full c₃ nulling.
