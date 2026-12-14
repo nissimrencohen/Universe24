@@ -601,3 +601,39 @@ Review verdict: OK with amendments. All are adopted.
   - (i) Report c₃/c alongside c₃.
   - (ii) Cone criterion: slope ≥ c/2, checked at every accepted point.
   - (iii) Report all 6 T-cluster slopes, min dω and the active-gap count at the endpoint.
+
+### N8 amendment after review (fresh reviewer; before any run). All amendments adopted.
+- **A (blocking bug).**
+  - Plain `lstsq` inverted FD-noise singular values (≤ 2e−6), which gives ‖z‖ ~ 1e3 along pure-noise directions.
+  - Now: J₃K is truncated at the gap rank (largest log-gap, as in N6 rank). The step is a trust-region LM solve
+    min‖J̃z + r̃‖ with ‖z‖ ≤ Δ, with λ found by bisection. Δ is updated with ρ = actual/predicted decrease
+    (ρ > 0.75: 2Δ; ρ < 0.25: Δ/4).
+- **1. Retraction.** Log d_ret = ‖q_ret − q‖ and the tangent mismatch ‖Kᵀ(q_ret − p) − z‖/‖z‖. Reject and shrink Δ if
+  d_ret > 0.5‖Kz‖ or the mismatch is > 0.3.
+- **2. Normalisation.**
+  - The objective is r̃ = r₃/c, with the FD Jacobian of r₃/c. Accepted points need c ≥ 0.10.
+  - **Bar:** max|c₃| ≤ 1e−8 **and** max|c₃|/c ≤ 1e−7 (on the family), then the registered k⁴ check and a second
+    reviewer.
+- **3. Active-set gaps.**
+  - The kernel is that of [tensor second order] within the U1 tangent, without pinned gaps.
+  - Gaps whose linearised value under the trial step falls below 0.25 + 1e−4 are added as equality rows (zero
+    linearised change) and the step is re-solved, up to 5 rounds.
+  - A gap at the wall leaves the active set when the unconstrained step increases it.
+  - Acceptance: all gaps ≥ 0.25 − 1e−10, 18 clusters, 4 cone T clusters with slope ≥ c/2.
+- **4. Predetermined-outcome guard: a separate structural outcome is registered.**
+  - At every accepted point, record the gap rank and the deficit left-singular subspace U⊥ of J̃.
+  - At the endpoint, run 10 random family probes. Each is a step t ∈ {1e−3, 1e−2} along a random kernel direction,
+    then retracted. Report ‖U⊥ᵀ(r̃(q) − r̃(p))‖ against ‖r̃(q) − r̃(p)‖ at both t.
+  - **"Structural obstruction"** is registered if all of the following hold:
+    - the gap rank stays ≤ 6 at every accepted point;
+    - ‖U⊥ᵀ r̃‖ at the endpoint is ≥ 0.5 × its value at the start, using the start U⊥ projected on both;
+    - the t = 1e−2 probes change U⊥ᵀ r̃ by ≤ 1e−3 × ‖Δr̃‖.
+    This is a stronger reading than an optimizer null. Anything else is an optimizer null or inconclusive.
+- **5. Preflight**, stopping on failure of (a) or (e):
+  - (a) retract at z = 0 returns p to ≤ 1e−10 and keeps c;
+  - (b) J̃ at t = 1e−4 vs 3e−5 gives the same gap rank, with the largest principal angle of the top subspace ≤ 1e−2;
+  - (c) the first step at Δ = 1e−3 has ρ ∈ [0.8, 1.2];
+  - (d) node 14 reproduces rank 6;
+  - (e) the cone-cluster count stays at 4 throughout.
+  Note: the 1e−8 bar is only ~10× above the c₃ extraction error (≤ 9e−10).
+- **6.** Accept on ‖r̃‖₂ and report max|c₃| separately.
