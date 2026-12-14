@@ -1426,3 +1426,23 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** A pass extends F72's scope to retraction distances ~1. A fail bounds the lock's neighbourhood.
 - e40 gained an `N21_TS` env (default unchanged) and `analyse_n24`. N23 was already running from the previous frozen
   version.
+
+### Review of N24 (one fresh reviewer) and amendments (before the registered run)
+- **Verdict: OK with amendments.** Defaults are unchanged for N21; `analyse_n23` is untouched.
+- **Seed reuse:** draws 1–2 continue N21's t = 0.1 rays and draws 3–4 its t = 0.2 rays, but only while there are no
+  rejects. A reject shifts the stream.
+- **Reviewer smoke at t = 1.6 (retraction only):**
+  - 4 of 5 converged (≤ 6e−13) and passed the cluster, gap and Cauchy checks, in 11–62 s;
+  - dist 1.49–1.75; c moved to 0.100–0.137;
+  - 1 diverged (dist 42).
+- **Amendments (all applied).**
+  1. Inconclusive threshold lowered from 12 (= the maximum possible) to **9** t = 1.6 probes, so one stubborn base
+     does not void the run.
+  2. Each probe records its draw index and v.
+  3. **Bar adds p90 ≤ 0.10** (as in H21). Decision: t = 1.6 pooled median ≤ 0.05 and p90 ≤ 0.10.
+  4. Also recorded, descriptively: ‖P_K0(q − p0)‖ (kernel chart) and ‖C(q) − C(p0)‖ (coin). The Euclidean generator
+     distance is not intrinsic.
+  5. Spearman correlations use the per-probe median ratio. Spearman(c, ratio) is reported too, because c confounds
+     distance (F72).
+  6. **Frozen:** sha256 `e40_n21_lockmap.py` = cb42d5c417d49ab1885ee61ab9d0ae66fb657dced94882a4ef34766f3038f69e. N23's running process loaded the earlier frozen version, and its
+     `analyse_n23` step will load this file. That function's code is unchanged.

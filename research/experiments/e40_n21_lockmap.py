@@ -70,7 +70,8 @@ def run(b):
     for t in TS:
         acc, tries = 0, 0
         while acc < PER and tries < MAXTRY:
-            tries += 1; v = K0 @ rng.normal(size=K0.shape[1]); v /= np.linalg.norm(v)
+            tries += 1; ndraw = out.setdefault('ndraw', 0); out['ndraw'] = ndraw + 1
+            v = K0 @ rng.normal(size=K0.shape[1]); v /= np.linalg.norm(v)
             q, u1, t2 = retract(p0 + t * v); cause = None
             if u1 > 1e-10 or t2 > 1e-10:
                 cause = 'retraction'
@@ -91,7 +92,9 @@ def run(b):
             m = measure(q)
             if m is None:
                 out['rejects'][f'{t}:fd-clusters'] = out['rejects'].get(f'{t}:fd-clusters', 0) + 1; continue
-            m.update({'t': t, 'dist': float(np.linalg.norm(q - p0))}); out['points'].append(m); acc += 1
+            m.update({'t': t, 'dist': float(np.linalg.norm(q - p0)), 'draw': ndraw, 'v': v.tolist(),
+                      'dist_kernel0': float(np.linalg.norm(K0.T @ (q - p0))),
+                      'dist_coin': float(np.linalg.norm(E17.coin(q[:48]) - E17.coin(p0[:48])))}); out['points'].append(m); acc += 1
             log('N21', b, 't', t, np.round(m['ratio'], 4), 'c %.4f' % m['c'])
             (OUT / f'{TAG}_{b}.json').write_text(json.dumps(out, indent=1) + '\n')
     (OUT / f'{TAG}_{b}.json').write_text(json.dumps(out, indent=1) + '\n')
@@ -155,20 +158,21 @@ def analyse_n23():
 
 
 def analyse_n24():
-    """N24 decision (frozen): pooled median of probes at t = 1.6 (all bases x 4 clusters) <= 0.05; inconclusive if < 12
+    """N24 decision (frozen): pooled median of probes at t = 1.6 (all bases x 4 clusters) <= 0.05 AND p90 <= 0.10; inconclusive if < 9
     t = 1.6 probes. Descriptive: medians per t (0.8, 1.6) and distance, Spearman(distance, ratio) over probes."""
     B = ('8', '10', '12', '16', '18', 'n8end')
     pts = [m for b in B for m in json.loads((OUT / f'n24_{b}.json').read_text())['points'] if m['t'] > 0]
     by_t = {t: [x for m in pts if m['t'] == t for x in m['ratio']] for t in (0.8, 1.6)}
     n16 = sum(1 for m in pts if m['t'] == 1.6)
-    dist = [m['dist'] for m in pts for _ in m['ratio']]; r = [x for m in pts for x in m['ratio']]
-    res = {'n_probes': len(pts), 'n_t16': n16, 'inconclusive': n16 < 12,
+    dist = [m['dist'] for m in pts]; r = [float(np.median(m['ratio'])) for m in pts]; cc = [m['c'] for m in pts]   # per-probe median
+    res = {'n_probes': len(pts), 'n_t16': n16, 'inconclusive': n16 < 9,
            'median_by_t': {str(t): (float(np.median(v)) if v else None) for t, v in by_t.items()},
            'p90_by_t': {str(t): (float(np.percentile(v, 90)) if v else None) for t, v in by_t.items()},
            'dist_range': [float(min(dist)), float(max(dist))] if dist else None,
-           'spearman_dist': spearman(dist, r) if len(r) > 3 else None,
+           'spearman_dist': spearman(dist, r) if len(r) > 3 else None, 'spearman_c': spearman(cc, r) if len(r) > 3 else None,
+           'dist_kernel0': [m.get('dist_kernel0') for m in pts], 'dist_coin': [m.get('dist_coin') for m in pts], 'c': cc,
            'rejects': {b: json.loads((OUT / f'n24_{b}.json').read_text())['rejects'] for b in B},
-           'bar_met': bool(n16 >= 12 and by_t[1.6] and np.median(by_t[1.6]) <= 0.05)}
+           'bar_met': bool(n16 >= 9 and by_t[1.6] and np.median(by_t[1.6]) <= 0.05 and np.percentile(by_t[1.6], 90) <= 0.10)}
     (OUT / 'n24.json').write_text(json.dumps(res, indent=1) + '\n'); log('N24 ANALYSE', res)
 
 
