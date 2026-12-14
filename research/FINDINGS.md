@@ -860,3 +860,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   At 111 it rises to 0.04–0.36. a and b alone are not locked.
 - Fifth-order axial y₅: ratio 0.05–0.30 (bar 0.05, not met), vs 0.006–0.025 for y₃. y₅ is not at the sin-law value.
 - The lock is a third-order, axial near-degeneracy, not an all-orders axial structure.
+
+## F72 — N21: the axial third-order lock holds across sampled neighbourhoods of the family, and weakens with c
+- 42 family points (6 bases + 36 probes within distance ≲ 0.3): the family/full gradient ratio of the z c₃/c has
+  median 0.018, p90 0.035, max 0.049 (null 0.77). Every base passes on its own.
+- The ratio grows with c (Spearman 0.76, p ≈ 1e−4; pooled log-log slope 2.1, per cluster 0.7–3.2; c = 0.11–0.21).
+- Cluster 2's axial c₃/c stays 0.04 off the lattice value −1/6 at all sampled c, so the lock is not simply
+  "c₃/c → −1/6 as c → 0".

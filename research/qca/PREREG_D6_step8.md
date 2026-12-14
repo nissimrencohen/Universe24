@@ -1330,3 +1330,19 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** A pass means the lock is a few-cluster (localized) cancellation that a reduced model can target. A fail
   means the cancellation is diffuse.
 - Script: `experiments/e41_n22_pairs.py`.
+
+## N21 result (`runs/E26_tnodes/n21.json`, `n21_<base>.json`): **bar met** (within the declared scope)
+- 36 probes + 6 bases accepted, **0 rejects** (no Cauchy or FD-cluster failures). Not inconclusive.
+- **Pooled (bases included, deciding):** median ratio **0.018**, p90 **0.035**, max 0.049 (bar: median ≤ 0.05, p90 ≤
+  0.10). Probes only: median 0.018, p90 0.035.
+- **Per base:** all 6 pass. Medians 0.010 (N8end) to 0.038 (node 10); p90 ≤ 0.048.
+- **Per cluster:** medians 0.015–0.025; p90 0.026–0.048.
+- Null ratio √(29/49) = 0.77.
+- **c dependence (descriptive).**
+  - Spearman ρ(c, ratio) = **+0.76** (permutation p ≈ 1e−4); pooled log-log slope α = 2.06; c range 0.109–0.209.
+  - Per-cluster slopes (post hoc, descriptive) differ: 1.2, 0.7, 3.2, 3.2. The pooled α ≈ 2 is a mixture, so not a
+    single c² law.
+  - Post hoc: the deviation |y₃ + 1/6| also differs by cluster. Cluster 2 stays at 0.039–0.046 at all c, so it does
+    **not** go to the lattice value as c → 0. Clusters 3–4 range from 0.0000 to 0.035, with a steep c dependence.
+- **Scope:** the lock (family/full ratio ≲ 0.05) holds within t ≤ 0.4 kernel neighbourhoods (distance ≲ 0.3) of all
+  6 bases, not just at the descent endpoints. The lock weakens as c grows.
