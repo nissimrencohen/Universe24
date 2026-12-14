@@ -1469,3 +1469,23 @@ Review verdict: OK with amendments. All are adopted.
 - **Prediction (H25).** For clusters 3 and 4 at all 7 points, |y₃_red − (−1/6 + c²/6)| ≤ 0.01: the two-cluster
   subsystem alone gives the lattice value. Clusters 1–2 are descriptive.
 - Script: `experiments/e42_n25_twocluster.py` (no FD; under a minute).
+
+### Review of N25 (one fresh reviewer) and amendments (before the registered run)
+- **Verdict: OK with amendments.**
+- **Reviewer checks (smoke at unregistered points lm_tensor_14, lm_tensor_4 and n8_6).**
+  - The script matches the registration.
+  - y₃_red equals the exact c₃ of the compressed two-cluster model exp(−ik Q†DQ)·Λ on span(own + partner) to
+    ≤ 1.3e−8, so the restriction is the natural reduced model.
+  - Clusters 3 and 4 are mutual partners, and their y₃_red agree to ~1e−8.
+- **Disclosure (prior information; makes a fail likely).** At those 3 unregistered points, y₃_red for cl3/cl4 is
+  −0.073 to −0.081, vs the lattice value ≈ −0.163. The full y₃ is 0.002–0.0097 from the lattice value.
+- **Amendments (all applied).**
+  1. y₃_red is defined as the exact c₃ of the compressed two-cluster model. The script computes it independently by
+     Cauchy on the 6×6 compressed walk and checks equivalence (≤ 1e−6).
+  2. Record the partner's index, ω and irrep, the margin to the second-nearest candidate, and mutuality.
+  3. **Decision on the 5 out-of-sample points** (10, 12, 16, 18, n10b). T8 (= base 8) and N8end are reported
+     separately as in-sample. n22 JSON shows only the top-8 units there, not y₃_red.
+  4. |full − lattice| is reported alongside. cl3 and cl4 count as one test per point (the max of the two).
+  5. **Frozen comparison:** |y₃_red − (−1/6 + c²/6)| ≤ 0.01. No rescaled readings (e.g. "half the lattice value") and
+     no change of partner rule afterwards.
+- **Frozen:** sha256 `e42_n25_twocluster.py` = b93d1938c8675cd8509ce8ece2977cf61c1567decd34a15c849422dbc445d247.
