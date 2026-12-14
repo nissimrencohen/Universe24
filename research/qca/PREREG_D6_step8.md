@@ -248,3 +248,28 @@ non-local (‖δ‖ ~ O(1)).
 - **P2 absolute error at m = 1e−3:** ≤ 5.5e−5.
 - **Reading.** Both spinor irreps are Dirac at leading order, plus exactly predicted non-Lorentz O(k²) lattice terms.
   Low information, as registered. Does not change the main conclusion.
+
+## N4-KKT result (`e27_kkt.py`, `runs/E23_spinor_gn/kkt_*.json`)
+
+| Point | s | Active gaps | μ>0 | Feasible descent (Φ drop) |
+|---|---|---|---|---|
+| base1 | 1.000 | 1 | 0 | yes, up to −2e−2 |
+| cf0.06 | 0.974 | 1 | 1 | yes |
+| cf0.1 | 0.973 | 1 | 1 | yes |
+| cf0.2 | 0.964 | 1 | 1 | yes |
+| cf0.3 | 1.000 | 1 | 1 | yes |
+| tensor0 | 0.834 | 8 | 2 | yes |
+| tensor4 | 0.782 | 6 | 3 | yes |
+| tensor6 | 0.817 | 6 | 3 | yes |
+| tensor8 | 0.811 | 7 | 2 | yes |
+| tensor16 | 0.937 | 8 | 6 | **no** (gap −8e−10 at α = 1e−4, ∝ α²: curvature) |
+| tensor18 | 0.984 | 7 | 3 | yes |
+
+- The numpy NNLS matches scipy's to 1e−6 at every point. The 1e−3 active set gives the same s.
+- **Registered reading:**
+  - **optimizer stall, not the gap wall,** at 10/11 points (s ≥ 0.3 and a feasible Φ decrease verified);
+  - tensor16 is **mixed**: s = 0.94, but the first-order-feasible step violates the gaps at second order.
+- **Consequence.**
+  - N1's condition (KKT at ≥ 6/11) is not met, so **N1 is not run**, as registered.
+  - R2's guarded stalls (F52) are not evidence that the gap rule blocks descent. F52's "bar not met" stands. Its
+    mechanism reading ("stalls at the wall") is now known to be an optimizer limit.

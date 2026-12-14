@@ -761,3 +761,12 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - Meaning: tensor nulling is cheap (8 conditions). Spinor nulling (F52) fails despite ~21 free directions, which is the
   input to N4.
 - Does not change the main conclusion.
+
+**F58. N4-KKT: R2's guarded stall points are not KKT points. The gap wall did not stop descent; the optimizer did.**
+- At all 11 guarded stall points, the stationarity ratio s = ‖∇Φ − Gμ*‖/‖∇Φ‖ (μ* ≥ 0 by NNLS, scipy-checked) is
+  0.78–1.00.
+- At 10 of 11, a line search along the residual direction lowers Φ while all gaps stay ≥ 0.25. tensor16 is mixed: a
+  second-order gap violation.
+- **Reading.** F52's null for second-order nulling stands, but as an optimizer null. Neither the gap rule nor a local
+  obstruction has been shown to cause it. N1 (gap-floor scan) is not run (its precondition failed).
+- Next: N5, a proper constrained solver (registered separately).
