@@ -95,3 +95,17 @@ Descriptive and low priority (review 4). It runs after A1 and C2, as registered 
     an intra-spinor obstruction.
   - This is consistent with R2 (F52): the joint runs stalled through gap collapse.
   - Not a proof: in the real coin, S and the tensor ω move with the spinor ω.
+
+## I1 results (descriptive; 13 Dec 22:43 – 14 Dec 02:47 UTC)
+- **Script:** `experiments/i1_inverse.py`. Ran as registered in PREREG_D6_step6 (seeds 7000–7009, LM, maxit 300,
+  finite-difference Jacobian, 3 parallel).
+- **Residuals:**
+  - λ_c: the even c₂ along ẑ (R3′ showed λ is isotropic).
+  - b_c: from the odd c₃ along ẑ and (111), using Cauchy `band_coeffs` (r = 0.02, M = 16).
+  - Gap rule: penalty 10·max(0, 0.25 − gap).
+- **Disclosed limits:** b is fitted from 2 directions, not DIRS26; the LM history was not saved.
+- **Result: null.** 10/10 seeds hit maxit with the min gap pinned at the 0.25 wall.
+  - max|λ| ranges 2.1e−3 (seed 7008) to 4.6e−2.
+  - max|b| ranges 2.6e−3 to 3.7e−2.
+  - No start came near 1e−8, so the DIRS26 verification and the speed-spread gate were not reached.
+- **Pattern:** the same wall-pinned stall as R2's guarded runs (F52). It fits the A1 cross-sector crowding reading.

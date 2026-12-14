@@ -1,6 +1,6 @@
 # Handoff note (research audit, D6 rounds 5–6). Read this first after a context reset
 
-Updated 2026-12-13 22:55 UTC. Branch: `research/audit` (push only here; never main or upstream; no PRs).
+Updated 2026-12-14 02:50 UTC. Branch: `research/audit` (push only here; never main or upstream; no PRs).
 
 **Rules.**
 - The Engine is never modified. Experiments live in `research/`, and outputs go to the ignored `runs/`.
@@ -43,8 +43,8 @@ Updated 2026-12-13 22:55 UTC. Branch: `research/audit` (push only here; never ma
     - The joint 18-cluster gap is 0.09–0.18 < 0.25, so the tension is cross-sector crowding.
     - A1b (LP) cannot give a no-go.
   - **C2:** dropped (tautological bar).
-  - **I1:** descriptive, running: `experiments/i1_inverse.py`, seeds 7000–7009, 3 parallel, log
-    `runs/I1_inverse/i1.log`, ~20 s per LM iteration.
+  - **I1:** done, null (F55): 10/10 hit maxit, wall-pinned; best max|λ| = 2e−3.
+  - The cloud queue from the 22:23 plan is empty.
   - The PC owns P1, L2, #5 and #3-4D.
 
 **Key code.**

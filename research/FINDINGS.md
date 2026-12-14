@@ -730,3 +730,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - the LP relaxation cannot give a no-go, because feasible points exist.
 - This is a relaxation, not a proof: S and the tensor ω are held fixed. It is consistent with F52's gap-collapse stalls.
 - Does not change the main conclusion. Details: `qca/PREREG_D6_step7.md`, Results.
+
+**F55. I1 (descriptive): single-species O(k³)-isotropic Weyl inverse search. Null.**
+- LM over 10 generic 2O-covariant coins (seeds 7000–7009, 300 iterations each), with the 0.25 gap rule as a penalty.
+- Every run hit maxit with the min gap pinned at the wall.
+- Best residuals: max|λ| 2.1e−3 and max|b| 2.6e−3 (seed 7008), against a 1e−8 target.
+- Limits: b is fitted from 2 directions; finite-difference Jacobian. Descriptive only (review 4).
+- Does not change the main conclusion.
