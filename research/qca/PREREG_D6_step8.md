@@ -862,3 +862,23 @@ Review verdict: OK with amendments. All are adopted.
     lattice baseline.
   - A sign-definite bound would be a structural no-go for third-order nulling. This is a hypothesis for a future
     pre-registration, not a result.
+
+## N11 (own idea; pre-registered before running; reviewer pending): can a single cone c₃/c component reach zero?
+- **Hypothesis H11** (from the N9 addendum): on the tensor-null family each + band component c₃/c (4 clusters ×
+  {z, 110, 111}) keeps one sign and is bounded away from zero.
+  - If even one component cannot reach 0, third-order nulling is impossible on the family. That would be a
+    structural no-go, stronger than the optimizer nulls F60/F62.
+- **Method.** N8's projected descent (same kernel, retraction, acceptance and gap floor 0.25, c ≥ 0.10) on a
+  **scalar** objective ½(c₃,ⱼ/c)², for the 3 components closest to zero in N9:
+  - cluster 3 along 111 (−0.060);
+  - cluster 4 along 111 (−0.090);
+  - cluster 3 along 110 (−0.095).
+  Each starts from the N9 base node with the smallest |value|, maxit 60. Scalar mode: no rank truncation; the TR step
+  is along the gradient with an LM model.
+- **Readings.**
+  - **H11 rejected:** any component reaches |c₃,ⱼ/c| ≤ 1e−3 at an accepted family point.
+  - **H11 supported (locally):** all 3 end at ≥ 0.03 with s = ‖∇‖/(‖J‖‖r‖) ≤ 1e−2 or trust-region collapse, and the
+    reject causes are not dominated by c < CMIN.
+  - Otherwise inconclusive.
+- **Limits.** Local search on one connected family branch. "Supported" is not a proof. The c and gap floors are
+  reported as possible confounds, as in N10.
