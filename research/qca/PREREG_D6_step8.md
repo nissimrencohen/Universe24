@@ -1500,3 +1500,21 @@ Review verdict: OK with amendments. All are adopted.
 - cl1: y₃_red ≈ −0.001 to −0.008 (the partner contributes almost nothing). cl2: −0.040 to −0.051.
 - **Reading.** No two-cluster reduced model reproduces the lattice value; this agrees with F73 (diffuse
   cancellation). The "half" ratio is reported as an observation only, not as a rescaled pass (frozen comparison).
+
+## N26 (own idea; discriminating test with a stated prediction): does the axial lock also hold for the spinor (Weyl) cones?
+- **Logic.**
+  - The family imposes U1 (first order, all sectors) and tensor second order = 0. It does **not** impose spinor
+    second order (`sectors=('tensor',)`).
+  - F70 ties the in-cluster zero to tensor c₂ = 0.
+  - If the 4 spinor Weyl cones (2-dim E1/2, E5/2; slope ±c along z) also show a locked axial c₃/c, the lock comes from
+    U1 or the family's global structure, not from the tensor condition.
+- **Measure.** At N8end, T8 and N10b:
+  - for each Weyl cluster (labelled by nearest base ω), the + band's z c₃/c from `band_coeffs` (r = 0.02, M = 16;
+    cross-check r = 0.01, M = 32);
+  - full and family (kernel_nogap) gradients by central FD, h = 1e−5.
+  - The G3/2 clusters (degenerate ±c pairs) are excluded.
+- **Prediction (H26, "no lock").** At each point, ≥ 3 of 4 Weyl clusters have a family/full ratio ≥ 0.2. The
+  alternative "lock present" (≥ 3 of 4 with ratio ≤ 0.05 at every point) is reported too. Mixed outcomes are
+  described as such.
+- **Descriptive:** Weyl y₃ vs the lattice value −1/6 + c²/6.
+- Script: `experiments/e43_n26_weyl.py`.
