@@ -1553,3 +1553,19 @@ Review verdict: OK with amendments. All are adopted.
   - The lock is specific to the tensor-constrained vector cones. It is tied to the tensor second-order conditions, not
     to U1 alone.
   - Side observation: the unconstrained spinor cones carry large third-order dispersion on the family (|c₃/c| up to 4.4).
+
+## N27 (own idea; bar): can the spinor (Weyl) cones' third order be nulled on the family?
+- **Motivation.** F76: the Weyl cones are not locked on the family, and carry |c₃/c| up to 4.4.
+- **Method.** e32's N8 descent with the residual swapped for the Weyl vector:
+  - 4 Weyl clusters (sorted by ω mod 2π from a fixed cut in the largest base Weyl gap) × (z, 110, 111) × + band;
+    c₃/c by `band_coeffs`, r = 0.02, M = 16;
+  - everything else as N8: TR-LM in kernel_nogap, tensor retraction, accept rules incl. gap 0.25, CMIN 0.10, cone
+    check;
+  - maxit 60; starts N8end and T8, on 2 cores.
+- **Bar (achieved upper bound).** Final max|c₃,Weyl|/c ≤ 0.01 at ≥ 1 of the 2 starts.
+- **Report** the vector cones' max|c₃|/c at the end; F67 says these stay ≈ 1/6. Report the start values and the
+  reject causes.
+- **Reading.**
+  - A pass means the spinor third order is tunable within the family; only the vector sector is locked.
+  - A fail would be a second obstruction.
+- Script: `experiments/e44_n27_weyl_descent.py`. Output: `n8_n27weyl_<start>_<node>.json`.
