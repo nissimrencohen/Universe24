@@ -1413,3 +1413,16 @@ Review verdict: OK with amendments. All are adopted.
 - Run: `N21_PER=3 N21_CMIN=0.04 N21_SEED=2300 N21_TAG=n23 N21_GAP=0.15 N21_GAPACC=0.149999 e40 n10b`, then
   `analyse_n23`.
 - **Frozen:** sha256 `e40_n21_lockmap.py` = d55dd96c23f7a63eb513b473a1e5d8cb4f69260f8b0704576944abc1a385ec5a.
+
+## N24 (own idea; bar): how far does the axial lock extend from the bases?
+- From the 6 N21 bases (gap floor 0.25 default; N21 seeds 2100 + node, 2199 for N8end), probes at **t ∈ {0.8, 1.6}**,
+  2 accepted per t, up to 20 tries.
+  - The seeds are reused, so the random directions are the same ones N21 used at small t.
+  - Accept rules as N21 (c ≥ 0.06, min gap ≥ 0.15, Cauchy and FD-swap checks). Tag `n24`.
+  - Env: `N21_TS=0.8,1.6 N21_TAG=n24`. The base is re-measured (t = 0) but excluded from the analysis.
+- **Bar (`analyse_n24`, frozen).** Pooled median ratio of the t = 1.6 probes (× 4 clusters) **≤ 0.05**. Inconclusive
+  if fewer than 12 t = 1.6 probes are accepted.
+- **Descriptive:** medians and p90 per t; distance range; Spearman(distance, ratio).
+- **Reading.** A pass extends F72's scope to retraction distances ~1. A fail bounds the lock's neighbourhood.
+- e40 gained an `N21_TS` env (default unchanged) and `analyse_n24`. N23 was already running from the previous frozen
+  version.

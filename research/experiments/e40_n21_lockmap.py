@@ -7,7 +7,7 @@ import e19_second_order as E19
 from e33_n9_sumrule import matched, cplus, DIRS
 from e32_n8_family import OUT, kernel_nogap, cval, retract, gaps
 
-TS, PER, MAXTRY, H = (0.1, 0.2, 0.4), int(os.environ.get('N21_PER', 2)), 20, 1e-5
+TS, PER, MAXTRY, H = tuple(float(x) for x in os.environ.get('N21_TS', '0.1,0.2,0.4').split(',')), int(os.environ.get('N21_PER', 2)), 20, 1e-5
 CMIN = float(os.environ.get('N21_CMIN', 0.06)); TAG = os.environ.get('N21_TAG', 'n21')
 if 'N21_GAP' in os.environ:                                   # N23 amendment 1: retraction / kernel gap floor
     E17.GAP = float(os.environ['N21_GAP'])
@@ -154,11 +154,31 @@ def analyse_n23():
     (OUT / 'n23.json').write_text(json.dumps(res, indent=1) + '\n'); log('N23 ANALYSE', res)
 
 
+def analyse_n24():
+    """N24 decision (frozen): pooled median of probes at t = 1.6 (all bases x 4 clusters) <= 0.05; inconclusive if < 12
+    t = 1.6 probes. Descriptive: medians per t (0.8, 1.6) and distance, Spearman(distance, ratio) over probes."""
+    B = ('8', '10', '12', '16', '18', 'n8end')
+    pts = [m for b in B for m in json.loads((OUT / f'n24_{b}.json').read_text())['points'] if m['t'] > 0]
+    by_t = {t: [x for m in pts if m['t'] == t for x in m['ratio']] for t in (0.8, 1.6)}
+    n16 = sum(1 for m in pts if m['t'] == 1.6)
+    dist = [m['dist'] for m in pts for _ in m['ratio']]; r = [x for m in pts for x in m['ratio']]
+    res = {'n_probes': len(pts), 'n_t16': n16, 'inconclusive': n16 < 12,
+           'median_by_t': {str(t): (float(np.median(v)) if v else None) for t, v in by_t.items()},
+           'p90_by_t': {str(t): (float(np.percentile(v, 90)) if v else None) for t, v in by_t.items()},
+           'dist_range': [float(min(dist)), float(max(dist))] if dist else None,
+           'spearman_dist': spearman(dist, r) if len(r) > 3 else None,
+           'rejects': {b: json.loads((OUT / f'n24_{b}.json').read_text())['rejects'] for b in B},
+           'bar_met': bool(n16 >= 12 and by_t[1.6] and np.median(by_t[1.6]) <= 0.05)}
+    (OUT / 'n24.json').write_text(json.dumps(res, indent=1) + '\n'); log('N24 ANALYSE', res)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'analyse':
         analyse()
     elif sys.argv[1] == 'analyse_n23':
         analyse_n23()
+    elif sys.argv[1] == 'analyse_n24':
+        analyse_n24()
     else:
         for b in sys.argv[1:]:
             run(b)
