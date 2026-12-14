@@ -987,3 +987,22 @@ Review verdict: OK with amendments. All are adopted.
 - **Report.** max and rms deviation against c, with a log–log slope. A slope ≈ 2 would mean the coin correction to
   c₃/c is O(c²), so c₃/c → −Σk̂⁴/6 ≠ 0 as c → 0. That would make third-order nulling impossible near the continuum
   limit on this family.
+
+## N13 result (`runs/E26_tnodes/n13.json`; descriptive)
+- **T-nodes** (c = 0.146–0.207): max|c₃/c| = 0.175–0.240. Deviation from the lattice term −Σk̂⁴/6 + c²/6: max
+  0.12–0.19, rms 0.064–0.091.
+- **Descent endpoints:**
+
+  | point | c | max\|c₃/c\| | rms deviation |
+  |---|---|---|---|
+  | N8 | 0.113 | 0.1666 | 0.041 |
+  | N10 0.20 | 0.104 | 0.1668 | 0.041 |
+  | N10 0.15 | 0.100 | 0.1674 | 0.041 |
+  | N10b | 0.060 | 0.1646 | 0.042 |
+
+- **Reading.**
+  - Along the descent path the coin correction is **flat in c** (rms 0.041–0.042 as c falls 0.113 → 0.060). So it
+    is O(1), not O(c²).
+  - The pooled log–log slope of 0.80 mixes two regions (T-nodes vs the descent path) and is not meaningful.
+  - The family's coin part does not vanish as c → 0, and it never cancels the lattice baseline in all components
+    together. The max component (a z-band at ≈ 1/6) is the one the coin barely touches.

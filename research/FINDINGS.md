@@ -825,3 +825,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   confound.
 - **F65 addendum (N10b).** With the c floor lowered to 0.06, c runs to the floor again, and max|c₃|/c = 0.1646. Over
   c = 0.146 → 0.060, max|c₃|/c ≈ 1/6 throughout, the lattice baseline. Still inconclusive by the registered rule.
+
+## F66 — N13: the coin correction to cone c₃/c is O(1) in c along the descent path
+- rms deviation from the lattice term is 0.041–0.042 for c = 0.113 → 0.060.
+- The max component stays at the lattice-baseline z-band ≈ 1/6.
