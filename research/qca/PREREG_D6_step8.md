@@ -552,3 +552,15 @@ Review verdict: OK with amendments. All are adopted.
   - Anything else: inconclusive.
 - **Meaning.** Even "local minimum" does not mean the c₃ = 0 target is impossible: it is local to the family branch.
   It does not change F59.
+
+## N6 step 2 result (`runs/E26_tnodes/n6_lm_{16,8,18,14,12}.json`)
+- All 5 runs (threshold 0.03) ended with "cluster count changed" in the FD Jacobian, after 12–24 iterations. Each had
+  stalled with no accepted step for ≥4 iterations first.
+- **max|c₃|: 2.0–2.5e−2 → 6.2e−3 to 1.03e−2.** The bar is 1e−8. **Bar not met at any node; the k⁴ check did not run.**
+- **Trade-off.** LM bought the c₃ reduction by leaving the tensor-null family:
+  - U1/gap block: ~1e−3 → 0.86–1.36e−2;
+  - tensor second order: ~4e−4 → 1.1–2.4e−3;
+  - c drifted from 0.146–0.177 to 0.098–0.121.
+- **Reading.** No third-order-null point was found on or near the family. First-order removability is 84–95%
+  (f = 0.05–0.16), but LM could not exploit it without breaking U1 and tensor second order.
+  - This is not an obstruction proof (fourth optimizer-type null). N6-KKT asks whether the endpoints are stationary.

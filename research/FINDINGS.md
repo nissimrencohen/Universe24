@@ -780,3 +780,11 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   feasible probe) with Φ ≈ 0.1–0.3.
 - F52's null stands. Universal second-order nulling under the 0.25 gap rule is not found by three solver families
   (LM, guarded GN, GN-SQP). This line is closed for this round. Does not change the main conclusion.
+
+## F60 — N6: third-order nulling of the 4 tensor cones not reached (round 8)
+- **Setup.** LM on [U1 + gap penalty; tensor second order; 24 Re c₃] from 5 nodes of the ~21-dim tensor-null family
+  (F57).
+- **Result.** max|c₃| fell only from ~2e−2 to 6e−3–1e−2, against a 1e−8 bar. U1 and tensor second order rose to
+  ~1e−2 and ~2e−3 while doing so.
+- **Rank.** rank(J₃K) is 4–6 against 8 conditions, with 84–95% of c₃ first-order removable.
+- **Reading.** Not found, not proven impossible. Stationarity is tested in N6-KKT.
