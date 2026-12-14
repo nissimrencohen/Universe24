@@ -1380,3 +1380,17 @@ Review verdict: OK with amendments. All are adopted.
   6. Record a None result under FD instead of crashing. T8 and N8end are in-sample (F67/F69).
 - After the amendments, the decomposition check still gives 2.2e−16.
 - **Frozen:** sha256 `e41_n22_pairs.py` = 8414c104e63c7d497fd307aa19cbafe591db4968be41a545fd2a584f8645eb0c.
+
+## N22 result (`runs/E26_tnodes/n22_N8end.json`, `n22_T8.json`): prediction H22 **not met**. The cancellation is diffuse.
+- 20 nonzero pairs, all among the six T clusters (labels 3 T1, 6 T2, 9 T1, 13 T2, 15 T1, 17 T2). Each cluster has one
+  structural opposite pair with exactly opposite gradients (merged), so 19 units. The uniform-null top-3 share is
+  0.16. No FD failures.
+- **Top-3 share 0.28–0.54** (bar ≥ 0.8) and **self-cancellation 0.23–0.35** (bar ≤ 0.2), at all 8 cluster × point
+  cases.
+- **Cancellation factor** Σ_units‖P_K∇T‖/‖P_K∇ΣT‖ = **7–16**. The family gradients of individual pair terms are ~10×
+  the total's.
+- The leading units involve the cluster's own label and its T-partners, e.g. cl1: {6,15}, {17,17}, {3,9}. Within a
+  top unit, the family gradient is spread over ⟨ψ′|D|ψ′⟩, out_D²b and out_2iDU₀ψ′.
+- **Reading.** The axial lock is a cancellation spread across many T-cluster pair couplings and sub-terms. No
+  few-pair reduced model explains it within this attribution convention. With F70 (no in-cluster terms), this leaves
+  F67 a collective near-degeneracy of the family, not a local mechanism.

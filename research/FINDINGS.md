@@ -867,3 +867,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - The ratio grows with c (Spearman 0.76, p ≈ 1e−4; pooled log-log slope 2.1, per cluster 0.7–3.2; c = 0.11–0.21).
 - Cluster 2's axial c₃/c stays 0.04 off the lattice value −1/6 at all sampled c, so the lock is not simply
   "c₃/c → −1/6 as c → 0".
+
+## F73 — N22: the axial lock is a diffuse cancellation among the six T clusters
+- Exact cluster-pair decomposition of the axial c₃ (20 nonzero pairs, all among the six T clusters). Family gradients
+  of individual pair terms are 7–16× the total's.
+- The top 3 units carry only 28–54% of the gradient (prediction ≥ 80% not met) and do not self-cancel (0.23–0.35).
+- So no few-pair reduced model explains the lock (in this frozen attribution convention). F67 stands as a collective
+  near-degeneracy, supported by F70/F72, but without an analytic mechanism.
