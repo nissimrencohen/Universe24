@@ -796,3 +796,32 @@ Review verdict: OK with amendments. All are adopted.
   - **"Not binding (intrinsic)":** ≥ 0.15 at both floors from both starts.
   - **"Partly binding":** otherwise.
   - Also reported: s₃, the walls touched and whether descent becomes smooth (s₃ → 0).
+
+### N10 review (fresh reviewer) and amendment (before any run). All amendments adopted.
+- **Floor consistency confirmed.** Every gap check on the N8 path reads E17.GAP at call time (hinge, trial, acceptance,
+  wall count). The hard-coded 0.25 in e26 `gap_rows` and e19/e27/e28 is off the path. Cluster detection does not
+  depend on the floor.
+- **Outputs.**
+  - A wrapper `e34_n10_gapfloor.py <floor> <end|start>` sets E17.GAP and writes
+    `n8_g<floor>_<end|start>_14.json`. This **avoids overwriting N8 evidence** (the reviewer caught that the default
+    tag would have).
+  - The JSON records GAP. T-cluster ω is logged per accepted point. Walls are listed as adjacent cluster-pair
+    indices.
+  - **Control:** floor 0.25 from both starts (6 runs in total).
+- **Reject causes split** in `e32` `accept_ok`: clusters / U1/tensor / gap / c<CMIN / cone. Behaviour is unchanged;
+  only the labels are new.
+  - **c-floor confound:** if late rejections are mainly c < CMIN, or the final c ≤ 0.101, the reading is "confounded
+    by c floor".
+- **Readings tightened.**
+  - **"Binding"** needs max|c₃|/c ≤ 0.08 at floor 0.20 **and** a monotone fall 0.25 → 0.20 → 0.15, with walls
+    re-forming at the new floor.
+  - **"Not binding (intrinsic)"** needs ≥ 0.15 at both floors **and** stationarity: s₃ ≤ 1e−2, or trust-region
+    collapse with no gap at the new floor. Otherwise "inconclusive (creeping)".
+  - Also reported: ‖r̃‖/0.550 (the pure-lattice norm) and each band's deviation from −Σk̂⁴/6.
+- **Reviewer context.**
+  - At the N8 endpoint, 11 of 18 clusters form an evenly spaced comb exactly 0.25 apart. The floor almost certainly
+    binds, so only the size of the effect is informative.
+  - max|c₃|/c = 0.16663 is one T2 z-band at the lattice baseline. ‖r̃‖ = 0.521 is only ~5% below the lattice norm
+    0.550.
+- **Extraction check:** at the endpoint with the smallest gaps, c₃ is compared between `band_coeffs` r = 0.01 and
+  r = 0.02.

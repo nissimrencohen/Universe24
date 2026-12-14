@@ -103,11 +103,22 @@ def trial(p, K, J, r, g, G, delta):
     return z, pred, sorted(int(a) for a in act)
 
 
+def tcl(p):
+    return [k for k in clusters(E17.coin(p[:48])) if not E19.is_spinor(k['B']) and k['dim'] == 3 and list(k['irreps'])[0] in ('T1', 'T2')]
+
+
+def walls(p):
+    cl = sorted(clusters(E17.coin(p[:48])), key=lambda k: np.mod(k['omega'], 2 * np.pi)); n = len(cl)
+    w = [np.mod(k['omega'], 2 * np.pi) for k in cl]
+    return [[j, (j + 1) % n] for j in range(n) if np.mod(w[(j + 1) % n] - w[j], 2 * np.pi) < E17.GAP + 1e-4]
+
+
 def accept_ok(q, u1, t2):
     g = gaps(q); r = rt(q); sl = slopes(q)
-    ok = (r is not None and g is not None and u1 <= 1e-10 and t2 <= 1e-10 and g.min() >= E17.GAP - GTOL and cval(q) >= CMIN
-          and len(sl) == 6 and min(sl[-4:]) >= cval(q) / 2 and sl[-5] < 0.03)
-    return ok, r, g
+    why = ('clusters' if r is None or g is None else 'U1/tensor' if u1 > 1e-10 or t2 > 1e-10 else 'gap' if g.min() < E17.GAP - GTOL
+           else 'c<CMIN' if cval(q) < CMIN else 'cone' if not (len(sl) == 6 and min(sl[-4:]) >= cval(q) / 2 and sl[-5] < 0.03) else None)
+    accept_ok.why = why
+    return why is None, r, g
 
 
 def run(i, maxit=60, start=None, tag=''):
@@ -148,7 +159,7 @@ def run(i, maxit=60, start=None, tag=''):
             if dret > 0.5 * np.linalg.norm(K @ z) or mis > 0.3:
                 cause = 'retraction'
             elif not ok:
-                cause = 'acceptance'
+                cause = 'acc:' + accept_ok.why
             elif not np.linalg.norm(rn) < np.linalg.norm(r):
                 cause = 'no decrease'
             if cause is None:
@@ -162,7 +173,7 @@ def run(i, maxit=60, start=None, tag=''):
         row = {'it': it, 'accepted': acc, 'norm_rt': float(np.linalg.norm(r)), 'max_c3': float(np.abs(r).max() * cval(p)),
                'max_c3_over_c': float(np.abs(r).max()), 'c': cval(p), 'rank': rk, 's3': s3, 'kernel_dim': int(K.shape[1]),
                'n_pinned': len(act) if acc else None, 'delta': delta, 'd_ret': dret if acc else None, 'mismatch': mis if acc else None,
-               'rejects': rej, 'path': path}
+               'rejects': rej, 'path': path, 'T_omega': [float(k['omega']) for k in tcl(p)]}
         out['hist'].append(row); log('N8', i, row)
         if not acc:
             status = 'trust region collapsed'; break
@@ -188,7 +199,7 @@ def run(i, maxit=60, start=None, tag=''):
     out.update({'status': status, 'structural_obstruction': bool(struct), 'ranks': ranks, 'perp_start': perp_start, 'perp_end': perp_end,
                 'probes': probes, 'final': {'norm_rt': float(np.linalg.norm(r)), 'max_c3': float(np.abs(r).max() * cval(p)),
                 'max_c3_over_c': float(np.abs(r).max()), 'c': cval(p), 'T_slopes': slopes(p), 'min_gap': float(gaps(p).min()),
-                'n_gaps_at_wall': int(np.sum(gaps(p) < E17.GAP + 1e-4))}, 'p': p.tolist(), 'secs': time.time() - t0})
+                'n_gaps_at_wall': int(np.sum(gaps(p) < E17.GAP + 1e-4)), 'walls': walls(p), 'GAP': E17.GAP}, 'p': p.tolist(), 'secs': time.time() - t0})
     (OUT / f'n8{tag}_{i}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
     log('N8 DONE', i, status, 'structural', struct, out['final'], 'perp %.2e -> %.2e' % (perp_start, perp_end))
 
