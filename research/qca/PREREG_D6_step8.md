@@ -691,3 +691,28 @@ Review verdict: OK with amendments. All are adopted.
   - Otherwise inconclusive.
 - **Caveat.** Probes stay within one connected family branch reachable by retraction. Cluster ordering must be
   stable (a reorder is reported and the run is stopped).
+
+## N8 result (`runs/E26_tnodes/n8_{14,0,4,6}.json`, rerun after the serialisation fix)
+
+| node | ‖r̃‖ start → end | max\|c₃\|/c | c | ranks seen | ‖U⊥ᵀr̃‖ start → end | t = 1e−2 probe perp/full | s₃ end |
+|---|---|---|---|---|---|---|---|
+| 14 | 0.736 → 0.5211 | 0.1666 | 0.1130 | 6, 7 | 0.0574 → 0.0574 | 2.6e−4 | 0.069 |
+| 0 | 0.752 → 0.5212 | 0.1666 | 0.1131 | 6, 7 | 0.1275 → 0.1275 | 1.9e−4 | 0.070 |
+| 4 | 0.753 → 0.5211 | 0.1666 | 0.1130 | 6, 7 | 0.2489 → 0.2486 | 3.3e−4 | 0.070 |
+| 6 | 0.783 → 0.5211 | 0.1666 | 0.1130 | 6, 7 | 0.1659 → 0.1659 | 1.5e−4 | 0.070 |
+
+- **Preflight.**
+  - (a) passed at all nodes (move ≤ 5e−11).
+  - (b) passed only at node 14. Nodes 0 and 6 had angles 0.017 and 0.029; node 4 had rank 7 vs 6 at t = 3e−5. The 7th
+    singular value is near FD noise at some nodes.
+  - (c) first-step ρ = 1.000 at all nodes.
+  - (e) the cone count stayed at 4.
+- **All 4 starts converge to the same endpoint:** c = 0.1130, ‖r̃‖ = 0.5211, max|c₃| = 1.88e−2, max|c₃|/c = 0.1666.
+  The descent was creeping at maxit = 60 (s₃ = 0.07, not stationary).
+- **Bar not met** (1e−8 vs 1.9e−2).
+- **Registered structural outcome: NO** at all nodes. The rank reached 7 > 6. The other two conditions held:
+  - perp invariant along paths of length ~3.8;
+  - probe ratios ≤ 3.3e−4.
+- **Reading.** A fifth optimizer-type null. But family-constrained descent from 4 different starts reaches **one
+  common point** with c₃/c far from 0. And the start-deficit component of r̃ is conserved to ≤ 3e−3 relative along
+  every path. Whether this is a real sum rule is tested by N9 (pre-registered, under review).

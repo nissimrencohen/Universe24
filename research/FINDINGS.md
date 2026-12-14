@@ -796,3 +796,12 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   0.035. Two starts agree.
 - Φ/c² grows as c → 0, so no sign of lattice-artefact scaling.
 - This does not change F59.
+
+## F62 — N8: family-constrained c₃ descent converges to one common non-null point (round 8)
+- **Setup.** Projected TR-LM on r̃ = c₃/c along the tensor-null family, with U1 = tensor2 = 0 exactly. Starts: T-nodes
+  14, 0, 4 and 6.
+- **Result.** All four reach the same point: c = 0.113, max|c₃|/c = 0.1666, ‖r̃‖ 0.75 → 0.52, still creeping
+  (s₃ = 0.07) at maxit. Bar not met.
+- **Structural outcome.** No by the registered rule (rank 7 > 6). But the start-deficit projection of r̃ is conserved
+  along each path.
+- **Follow-up.** N9 (sum-rule test).
