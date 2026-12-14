@@ -273,3 +273,26 @@ non-local (‖δ‖ ~ O(1)).
   - N1's condition (KKT at ≥ 6/11) is not met, so **N1 is not run**, as registered.
   - R2's guarded stalls (F52) are not evidence that the gap rule blocks descent. F52's "bar not met" stands. Its
     mechanism reading ("stalls at the wall") is now known to be an optimizer limit.
+
+## N5: second-order nulling with a proper constrained solver (registered before any run)
+- **Why.** F58: R2's guarded stalls are not KKT points, so the null was an optimizer null.
+- **Method.**
+  - scipy SLSQP (scratch env: scipy 1.18.1, numpy 2.5.5; repo code imported unchanged) minimises
+    Φ(p) = ½‖R‖², with R as in N4-KKT (U1 first order + both sectors' second order, SOLVE_DIRS, refs from each start).
+  - Constraints: all 153 pairwise gaps ≥ 0.25 (`omegas_aligned`), and c ≥ 0.051.
+  - Central finite-difference gradients and constraint Jacobians, h = 1e−6.
+  - Starts: the 11 guarded stall points. maxiter 300, ftol 1e−20. 4 parallel.
+- **Bar for "second-order nulling achieved" (this would reverse F52; second reviewer required):**
+  - at ≥ 1 endpoint, max|R| on SOLVE_DIRS ≤ 1e−10, and also on DIRS26 (`so_residuals` default);
+  - min gap ≥ 0.25 − 1e−9, c ≥ 0.051;
+  - certification by `e24_cert.py` as registered for R2 (note 4a), with spinor speed spread κ₁% reported.
+- **Otherwise, at each endpoint:**
+  - Φ, max|R| per block, min gap, the number of active gaps;
+  - the KKT ratio s (the e27 method, active tol 1e−4).
+- **Readings:**
+  - s ≤ 0.05 with Φ > 1e−6 at ≥ 6/11: **genuine constrained local minima with non-zero residual.** This is evidence
+    of an obstruction, local only, not a proof.
+  - s > 0.05 at the end: **optimizer null again.** Reported plainly. No further solver variants without a new
+    registration.
+  - A mix: reported per point.
+- **Cost:** ~15 s per iteration, ~1 h per start, ~3 h wall time.
