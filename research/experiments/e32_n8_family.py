@@ -96,7 +96,7 @@ def trial(p, K, J, r, g, G, delta):
     for _ in range(5):
         E = G[sorted(act)] @ K if act else None
         z, pred = tr_step(J, r, delta, E)
-        lin = g + G @ (K @ z); new = {a for a in np.where(lin < 0.25 + 1e-4)[0] if a not in act and lin[a] < g[a]}
+        lin = g + G @ (K @ z); new = {a for a in np.where(lin < E17.GAP + 1e-4)[0] if a not in act and lin[a] < g[a]}
         if not new:
             break
         act |= new
@@ -105,7 +105,7 @@ def trial(p, K, J, r, g, G, delta):
 
 def accept_ok(q, u1, t2):
     g = gaps(q); r = rt(q); sl = slopes(q)
-    ok = (r is not None and g is not None and u1 <= 1e-10 and t2 <= 1e-10 and g.min() >= 0.25 - GTOL and cval(q) >= CMIN
+    ok = (r is not None and g is not None and u1 <= 1e-10 and t2 <= 1e-10 and g.min() >= E17.GAP - GTOL and cval(q) >= CMIN
           and len(sl) == 6 and min(sl[-4:]) >= cval(q) / 2 and sl[-5] < 0.03)
     return ok, r, g
 
@@ -188,7 +188,7 @@ def run(i, maxit=60, start=None, tag=''):
     out.update({'status': status, 'structural_obstruction': bool(struct), 'ranks': ranks, 'perp_start': perp_start, 'perp_end': perp_end,
                 'probes': probes, 'final': {'norm_rt': float(np.linalg.norm(r)), 'max_c3': float(np.abs(r).max() * cval(p)),
                 'max_c3_over_c': float(np.abs(r).max()), 'c': cval(p), 'T_slopes': slopes(p), 'min_gap': float(gaps(p).min()),
-                'n_gaps_at_wall': int(np.sum(gaps(p) < 0.25 + 1e-4))}, 'p': p.tolist(), 'secs': time.time() - t0})
+                'n_gaps_at_wall': int(np.sum(gaps(p) < E17.GAP + 1e-4))}, 'p': p.tolist(), 'secs': time.time() - t0})
     (OUT / f'n8{tag}_{i}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
     log('N8 DONE', i, status, 'structural', struct, out['final'], 'perp %.2e -> %.2e' % (perp_start, perp_end))
 

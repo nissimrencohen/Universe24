@@ -779,3 +779,20 @@ Review verdict: OK with amendments. All are adopted.
 - **Descriptive.** Collapse with large s₃ and an oscillating active set points to a **nonsmooth corner of the
   gap-wall constraints**, not a smooth stationary point. The common N8 point is where the descent jams against
   several 0.25 gap walls.
+
+## N10 (own idea; diagnostic; pre-registered before running; reviewer pending): is the 0.25 gap rule what blocks c₃?
+- **Motivation.** N8 and N8b jam at a corner of several 0.25 gap walls (s₃ = 0.07, not stationary).
+- **Method.**
+  - The N8 code is unchanged except that the gap floor is the module constant E17.GAP. The literal 0.25 in
+    `e32_n8_family.py` (active set, acceptance, wall count) is replaced by E17.GAP; at 0.25 the behaviour is
+    identical.
+  - E17.GAP also sets the hinge penalty in the retraction.
+  - Runs: floor 0.20 and 0.15, each from (i) the common N8 endpoint `n8_14.json` and (ii) the node 14 T-node start.
+    maxit 60, all else as N8.
+  - Points with gaps < 0.25 violate the model's registered gap rule. **This is a diagnostic only**; nothing found
+    here counts toward any bar.
+- **Readings** (on final max|c₃|/c, compared with N8's 0.1666):
+  - **"Gap rule binding":** at floor 0.20, max|c₃|/c ≤ 0.08 from either start.
+  - **"Not binding (intrinsic)":** ≥ 0.15 at both floors from both starts.
+  - **"Partly binding":** otherwise.
+  - Also reported: s₃, the walls touched and whether descent becomes smooth (s₃ → 0).
