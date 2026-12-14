@@ -512,3 +512,6 @@ Review verdict: OK with amendments. All are adopted.
   clusters changed at an FD-perturbed point (1269 vs 1275 residuals). `c3_res` now returns None unless exactly 4 cone
   clusters are found, and LM treats None as a rejected point. Node 16 was restarted from scratch; the other runs were
   unaffected.
+- **Node 16 is unusable for N6.** After the guard, its restart stopped at iteration 0: the cone-cluster count changes
+  under the 1e−4 FD step. It is replaced by node 8 (rank 5, c = 0.1547), the next start by the registered rule. This
+  is recorded before node 8's results.
