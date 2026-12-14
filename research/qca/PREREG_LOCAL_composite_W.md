@@ -55,3 +55,13 @@ _v2, 2026-12-14 (v1 plus the pre-run review fixes; see `REVIEW_LOCAL_composite.m
 - Speeds measured at n = 8 only → re-check at n = 16 and other shifts.
 - The certificate itself → an independent re-implementation at n = 96 and a finer n.
 - The window is only necessary for a bound state → a PASS coin goes to P1b (with an interaction) before any claim.
+
+## Result (2026-12-14, run 14:15–19:15 local)
+- Search: 48 restarts (arm A) and 120 lines (arm B), rc 0. Certification: 87 candidates, 19 distinct coins met the n = 8
+  speed bars and got the n = 96 certificates (all of them ss except 4 vv; no vs coin met the speed bars).
+- Best certified all-K window: **ss 1.0434**, vv 0.7964, vs none. Bar π/3 = 1.0472. n_wide = 0 in every σ.
+- **H-W: NOT FOUND by this search (not a no-go).** The best ss coin misses the bar by 0.004 (0.4 %).
+- Descriptive: best ss coin W_cert = 2.098 (of which 4π/96 = 0.131 is grid slack), certified K = 0 gap 1.058;
+  frontier ratio window/(W_max/2) ≈ 0.99 for ss, 0.68 for vv. Five distinct ss coins have certified windows 1.028–1.043.
+- Reading: the miss is smaller than the grid slack, so a finer grid could decide it. That is a new test (H-W2,
+  registered separately before any run); this H-W verdict stays NOT FOUND.
