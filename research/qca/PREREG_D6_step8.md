@@ -53,3 +53,50 @@ The local PC owns P1, L2, #5 and #3-4D. This is the separate law Universe24-Q; t
 
 ## Own ideas
 To be proposed after these two items, and pre-registered here before any run.
+
+## Amendment after review (before any run)
+Review verdict: not OK as written. All points are adopted.
+- **Disclosure.** The reviewer looked at band gaps at 8 (m, k) points (seeds 4000/4001) and found a pair splitting of
+  ~2vν k³/E, with ν ≈ 0.03 to 0.09.
+- **Why M2 is wrong.** It misses the helicity-odd O(k²) term. H₂ = k²(β + b·τ) has a free b (E1/2⊗E1/2 = A1+T1).
+  Also, v and μ are degenerate at a single m. M2 and its bars 1–4 are withdrawn.
+
+**R4′ (amended): a zero-parameter prediction.**
+- **P2.** H_eff(k) on the 4-dim E1/2 block, with P = Q₊ + Q₋, is
+  m(Q₊ − Q₋) + P K P + Σ_{a,b∈±} Σ_{c′∉block} ¼[cot((ω_a − ω_c′)/2) + cot((ω_b − ω_c′)/2)] Q_a K P_c′ K Q_b,
+  with K = k·N′.
+  - This is the e19 formula with symmetrised quasi-degenerate denominators.
+  - The predicted ε are the eigenvalues of this 4×4 matrix. Nothing is fitted.
+  - Neglected: O(k³) and higher. With symmetrised denominators the O(m k²) part is kept.
+- **Bar (all 3 coins, seeds 4000–4002, φ = π/2, same 4 DIRS):**
+  - (A) At each fixed x = k/m ∈ {0.1, 1, 10}, the R4-norm relative error of ε² for P2 falls with log–log slope ≥ 1.8
+    in m over m ∈ {1e−4, 1e−3, 1e−2} (least-squares slope).
+  - (B) The pure-Dirac M0 (ε² = m² + k²/9), on the same data, has slope ≤ 1.2. This is a regression check: it shows
+    that P2 captures the O(k²) physics that M0 misses.
+  - (C) Ablation **P2 without ν** must have slope ≤ 1.2 at x = 10 on ≥ 1 coin. Here the b·â component (helicity-odd)
+    is removed by projecting it out of the second-order term in the {1,σ}⊗{1,τ} decomposition.
+- **Descriptive:**
+  - β, μ, ν, λ from the decomposition of the second-order term (per direction; isotropy is a theorem at O(k²));
+  - absolute errors;
+  - an M2′ fit with v fixed at 1/3, plus a synthetic-recovery check of that fit;
+  - a near-mass coin, cos φ = 1e−3, run through P2 (P2 is general in φ, so it should also show slope ≥ 1.8; reported);
+  - E5/2: not tested (stated).
+- **Meaning if passed.** The E1/2 block is Dirac at leading order, plus non-Lorentz O(k²) lattice terms that are
+  predicted exactly: a common mode β, helicity splitting ν, and mass running μ.
+  - F49 stays FAIL.
+  - This explains the size and scaling of F49's error. It is not a Lorentz-invariant Dirac spectrum, and it does not
+    change the main conclusion.
+
+**T-nodes (amended, still descriptive):**
+- **Sample.** All 9 points are from the U1_0 basin, at different c (0.146–0.207). "One node or several" refers to this
+  basin only.
+- **Solution-set dimension.** Kernel of [first-order U1 rows; tensor second-order rows], with and without the active
+  gap equalities (gaps within 1e−6 of 0.25). Report:
+  - the full singular-value lists at h = 1e−5 and 1e−6;
+  - the singular-value gap.
+  The kernel dimension is an upper bound (Zariski tangent).
+- **Continuation check (on lm_tensor_0 only):** step t ∈ {1e−3, 3e−3, 1e−2} along 3 random kernel directions, re-solve
+  with e19 LM (tensor), and report the distance moved off the tangent. Scaling ∝ t² supports a manifold.
+- **Invariants.** Full S matrices compared up to cluster permutation (sorted-entry multisets per irrep-pair type), plus
+  the cyclic gap sequence up to shift. The ω → −ω reflection is not quotiented (not shown to be a symmetry).
+- **A1 joint gap:** reported for the 9 points only (from `runs/A1_loggas/joint.json`). No optimisation.
