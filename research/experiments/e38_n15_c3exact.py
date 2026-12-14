@@ -51,4 +51,4 @@ def c123(C, k, d, band=2):
     c3 = (t_gauge + t_out + t_pp) / 3
     # w'' check: w'' = 2 c2 ; from l2: l'' = (-w'' - i w'^2)... report l2 for diagnostics
     return {'c1': float(s), 'c2': c2, 'c3': float(c3), 'parts': {'gauge': t_gauge / 3, 'out': t_out / 3, 'psi1Dpsi1': t_pp / 3},
-            'w2_from_l2': float(np.real(1j * (l2 / l0 + s ** 2)) / 2), 'in1_norm': float(np.linalg.norm(in1)), 'psi1_norm': float(np.linalg.norm(psi1))}
+            'w2_from_l2': float(np.real(1j * (l2 / l0 + s ** 2)) / 2), 'in1': in1, 'in1_norm': float(np.linalg.norm(in1)), 'psi1_norm': float(np.linalg.norm(psi1))}

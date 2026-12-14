@@ -1183,3 +1183,10 @@ Review verdict: OK with amendments. All are adopted.
 - Also report y₅ against the sin-law baseline (arcsin(c·sin κ) series coefficient /c) and against y₃.
 - **Bar.** Family/full ratio ≤ 0.05 for all 4 clusters at both points ⇒ "the axial lock extends to fifth order". The
   ratio for y₃ (z) is the control and must reproduce N14 to 10%.
+- **N18 implementation note (smoke test before the review result; not counted toward the bar).**
+  - The first claim-A metric normalised by ‖in-cluster ψ′‖, which is ~1e−14 in many directions, so it measured noise.
+    It now uses **‖got − pred‖/‖ψ′‖**, and also logs the in-cluster share.
+  - With that, on the 6 T clusters at generic coin 1 (rng 7): claim A holds to ≤ 9e−14 with the factor exactly +1
+    (ψ′_{b′} = M_{b′b}/(s − s′)), and the 3-invariant fit residual is ≤ 1.1e−13.
+  - At N8end cluster 1: commutator 1.8e−14 and γ/β = 3e−14. At the generic coin: γ/β = 0.36–4.6.
+  - e38 now also returns the `in1` vector (an additive change).
