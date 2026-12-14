@@ -508,3 +508,7 @@ Review verdict: OK with amendments. All are adopted.
   - f (outside range) with the gap rank will be recomputed when a core is free; the logged f used the wrong cut.
 - **Reading (as amended):** first-order rank deficit of 2–4 against 8 conditions. Not a no-go.
 - **Step 2:** launched from nodes 14 (rank 6), 16, 18 and 12, spanning c = 0.146–0.177.
+- **N6 step 2, implementation error (recorded).** The node-16 run crashed at iteration 8: the number of detected cone T
+  clusters changed at an FD-perturbed point (1269 vs 1275 residuals). `c3_res` now returns None unless exactly 4 cone
+  clusters are found, and LM treats None as a rejected point. Node 16 was restarted from scratch; the other runs were
+  unaffected.

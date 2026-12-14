@@ -21,7 +21,10 @@ def tclusters(C):
 
 def c3_res(p, info=False, r=0.02, M=16, dirs=DIRS3):
     C = E17.coin(p[:48]); out, meta = [], []
-    for k in tclusters(C):
+    tc = tclusters(C)
+    if len(tc) != 4:
+        return None
+    for k in tc:
         for d in dirs:
             e = np.linalg.eigvalsh(H1(k['B'], d))
             for s in (e[0], e[2]):                      # cone bands (+-c); e[1] ~ 0 is the flat band
@@ -63,8 +66,10 @@ def lm_step2(i, maxit=80, h=1e-4):
         r2 = E19.so_residuals(q, ref2, with_mask=True)
         if r1 is None or r2 is None:
             return None
-        r2, mask = r2
-        return np.concatenate([r1, r2[~mask], c3_res(q)])
+        r2, mask = r2; r3 = c3_res(q)
+        if r3 is None:
+            return None
+        return np.concatenate([r1, r2[~mask], r3])
     n1 = len(E17.smooth_residuals(p, ref1)); r = f(p); n2 = n1 + int((~E19.so_residuals(p, ref2, with_mask=True)[1]).sum())
     lam, hist, t0 = 1e-3, [], time.time()
     blk = lambda r: (float(np.abs(r[:n1]).max()), float(np.abs(r[n1:n2]).max()), float(np.abs(r[n2:]).max()))
