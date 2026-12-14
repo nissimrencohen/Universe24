@@ -1103,3 +1103,13 @@ Review verdict: OK with amendments. All are adopted.
   2. Report k* = |c₃/c₄|; the slope test is valid only for k* < k_min.
   3. c₁ and c₂ are the band's own Cauchy values (already so).
   4. Log the band-tracking gap. This checks one component, not full nulling.
+
+## N17 result (`runs/E26_tnodes/n17.json`) — **bar met**
+- Target band (cluster 1 / 111 / +, c₃/c = 1.8e−5):
+  - eigenphase residual slope **4.03** (≥ 3.8);
+  - r/k³ fit c₃ within **3.0%** of Cauchy (≤ 10%);
+  - k* = |c₃/c₄| = 1.5e−4 < k_min = 1e−3;
+  - min band-tracking gap 1.2e−4.
+- Control band (cluster 1 / z, c₃/c = −0.149): slope **3.001** (2.8–3.2).
+- **Reading.** An independent eigenphase check confirms the N11 zero of one cone component. This concerns **one
+  component only**, not full third-order nulling. Not a significance claim, so no second reviewer.

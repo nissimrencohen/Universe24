@@ -836,3 +836,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - So the max component (≈ 1/6, at the lattice baseline) is nearly frozen on the family. This explains F60, F62 and
   F65.
 - Not an exact identity, but third-order nulling would need ~12–33 units of family motion along z (linear extrapolation; explored scale ≲ 4).
+
+## F68 — N17: independent eigenphase check confirms the N11 single-component zero
+- Slope 4.03 against a control of 3.00. The fitted c₃ is within 3% of Cauchy.
+- This is one component, not full third-order nulling.
