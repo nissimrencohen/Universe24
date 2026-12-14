@@ -769,3 +769,13 @@ Review verdict: OK with amendments. All are adopted.
     0.558 … 0.0058, 6.3e−4, 4.2e−6; node 4 similar. The n₀–n₄ angle is 23–24° for both n₇ and n₈ (as the reviewer
     found).
   - Script: `experiments/e33_n9_sumrule.py`. Probes: nodes {8, 10, 12} and {16, 18} on 2 cores.
+
+## N8b result (`runs/E26_tnodes/n8b_{14,6}.json`)
+- Both continuations ended with **trust region collapsed**: node 14 after 58 iterations, node 6 likewise.
+  - ‖r̃‖ 0.52114 → 0.52112, max|c₃|/c = 0.16662, c = 0.1130.
+  - s₃ = 0.069 at collapse; the last rejection was "no decrease" at Δ ~ 1e−7.
+  - The pinned-gap set jumps between 7 and 10, with 6 gaps at the wall at the end.
+- **Registered reading: "still creeping"** (s₃ > 1e−2), i.e. **not** a smooth family-local minimum.
+- **Descriptive.** Collapse with large s₃ and an oscillating active set points to a **nonsmooth corner of the
+  gap-wall constraints**, not a smooth stationary point. The common N8 point is where the descent jams against
+  several 0.25 gap walls.
