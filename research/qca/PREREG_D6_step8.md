@@ -1289,3 +1289,23 @@ Review verdict: OK with amendments. All are adopted.
   - Spearman correlation of ratio with c, and the log-log slope α of ratio against c (pooled over clusters).
   - Null ratio √(dim K/49).
 - Runs on 2 cores, with bases split {8, 10, 12} and {16, 18, N8end}.
+
+### Review of N21 (one fresh reviewer) and amendments (before the registered run)
+- **Verdict: OK with amendments.** The script matches the prereg.
+- **Reviewer smoke results.**
+  - At bases 8, 18, N8end and one t = 0.4 probe, c₃ agrees to ≤ 2e−10 across r = 0.01/0.02/0.03 and M = 32. FD noise
+    on the ratio is ~4e−4.
+  - Timing: yz 0.06 s, kernel_nogap 3.6 s, retraction 23 s.
+  - scipy is not in the venv.
+- **Amendments (all applied).**
+  1. Spearman correlation via numpy ranks (ties averaged), with a permutation p-value (10⁴ permutations, seed 0).
+  2. At each accepted probe:
+     - (a) reject as 'cauchy' if r = 0.01 (M = 32) and r = 0.02 cplus differ by > 1e−8 (in c₃/c);
+     - (b) reject as 'fd-clusters' if any matched cluster's ω at p ± h moves by > 1e−3 (cluster swap).
+  3. Also report median and p90 per base and per cluster, the pooled stats without the t = 0 bases, and the number of
+     bases passing alone. **The pooled bar (bases included) decides.** T8 and N8end are in-sample (F67).
+  4. **Inconclusive** if fewer than 24 probes are accepted in total, or any base has fewer than 3.
+  5. Guard against the base measure returning None.
+  6. **Scope:** a pass establishes the lock only within t ≤ 0.4 kernel neighbourhoods (distance ≲ 0.3) of the 6 bases,
+     not on the whole family. The effective sample size is ~6 bases × 4 clusters.
+- **Frozen:** sha256 `e40_n21_lockmap.py` = c1cbb510…31ec7b.

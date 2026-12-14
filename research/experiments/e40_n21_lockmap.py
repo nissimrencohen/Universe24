@@ -19,18 +19,34 @@ def base_p(b):
     return np.array(json.loads(f.read_text())['p'])
 
 
-def yz(p):
+def yz(p, with_omega=False):
     C = E17.coin(p[:48]); tc = matched(C)
-    return None if tc is None else np.array([cplus(C, k, DIRS[0]) for k in tc]) / cval(p)
+    if tc is None:
+        return None
+    y = np.array([cplus(C, k, DIRS[0]) for k in tc]) / cval(p)
+    return (y, np.array([k['omega'] for k in tc])) if with_omega else y
+
+
+def cauchy_ok(p):
+    """amendment 2a: r=0.01 (M=32) vs r=0.02 cplus agree to 1e-8 (in c3/c units)."""
+    from e22_weyl_iso import band_coeffs
+    from e29_n6_tensor3 import H1
+    C = E17.coin(p[:48]); tc = matched(C); c = cval(p); d = 0.0
+    for k in tc:
+        e = np.linalg.eigvalsh(H1(k['B'], DIRS[0]))
+        d = max(d, abs(band_coeffs(C, k['omega'], e[2], DIRS[0], r=0.01, M=32)[3].real - cplus(C, k, DIRS[0])) / c)
+    return d <= 1e-8, d
 
 
 def measure(p):
-    K = kernel_nogap(p); rows = []
+    K = kernel_nogap(p); rows = []; _, w0 = yz(p, True)
     for e in np.eye(49):
-        a, b = yz(p + H * e), yz(p - H * e)
-        if a is None or b is None:
+        A, B = yz(p + H * e, True), yz(p - H * e, True)
+        if A is None or B is None:
             return None
-        rows.append((a - b) / (2 * H))
+        if max(np.abs(np.angle(np.exp(1j * (A[1] - w0)))).max(), np.abs(np.angle(np.exp(1j * (B[1] - w0)))).max()) > 1e-3:
+            return None                                                   # amendment 2b: cluster swap under FD
+        rows.append((A[0] - B[0]) / (2 * H))
     J = np.array(rows).T
     g = gaps(p)
     return {'c': cval(p), 'y': yz(p).tolist(), 'ratio': (np.linalg.norm(J @ K, axis=1) / np.linalg.norm(J, axis=1)).tolist(),
@@ -39,7 +55,10 @@ def measure(p):
 
 def run(b):
     p0 = base_p(b); out = {'base': b, 'points': [], 'rejects': {}}
-    m = measure(p0); m.update({'t': 0.0}); out['points'].append(m); log('N21', b, 'base', np.round(m['ratio'], 4), 'c %.4f' % m['c'])
+    m = measure(p0)
+    if m is None:
+        out['base_failed'] = True; (OUT / f'n21_{b}.json').write_text(json.dumps(out, indent=1) + '\n'); log('N21 DONE', b, 'base measure failed'); return
+    m.update({'t': 0.0}); out['points'].append(m); log('N21', b, 'base', np.round(m['ratio'], 4), 'c %.4f' % m['c'])
     K0 = kernel_nogap(p0); rng = np.random.default_rng(2199 if b == 'n8end' else 2100 + int(b))
     for t in TS:
         acc, tries = 0, 0
@@ -56,6 +75,10 @@ def run(b):
                 g = gaps(q)
                 if g is None or g.min() < 0.15:
                     cause = 'gap'
+            if not cause:
+                ok, dc = cauchy_ok(q)
+                if not ok:
+                    cause = 'cauchy'
             if cause:
                 out['rejects'][f'{t}:{cause}'] = out['rejects'].get(f'{t}:{cause}', 0) + 1; continue
             m = measure(q)
@@ -68,16 +91,42 @@ def run(b):
     log('N21 DONE', b, 'points', len(out['points']), 'rejects', out['rejects'])
 
 
+def spearman(x, y, nperm=10000, seed=0):
+    def rank(a):
+        o = np.argsort(a, kind='mergesort'); r = np.empty(len(a)); r[o] = np.arange(len(a))
+        for v in np.unique(a):                                            # average ties
+            m = a == v
+            if m.sum() > 1:
+                r[m] = r[m].mean()
+        return r
+    rx, ry = rank(np.asarray(x, float)), rank(np.asarray(y, float))
+    rho = float(np.corrcoef(rx, ry)[0, 1]); rng = np.random.default_rng(seed)
+    null = np.array([np.corrcoef(rx, rng.permutation(ry))[0, 1] for _ in range(nperm)])
+    return rho, float((np.sum(np.abs(null) >= abs(rho)) + 1) / (nperm + 1))
+
+
+def stats(r):
+    r = np.asarray(r); return {'n': int(len(r)), 'median': float(np.median(r)), 'p90': float(np.percentile(r, 90)),
+                               'pass': bool(np.median(r) <= 0.05 and np.percentile(r, 90) <= 0.10)}
+
+
 def analyse():
-    from scipy.stats import spearmanr
-    pts = [m for b in ('8', '10', '12', '16', '18', 'n8end') for m in json.loads((OUT / f'n21_{b}.json').read_text())['points']]
+    B = ('8', '10', '12', '16', '18', 'n8end'); D = {b: json.loads((OUT / f'n21_{b}.json').read_text()) for b in B}
+    pts = [m for b in B for m in D[b]['points']]
     r = np.array([x for m in pts for x in m['ratio']]); c = np.array([m['c'] for m in pts for _ in m['ratio']])
-    med, p90 = float(np.median(r)), float(np.percentile(r, 90))
-    rho = spearmanr(c, r)
-    alpha = float(np.polyfit(np.log(c), np.log(r), 1)[0])
-    res = {'n_points': len(pts), 'median': med, 'p90': p90, 'max': float(r.max()), 'bar_met': bool(med <= 0.05 and p90 <= 0.10),
-           'spearman_c': [float(rho[0]), float(rho[1])], 'alpha_loglog': alpha, 'c_range': [float(c.min()), float(c.max())],
-           'null_ratio': float(np.sqrt(np.mean([m['dimK'] for m in pts]) / 49))}
+    probes = {b: [m for m in D[b]['points'] if m['t'] > 0] for b in B}
+    nprobe = sum(len(v) for v in probes.values())
+    inconclusive = bool(nprobe < 24 or min(len(v) for v in probes.values()) < 3)
+    pooled = stats(r)
+    res = {'n_points': len(pts), 'n_probes': nprobe, 'pooled': pooled, 'bar_met': pooled['pass'] and not inconclusive,
+           'inconclusive': inconclusive,
+           'pooled_probes_only': stats([x for v in probes.values() for m in v for x in m['ratio']]),
+           'per_base': {b: stats([x for m in D[b]['points'] for x in m['ratio']]) for b in B},
+           'per_cluster': {f'cl{j+1}': stats([m['ratio'][j] for m in pts]) for j in range(4)},
+           'rejects': {b: D[b]['rejects'] for b in B},
+           'spearman_c': spearman(c, r), 'alpha_loglog': float(np.polyfit(np.log(c), np.log(r), 1)[0]),
+           'c_range': [float(c.min()), float(c.max())], 'null_ratio': float(np.sqrt(np.mean([m['dimK'] for m in pts]) / 49))}
+    res['bases_passing'] = int(sum(v['pass'] for v in res['per_base'].values()))
     (OUT / 'n21.json').write_text(json.dumps(res, indent=1) + '\n'); log('N21 ANALYSE', res)
 
 
