@@ -45,9 +45,9 @@ def evaluate(f):
             'spinor26_over_c2': float(np.abs(r26[mask]).max() / c ** 2)}
 
 
-def main():
-    res = [evaluate(f) for f in sorted(glob.glob(str(OUT / 'n5_*_st*.json')))]
-    (OUT / 'n5_endpoints.json').write_text(json.dumps(res, indent=1) + '\n')
+def main(prefix='n5'):
+    res = [evaluate(f) for f in sorted(glob.glob(str(OUT / f'{prefix}_*_st*.json')))]
+    (OUT / f'{prefix}_endpoints.json').write_text(json.dumps(res, indent=1) + '\n')
     for x in res:
         print(x['file'], x['status'], 'Phi %.2e maxR %.1e sp26 %.1e t26 %.1e gap %.4f c %.4f floor %s s %.3f sabs %.1e probes<0: %s' % (
             x['Phi'], x['max_R_solve'], x['spinor26'], x['tensor26'], x['min_gap'], x['c'], x['floor_limited'], x['s'], x['s_abs'],
@@ -55,4 +55,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    main(sys.argv[1] if len(sys.argv) > 1 else 'n5')
