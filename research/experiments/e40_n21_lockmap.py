@@ -1,13 +1,14 @@
 """N21 (PREREG_D6_step8): axial c3 lock across the tensor-null family. usage: e40_n21_lockmap.py <base> [<base> ...]
 bases: 8 10 12 16 18 n8end  -> runs/E26_tnodes/n21_<base>.json ; 'analyse' pools them -> n21.json"""
-import json, sys, time
+import json, os, sys, time
 import numpy as np
 import e17_universal_cone as E17
 import e19_second_order as E19
 from e33_n9_sumrule import matched, cplus, DIRS
 from e32_n8_family import OUT, kernel_nogap, cval, retract, gaps
 
-TS, PER, MAXTRY, H = (0.1, 0.2, 0.4), 2, 20, 1e-5
+TS, PER, MAXTRY, H = (0.1, 0.2, 0.4), int(os.environ.get('N21_PER', 2)), 20, 1e-5
+CMIN = float(os.environ.get('N21_CMIN', 0.06)); TAG = os.environ.get('N21_TAG', 'n21')
 
 
 def log(*a):
@@ -15,7 +16,7 @@ def log(*a):
 
 
 def base_p(b):
-    f = (OUT / 'n8_14.json') if b == 'n8end' else (E19.OUT / f'lm_tensor_{b}.json')
+    f = {'n8end': OUT / 'n8_14.json', 'n10b': OUT / 'n8_g0.15_c0.06_end_14.json'}.get(b, E19.OUT / f'lm_tensor_{b}.json')
     return np.array(json.loads(f.read_text())['p'])
 
 
@@ -57,9 +58,9 @@ def run(b):
     p0 = base_p(b); out = {'base': b, 'points': [], 'rejects': {}}
     m = measure(p0)
     if m is None:
-        out['base_failed'] = True; (OUT / f'n21_{b}.json').write_text(json.dumps(out, indent=1) + '\n'); log('N21 DONE', b, 'base measure failed'); return
+        out['base_failed'] = True; (OUT / f'{TAG}_{b}.json').write_text(json.dumps(out, indent=1) + '\n'); log('N21 DONE', b, 'base measure failed'); return
     m.update({'t': 0.0}); out['points'].append(m); log('N21', b, 'base', np.round(m['ratio'], 4), 'c %.4f' % m['c'])
-    K0 = kernel_nogap(p0); rng = np.random.default_rng(2199 if b == 'n8end' else 2100 + int(b))
+    K0 = kernel_nogap(p0); rng = np.random.default_rng(int(os.environ['N21_SEED']) if 'N21_SEED' in os.environ else 2199 if b == 'n8end' else 2100 + int(b))
     for t in TS:
         acc, tries = 0, 0
         while acc < PER and tries < MAXTRY:
@@ -67,8 +68,8 @@ def run(b):
             q, u1, t2 = retract(p0 + t * v); cause = None
             if u1 > 1e-10 or t2 > 1e-10:
                 cause = 'retraction'
-            elif cval(q) < 0.06:
-                cause = 'c<0.06'
+            elif cval(q) < CMIN:
+                cause = f'c<{CMIN}'
             elif yz(q) is None:
                 cause = 'clusters'
             else:
@@ -86,8 +87,8 @@ def run(b):
                 out['rejects'][f'{t}:fd-clusters'] = out['rejects'].get(f'{t}:fd-clusters', 0) + 1; continue
             m.update({'t': t, 'dist': float(np.linalg.norm(q - p0))}); out['points'].append(m); acc += 1
             log('N21', b, 't', t, np.round(m['ratio'], 4), 'c %.4f' % m['c'])
-            (OUT / f'n21_{b}.json').write_text(json.dumps(out, indent=1) + '\n')
-    (OUT / f'n21_{b}.json').write_text(json.dumps(out, indent=1) + '\n')
+            (OUT / f'{TAG}_{b}.json').write_text(json.dumps(out, indent=1) + '\n')
+    (OUT / f'{TAG}_{b}.json').write_text(json.dumps(out, indent=1) + '\n')
     log('N21 DONE', b, 'points', len(out['points']), 'rejects', out['rejects'])
 
 
@@ -111,7 +112,7 @@ def stats(r):
 
 
 def analyse():
-    B = ('8', '10', '12', '16', '18', 'n8end'); D = {b: json.loads((OUT / f'n21_{b}.json').read_text()) for b in B}
+    B = ('8', '10', '12', '16', '18', 'n8end'); D = {b: json.loads((OUT / f'{TAG}_{b}.json').read_text()) for b in B}
     pts = [m for b in B for m in D[b]['points']]
     r = np.array([x for m in pts for x in m['ratio']]); c = np.array([m['c'] for m in pts for _ in m['ratio']])
     probes = {b: [m for m in D[b]['points'] if m['t'] > 0] for b in B}

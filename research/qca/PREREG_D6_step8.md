@@ -1346,3 +1346,18 @@ Review verdict: OK with amendments. All are adopted.
     **not** go to the lattice value as c → 0. Clusters 3–4 range from 0.0000 to 0.035, with a steep c dependence.
 - **Scope:** the lock (family/full ratio ≲ 0.05) holds within t ≤ 0.4 kernel neighbourhoods (distance ≲ 0.3) of all
   6 bases, not just at the descent endpoints. The lock weakens as c grows.
+
+## N23 (own idea; bar): does the axial lock tighten at small c, as the F72 trend predicts?
+- **Base:** N10b endpoint (`n8_g0.15_c0.06_end_14.json`, c = 0.060).
+- **Probes:** e40's procedure with seed 2300.
+  - t ∈ {0.1, 0.2, 0.4}, 3 accepted per t, up to 20 tries per t.
+  - Accept: U1 and tensor ≤ 1e−10, 4 matched clusters, **c ≥ 0.04**, min gap ≥ 0.15, Cauchy r = 0.01 vs 0.02 ≤ 1e−8,
+    no FD cluster swap.
+  - Note: N10b was run at gap floor 0.15 and c floor 0.06.
+- **Measure:** as N21 (z + band y₃ family/full ratio, h = 1e−5).
+- **Prediction / bar (from F72's positive c trend).** Pooled median ratio (base + probes × 4 clusters) **≤ 0.018**,
+  the N21 pooled median at c = 0.11–0.21.
+  - Inconclusive if fewer than 6 probes are accepted.
+  - Also report per-cluster medians, and compare with each cluster's N21 median.
+- Implementation: e40 is extended with base 'n10b' and an environment override for the c floor and per-t count
+  (`N21_CMIN`, `N21_PER`, `N21_SEED`). It writes `n23_n10b.json`.
