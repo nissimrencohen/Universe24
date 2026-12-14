@@ -968,3 +968,13 @@ Review verdict: OK with amendments. All are adopted.
     `_g0.15_c0.06_<which>`.
 - **Readings.** As N10: "binding" if max|c₃|/c ≤ 0.08; "not binding" if ≥ 0.15 with stationarity and c not at its
   floor. Otherwise inconclusive.
+
+## N10b result (`runs/E26_tnodes/n8_g0.15_c0.06_{end,start}_14.json`)
+- Both runs ended with TR collapsed (57 and 69 iterations): **c = 0.0600 at the new floor**; rejects mostly c < CMIN
+  (17 and 14).
+  - ‖r̃‖ = 0.5024, max|c₃|/c = **0.1646**, s₃ = 0.013, walls 1 and 0.
+- **Registered verdict: inconclusive (c-floor confounded again).** Whenever allowed, descent drives c to its floor.
+- **Descriptive, combining N8, N10 and N10b.** Along the family descent, max|c₃|/c stays at **0.165–0.167** while c
+  runs from 0.146 to 0.060, and ‖r̃‖ improves only 0.75 → 0.50.
+  - So c₃ ∝ c with a ratio near the lattice baseline 1/6: no sign of c₃/c → 0 at any c in reach.
+  - Lowering the gap or c floors does not change this.

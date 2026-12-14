@@ -823,3 +823,5 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - max|c₃|/c stays at 0.1666–0.1674 for gap floors 0.25, 0.20 and 0.15. ‖r̃‖ falls only 0.521 → 0.503.
 - At floor 0.20 the descent creeps with no gap at the wall. At 0.15 it is c-floor confounded. N10b removes the
   confound.
+- **F65 addendum (N10b).** With the c floor lowered to 0.06, c runs to the floor again, and max|c₃|/c = 0.1646. Over
+  c = 0.146 → 0.060, max|c₃|/c ≈ 1/6 throughout, the lattice baseline. Still inconclusive by the registered rule.
