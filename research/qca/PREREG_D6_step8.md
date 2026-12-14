@@ -384,3 +384,18 @@ Review verdict: OK with amendments. All are adopted.
   feasible, near-optimal d whenever ftol = 1e−30 cannot be reached; this was checked at Δ ∈ {1e−1 … 1e−4}. N5b
   therefore treats a QP as OK when status ∈ {0, 8} **and** the violation of the linear constraints and box is ≤ 1e−10.
   - N5 ignored the flag altogether, so its steps were unaffected.
+
+## N5 primary result (22/22 runs; `runs/E23_spinor_gn/n5_*.json`)
+- **No run meets the bar.**
+  - 20/22 ended at maxit. 2 had the trust region collapse (cf0.1 and cf0.2 stall points; no progress).
+  - Every endpoint sits on the gap wall (min gap 0.25000).
+- **Φ: start → end.**
+  - base1: 2.4 → 2.0 (stall start), 2.8 → 1.5 (original start);
+  - cf starts: 11–23 → 4.3–12.4;
+  - tensor starts: 0.51–0.83 → 0.49–0.76. Tensor stall and start points coincide, because the guarded runs stopped at
+    iteration 0.
+  - max|R| at the end is 0.15–0.59.
+- **Δ remained 1e−5 to 5e−5** in the main runs. As the N5b review showed, this is the Δ-growth rule (diagnosis
+  corrected there).
+- **Endpoint KKT/probe evaluation (`e28b_endpoint.py`) is deferred** until N5b frees a core (4-job limit). The
+  registered reading follows then.
