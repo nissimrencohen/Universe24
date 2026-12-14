@@ -667,3 +667,27 @@ Review verdict: OK with amendments. All are adopted.
   - Last logged values: ‖r̃‖ 0.5212, max|c₃|/c 0.1666, c 0.1131, rank 7, s₃ 0.070.
   - Nodes 14, 4 and 6 had the same bug and were stopped. The serialiser is fixed (numpy scalars → Python). All four
     nodes are rerun with the identical registered settings.
+
+## N9 (own idea; pre-registered before running; reviewer pending): a linear sum rule on the cone c₃/c?
+- **Observation (N8 nodes 0 and 4, not a registered outcome).** Along accepted family paths of length ~3.8–3.9 in
+  p-space, ‖r̃‖ fell 0.75 → 0.52, but the start-deficit projection ‖U⊥ᵀr̃‖ stayed at 0.1275 → 0.1275 (node 0) and
+  0.2489 → 0.2486 (node 4). The probe ratios perp/full are ≤ 3.3e−4.
+  - Hypothesis H9: the image of the tensor-null family in the 8-dim space of normalised cone coefficients
+    x = (a_j/c, b_j/c)_{j=1..4} (c₃ = a + bΣk̂⁴, + band) lies in an affine hyperplane {wᵀx = w₀} with w₀ ≠ 0.
+  - That would be a sum rule giving a lower bound ‖x‖ ≥ |w₀|/‖w‖ > 0, i.e. a structural obstruction to third-order
+    nulling.
+- **Data.** x at:
+  - the 9 T-nodes;
+  - the N8 endpoints;
+  - 40 retracted random family probes at large steps (t ∈ {0.05, 0.1, 0.2, 0.3}, 10 each, from 2 nodes), each
+    accepted only if U1 and tensor2 ≤ 1e−10 and gaps ≥ 0.25 − 1e−10.
+  - (a, b) come from a least-squares fit of the 3 directions (z, 110, 111) with Σk̂⁴ = 1, 1/2, 1/3; the fit residual
+    is reported.
+  - Clusters are ordered by ω (the same 4 cone clusters).
+- **Test.** Center the x points and take the SVD, giving σ₁ ≥ … ≥ σ₈.
+  - **H9 supported:** σ₈/σ₁ ≤ 1e−3 with σ₇/σ₈ ≥ 30, and the fitted w₀/(‖w‖·rms‖x‖) ≥ 0.1, i.e. the hyperplane misses
+    the origin. Then w is reported and checked on 10 fresh held-out probes: |wᵀx − w₀| ≤ 1e−3·|w₀|.
+  - **H9 rejected:** σ₈/σ₁ ≥ 1e−2.
+  - Otherwise inconclusive.
+- **Caveat.** Probes stay within one connected family branch reachable by retraction. Cluster ordering must be
+  stable (a reorder is reported and the run is stopped).
