@@ -296,3 +296,50 @@ non-local (‖δ‖ ~ O(1)).
     registration.
   - A mix: reported per point.
 - **Cost:** ~15 s per iteration, ~1 h per start, ~3 h wall time.
+
+### N5 amendment after review (before any run)
+Verdict: OK with amendments. All are adopted.
+
+**Solver.**
+- **Primary is GN-SQP**; SLSQP-on-Φ is dropped. BFGS on a rank-deficient zero-residual problem would give an
+  uninformative null.
+- Each step:
+  - solve the QP min ½‖R + J d‖² subject to g_adj + G d ≥ 0.25 (the 18 adjacent circular gaps; when they hold,
+    non-adjacent gaps are ≥ 0.5), c + ∂c·d ≥ 0.051, and ‖d‖_∞ ≤ Δ;
+  - the QP is solved by scipy SLSQP on d with an exact quadratic and its gradient;
+  - accept only if the true Φ decreases and the true min adjacent gap is ≥ 0.25 − 1e−9;
+  - Δ doubles (cap 1) after an accepted full step and is quartered on a rejection.
+- J is from central differences of R (h = 1e−6). R and the gaps come from one cached evaluation. A cluster count other
+  than 18 means the step is rejected.
+- Stop at max|R| ≤ 1e−11, Δ < 1e−10, or 300 iterations. Accepted iterates are feasible, so the last one is the best
+  feasible one.
+
+**Refs.**
+- Refs are from `joint_start(name)`, as in R2 and e27. The ref-matching margin (best minus runner-up overlap) is logged
+  each iteration.
+- When the margin is < 0.3, refs are rebased to `roles(p)` / `roles_full(p)` if the multiset of roles is unchanged;
+  otherwise the run stops ("matching lost").
+- **Control:** Φ at iteration 0 must equal `kkt_*.json` to 1e−10 (scratch env numpy 2.5.5 vs repo venv numpy 2.4.6).
+
+**Starts.** 22 runs: the 11 guarded stall points plus the 11 original joint starts (`joint_start`). 4 parallel, about
+25 min each, about 2.5 h in total.
+
+**Bar** (unchanged in substance, spelled out).
+- At an endpoint, in the repo venv with refs `roles_full(p_end)`:
+  - max|R| ≤ 1e−10 on SOLVE_DIRS **and** DIRS26;
+  - E17 U1 recertification;
+  - min gap ≥ 0.25 − 1e−9;
+  - c ≥ 0.051 with the c-constraint inactive;
+  - `e24_cert.py` certification.
+- SOLVE_DIRS ≤ 1e−10 but DIRS26 not: **negative**, reported.
+
+**Readings.**
+- At each endpoint report:
+  - s = ‖∇Φ − Gμ*‖/‖∇Φ‖ **and** the absolute measure ‖∇Φ − Gμ*‖/(‖J‖·‖R‖);
+  - whether the c-constraint is active (μ_c > 0: **"floor-limited"**, not counted for the obstruction reading);
+  - the residuals relative to c²;
+  - 20 random feasible probes (step 1e−4 inside the linearised feasible cone).
+- "KKT" means a **constrained stationary point**. It is called a minimum only if no probe decreases Φ.
+- **Obstruction evidence** requires s ≤ 0.05 (or absolute ≤ 1e−6) and Φ > 1e−6 at ≥ 6 of the non-floor-limited
+  endpoints.
+- Endpoints with 1e−11 < max|R| ≤ 1e−4 and no further GN-SQP progress get an e23 guarded-GN polish on the active set.
