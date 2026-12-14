@@ -30,9 +30,12 @@ def evaluate(f):
     floor_active = bool(c < 0.051 + 1e-6 and len(mu) and mu[-1] > 0)
     rng = np.random.default_rng(0); phi = 0.5 * r @ r; probes = []
     while len(probes) < 20:
-        v = rng.normal(size=49); v /= np.linalg.norm(v)
-        if len(act) and (G @ v < 0).any():
+        v = rng.normal(size=49)
+        if len(act):                                   # project onto the linearised feasible cone {G d >= 0}
+            lam = nnls(G.T, -v); v = v + G.T @ lam
+        if np.linalg.norm(v) < 1e-12:
             continue
+        v /= np.linalg.norm(v)
         q = p + 1e-4 * v; rq = R(q); gq = adj_gaps(q)
         if rq is None or gq is None:
             continue

@@ -399,3 +399,25 @@ Review verdict: OK with amendments. All are adopted.
   corrected there).
 - **Endpoint KKT/probe evaluation (`e28b_endpoint.py`) is deferred** until N5b frees a core (4-job limit). The
   registered reading follows then.
+- **Implementation note (endpoint probes).** N5b endpoints have up to 18 gaps within 1e−4 of the wall, so rejection
+  sampling of directions with G d ≥ 0 never terminated (job killed). Probes now project each random direction onto the
+  linearised cone (d = v + Gᵀλ, λ = NNLS(Gᵀ, −v)). The N5 endpoints were evaluated before this change. For them, both
+  samplers satisfy the same constraint.
+
+## N5 / N5b results (endpoint evaluation `e28b_endpoint.py`; `runs/E23_spinor_gn/n5{,b}_endpoints.json`)
+- **Bar (existence of full second-order nulling): NOT met.** The best endpoint is N5b tensor18, with max|R| = 2.4e−2.
+  - Spinor DIRS26 residuals are 1.5–2.3e−2 at the tensor starts (N5b), against 1e−10.
+- **N5:** Φ 0.49–14.5. Every endpoint has s ≥ 0.75, and feasible probes decrease Φ: still not stationary.
+- **N5b:**
+  - Φ is 10–50× lower than N5: 8.2e−3 to 1.2e−2 from the tensor starts, 0.09–0.33 from base1 and cf.
+  - The tensor residual rose from ~1e−3 to ~1e−2, so N5b trades tensor residual for spinor residual.
+  - s ranges 0.004–1.0. Four endpoints have s ≤ 0.05 with no decreasing feasible probe: base1 stall/start, cf0.1
+    start, cf0.3 stall. Their Φ is 0.09–0.32.
+  - Tensor starts: s 0.12–0.16, with some decreasing probes.
+- **Registered readings:**
+  - **obstruction evidence: none.** The precedence rule (e) requires N5 and N5b to agree at a start, and no N5
+    endpoint is stationary;
+  - **third optimizer null: yes.** No start meets the bar, and ≥ 1 endpoint has s > 0.05.
+- **Descriptive (not a registered claim).** Four N5b endpoints look like genuine constrained stationary points on the
+  gap wall with Φ ≈ 0.1–0.3. The lowest residuals (Φ ≈ 0.008) sit near c ≈ 0.10–0.14.
+- As registered, **no further solver variants this round.**

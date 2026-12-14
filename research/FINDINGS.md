@@ -770,3 +770,13 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **Reading.** F52's null for second-order nulling stands, but as an optimizer null. Neither the gap rule nor a local
   obstruction has been shown to cause it. N1 (gap-floor scan) is not run (its precondition failed).
 - Next: N5, a proper constrained solver (registered separately).
+
+**F59. N5/N5b: constrained Gauss–Newton SQP for full second-order nulling. Bar NOT met (third optimizer null).**
+- Two registered solver variants, each with 22 runs. GN-SQP with all gaps ≥ 0.25. N5b adds a ρ-based trust region, an
+  adaptive interior margin, a second-order correction and a final ε = 0 phase.
+- Best result: max|R| = 2.4e−2 (Φ ≈ 8e−3), against 1e−10. Lowest at c ≈ 0.10–0.14 from the tensor-null starts.
+- No obstruction evidence under the registered precedence rule (N5 endpoints are non-stationary, s ≥ 0.75).
+- Descriptive: 4 N5b endpoints look like constrained stationary points on the gap wall (s ≤ 0.05, no decreasing
+  feasible probe) with Φ ≈ 0.1–0.3.
+- F52's null stands. Universal second-order nulling under the 0.25 gap rule is not found by three solver families
+  (LM, guarded GN, GN-SQP). This line is closed for this round. Does not change the main conclusion.
