@@ -922,3 +922,16 @@ Review verdict: OK with amendments. All are adopted.
     keeps one sign" is true only of the N9 cloud.
   - The registered N11 runs go ahead unchanged. Rejection of H11 (one component reaching |y| ≤ 1e−3) is now
     expected; one zero component does not imply full c₃ nulling.
+
+## N11 result (`runs/E26_tnodes/n11_2_n8end_A.json`)
+- **H11 rejected** (the registered rule: any component reaches |c₃ⱼ/c| ≤ 1e−3 at an accepted family point).
+  - Component 2 (cluster 1, 111, + band) from n8end under floors A went 0.00752 → **1.8e−5** in 3 iterations, at
+    c = 0.1166.
+  - Accepted point: U1 and tensor2 ≤ 1e−10, gaps ≥ 0.25, 4 cones. Extraction check r = 0.01 vs 0.02: 3.5e−11.
+- **The remaining 11 runs were cancelled** after this result. The registered outcome is decided by one rejection; the
+  method is unchanged and the cancellation is recorded here. The partly started run 2/n8end/B was discarded unread.
+- **Reading.** Single cone c₃/c components **can** vanish on the family, so no sign-definite no-go exists at the
+  level of individual components. Full nulling needs all 8 (a, b) to vanish together; N8 and N10 show the joint
+  descent jamming at ‖r̃‖ ≈ 0.51–0.52.
+  - The third-order question stays open: no optimizer reached it, and neither N9 nor N11 found a structural
+    obstruction.

@@ -813,3 +813,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   is "inconclusive".
 - **Form of c₃.** a + bΣk̂⁴ is exact to 7e−10, including on a generic direction.
 - **Lower envelope.** The smallest max|c₃|/c seen is 0.173, compared with 0.1666 at the N8 point.
+
+## F64 — N11: individual cone c₃/c components can vanish on the family (H11 rejected)
+- Cluster 1, 111, + band: 0.0075 → 1.8e−5 at an accepted family point (c = 0.117).
+- So there is no per-component sign-definite obstruction. The joint question (all 8 coefficients) remains open; the
+  descents jam at ‖r̃‖ ≈ 0.51.
