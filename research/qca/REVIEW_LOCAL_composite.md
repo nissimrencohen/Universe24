@@ -103,3 +103,21 @@ generator of U² is H1 + U H1 U†, norm ≤ 2‖dk‖_inf; bins conservative; w
 - SHOULD-FIX 5 subtract one bin for rounding: accepted.
 - SHOULD-FIX 6 n = 384 conditional: accepted, stage 2 only if stage 1 is NOT FOUND.
 - SHOULD-FIX 7 speeds n = 8 only, post-hoc coins: accepted, stated in prereg; break-it review will re-check speeds.
+
+## H-W2 break-it review (fresh reviewer, 2026-12-14 ~23:00–23:35, ~45 min compute)
+Verdict: **HOLDS.** Scripts in experiments/breakit_w2/ (own rebuild of U(k), coin and sectors; no repo bound code).
+1. Independent bound, sorted phases, no bins: idx 46 raw arc 1.96659 (n=96), 1.96691 / 1.96684 (n=192 / shifted);
+   window 1.1092 at n=192 vs recorded 1.1073 (recorded is the safer value by ~1 bin). idx 49 consistent.
+2. Extreme-phase search, 336 local optimisations per coin: true arc 1.96694 (idx 46), 1.98201 (idx 49);
+   margin to W_cert(192) 0.067. No phase outside the certified arc.
+3. Real two-particle spectrum w(k1)+w(K−k1), 28 K × ~8100 k1: smaller window ≥ 1.1790 (idx 46), ≥ 1.1652 (idx 49);
+   0 violations; window centre mod π constant to 0.007, as the A ∪ (A+π) argument says.
+4. Speeds at n = 16, 3 shifts, repo and own finite-difference estimators agree to 4 digits: coins 0–4 v_rms
+   0.278–0.288 (bar 0.2536; calibration median recomputed at n = 16: 0.2532–0.2535); cone 0.279–0.291 over 600
+   directions (bar 0.25). All 5 meet the bars, margin 9–14 %.
+5. Artefacts: n_g, N' rows ±e_i; coin unitarity 2e-15; sectors invariant 1e-15; U(k+R) = −U(k); window and speeds
+   from the same coin; 41472 tasks = full grid. Nothing found.
+6. Flaw: coin_list() de-duplicates by quantized win_cert and merged 3 groups with different y (certify idx 4–7,
+   9–12+45, 38–41). This can only lower the "19 coins / 9 pass" count, not raise it. Accepted; noted in the prereg.
+Not verified by the reviewer: coins 1–3 and vv not re-implemented; Lipschitz step checked by derivation and numbers,
+not a formal proof; physics reading (no interaction yet) not tested.

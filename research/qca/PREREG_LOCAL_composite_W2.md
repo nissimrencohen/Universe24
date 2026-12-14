@@ -69,3 +69,13 @@ Branch research/local-composite. Written 2026-12-14 ~19:20 local, before any H-W
   consistency violations 0. Stage 2 (n = 384) not needed and not run.
 - As registered, this is a near-certain verification, not new evidence. Not yet called significant: the break-it review
   comes next (independent bound, speeds at n = 16 and other shifts).
+
+## Break-it review: HOLDS (see REVIEW_LOCAL_composite.md)
+- Independent bound gives window 1.1092 for the best coin (recorded 1.1073); the true two-particle gap at random K is
+  ≥ 1.179; speeds at n = 16 and other shifts still meet the bars with 9–14 % margin.
+- Correction: the coin list merged some coins with equal quantized windows but different y, so "19 distinct coins"
+  is an undercount (the same correction applies to the "18 ss and 1 vv" line in the H-W result). The PASS does not
+  depend on it.
+- **H-W2: PASS, survived break-it.** Meaning, as registered: one explicit coin (and several more) meets the sufficient
+  window condition π/3 at every K together with the P1 speed bars. It is a feasibility certificate and a near-certain
+  verification of the H-W near miss, not a bound-state claim. Next step would be P1b with an interaction.
