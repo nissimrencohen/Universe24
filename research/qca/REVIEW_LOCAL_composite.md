@@ -121,3 +121,21 @@ Verdict: **HOLDS.** Scripts in experiments/breakit_w2/ (own rebuild of U(k), coi
    9–12+45, 38–41). This can only lower the "19 coins / 9 pass" count, not raise it. Accepted; noted in the prereg.
 Not verified by the reviewer: coins 1–3 and vv not re-implemented; Lipschitz step checked by derivation and numbers,
 not a formal proof; physics reading (no interaction yet) not tested.
+
+
+## P1b2 pre-run review (fresh reviewer, 2026-12-15) and what I changed
+Verdict: RUN WITH FIXES. Verified by the reviewer: window code (arc endpoints, slack 2π/n per side, window (a1, a0+π),
+phase sign), p0 direct = slope formula, HF = FD at n = 2, p0_est within 0.013 at n = 4, residuals < 2e-14.
+- MUST-FIX 1 (HF at fixed k1 is particle 2's velocity, not the CM): accepted. v = (v1+v2)/2, |v1−v2| reported.
+- MUST-FIX 2 (coin 24 = coin 21): accepted, checked (max |Δy| = 0.003). Replaced by 17 (different family).
+- MUST-FIX 3 (velocity test skipped every root): accepted. FD of the Green-function root on the same sorted index,
+  for v1 and v2, on tight roots too; the test asserts.
+- MUST-FIX 4 (p0 prefilter not checked): accepted. One K at n = 8, all roots refined, before the run.
+- SHOULD-FIX 5 (bar 0.5·v_rms is below the free-pair CM baseline v_rms/√2): accepted and made stronger: bar 2 is now
+  the free-pair baseline itself.
+- SHOULD-FIX 6 (p0 knife edge; pooled rms): accepted. p0 histograms reported; bar 2 uses the mean of per-K rms; "every
+  sampled K".
+- SHOULD-FIX 7 (unshifted constituent grid): accepted, registered shifted n = 16 grid.
+- SHOULD-FIX 8 (degenerate roots, swap parity, flat control): accepted. hgap < 1e-8 excluded and counted; contact swap
+  parity reported; flat-coin control at 4 K.
+- SHOULD-FIX 9 (references): added, marked not checked.
