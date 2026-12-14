@@ -72,9 +72,9 @@ def step2():
 if __name__ == '__main__':
     rows, worst = step1()
     out = {'step1': rows, 'step1_worst': worst, 'bar_met': worst <= 1e-8}
-    (OUT / 'n15.json').write_text(json.dumps(out, indent=1) + '\n')
+    (OUT / 'n15.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
     print('N15 STEP1', 'worst %.2e' % worst, 'bar', out['bar_met'], flush=True)
     if out['bar_met']:
         out['step2'], out['in_cluster'] = step2()
-        (OUT / 'n15.json').write_text(json.dumps(out, indent=1) + '\n')
+        (OUT / 'n15.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
     print('N15 DONE', flush=True)

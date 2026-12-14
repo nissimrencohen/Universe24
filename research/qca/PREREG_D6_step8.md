@@ -1113,3 +1113,5 @@ Review verdict: OK with amendments. All are adopted.
 - Control band (cluster 1 / z, c₃/c = −0.149): slope **3.001** (2.8–3.2).
 - **Reading.** An independent eigenphase check confirms the N11 zero of one cone component. This concerns **one
   component only**, not full third-order nulling. Not a significance claim, so no second reviewer.
+- **N15 implementation error (recorded).** The first run completed step 1, then crashed on `json.dumps` of a numpy bool
+  (the same class of bug as N8). The serialiser is fixed and the run restarted; step 1 is deterministic.
