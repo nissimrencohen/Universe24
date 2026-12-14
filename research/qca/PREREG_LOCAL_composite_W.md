@@ -58,7 +58,7 @@ _v2, 2026-12-14 (v1 plus the pre-run review fixes; see `REVIEW_LOCAL_composite.m
 
 ## Result (2026-12-14, run 14:15–19:15 local)
 - Search: 48 restarts (arm A) and 120 lines (arm B), rc 0. Certification: 87 candidates, 19 distinct coins met the n = 8
-  speed bars and got the n = 96 certificates (all of them ss except 4 vv; no vs coin met the speed bars).
+  speed bars and got the n = 96 certificates (18 ss and 1 vv; no vs coin met the speed bars).
 - Best certified all-K window: **ss 1.0434**, vv 0.7964, vs none. Bar π/3 = 1.0472. n_wide = 0 in every σ.
 - **H-W: NOT FOUND by this search (not a no-go).** The best ss coin misses the bar by 0.004 (0.4 %).
 - Descriptive: best ss coin W_cert = 2.098 (of which 4π/96 = 0.131 is grid slack), certified K = 0 gap 1.058;
