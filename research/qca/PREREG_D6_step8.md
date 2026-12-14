@@ -761,3 +761,11 @@ Review verdict: OK with amendments. All are adopted.
      - Per-cluster deviation of (a, b)/c from the lattice baseline (0, −1/6) over the cloud.
      - A fourth direction (1, 2, 3)/√14 (Σk̂⁴ = 1/2), checking a + bΣk̂⁴ beyond the 3 symmetric rays.
      - The bound converted to max over directions of |a + bΣk̂⁴|.
+- **N9 correction before probes.**
+  - The N8 U⊥ normal is the **σ₈** left singular vector (σ₈ ≈ 4–5e−6). σ₇ (6.3e−4 and 2.8e−4) is the weak 7th
+    direction. Both n₇ and n₈ at nodes 0 and 4 are tested (4 prespecified normals). "Supported" may come from any of
+    them; "rejected" uses n₈ at both nodes plus σ₈/σ₁ of the cloud.
+  - The normals were frozen in `runs/E26_tnodes/n9_normals.json` before any probe. Node 0 σ =
+    0.558 … 0.0058, 6.3e−4, 4.2e−6; node 4 similar. The n₀–n₄ angle is 23–24° for both n₇ and n₈ (as the reviewer
+    found).
+  - Script: `experiments/e33_n9_sumrule.py`. Probes: nodes {8, 10, 12} and {16, 18} on 2 cores.
