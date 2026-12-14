@@ -100,3 +100,34 @@ Review verdict: not OK as written. All points are adopted.
 - **Invariants.** Full S matrices compared up to cluster permutation (sorted-entry multisets per irrep-pair type), plus
   the cyclic gap sequence up to shift. The ω → −ω reflection is not quotiented (not shown to be a symmetry).
 - **A1 joint gap:** reported for the 9 points only (from `runs/A1_loggas/joint.json`). No optimisation.
+
+## R4′ results (14 Dec, ~10:50 UTC by container clock; `experiments/e25_dirac_m2.py`, `runs/E25_dirac_m2/result.json`)
+
+**Slopes of the P2 relative error vs m (x = 0.1 / 1 / 10):**
+
+| Coin | x = 0.1 | x = 1 | x = 10 |
+|---|---|---|---|
+| 4000 | 1.81 | 2.00 | 2.00 |
+| 4001 | 1.85 | 2.00 | 1.98 |
+| 4002 | **1.77** | 2.01 | 2.00 |
+
+- **Bar A: NOT met.** 1 of 9 slopes is below 1.8 (seed 4002, x = 0.1).
+- **Bar B: met.** M0 slopes are 0.99–1.02.
+- **Bar C: met.** The no-ν slopes are 1.01–1.13.
+- **Registered verdict: FAIL.**
+
+**Diagnosis (post hoc, does not change the verdict).**
+- At x = 0.1 the m = 1e−4 errors are 1.1e−11 to 1.3e−11 on all coins.
+- This is the float floor of the R4 norm at ε² ~ 1e−8, consistent with the reviewer's ≤ 1e−9 estimate.
+- Between m = 1e−3 and 1e−2 the x = 0.1 ratio is 100 (slope 2.00) on all coins.
+- The bar did not exempt points below the floor. That is our design error, and it is recorded rather than re-run.
+
+**Descriptive.**
+- The σ-part of H₂ is 1e−14 relative, so H₂ = k²(β + b·τ) is confirmed.
+- Seed 4000: β = 0.0107 → 0.0111 (m = 1e−4 → 1e−2), ν = −0.0327.
+- P2 absolute error over k ∈ [m/10, 10m]:
+  - m = 1e−3: max 3.3e−5 / 1.6e−4 / 1.3e−5. The original R4 1e−3 bar is met with zero fitted parameters.
+  - m = 1e−2: 3.4e−3 / 1.4e−2 / 1.3e−3. This is O(k³).
+- The near-mass coin (cos φ = 1e−3) gives slopes 1.67 / 2.00 / 2.00. The low x = 0.1 value is the same floor.
+- The M2′ fit and its synthetic-recovery check were **not run**: the zero-parameter prediction supersedes them.
+- E5/2 was not tested.

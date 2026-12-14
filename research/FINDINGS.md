@@ -737,3 +737,17 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - Best residuals: max|λ| 2.1e−3 and max|b| 2.6e−3 (seed 7008), against a 1e−8 target.
 - Limits: b is fitted from 2 directions; finite-difference Jacobian. Descriptive only (review 4).
 - Does not change the main conclusion.
+
+**F56. R4′: second-order Dirac block, zero-parameter prediction. Registered scaling bar NOT met (1 of 9 slopes, at the float floor).**
+- **Prediction P2.** The exact 4×4 E1/2 block H_eff (mass, first-order PKP, and the e19 second-order sum with
+  symmetrised quasi-degenerate denominators) reproduces the bands with error ∝ m² at fixed k/m.
+  - Slopes are 1.98–2.01 at x = 1 and 10 on all 3 coins. The pure Dirac form scales ∝ m, as does P2 without the
+    helicity-odd ν term.
+  - The one failing slope (1.77, seed 4002, x = 0.1) comes from errors at the 1e−11 float floor, which the bar did not
+    exempt.
+- **Physics.**
+  - H₂ = k²(β + b·τ) exactly (σ-part 1e−14).
+  - There is a coin-dependent common mode β and a helicity splitting ν ≈ −0.033 (seed 4000).
+  - These are non-Lorentz O(k²) lattice terms. They fully account for F49's error: the R4 bar of 1e−3 is met at
+    m = 1e−3 with zero fitted parameters.
+- F49 stays FAIL. This explains it but does not overturn it. Does not change the main conclusion. E5/2 untested.

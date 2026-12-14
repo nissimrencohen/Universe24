@@ -1,84 +1,105 @@
-"""R4' (qca/PREREG_D6_step8.md): Dirac block with explicit second-order lattice terms.
-eps(k) = beta k^2 +- sqrt((m + mu k^2)^2 + v^2 k^2); fit on m = 1e-3, predict m = 1e-2 and 1e-4.
+"""R4' (qca/PREREG_D6_step8.md, amended): zero-parameter second-order prediction P2 for the E1/2 Dirac block.
+H_eff = m(Q+ - Q-) + PKP + sum_{a,b} sum_{c' not in block} 1/4[cot((w_a-w_c')/2)+cot((w_b-w_c')/2)] Q_a K P_c' K Q_b.
+Bar: R4-norm rel. error of eps^2 scales with slope >= 1.8 in m at fixed x=k/m (M0 and P2-without-nu <= 1.2).
 SEPARATE LAW (Universe24-Q). Usage: python e25_dirac_m2.py -> runs/E25_dirac_m2/result.json"""
 from _common import RUNS, provenance
 import json
 import numpy as np
-from e18_dirac_mass import build, DIRS, log
-from e18_dirac_scaling import bands
+from qca.u24q import random_covariant_coin
+from qca.dispersion import clusters, PT, U_of_k, NPRIME
+from e18_dirac_mass import block_paulis, axis, DIRS, log
 
 OUT = RUNS / 'E25_dirac_m2'
+MS = (1e-4, 1e-3, 1e-2); XS = (0.1, 1.0, 10.0)
 
 
-def data(seed, m, phi=np.pi / 2):
-    C, _, info = build(seed, 'E1/2', m, phi)
-    ks = np.geomspace(m / 10, 10 * m, 21)
-    return [(k, di, bands(C, k * d)) for k in ks for di, d in enumerate(DIRS)], info
+def parts(seed, m, phi):
+    """replicates e18_dirac_mass.build, returning the pieces."""
+    cl = clusters(random_covariant_coin(seed))
+    (i1, i2), P, taus = block_paulis(cl, 'E1/2')
+    a, _ = axis(P, taus)
+    perp = np.cross(a, [1, 0, 0] if abs(a[0]) < 0.9 else [0, 1, 0]); perp /= np.linalg.norm(perp)
+    n = np.cos(phi) * a + np.sin(phi) * perp
+    Nt = sum(n[i] * taus[i] for i in range(3)); Qp, Qm = (P + Nt) / 2, (P - Nt) / 2
+    others = [i for i in range(18) if i not in (i1, i2)]
+    slots = 2 * np.pi * np.arange(17) / 17
+    oth = [(cl[i]['B'] @ cl[i]['B'].conj().T, slots[j + 1]) for j, i in enumerate(others)]
+    U0 = np.exp(-1j * m) * Qp + np.exp(1j * m) * Qm + sum(np.exp(-1j * w) * Pc for Pc, w in oth)
+    C = np.linalg.inv(PT) @ U0
+    return C, P, Qp, Qm, oth, taus, a, n
 
 
-def model(th, k, m):
-    beta, mu, v = th
-    r = np.sqrt((m + mu * k ** 2) ** 2 + v ** 2 * k ** 2)
-    return np.array([beta * k * k - r, beta * k * k - r, beta * k * k + r, beta * k * k + r])
+def bands(C, kv):
+    w = np.angle(np.exp(-1j * np.angle(np.linalg.eigvals(U_of_k(kv, C)))))
+    return np.sort(w[np.argsort(np.abs(w))[:4]])
 
 
-def resid(th, rows, m, free):
-    full = np.array([0.0, 0.0, 1 / 3]); full[free] = th
-    return np.concatenate([(b - model(full, k, m)) / np.sqrt(m * m + k * k / 9) for k, _, b in rows])
+def second(kv, m, Qp, Qm, oth):
+    K = np.diag(NPRIME @ kv)
+    M = 0
+    for Qa, wa in ((Qp, m), (Qm, -m)):
+        for Qb, wb in ((Qp, m), (Qm, -m)):
+            for Pc, wc in oth:
+                M = M + 0.25 * (1 / np.tan((wa - wc) / 2) + 1 / np.tan((wb - wc) / 2)) * (Qa @ K @ Pc @ K @ Qb)
+    return M, K
 
 
-def fit(rows, m, free=(0, 1, 2)):
-    free = list(free); th0 = np.array([0.0, 0.0, 1 / 3])[free]
-    if not free:
-        return np.array([0.0, 0.0, 1 / 3])
-    th = th0.copy()
-    for _ in range(50):
-        r = resid(th, rows, m, free)
-        J = np.array([(resid(th + h, rows, m, free) - resid(th - h, rows, m, free)) / (2e-7)
-                      for h in np.eye(len(th)) * 1e-7]).T
-        d = np.linalg.lstsq(J, -r, rcond=None)[0]; th = th + d
-        if np.abs(d).max() < 1e-14:
-            break
-    full = np.array([0.0, 0.0, 1 / 3]); full[free] = th
-    return full
+def predict(kv, m, P, Qp, Qm, oth, taus, a, drop_nu=False, order2=True):
+    M, K = second(kv, m, Qp, Qm, oth)
+    info = None
+    k2 = kv @ kv
+    beta = np.trace(M).real / 4 / k2; b = np.array([np.trace(M @ t).real / 4 / k2 for t in taus])
+    resid = np.abs(M - k2 * (beta * P + sum(b[i] * taus[i] for i in range(3)))).max() / max(np.abs(M).max(), 1e-300)
+    info = {'beta': beta, 'b': b.tolist(), 'nu': float(b @ a), 'sigma_part_rel': float(resid)}
+    if drop_nu:
+        M = M - k2 * (b @ a) * sum(a[i] * taus[i] for i in range(3))
+    H = m * (Qp - Qm) + P @ K @ P + (M if order2 else 0)
+    w, V = np.linalg.eigh(P); Vb = V[:, w > 0.5]
+    return np.sort(np.linalg.eigvalsh(Vb.conj().T @ H @ Vb)), info
 
 
-def relerr(th, rows, m):
-    worst = 0.0
-    for k, _, b in rows:
-        p = model(th, k, m)
-        worst = max(worst, np.abs(np.sort(b) ** 2 - np.sort(p) ** 2).max() / (p ** 2).max())
-    return float(worst)
+def relerr(got, pred):
+    return float(np.abs(got ** 2 - pred ** 2).max() / (pred ** 2).max())
+
+
+def slope(errs):
+    return float(np.polyfit(np.log(MS), np.log(np.maximum(errs, 1e-300)), 1)[0])
+
+
+def run_coin(seed, phi):
+    E = {key: np.zeros((len(XS), len(MS))) for key in ('P2', 'M0', 'noNu')}; desc = []
+    for j, m in enumerate(MS):
+        C, P, Qp, Qm, oth, taus, a, n = parts(seed, m, phi)
+        for i, x in enumerate(XS):
+            for d in DIRS:
+                kv = x * m * d; got = bands(C, kv)
+                p2, info = predict(kv, m, P, Qp, Qm, oth, taus, a)
+                pn, _ = predict(kv, m, P, Qp, Qm, oth, taus, a, drop_nu=True)
+                k = x * m; cph = float(n @ a)
+                m0 = np.sort([s * np.sqrt((m + t * cph * k / 3) ** 2 + (1 - cph ** 2) * k * k / 9) for s in (1, -1) for t in (1, -1)])
+                for key, pr in (('P2', p2), ('M0', m0), ('noNu', pn)):
+                    E[key][i, j] = max(E[key][i, j], relerr(got, pr))
+                if i == 2:
+                    desc.append({'m': m, 'dir': d.tolist(), **info})
+    sl = {key: [slope(E[key][i]) for i in range(len(XS))] for key in E}
+    return {'errors': {k: v.tolist() for k, v in E.items()}, 'slopes': sl, 'desc': desc}
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True); res = {'coins': []}
     for seed in (4000, 4001, 4002):
-        D = {m: data(seed, m)[0] for m in (1e-4, 1e-3, 1e-2)}
-        row = {'seed': seed}
-        for name, free in (('M0', ()), ('M1', (0,)), ('M2', (0, 1, 2))):
-            th = fit(D[1e-3], 1e-3, free)
-            row[name] = {'theta': th.tolist(), 'err_in_1e-3': relerr(th, D[1e-3], 1e-3),
-                         'err_out_1e-2': relerr(th, D[1e-2], 1e-2), 'err_out_1e-4': relerr(th, D[1e-4], 1e-4)}
-        th2 = np.array(row['M2']['theta'])
-        perdir = [fit([r for r in D[1e-3] if r[1] == di], 1e-3) for di in range(len(DIRS))]
-        pd = np.array(perdir)
-        row['perdir_theta'] = pd.tolist()
-        row['iso_rel'] = [float(np.abs(pd[:, j] - th2[j]).max() / max(abs(th2[j]), 1e-300)) for j in range(3)]
-        ctl = data(seed, 1e-3, 0.0)[0]
-        thc = fit(ctl, 1e-3)
-        row['ctl_phi0'] = {'theta': thc.tolist(), 'err': relerr(thc, ctl, 1e-3)}
-        M2 = row['M2']
-        row['bars'] = {'v': abs(th2[2] - 1 / 3) <= 1e-6, 'in': M2['err_in_1e-3'] <= 1e-4,
-                       'out': M2['err_out_1e-2'] <= 1e-3 and M2['err_out_1e-4'] <= 1e-4,
-                       'iso': max(row['iso_rel'][:2]) <= 1e-3, 'ctl_fails': row['ctl_phi0']['err'] > 1e-4}
-        res['coins'].append(row)
-        log(seed, 'M2 th', np.round(th2, 6).tolist(), 'in %.1e out2 %.1e out4 %.1e' % (M2['err_in_1e-3'], M2['err_out_1e-2'], M2['err_out_1e-4']),
-            'M0 out2 %.1e' % row['M0']['err_out_1e-2'], 'M1 out2 %.1e' % row['M1']['err_out_1e-2'], 'iso', np.round(row['iso_rel'], 4).tolist(),
-            'ctl %.1e' % row['ctl_phi0']['err'], row['bars'])
-    res['M0_reproduces_R4_fail'] = any(c['M0']['err_out_1e-2'] >= 1e-3 for c in res['coins'])
-    res['PASS'] = all(all(c['bars'].values()) for c in res['coins'])
-    log('PASS', res['PASS'], 'M0 control', res['M0_reproduces_R4_fail'])
+        r = run_coin(seed, np.pi / 2); r['seed'] = seed
+        r['barA'] = min(r['slopes']['P2']) >= 1.8
+        r['barB'] = max(r['slopes']['M0']) <= 1.2
+        r['noNu_x10'] = r['slopes']['noNu'][2]
+        res['coins'].append(r)
+        log(seed, 'slopes P2', np.round(r['slopes']['P2'], 3).tolist(), 'M0', np.round(r['slopes']['M0'], 3).tolist(),
+            'noNu', np.round(r['slopes']['noNu'], 3).tolist(), 'P2 err@1e-3', np.round(np.array(r['errors']['P2'])[:, 1], 9).tolist())
+    nm = run_coin(4000, np.arccos(1e-3)); res['near_mass_4000'] = {'slopes': nm['slopes'], 'errors': nm['errors']}
+    log('near-mass slopes P2', np.round(nm['slopes']['P2'], 3).tolist())
+    res['barC'] = any(c['noNu_x10'] <= 1.2 for c in res['coins'])
+    res['PASS'] = all(c['barA'] and c['barB'] for c in res['coins']) and res['barC']
+    log('A', [c['barA'] for c in res['coins']], 'B', [c['barB'] for c in res['coins']], 'C', res['barC'], 'PASS', res['PASS'])
     (OUT / 'result.json').write_text(json.dumps({'provenance': provenance(), **res}, indent=1) + '\n')
 
 
