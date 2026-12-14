@@ -637,3 +637,8 @@ Review verdict: OK with amendments. All are adopted.
   - (e) the cone-cluster count stays at 4 throughout.
   Note: the 1e−8 bar is only ~10× above the c₃ extraction error (≤ 9e−10).
 - **6.** Accept on ‖r̃‖₂ and report max|c₃| separately.
+- **N8 implementation note (smoke test at node 14, before the run).** Without pinned gaps the kernel is 29-dim
+  (21 + 8 gaps at the wall). The gap rank of J̃ is **7** (σ: 0.39 … 2.7e−3, then 1.5e−5). Preflight (d) expected 6:
+  that figure was for the gap-pinned kernel. The rank is recorded as found. The structural-outcome condition
+  "rank ≤ 6" therefore already fails at node 14 unless the rank drops along the path.
+- First trial step at Δ = 1e−3: 5 gaps pinned, predicted decrease 6e−4 of Φ̃.
