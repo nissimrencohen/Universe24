@@ -840,3 +840,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 ## F68 — N17: independent eigenphase check confirms the N11 single-component zero
 - Slope 4.03 against a control of 3.00. The fitted c₃ is within 3% of Cauchy.
 - This is one component, not full third-order nulling.
+
+## F69 — N15: exact c₃ formula verified; the family's axial lock is a cancellation, and in-cluster ψ′ vanishes on the family
+- The perturbative c₃ formula matches Cauchy extraction to 9.3e−11 at 5 points × 24 values (bar 1e−8).
+- Along the family, the z components' off-cluster ψ″ piece and ⟨ψ′|D|ψ′⟩ piece each vary (gradient ratio to the full
+  space 0.05–0.32) with opposite sign. The total varies 0.006–0.025. The gauge piece varies ≤ 0.04.
+- In-cluster ψ′ is ≤ 7e−13 at five family points, vs 0.45–0.94 at five generic coins. This is a structural property of
+  the tensor-null family, a lead for an analytic proof of F67 (see PREREG N15 result). Not yet a proof.

@@ -1115,3 +1115,27 @@ Review verdict: OK with amendments. All are adopted.
   component only**, not full third-order nulling. Not a significance claim, so no second reviewer.
 - **N15 implementation error (recorded).** The first run completed step 1, then crashed on `json.dumps` of a numpy bool
   (the same class of bug as N8). The serialiser is fixed and the run restarted; step 1 is deterministic.
+
+## N15 result (`runs/E26_tnodes/n15.json`)
+- **Step 1: bar met.** The exact formula c₃ = (1/3)Re(⟨ψ″|D|ψ⟩ + ⟨ψ′|D|ψ′⟩) (parallel-transport gauge) matches Cauchy
+  extraction on all 24 values at each of 5 points (T8, T16, N8end, N11end, N10b). Worst difference **9.27e−11** (bar
+  ≤ 1e−8). Cauchy r = 0.01 vs 0.02 agree to ≤ 4.5e−10.
+- **Step 2 (z components; pieces /c = [gauge, out, ⟨ψ′|D|ψ′⟩, total]; ratio = ‖family gradient‖/‖full gradient‖).**
+  | pt | cl | pieces /c | ratios |
+  |---|---|---|---|
+  | N8end | 1 | −0.056, +0.208, −0.300, −0.149 | 0.026, 0.165, 0.121, **0.012** |
+  | N8end | 2 | −0.070, −0.055, −0.003, −0.128 | 0.015, 0.239, 0.253, **0.022** |
+  | N8end | 3 | −0.048, −0.418, +0.300, −0.166 | 0.031, 0.081, 0.118, **0.006** |
+  | N8end | 4 | −0.060, +0.243, −0.349, −0.167 | 0.004, 0.159, 0.108, **0.007** |
+  | T8 | 1 | −0.057, +0.113, −0.197, −0.141 | 0.024, 0.158, 0.104, **0.017** |
+  | T8 | 2 | −0.068, −0.030, −0.027, −0.125 | 0.017, 0.319, 0.284, **0.025** |
+  | T8 | 3 | −0.044, −0.316, +0.188, −0.171 | 0.042, 0.053, 0.104, **0.015** |
+  | T8 | 4 | −0.060, +0.128, −0.241, −0.173 | 0.008, 0.168, 0.083, **0.016** |
+- **Structural test.** In-cluster ψ′ share ‖P_cl ψ′‖/‖ψ′‖: family points **3e−14 to 7e−13**; generic coins (5 random p)
+  **0.45–0.94**.
+- **Reading (descriptive, not a significance claim).**
+  - The out and ⟨ψ′|D|ψ′⟩ pieces each move along the family (ratios 0.05–0.32), but in opposite directions. Their sum
+    moves 5–20× less. The gauge piece is already nearly fixed (≤ 0.04).
+  - In-cluster ψ′ vanishes on the family but not for generic coins. Analytic route for the F67 proof: in-cluster ψ′ is
+    fixed by second-order solvability, ψ′_j ∝ ⟨j|M₂|ψ⟩ within the cluster, so tensor c₂ = 0 plausibly forces it to
+    zero. With it gone, c₃ on the family is a purely off-cluster expression. This is to be derived, not assumed.
