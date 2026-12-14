@@ -881,3 +881,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - Clusters 3 and 4 tighten ~4× (to 0.0035 and 0.0037) and cluster 1 1.4×. Cluster 2 loosens (0.025 → 0.039).
 - Consistent with F72's c trend for three clusters. Cluster 2 is the exception both here and in its offset from −1/6.
   The gap-floor difference confounds the comparison.
+
+## F75 — N25: the nearest opposite-irrep partner supplies only about half of a cone cluster's axial c₃
+- The exact c₃ of the compressed two-cluster model (own + nearest opposite-irrep T partner) is −0.08 to −0.12 for
+  clusters 3/4, vs the full −0.13 to −0.17 and the lattice value −1/6 + c²/6. The prediction ≤ 0.01 from the lattice
+  value failed at all 7 points.
+- For clusters 1 and 2 the partner gives ≤ 0.05. The lattice-like value of the axial c₃ is a multi-cluster effect,
+  consistent with F73.

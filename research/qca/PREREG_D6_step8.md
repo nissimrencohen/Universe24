@@ -1489,3 +1489,14 @@ Review verdict: OK with amendments. All are adopted.
   5. **Frozen comparison:** |y₃_red − (−1/6 + c²/6)| ≤ 0.01. No rescaled readings (e.g. "half the lattice value") and
      no change of partner rule afterwards.
 - **Frozen:** sha256 `e42_n25_twocluster.py` = b93d1938c8675cd8509ce8ece2977cf61c1567decd34a15c849422dbc445d247.
+
+## N25 result (`runs/E26_tnodes/n25.json`): prediction H25 **not met**
+- The compressed-model equivalence check passes: max 2.2e−10 (≤ 1e−6).
+- **cl3/cl4 (mutual partners):** y₃_red = −0.084 to −0.115 out-of-sample, vs the lattice value ≈ −0.16 to −0.17.
+  |y₃_red − lattice| = 0.045–0.079 (bar ≤ 0.01) at all 5 out-of-sample points. In-sample (T8, N8end): 0.085 and
+  0.084, also fail.
+- The full y₃ for cl3/cl4 is 0.001–0.041 from the lattice value. So the two-cluster pair supplies only about half
+  (0.48–0.56 ×) of the axial c₃. The rest comes from couplings to the other T clusters.
+- cl1: y₃_red ≈ −0.001 to −0.008 (the partner contributes almost nothing). cl2: −0.040 to −0.051.
+- **Reading.** No two-cluster reduced model reproduces the lattice value; this agrees with F73 (diffuse
+  cancellation). The "half" ratio is reported as an observation only, not as a rescaled pass (frozen comparison).
