@@ -522,3 +522,6 @@ Review verdict: OK with amendments. All are adopted.
 - **Correction.** Nodes 14, 18 and 12 also crashed in the original launch (Traceback, same shape mismatch, at
   iterations 9–10). Before the crash they had stalled: c₃ was flat at 2.8–3.1e−2 and U1 at about 1e−3. They are rerun
   with the 0.03 threshold (14 and 18 now; 12 when a core frees up; log n6_lm_c.log).
+- **Node 16 (rerun).** It stalled at iterations 8–11 (no accepted step; c₃ 1.03e−2, U1 9.7e−3, tensor2 2.2e−3). It
+  then stopped on "cluster count changed" inside the FD Jacobian (h = 1e−4), i.e. a cluster-merge edge next to the
+  stall point. Recorded as a stall, far from the bar.
