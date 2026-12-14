@@ -359,3 +359,28 @@ Verdict: OK with amendments. All are adopted.
 - **Bar and readings:** as N5. The final gaps may sit up to 1e−4 above 0.25, which is irrelevant to the bar.
 - If N5b also stalls (Δ < 1e−6 with s > 0.05), it is read as the third optimizer null. No further solver variants in
   this round.
+
+#### N5b amendment after review (before any N5b run)
+Review verdict: OK with amendments. All are adopted.
+- **(a) Diagnosis corrected.**
+  - The logs show Δ quartered early, then fixed for over 100 accepted iterations. The persistent tiny steps come from
+    the N5 Δ-growth rule (it needs ρ > 0.75 **and** a step at the boundary), not only from gap rejections.
+  - N5b uses the standard rule: accept if the true Φ decreases and the gaps are feasible; Δ ← min(2Δ, 1) if ρ > 0.75;
+    Δ ← Δ/4 if ρ < 0.25.
+  - The QP success flag is checked; a failed QP counts as a rejection.
+  - Each iteration logs ρ, |d|∞/Δ, the QP status and the rejection cause.
+- **(b) Adaptive margin.** ε_k = min(1e−4, 0.1·Δ·min_i‖G_i‖₁). If the QP is infeasible, retry with ε = 0; if it is
+  still infeasible, Δ/4.
+- **(c) Final phase.** After the main loop, up to 50 iterations with ε = 0, so that activity and s are measured against
+  0.25 (endpoint evaluation unchanged).
+- **(d) SOC wording.** Evaluate g(p + d) only; G stays at p. One SOC per iteration. If the SOC trial fails, Δ/4.
+- **(e) Precedence.**
+  - Positive bar: either N5 or N5b may supply the existence certificate.
+  - Obstruction evidence: counted at a start only if **both** the N5 and N5b endpoints have s ≤ 0.05 (or absolute
+    ≤ 1e−6) and Φ > 1e−6.
+- **(f) Stall threshold.** The code stops at Δ < 1e−10 or after 300 iterations. "Third optimizer null" means: no start
+  meets the bar, and ≥ 1 endpoint has s > 0.05.
+- **Implementation note (before the N5b runs).** SLSQP returns status 8 ("positive directional derivative") with
+  feasible, near-optimal d whenever ftol = 1e−30 cannot be reached; this was checked at Δ ∈ {1e−1 … 1e−4}. N5b
+  therefore treats a QP as OK when status ∈ {0, 8} **and** the violation of the linear constraints and box is ≤ 1e−10.
+  - N5 ignored the flag altogether, so its steps were unaffected.

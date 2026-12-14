@@ -59,15 +59,18 @@ def fd(f, p, h=1e-6):
 EPS = 1e-4
 
 
-def qp(R, J, g, G, p, delta, shift=None):
+def qp(R, J, g, G, p, delta, shift=None, eps=EPS):
     shift = np.zeros_like(g) if shift is None else shift
     A = J.T @ J; b = J.T @ R; n = len(p)
-    cons = [{'type': 'ineq', 'fun': lambda d: g + G @ d - 0.25 - EPS + shift, 'jac': lambda d: G},
+    cons = [{'type': 'ineq', 'fun': lambda d: g + G @ d - 0.25 - eps + shift, 'jac': lambda d: G},
             {'type': 'ineq', 'fun': lambda d: np.array([0.05 + p[48] ** 2 + 2 * p[48] * d[48] - 0.051]),
              'jac': lambda d: (np.eye(n)[48] * 2 * p[48])[None, :]}]
     r = minimize(lambda d: 0.5 * d @ A @ d + b @ d, np.zeros(n), jac=lambda d: A @ d + b, constraints=cons,
                  bounds=[(-delta, delta)] * n, method='SLSQP', options={'maxiter': 500, 'ftol': 1e-30})
-    return r.x, 0.5 * r.x @ A @ r.x + b @ r.x
+    d = r.x
+    viol = max(0.0, float(-(cons[0]['fun'](d)).min()), float(-cons[1]['fun'](d)[0]), float(np.abs(d).max() - delta))
+    ok = r.status in (0, 8) and viol <= 1e-10          # status 8 with a feasible d is ftol-unattainable, not failure
+    return d, 0.5 * d @ A @ d + b @ d, ok
 
 
 def run(name, mode, maxit=300):
@@ -80,43 +83,70 @@ def run(name, mode, maxit=300):
     if P.adj_gaps(p).min() < 0.25 - 1e-9:
         out['start_infeasible_min_gap'] = float(P.adj_gaps(p).min())
     delta, hist, rebases, status, socs = 0.1, [float(phi)], 0, 'maxit', 0
+    causes, last, final, nfinal = {}, (None, None), False, 0
     t = time.time()
-    for it in range(maxit):
-        mg = P.margin(p)
-        if mg < 0.3:
-            old = P.kinds; P2 = Prob(p)
-            if P2.kinds != old:
-                status = 'matching lost'; break
-            P = P2; rebases += 1; R = P.R(p); phi = 0.5 * R @ R
-        J = fd(P.R, p); g = P.adj_gaps(p); G = fd(P.adj_gaps, p)
-        if J is None or G is None:
-            status = 'cluster count changed in FD'; break
-        while True:
-            d, qv = qp(R, J, g, G, p, delta)
-            pn = p + d; Rn = P.R(pn); gn = P.adj_gaps(pn)
-            if Rn is not None and gn is not None and 0.5 * Rn @ Rn < phi and gn.min() < 0.25 - 1e-9:
-                d2, qv2 = qp(R, J, g, G, p, delta, shift=(gn - g - G @ d))         # second-order correction: g+Gd+e >= 0.25+eps
-                pn2 = p + d2; Rn2 = P.R(pn2); gn2 = P.adj_gaps(pn2); socs += 1
-                if Rn2 is not None and gn2 is not None:
-                    d, qv, pn, Rn, gn = d2, qv2, pn2, Rn2, gn2
-            if Rn is not None and gn is not None and 0.5 * Rn @ Rn < phi and gn.min() >= 0.25 - 1e-9:
-                pred = phi - (0.5 * R @ R + qv); act = phi - 0.5 * Rn @ Rn
-                if act > 0.75 * pred and np.abs(d).max() > 0.99 * delta:
-                    delta = min(2 * delta, 1.0)
-                p, R, phi = pn, Rn, 0.5 * Rn @ Rn
-                break
-            delta /= 4
+    statuses = {}
+    for final, nmax in ((False, maxit), (True, 50)):
+        status = 'maxit'
+        if final:
+            delta = max(delta, 1e-4)
+        for it in range(nmax):
+            mg = P.margin(p)
+            if mg < 0.3:
+                old = P.kinds; P2 = Prob(p)
+                if P2.kinds != old:
+                    status = 'matching lost'; break
+                P = P2; rebases += 1; R = P.R(p); phi = 0.5 * R @ R
+            J = fd(P.R, p); g = P.adj_gaps(p); G = fd(P.adj_gaps, p)
+            if J is None or G is None:
+                status = 'cluster count changed in FD'; break
+            while True:
+                eps = min(EPS, 0.1 * delta * np.abs(G).sum(1).min()) if final is False else 0.0
+                d, qv, ok = qp(R, J, g, G, p, delta, eps=eps)
+                if not ok and eps > 0:
+                    d, qv, ok = qp(R, J, g, G, p, delta, eps=0.0)
+                if not ok:
+                    cause = 'qp'; delta /= 4
+                else:
+                    pn = p + d; Rn = P.R(pn); gn = P.adj_gaps(pn); cause = None
+                    if Rn is not None and gn is not None and 0.5 * Rn @ Rn < phi and gn.min() < 0.25 - 1e-9:
+                        d2, qv2, ok2 = qp(R, J, g, G, p, delta, shift=(gn - g - G @ d), eps=eps)   # SOC: g+Gd'+e >= 0.25+eps, G at p
+                        socs += 1
+                        if ok2:
+                            pn2 = p + d2; Rn2 = P.R(pn2); gn2 = P.adj_gaps(pn2)
+                            if Rn2 is not None and gn2 is not None:
+                                d, qv, pn, Rn, gn = d2, qv2, pn2, Rn2, gn2
+                    if Rn is None or gn is None:
+                        cause = 'clusters'
+                    elif not 0.5 * Rn @ Rn < phi:
+                        cause = 'phi'
+                    elif gn.min() < 0.25 - 1e-9:
+                        cause = 'gap'
+                    if cause is None:
+                        pred = -qv; act = phi - 0.5 * Rn @ Rn; rho = act / pred if pred > 0 else 0.0
+                        last = (rho, np.abs(d).max() / delta)
+                        if rho > 0.75:
+                            delta = min(2 * delta, 1.0)
+                        elif rho < 0.25:
+                            delta /= 4
+                        p, R, phi = pn, Rn, 0.5 * Rn @ Rn
+                        break
+                    delta /= 4
+                causes[cause] = causes.get(cause, 0) + 1
+                if delta < 1e-10:
+                    break
+            hist.append(float(phi))
+            if it % 10 == 0:
+                log(name, mode, 'final' if final else 'main', 'it', it, 'Phi %.3e max|R| %.2e delta %.1e mingap %.6f c %.4f margin %.2f rho %s causes %s' % (phi, np.abs(R).max(), delta, P.adj_gaps(p).min(), 0.05 + p[48] ** 2, mg, last, causes))
             if delta < 1e-10:
-                break
-        hist.append(float(phi))
-        if it % 10 == 0:
-            log(name, mode, 'it', it, 'Phi %.3e max|R| %.2e delta %.1e mingap %.6f c %.4f margin %.2f' % (phi, np.abs(R).max(), delta, P.adj_gaps(p).min(), 0.05 + p[48] ** 2, mg))
-        if delta < 1e-10:
-            status = 'trust region collapsed'; break
-        if np.abs(R).max() <= 1e-11:
-            status = 'converged'; break
-    out.update({'status': status, 'iters': len(hist) - 1, 'rebases': rebases, 'socs': socs, 'Phi': float(phi), 'max_R': float(np.abs(R).max()),
-                'min_gap': float(P.adj_gaps(p).min()), 'c': float(0.05 + p[48] ** 2), 'hist': hist[::10] + hist[-1:],
+                status = 'trust region collapsed'; break
+            if np.abs(R).max() <= 1e-11:
+                status = 'converged'; break
+        statuses['final' if final else 'main'] = status
+        if status in ('converged', 'matching lost', 'cluster count changed in FD'):
+            break
+    out.update({'status': statuses, 'iters': len(hist) - 1, 'rebases': rebases, 'socs': socs, 'Phi': float(phi), 'max_R': float(np.abs(R).max()),
+                'min_gap': float(P.adj_gaps(p).min()), 'c': float(0.05 + p[48] ** 2), 'hist': hist[::10] + hist[-1:], 'causes': causes, 'last_rho_dratio': last,
                 'p': p.tolist(), 'secs': time.time() - t})
     (OUT / f'n5b_{name}_{mode}.json').write_text(json.dumps(out, indent=1) + '\n')
     log('DONE', 'N5b', name, mode, {k: v for k, v in out.items() if k not in ('p', 'hist')})
