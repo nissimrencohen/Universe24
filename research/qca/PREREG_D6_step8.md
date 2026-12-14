@@ -1032,3 +1032,38 @@ Review verdict: OK with amendments. All are adopted.
   - Third-order nulling on the tensor-null family therefore needs ~12–33 units of family motion in the z-components (linear extrapolation)
     (|y| ≈ 0.17 at gradient 0.005–0.014), far outside the explored scale.
   - This is strong evidence, not proof, that it is unreachable on this family.
+
+## Round 8, batch after the 22:55 instruction: N15 (analytic), N16 and N17 (own ideas). Pre-registered before running; one reviewer for the batch.
+
+### N15 (analytic, F67): exact third-order formula and the origin of the axial lock
+- **Exact identity** (unitary U(κ) = e^{−iκD}U₀, D = k̂·N′): if Uψ = e^{−iω}ψ, then ω′ = ⟨ψ|D|ψ⟩. So
+  - c₂ = Re⟨ψ′|D|ψ⟩;
+  - c₃ = (1/3) Re(⟨ψ″|D|ψ⟩ + ⟨ψ′|D|ψ′⟩).
+  - Off-cluster components: ⟨m|ψ′⟩ = ⟨m|(D − ω′)|ψ⟩·(i/2·cot(θ_m/2) − 1/2), with θ_m = ω_m − ω.
+  - In-cluster components fixed by degenerate perturbation theory (H1, then e19 M).
+- **Step 1 (numeric, bar).** Implement c₃ from this formula and compare with the Cauchy extraction (`band_coeffs`) on
+  all 24 cone values at 5 family points. **Bar: max difference ≤ 1e−8.**
+- **Step 2 (only if step 1 passes; descriptive).** Split the axial (z, D³ = D) c₃ into:
+  - the lattice term −c(1 − c²)/6;
+  - the inter-cluster |⟨m|D|ψ⟩|² terms;
+  - the in-cluster terms.
+  Then ask which terms are fixed by the family constraints, i.e. are functions of U1 data and tensor c₂ = 0 along z.
+  The aim is an analytic statement explaining the 1–2% family gradient. If no such statement emerges, report the
+  decomposition only.
+
+### N16 (own idea; descriptive Pareto front): the cost of leaving the family
+- **Question.** How much tensor second-order violation is needed to lower max|c₃|/c (N6 did so only by also breaking
+  U1)?
+- **Method.**
+  - Keep U1 exact (retraction e19 `lm_combined(sectors=())`, U1 + gap hinge only, floor 0.25, c ≥ 0.10).
+  - Minimise ‖r̃‖² + λ‖t₂/c²‖² in the U1 tangent: TR-LM, retraction, acceptance as N8 without the tensor2 condition.
+  - λ ∈ {10, 1, 0.1, 0.01}, from the N8 endpoint. maxit 60.
+- **Report.** max|c₃|/c and max|t₂| at each λ: a Pareto front. No bar.
+  - Reading: if max|c₃|/c ≤ 0.01 needs max|t₂| ≳ 1e−3, the second- and third-order targets are in direct conflict
+    near this family.
+
+### N17 (own idea; cheap independent check of N11): eigenphase k⁴ fit at the N11 zero
+- At the N11 endpoint (component cluster 1 / 111 / + band, c₃/c = 1.8e−5): fit ω(k) − ω₀ − c₁k − c₂k² from direct
+  eigenphases of U(k) (`qca.dispersion.U_of_k`) for k = 10^{−3…−1.5}, using that band's own Cauchy c₁ and c₂.
+- **Bar.** log–log slope ≥ 3.8 for the target band. The control band (cluster 1 / z, c₃/c ≈ −0.149) must give a
+  slope of 2.8–3.2. Points below 1e−13 are dropped (float floor).
