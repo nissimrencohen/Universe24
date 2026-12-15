@@ -1896,3 +1896,35 @@ Review verdict: OK with amendments. All are adopted.
 - **Disclosure.** The reviewer evaluated only the seed-99 coin. One attempted family-point script (t₂ and
   h-splittings only) was blocked before running. No test-set values were seen.
 - **Frozen:** sha256 `e46_n33_axial.py` = e72b9b3aba7b45fce03c6a4cacdc463f718026ea70ac0ff136c4a2b48483e009; `e47_n35_weyl_ymeas.py` = 8c04d3488ccf1a17e89c64b74df098c0b4d924799492518594da2fed107ea022.
+
+## N33 result (`n33.json`): P1 ✓, P2 ✓ (by construction), **P3 ✗**, P4 ✓
+- Data: 13 family points (all 20 lm_tensor points plus N8end, N11end and N10b passed the filters except those logged
+  as skipped), 52 family clusters, and 28 generic clusters (23 with gap ≥ 0.05). Axis spread 1.4e−15.
+- **P1 ✓.** Closed form vs e38: c₃ 5.0e−14, c₂ 4.4e−16.
+- **P2 ✓.** R_in ≤ 5e−26 on the family and 1.5e−23 generic, so the C₄ lemma holds off the family too.
+- **P3 ✗.** Family max |dev| = **0.046** (bar 0.02); median 0.018. The family minimum gap is 0.150.
+- **P4 ✓.** Generic median |dev| is 0.297 (gap ≥ 0.05) and 0.326 unfiltered, against a family median of 0.018:
+  **16×** (bar 5×).
+- **Terms (medians).**
+  - Family: T0 = c²/6 = 0.004, T1 = (1 − m_b)/4 = 0.141, T2 = −0.133.
+  - Generic: 0.005, 0.162, −0.270.
+- The crude triangle bound is useless (max 410; |R_out|/bound median 3e−4).
+- **Reading.**
+  - Axially, c₃/c = −1/6 + c²/6 + T1 + T2 exactly, with the in-cluster channel closed by C₄ for every coin.
+  - "Near 1/6" means T2 ≈ −T1: the coin term nearly cancels the geometric D = 0 weight. On the family this holds to a
+    median of 0.018 and at worst 0.046; at generic coins the residual is ~0.3.
+  - F67's "frozen near 1/6" is therefore 1/6 ± 0.05 on the family, not ± 0.02. The cancellation is exact in form
+    but not explained: no identity forces T1 + T2 = 0.
+
+## N34 result (`n34.json`): H34 **not met**. The lock sits in the coin term T2; T1/T2 cancellation is secondary.
+- **Control ✓.** The dev ratios equal N29's y_meas to < 1% (N8end 0.0938, 0.0936, 0.0186, 0.0206; T8 0.1204,
+  0.0966, 0.0402, 0.0440). sum_check ≤ 5e−16.
+- **H34 ✗.** Clusters meeting both conditions: N8end 1/4, T8 0/4, N10b 2/4.
+- **Gradient norms.**
+  - The full gradient of dev is almost entirely T2's (0.09–0.35). T1's and T0's full gradients are only 0.004–0.03.
+  - On the family, T2's gradient drops to 0.009–0.023 (ratios 0.015–0.24).
+  - T1 is not locked (ratios 0.30–0.71), but it is small in absolute terms.
+  - For clusters 1 and 3, the family gradients of T1 and T2 partly cancel (e.g. N8end cl3: 0.016 and 0.018 → dev
+    0.005).
+- **Reading.** The tensor-null family mainly suppresses the variation of the coin term T2 = ⟨Ku|(D − s)|Ku⟩/s,
+  where all generic variation lives. T1–T2 cancellation adds a further factor ≲ 3 for some clusters.

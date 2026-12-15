@@ -939,3 +939,20 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - With y = c₃/(measured slope), the minimising direction is s = 1 (pure axial) for 7 of 8 cluster×point cases, and
   s = 0.933 for the other (bar s ≥ 0.9; N19's biased run failed by that one cluster).
 - s = 1 ratios reproduce N29's corrected values exactly. Off-axis ratios rise to 0.14–0.50.
+
+## F83 — N33 (analytic F67): exact axial closed form; the in-cluster channel is closed by symmetry for every coin
+- Along a cube axis, exactly: **c₃/c = −1/6 + c²/6 + (1 − m_b)/4 + ⟨Ku|(D − s)|Ku⟩/s**, where:
+  - u = QDb is the out-of-cluster part of D acting on the band;
+  - m_b = ⟨b|D²|b⟩;
+  - K = ½cot((ω₀ − ω_m)/2) over the other bands.
+  - The closed form matches the reference to 5e−14 on 52 family and 28 generic clusters.
+- C₄ about the axis splits T and Weyl clusters into 1-dimensional sectors, so in-cluster mixing vanishes axially for
+  every O-covariant coin (verified to 1e−23). F69/F70's mechanism is therefore not what holds the axial value.
+- Near 1/6 means the coin term cancels the geometric term (T2 ≈ −T1 ≈ −0.14):
+  - |c₃/c + 1/6| has a family median of 0.018 and a maximum of 0.046 (registered bar 0.02: **not met**);
+  - the generic median is 0.30 (16×).
+- This is an identity, not a proof that the cancellation must occur.
+
+## F84 — N34: the partial axial lock is a suppression of the coin term, not mainly a cancellation
+- dev's full gradient is ~all T2. The family cuts T2's gradient to 0.015–0.24 of full; T1 is unlocked but small.
+- T1/T2 cancellation adds ≲ 3× for some clusters. Pre-registered H34 (cancellation-dominated) was not met.
