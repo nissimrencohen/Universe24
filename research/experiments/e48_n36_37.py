@@ -22,6 +22,20 @@ def log(*a):
 
 
 TOL = 0.12; TRACK_FAIL = [0]; PATH = []; PATHX = []                             # amendment 3/4
+OBJ = os.environ.get('N36_OBJ', 'dev'); assert OBJ in ('dev', 'b'), OBJ          # N57: 'b' = cubic anisotropy + 1/6
+XY = np.array([1.0, 1.0, 0.0]) / np.sqrt(2)
+
+
+def ab(C, k, r=None):
+    """c3/s = a + b*S4 from z (S4 = 1) and [110] (S4 = 1/2): exact for T clusters (N55). Returns (a, b)."""
+    yz = float(np.real((r if r is not None else A.decomp(C, k, Z))['y']))
+    e = np.linalg.eigvalsh(H1(k['B'], XY)); yxy = float(np.real(A.X.c123(C, k, XY, band=2)['c3'])) / float(e[2])
+    b = 2 * (yz - yxy); return yz - b, b
+
+
+def objval(C, k, r=None):
+    r = r if r is not None else A.decomp(C, k, Z)
+    return r['dev'] if OBJ == 'dev' else ab(C, k, r)[1] + 1 / 6
 
 
 def dev_j(p, track=True):
@@ -31,7 +45,7 @@ def dev_j(p, track=True):
     k = tc[J]
     if track and abs(np.angle(np.exp(1j * (k['omega'] - REF)))) > TOL:
         TRACK_FAIL[0] += 1; return None
-    return A.decomp(C, k, Z)['dev']
+    return objval(C, k)
 
 
 def rt36(p):
@@ -47,8 +61,9 @@ def tcl_hook(p):
     global REF
     C = E17.coin(p[:48]); tc = matched(C)
     if tc is not None:
-        r = A.decomp(C, tc[J], Z); REF = tc[J]['omega']; PATH.append(r['dev'])
-        PATHX.append({'dev': r['dev'], 'c': r['c'], 'T0': r['T0_c2over6'], 'T1': r['T1_P0weight'], 'T2': r['T2_K'],
+        r = A.decomp(C, tc[J], Z); REF = tc[J]['omega']; PATH.append(objval(C, tc[J], r))
+        aa, bb = ab(C, tc[J], r) if OBJ == 'b' else (None, None)
+        PATHX.append({'a': aa, 'b': bb, 'dev': r['dev'], 'c': r['c'], 'T0': r['T0_c2over6'], 'T1': r['T1_P0weight'], 'T2': r['T2_K'],
                       'min_gap': float(N8.gaps(p).min()) if N8.gaps(p) is not None else None})   # N40 amendments 5-6
     return _tcl0(p)
 

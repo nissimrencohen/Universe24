@@ -2910,3 +2910,20 @@ Review verdict: OK with amendments. All are adopted.
   readings stand as registered; the ℓ₈-only comparison will be reported beside them.
 - **Reading.** Plateau values depend on the objective by up to 10%. The ℓ₈ plateau still falls only weakly with the
   gap floor (0.068 → 0.061 for 0.25 → 0.15).
+
+## N57 (own idea, from F95): can the family remove the cubic anisotropy of the third order (b → 0)?
+- **Why.** F95: c₃/c = a + b·Σk̂⁴ exactly, and an isotropic third order needs b = 0 (lattice b = −1/6). The descents
+  so far targeted a + b (axial) and mostly moved b. This targets b directly.
+- **Code.** e48 env `N36_OBJ=b` (default 'dev', unchanged): the single residual becomes b_j + 1/6 − SGN·0.2, where
+  b = 2(y_z − y_[110]), y = c₃/s, exact c123 (N55 showed the two-harmonic fit is exact). PATH then records b + 1/6,
+  and PATHX adds a and b. Check: at N8end the code reproduces N55's (a, b) for all 4 clusters exactly.
+- **Run.** j = 2 (b = −0.091 at N8end, the closest to 0), sign + (target b = +0.033, past isotropy), floor B, from
+  N8end, maxit 100. `N36_OBJ=b N36_FLOOR=B N36_SUFFIX=_b N36_MAXIT=100 e48 n36 2 +` → `n36_2+_B_b.json`.
+  - e48's automatic class (|dev| ≥ 0.10) is meaningless for b and is ignored; the classification is by hand.
+- **H57 (b can be removed):** b reaches ≥ 0 at some accepted point. Refuted if the run ends with max b < 0. If the
+  ending is a floor or the budget with b < −0.03, it is reported as such (inconclusive vs refuted is decided by the
+  late rate: < half the mid rate counts as refuted-by-stall).
+- **Reported:** b and a along the path, a at the b = 0 crossing (isotropic c₃/c = a there), c, n_pinned, walls,
+  tracking failures.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a42f2ef307f29024d26708c7b16d8c1f32a0dd0b1df7fa1c5c316c1f1532d0ab.
+  The running N56 loaded the earlier file.
