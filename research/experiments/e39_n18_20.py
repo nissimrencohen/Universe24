@@ -94,9 +94,14 @@ def lemma():
 
 
 # ---------------- N19 ----------------
+YMEAS = __import__('os').environ.get('N19_YMEAS') == '1'     # N32: divide by the measured + band slope per direction
+
+
 def yzx(p):
     """[y_z, y_111] for the + band of the 4 matched clusters (8 values)."""
     C = E17.coin(p[:48]); tc = matched(C); c = cval(p)
+    if YMEAS:
+        return np.array([cplus(C, k, d) / np.linalg.eigvalsh(H1(k['B'], d))[2] for k in tc for d in (DIRS[0], DIRS[2])])
     return np.array([cplus(C, k, d) / c for k in tc for d in (DIRS[0], DIRS[2])])
 
 
@@ -120,7 +125,8 @@ def n19(pts=('N8end', 'T8'), h=1e-5):
     cls = [v for lab in pts for v in res[lab].values()]
     res['unresolved'] = [bool(v['flat_unresolved']) for v in cls]
     res['prediction_met'] = bool(all(v['s_argmin'] >= 0.9 for v in cls if not v['flat_unresolved']))
-    (OUT / 'n19.json').write_text(json.dumps(res, indent=1, default=JD) + '\n')
+    res['ymeas'] = YMEAS
+    (OUT / ('n32.json' if YMEAS else 'n19.json')).write_text(json.dumps(res, indent=1, default=JD) + '\n')
     log('N19 DONE prediction', res['prediction_met'])
 
 

@@ -1769,3 +1769,15 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading (corrected F72).** Across the sampled family the axial c₃/c gradient is suppressed about 9× (median) below
   the null for all clusters, and about 20× for clusters 3–4. That is a real but partial constraint, not a 1–2% lock.
   N23/N24's bars are not rerun; their family-side numbers stand, and their ratios are biased low (F79).
+
+## N31 and N32 (correction reruns with y_meas; bars re-judged)
+- **N31 = N24 rerun.** Same 6 bases, seeds and t ∈ {0.8, 1.6}; same points expected (checked by c to 1e−10 against
+  n24 files). Only the ratio uses y_meas. Env `N21_YMEAS=1 N21_TAG=n31 N21_TS=0.8,1.6`.
+  - Re-judged N24 bar: t = 1.6 median ≤ 0.05 and p90 ≤ 0.10.
+  - Expectation from F80: fail (median ~0.09).
+  - Also report Spearman(distance) and Spearman(c).
+  - `analyse_n24` reads `n24_*`, so N31 is analysed with a tag-aware copy (`N21_TAG=n31`; see the amendment below if
+    the reviewer requires code).
+- **N32 = N19 rerun.** Same points (N8end, T8) and method. y = c₃/(measured + band slope along that direction)
+  (env `N19_YMEAS=1`, writes `n32.json`). Re-judged N19 prediction: argmin_s ratio ≥ 0.9 for all non-flat clusters.
+  Report the ratios at s = 1 and 1/3.
