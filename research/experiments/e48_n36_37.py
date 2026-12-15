@@ -64,7 +64,9 @@ def grt(Jm):                                                           # amendme
 def n36(j, sgn):
     global REF, J, SGN
     J, SGN = int(j), (1 if sgn == '+' else -1)
-    p0 = np.array(json.loads((N8.OUT / 'n8_14.json').read_text())['p'])
+    START = os.environ.get('N36_START', 'n8_14.json')                  # N40: continue from an N36 endpoint; default unchanged
+    SUF = os.environ.get('N36_SUFFIX', '')
+    p0 = np.array(json.loads((N8.OUT / START).read_text())['p'])
     REF = matched(E17.coin(p0[:48]))[J]['omega']
     d0 = dev_j(p0)
     K = N8.kernel_nogap(p0); t = 1e-4
@@ -74,8 +76,8 @@ def n36(j, sgn):
     FL = os.environ.get('N36_FLOOR', 'A')                               # N38: floor B = (gap 0.15, CMIN 0.06); default unchanged
     if FL == 'B':
         E17.GAP, N8.CMIN = 0.15, 0.06
-    tag = f'_n36_{J}{sgn}' + ('' if FL == 'A' else '_B')
-    N8.run(14, maxit=40, start='n8_14.json', tag=tag)
+    tag = f'_n36_{J}{sgn}' + ('' if FL == 'A' else '_B') + SUF
+    N8.run(14, maxit=int(os.environ.get('N36_MAXIT', '40')), start=START, tag=tag)
     d = json.loads((N8.OUT / f'n8{tag}_14.json').read_text())
     pe = np.array(d['p']) if 'p' in d else None
     de = dev_j(pe, track=False) if pe is not None else None
@@ -101,7 +103,8 @@ def n36(j, sgn):
             'tracking_failures': TRACK_FAIL[0], 'structural_obstruction': 'N/A (rank-1 residual)', 'class': cls,
             'H36_refuted': cls == 'refuted', 'H36_confined_claim': cls == 'confined'}
     summ['floor'] = FL
-    (N8.OUT / (f'n36_{J}{sgn}' + ('' if FL == 'A' else '_B') + '.json')).write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
+    summ['start_file'] = START
+    (N8.OUT / (f'n36_{J}{sgn}' + ('' if FL == 'A' else '_B') + SUF + '.json')).write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
 
 
 def n37():

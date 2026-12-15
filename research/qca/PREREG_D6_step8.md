@@ -2118,3 +2118,37 @@ Review verdict: OK with amendments. All are adopted.
 - **Smoke test (disclosed).** The JSON is written. After 1 iteration from the λ = 0.001 endpoint: max|c₃|/c 0.0744;
   slope vs c difference 1.8e−15. The registered N39 run starts from the same λ = 0.001 endpoint, not from the smoke
   point.
+
+## N36 result (floor A, 8 runs, `n36_<j><sgn>.json`): H36 **inconclusive**. No run refuted, none confined.
+
+| run | class | dev start → final | max\|dev\| | c final | iterations | path |
+|---|---|---|---|---|---|---|
+| 0+ | budget-limited | 0.0177 → 0.0575 | 0.058 | 0.298 | 40 | 6.67 |
+| 0− | floor-limited (CMIN) | 0.0177 → 0.0158 | 0.018 | 0.100 | 20 | 0.33 |
+| 1+ | budget-limited | 0.0389 → 0.0614 | 0.061 | 0.308 | 40 | 6.69 |
+| 1− | floor-limited (CMIN) | 0.0389 → 0.0323 | 0.039 | 0.100 | 28 | 0.75 |
+| 2+ | floor-limited (CMIN) | 0.0008 → 0.0019 | 0.002 | 0.100 | 20 | 0.29 |
+| 2− | budget-limited | 0.0008 → −0.0451 | 0.045 | 0.295 | 40 | 6.42 |
+| 3+ | floor-limited (CMIN) | 0.0000 → 0.0012 | 0.001 | 0.100 | 20 | 0.29 |
+| 3− | budget-limited | 0.0000 → −0.0493 | 0.049 | 0.302 | 40 | 6.67 |
+
+- No tracking failures.
+- **Reading.**
+  - In every direction that does not hit CMIN, dev moves steadily: 0.02–0.05 over a family path of ~6.7. That is
+    ~0.006 per unit, consistent with the small family gradients (0.005–0.014), while c rises to ~0.3.
+  - In the other directions, c falls to the CMIN floor almost at once.
+  - So the family does not visibly confine dev. It moves it slowly. Within 40 trust-region steps (max step 0.2),
+    |dev| stays ≤ 0.061.
+
+## N40 (own idea; follow-up registered after N36, before any continuation): extend the budget-limited runs
+- **Method.** Continue the 4 floor-A budget-limited N36 runs (0+, 1+, 2−, 3−) from their endpoints
+  (`n8_n36_<j><sgn>_14.json`).
+  - Env: `N36_START`, `N36_SUFFIX=_c`, `N36_MAXIT=60`.
+  - Same target ±0.2, floor A, classes and tracking. dev_start is the endpoint value.
+- **H40 (non-confinement):** at least 2 of the 4 continuations reach |dev| ≥ 0.10, on the path or at the final
+  point. Linear extrapolation of N36's rate (~0.006 per unit, ≤ 0.2 per step) gives +0.06–0.07 in 60 steps.
+  - If fewer than 2 reach 0.10 and the runs are 'confined' (no-decrease collapse), that supports a soft confinement.
+- The N38 (floor B) budget-limited runs may get the same continuation as N40b after N38 finishes. That will be
+  registered separately.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 42b2fa112ed280e35544be4bed878af2f9ab30a97348487cdd89bf8c18e1bfb0. The defaults are unchanged; the running N38 chain
+  loads this file for its remaining runs.
