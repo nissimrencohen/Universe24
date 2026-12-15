@@ -2958,3 +2958,19 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** One cluster's cubic anisotropy can be removed (here only by trading it into the isotropic part), while
   its axial value stays near −1/6. Isotropy for all four clusters together, and a = b = 0, remain untested and
   unapproached. Not a significance claim.
+
+## N58 (own idea, from F95/N57): can all four T clusters lose their cubic anisotropy together?
+- **Why.** N57 removed one cluster's b while the others moved away. Rotational isotropy of the third order needs
+  b_j = 0 for every cluster.
+- **Code.** e48 `N36_OBJ=ball`: the residual is the vector (b_0, b_1, b_2, b_3), with target 0 and the sign
+  ignored. PATH records max_j |b_j|, and PATHX adds (a_j, b_j) for all four. 'dev' and 'b' are unchanged. Check: at
+  N8end the vector equals N55's b values exactly ([−0.235, −0.209, −0.091, −0.140]); one evaluation takes 0.13 s.
+- **Run.** `N36_OBJ=ball N36_FLOOR=B N36_SUFFIX=_ball N36_MAXIT=100 e48 n36 0 +` from N8end (J = 0 only sets the
+  tracked cluster). Output `n36_0+_B_ball.json`. e48's class fields are meaningless here.
+- **H58 (joint isotropy is reachable):** max_j |b_j| ≤ 0.03 at some accepted point (18% of the lattice 1/6).
+  - Refuted if the run ends with min over the path of max_j |b_j| ≥ 0.06.
+  - In between: graded.
+  - CMIN or another floor ending with the value still falling: inconclusive (stall rule as N57).
+- **Reported:** the max_j |b_j| trajectory, all (a_j, b_j) at the best point, c, n_pinned, walls, tracking failures.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 0c4b016522eeb8c125a52b5a1f26a3e1e0ba821d35614daf57fee943394fba9f.
+  The running N56 loaded an earlier file.
