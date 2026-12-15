@@ -2647,3 +2647,12 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading (one cluster, one start).** At gap 0.10, c₃/c on the axis reaches −0.37, more than twice the "frozen"
   −1/6. The − side's departure from −1/6 grows faster than linearly as the gap floor falls. On the − side, F67's
   freeze is a gap-floor effect.
+
+## N50 (own idea; registered before N47's output was read): + side at gap 0.10 on a second cluster (j = 1)
+- **Method.** Frozen e48 (48face8c…), floor D, j = 1, +, from N8end, maxit 100. Output `n36_1+_D.json`.
+- **References (dev@40 = dev_path[39]):** A 0.0614, B 0.0638. The A → B step at iteration 40 is small (0.0024),
+  so dev@40 does not discriminate here. Over A/B plus continuations the + level saturated at 0.064 (A) and 0.071 (B).
+- **H50 (+ ceiling persists at gap 0.10):** max dev over the 100 iterations < 0.085. Refuted if ≥ 0.10; graded in
+  between.
+- **Reported:** dev@20/@40, late rate, terms (which term carries the gain), n_pinned, min gap, min c, and the
+  tracking checks of N47 amendment 4.
