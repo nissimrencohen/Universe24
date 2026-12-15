@@ -1781,3 +1781,24 @@ Review verdict: OK with amendments. All are adopted.
 - **N32 = N19 rerun.** Same points (N8end, T8) and method. y = c₃/(measured + band slope along that direction)
   (env `N19_YMEAS=1`, writes `n32.json`). Re-judged N19 prediction: argmin_s ratio ≥ 0.9 for all non-flat clusters.
   Report the ratios at s = 1 and 1/3.
+
+### Review of N31/N32 (one fresh reviewer) and amendments (before the runs)
+- **Correction to the restart note and to N24 (my error).** N24 base 16 was **not** complete when the container
+  restarted.
+  - `n24.log` stops at 00:24:07 after one t = 1.6 probe (no "DONE 16"); `n24_16.json` has 3 draws and no rejects.
+  - So N24's 11 t = 1.6 probes (not 12) came from the kill, not from a reject. Base 16 should have been rerun.
+  - N24's bar (≥ 9 t = 1.6 probes, median and p90) was met on that partial set; the result stands as recorded with
+    this correction.
+- **N31 amendments (applied).**
+  1. Per-base prefix check: N24's probes must be a prefix of N31's (same draw index, c within 1e−10). N31 completes
+     base 16, adding probes.
+     - **The full N31 run decides.**
+     - The N24-matched subset (t = 1.6) is reported alongside.
+  2. The `ymeas` flag is taken from the files (as in `analyse`).
+- **N32 (no change needed).**
+  - The reviewer verified the + band slope is direction-independent off the family too (FD gradients along z, 110 and
+    111 agree to 2e−10), so per-direction or z-slope division gives the same a + bs.
+  - **Control:** the s = 1 ratios must reproduce N29's Euclidean y_meas values to 10%.
+  - **Disclosure:** the reviewer computed N32 at N8end in smoke: argmin 1.0 for all 4 clusters; s = 1 ratios 0.094,
+    0.094, 0.019 and 0.021 (matching N29).
+- **Frozen:** sha256 `e40_n21_lockmap.py` = 6e4205d717ed0a12528b896dc3c5cb8ed28d9fb67fc2d237c4a401ecb8bfbd12; `e39_n18_20.py` = c4ec39094c7923ed038cdf668b08568627cdd5889d4919891136041938b3d3cd.

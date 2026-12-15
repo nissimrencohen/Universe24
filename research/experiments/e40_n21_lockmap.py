@@ -198,9 +198,17 @@ def analyse_n24():
            'dist_kernel0': [m.get('dist_kernel0') for m in pts], 'dist_coin': [m.get('dist_coin') for m in pts], 'c': cc,
            'rejects': {b: json.loads((OUT / f'{T24}_{b}.json').read_text())['rejects'] for b in B},
            'bar_met': bool(n16 >= 9 and by_t[1.6] and np.median(by_t[1.6]) <= 0.05 and np.percentile(by_t[1.6], 90) <= 0.10)}
-    if T24 != 'n24':
-        ref = [m['c'] for b in B for m in json.loads((OUT / f'n24_{b}.json').read_text())['points'] if m['t'] > 0]
-        res['same_points_as_n24'] = bool(len(ref) == len(cc) and np.allclose(ref, cc, atol=1e-10, rtol=0)); res['ymeas'] = YMEAS
+    if T24 != 'n24':                                     # N31 amendment 1: per base, N24's probes are a prefix of N31's
+        pref = {}; sub = []
+        for b in B:
+            r24 = [m for m in json.loads((OUT / f'n24_{b}.json').read_text())['points'] if m['t'] > 0]
+            r31 = [m for m in json.loads((OUT / f'{T24}_{b}.json').read_text())['points'] if m['t'] > 0]
+            ok = len(r24) <= len(r31) and all(a.get('draw') == q.get('draw') and abs(a['c'] - q['c']) <= 1e-10 for a, q in zip(r24, r31))
+            pref[b] = bool(ok); sub += [x for q in r31[:len(r24)] if q['t'] == 1.6 for x in q['ratio']]
+        res['n24_prefix_ok'] = pref
+        res['n24_matched_subset_t16'] = {'n': len(sub), 'median': float(np.median(sub)) if sub else None,
+                                         'p90': float(np.percentile(sub, 90)) if sub else None}
+        res['ymeas'] = bool(YMEAS or all(json.loads((OUT / f'{T24}_{b}.json').read_text()).get('ymeas') for b in B))
     (OUT / f'{T24}.json').write_text(json.dumps(res, indent=1) + '\n'); log('N24 ANALYSE', T24, res)
 
 
