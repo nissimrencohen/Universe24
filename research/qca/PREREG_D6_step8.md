@@ -1645,3 +1645,16 @@ Review verdict: OK with amendments. All are adopted.
     1e−3. This is identical to the chain's warm start.
   - N24: bases 18 and N8end rerun with the same seeds (deterministic).
   - N28: restarted from scratch with the same commands. The partial logs are overwritten; they are not results.
+
+## N24 result (`runs/E26_tnodes/n24.json`, `n24_<base>.json`): **bar met**
+- 23 probes: 12 at t = 0.8, **11 at t = 1.6** (≥ 9, not inconclusive). Rejects: 3 retraction failures at base 12,
+  t = 1.6. Bases 18 and N8end were rerun after the container restart (same seeds).
+- **t = 1.6:** median **0.0183**, p90 **0.0343** (bar: median ≤ 0.05, p90 ≤ 0.10). t = 0.8: median 0.0189, p90 0.0354.
+- Distances:
+  - generator chart 0.59–2.01;
+  - kernel chart 0.59–2.00;
+  - coin ‖ΔC‖ 0.50–1.74.
+- Spearman(distance, per-probe median ratio) = **−0.05** (p = 0.82). Spearman(c, ratio) = **+0.94** (p ≈ 1e−4); c
+  0.10–0.21.
+- **Reading.** The lock holds at retraction distances up to ~2, about 7× N21's scope, with the same median (0.018).
+  It does not weaken with distance; its tightness is set by c (F72/F74).

@@ -903,3 +903,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - The vector cones stay at ≈ 1/6 throughout (F67).
 - The family's third-order obstruction is therefore sector-specific: locked for vectors, merely c-limited for spinors
   (so far).
+
+## F78 — N24: the axial lock persists to distance ~2 from the bases, and its strength depends on c, not distance
+- 23 family probes at t = 0.8 and 1.6 from 6 bases (distance 0.6–2.0): median family/full ratio 0.018–0.019, p90
+  ≤ 0.035 (bar met).
+- The ratio is uncorrelated with distance (Spearman −0.05) and strongly correlated with c (+0.94).
+- With F72/F74, the axial third-order lock is a property of the tensor-null family at large, controlled by c, within
+  the sampled region (c 0.06–0.21).
