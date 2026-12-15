@@ -2834,3 +2834,14 @@ Review verdict: OK with amendments. All are adopted.
 - **Sanity reported:** s along [110] vs c (top band on the cone), the minimum in-cluster splitting (c123 needs a
   non-degenerate band), and the other clusters' values (descriptive).
 - **Frozen (pending review):** sha256 `e51_n55_aniso.py` = 2ff768896713459207350ea940c82dac88f6962359315cfb0c70980db1762e87.
+
+## N56 (own idea; tests F94 on a second cluster): j = 1, + at gap 0.10 with CMIN 0.10
+- **Why.** N50 (j = 1, +, gap 0.10, CMIN 0.06) took a falling-c route and ended at CMIN. With CMIN raised to floor A's
+  0.10, the falling route is closed. F94 then predicts a stall with c near 1/3 and dev well below +1/6.
+- **Code.** e48 floor 'E' = (gap 0.10, CMIN 0.10), 3 lines; A–D unchanged. Command: `N36_FLOOR=E N36_MAXIT=100 e48
+  n36 1 +` from N8end. Output `n36_1+_E.json`.
+- **H56 (F94 replicates):** the run ends with max dev < 0.10 and either (i) c within 2e−3 of 1/3 with a late rate
+  below half its mid rate, or (ii) budget-limited with c ≥ 0.32.
+  - Refuted if max dev ≥ 0.10, or if it ends at CMIN 0.10 (the falling route is still preferred; inconclusive for F94).
+- **Reported:** dev@20/@40/max, c trajectory, terms (which carries the gain), n_pinned, tracking checks as N47.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 59a092b49ea97c565c45b574f110d83331044252700bec4ea47b8375010eb16c.

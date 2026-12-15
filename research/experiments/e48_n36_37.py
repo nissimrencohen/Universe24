@@ -76,13 +76,15 @@ def n36(j, sgn):
     log('N36 start', J, sgn, 'dev0 %.5f target %+.2f c %.4f |K^T grad| %.4f' % (d0, SGN * TARGET, N8.cval(p0), np.linalg.norm(g0)))
     N8.rt = rt36; N8.tcl = tcl_hook; N8.gap_rank_trunc = grt
     FL = os.environ.get('N36_FLOOR', 'A')
-    assert FL in ('A', 'B', 'C', 'D'), FL                                     # N44 amendment 4                               # N38: floor B = (gap 0.15, CMIN 0.06); default unchanged
+    assert FL in ('A', 'B', 'C', 'D', 'E'), FL                                     # N44 amendment 4                               # N38: floor B = (gap 0.15, CMIN 0.06); default unchanged
     if FL == 'B':
         E17.GAP, N8.CMIN = 0.15, 0.06
     elif FL == 'C':                                                     # N44: intermediate gap floor
         E17.GAP, N8.CMIN = 0.20, 0.06
     elif FL == 'D':                                                     # N47: low gap floor
         E17.GAP, N8.CMIN = 0.10, 0.06
+    elif FL == 'E':                                                     # N56: low gap floor, CMIN as floor A
+        E17.GAP, N8.CMIN = 0.10, 0.10
     tag = f'_n36_{J}{sgn}' + ('' if FL == 'A' else '_' + FL) + SUF
     N8.run(14, maxit=int(os.environ.get('N36_MAXIT', '40')), start=START, tag=tag)
     d = json.loads((N8.OUT / f'n8{tag}_14.json').read_text())
