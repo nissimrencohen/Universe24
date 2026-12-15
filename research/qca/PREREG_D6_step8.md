@@ -2738,3 +2738,17 @@ Review verdict: OK with amendments. All are adopted.
   from 0.075 to 0.079, against 0.100 → 0.156 on the − side. The + side stalls where c approaches 1/3, with dev near
   0.08, about half of the +1/6 needed for c₃ = 0 on the axis. The obstruction to axial nulling is therefore not the
   gap floor. Whether c ≤ 1/3 is a structural bound of the family is open (candidate for an analytic check).
+
+## N53 (own idea; analytic lemma plus numeric check): the family's cone speed obeys c ≤ 1/3
+- **Claim.** In every family member, the universal cone sets each Weyl cluster's axial speed to c (e17
+  `smooth_residuals`, kind 'weyl': tr(h₀²)/2 = c²). For a Weyl cluster state b on a cube axis, s = ⟨b|D|b⟩ and
+  m = ⟨b|D²|b⟩ = 1/3 exactly (N37). Because D³ = D, D's eigenvalues lie in {−1, 0, 1}, so |D| = D² and
+  |s| ≤ ⟨b|D²|b⟩ = 1/3. Hence **c ≤ 1/3**, with equality only if b has no weight on D = −1 (sign as chosen).
+- **Consequence.** T0 = c²/6 ≤ 1/54 ≈ 0.0185. The + gains of the A/B continuations (N48) came mostly from T0, and
+  N47 ended at c 0.3332 with T0 0.0185. If the lemma holds, the + stall near c = 1/3 is this bound, not the gap floor.
+- **Numeric check (pass/fail).**
+  - (a) Over every stored endpoint `n8*_14.json` in runs/E26_tnodes: c ≤ 1/3 + 1e−9.
+  - (b) At N8end and the N47 endpoint: for each Weyl cluster on the z axis, |s − c| ≤ 1e−8 and |m − 1/3| ≤ 1e−10.
+  - (c) At the N47 endpoint: the weight of b on D = −1 is ≤ (1/3 − c)/2 + 1e−8. This follows from
+    1/3 − s = 2⟨b|P₋|b⟩, with P₋ the projector on D = −1.
+- Any failure of (a)–(c) refutes the lemma as stated.
