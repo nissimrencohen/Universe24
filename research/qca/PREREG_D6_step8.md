@@ -2860,3 +2860,17 @@ Review verdict: OK with amendments. All are adopted.
   4. **H56 met** iff max dev < 0.10, the final c ≥ 0.33, and the late rate < half the mid rate. Graded if max dev is
      in 0.085–0.10. Refuted if max dev ≥ 0.10.
   5. Any other ending (CMIN, c stalling < 0.33, tracking failure) is inconclusive.
+
+### Review of N55 (one fresh reviewer): OK with amendments; adopted (analysis changed before any registered point was run)
+- **Checks (reviewer).** c123 uses D and D² explicitly and needs only U = e^{−ikD}U₀, so it is valid off-axis. At
+  N8end along [110], all 4 clusters agree with a contour fit and a finite-difference fit to 4e−6. Along z, [110] and
+  [111], H1 has spectrum {−c, 0, c}, so the top band is on the cone and non-degenerate.
+1. **Baseline.** The lattice baseline is c₃/c = −Σk̂⁴/6 (−1/12 along [110]), so the "dev" field off-axis is not a
+   deviation. It is not interpreted.
+2. **Restated test (the 0.5 ratio was a knife edge).** [111] is added, and c₃/s = a + b·Σk̂⁴ is fitted over
+   z, [110], [111] (Σk̂⁴ = 1, 1/2, 1/3), with the residual reported.
+   - **H55 (the drift is not mainly cubic anisotropy):** |Δa| ≥ |Δb| for the tracked cluster at ≥ 3 of the 4 −
+     endpoints (Δ from N8end).
+   - Refuted otherwise: the drift then mainly changes the cubic anisotropy b.
+3. **Tracked cluster fixed:** 3−_* → j = 3, 2−_* → j = 2, 0+_D → j = 0 (descriptive).
+- **Frozen:** sha256 `e51_n55_aniso.py` = a543cd5795717b883f8830d6da54bb4309a1168bfb805841821d52f9e7d6c38f.
