@@ -1021,7 +1021,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   stalls. 7 gaps are at the floor, and c (0.085) is not.
 - Cone third-order flatness (≤ 0.01) is not approached, even without the tensor constraint.
 
-## F93 — N45/N49/N52 (j = 3 and 2): the − drift grows faster than linearly as the gap floor falls
+## F93 — N45/N49 (j = 3 and 2; N52 replication pending): the − drift grows faster than linearly as the gap floor falls
 - j = 3, dev at iteration 40: −0.049 (gap 0.25), −0.067 (0.20), −0.100 (0.15), −0.156 (0.10); at gap 0.10 the
   solver's −0.20 target is reached by iteration 54. j = 2 at gap 0.20 replicates the grading (f@40 0.30 vs 0.35).
 - The drift is carried by the coin term T2 (N48: 86–129% of Δdev on every − run).
