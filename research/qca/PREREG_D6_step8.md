@@ -2495,3 +2495,19 @@ Review verdict: OK with amendments. All are adopted.
    or a file; no process remains.
 - **N46 smoke (disclosed).** The JSON is written. After 1 ℓ₈ iteration from the N41 endpoint: max|c₃|/c 0.0630 (from
   0.0636). The registered run starts from the N41 endpoint.
+
+## N45 result (`n36_2-_C.json`, gap floor 0.20, j = 2, −): H45 **met** (f@40 = 0.32); N44's grading replicates
+- **Primary (iteration 40, restart-free):** dev@40 = −0.0594 (A −0.0451, B −0.0894), f@40 = **0.32**, inside
+  [0.25, 0.75]. Replication distance |f@40 − 0.35| = 0.03. dev@20 = −0.0251 (A −0.0156, B −0.0361), f@20 = 0.46.
+- **Over 100 iterations:**
+  - final dev −0.1071 (class refuted, |dev| ≥ 0.10 first reached near iteration 65); path 14.06; budget-limited
+    (maxit), no tracking failures, no rejects at the end;
+  - path length at iteration 40: 6.87 (N44: 6.53).
+- **Other quantities.**
+  - min c along the path 0.113 (the start), so there is no CMIN confound. Final c 0.293.
+  - Terms start → end: T0 0.002 → 0.014, T1 0.164 → 0.176, T2 −0.165 → −0.297. The drift is carried by T2.
+  - min gap exactly at the 0.20 floor; at the end n_pinned 10, 2 walls ((11,12), (13,14)).
+  - Rate per unit path: −0.0071 (iterations 40–70), −0.0050 (70–99); N44 −0.0055 / −0.0050. No saturation
+    within budget.
+- **Reading (descriptive, two starts).** Both − clusters at gap 0.20 sit about a third of the way from A-like to
+  B-like at iteration 40 (f 0.35 and 0.32). The dose-response of the − drift on the gap floor replicates.
