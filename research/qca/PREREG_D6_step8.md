@@ -1591,3 +1591,17 @@ Review verdict: OK with amendments. All are adopted.
   5. **Not adopted: sequential on 1 core.** Two cores are free (nproc 4; N24 and N16 use two), so the starts run in
      parallel as registered. The docstring output name is fixed.
 - **Frozen:** sha256 `e44_n27_weyl_descent.py` = a5c7e397bc1773bc6336a2b0d06479661599043f276c24c341c13119e1bec1d1.
+
+## N27 result (`runs/E26_tnodes/n27_<start>.json`, `n8_n27weyl_*.json`): bar **not met**. c runs to its floor.
+| start | Weyl max\|c₃\|/c start → final (min over history) | vector max\|c₃\|/c start → final | status | c final |
+|---|---|---|---|---|
+| N8end | 1.853 → **0.251** (0.249) | 0.1666 → 0.1671 | TR collapsed; last rejects `c<CMIN` | 0.100 |
+| T8 | 1.907 → **0.257** (0.231) | 0.2284 → 0.2108 | TR collapsed | 0.100 |
+- The Weyl third order is strongly tunable on the family (7×–8× reduction, consistent with F76's "unlocked"). The
+  descent stops where c reaches the CMIN = 0.10 floor (as in N8 and N10).
+- Final Weyl c₃/c (cluster × z, 110, 111), all negative:
+  - N8end: (−0.081, −0.125, −0.140), (−0.192, −0.063, −0.020), (−0.085, −0.148, −0.170), (−0.251, −0.130, −0.090);
+  - T8: similar, max −0.257 on z.
+- Vector cones unchanged at ≈ 1/6 (F67 lock).
+- **Reading.** The spinor sector is not locked, but nulling it within the family is limited by the c floor here. A
+  CMIN 0.06 rerun (as N10b did for the vector sector) is the natural follow-up and needs its own prereg.

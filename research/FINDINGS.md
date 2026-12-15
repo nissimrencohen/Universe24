@@ -896,3 +896,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   the tensor c₂ = 0 constraints of the family.
 - The unconstrained spinor cones show large third-order terms (|c₃/c| = 0.17–4.4). Any physical reading of the family
   must address the spinor sector separately.
+
+## F77 — N27: the spinor (Weyl) third order is reducible on the family (1.9 → 0.25) but not nulled before c hits its floor
+- A descent of the 4 Weyl cones' c₃/c within the tensor-null family cuts max|c₃|/c from 1.85–1.91 to 0.25–0.26 at
+  both starts. It stops when c reaches CMIN = 0.10 (bar ≤ 0.01 not met).
+- The vector cones stay at ≈ 1/6 throughout (F67).
+- The family's third-order obstruction is therefore sector-specific: locked for vectors, merely c-limited for spinors
+  (so far).
