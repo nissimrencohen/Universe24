@@ -2899,3 +2899,14 @@ Review verdict: OK with amendments. All are adopted.
     on z and −0.174 on [110].
   - F67's "axial value frozen near −1/6" concerns a + b only. Direction-resolved, the descents mainly trade a
     against b. This is one start per cluster, at fixed endpoints only.
+
+## N54 result (`n16_0_n54.json`, ℓ₈ at gap 0.25): H54 **not met**. The objective matters at gap 0.25 (−10%)
+- max|c₃|/c: 0.0755 (N39, ℓ₂) → 0.0728 (it 0) → 0.0671 (it 5) → **0.0677**, flat over the last 10 iterations. The
+  run stopped at iteration 27 ("no decrease"; 26 of 27 accepted).
+- **At the end:** 4 of 24 entries within 5% of the max; 9 gaps at the 0.25 floor (start 11); c − 0.10 = 0.019, so it
+  is not c-limited. max|t₂| 0.085.
+- **Consequence for N51 (amendment 1: ℓ₈ against ℓ₈).** The ℓ₈ dose points are 0.0677 (gap 0.25) and 0.0613 (0.15).
+  The ℓ₈-only predictions at gap 0.10 are 0.058 (linear in gap) and 0.053 (1/g). N51's registered bar (0.054) and
+  readings stand as registered; the ℓ₈-only comparison will be reported beside them.
+- **Reading.** Plateau values depend on the objective by up to 10%. The ℓ₈ plateau still falls only weakly with the
+  gap floor (0.068 → 0.061 for 0.25 → 0.15).
