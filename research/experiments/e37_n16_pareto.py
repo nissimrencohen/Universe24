@@ -77,5 +77,9 @@ if __name__ == '__main__':
         p = None
         for lam in (1e3, 1e2, 10, 1, 0.1, 1e-2, 1e-3):
             p = run(lam, p=p)
+    elif sys.argv[1] == 'resume':                      # container restart: continue the chain from a finished lambda's endpoint
+        p = np.array(json.loads((OUT / f'n16_{sys.argv[2]}.json').read_text())['p'])
+        for lam in [float(x) for x in sys.argv[3].split(',')]:
+            p = run(lam, p=p)
     else:
         run(float(sys.argv[1]))

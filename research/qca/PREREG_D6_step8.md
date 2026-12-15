@@ -1634,3 +1634,14 @@ Review verdict: OK with amendments. All are adopted.
      - `N27_START=n8_n27weyl_n8end_14.json N27_CMIN=0.06 N27_TAG=_c06 e44 n8end 150 > n28_n8end.log`
      - `N27_START=n8_n27weyl_8_8.json N27_CMIN=0.06 N27_TAG=_c06 e44 8 150 > n28_8.log`
 - **Frozen:** sha256 `e44_n27_weyl_descent.py` = 598822dcf0099a437e82dfd465445dceb195008e89a2685a78ad2f284be03389.
+
+## Infrastructure interruption (container restart, ~00:27Z on 2026-12-15): all running jobs killed
+- Completed outputs in `runs/` survived. The following are lost or partial:
+  - the N16 chain (λ = 10³, 10², 10, 1 done; λ = 0.1 was in progress);
+  - N24 (bases 8, 10, 12 and 16 done; 18 and N8end not done);
+  - N28 (just started; 8 iterations at N8end).
+- **Restarts (no method change).**
+  - N16: new `resume` mode in e37 continues the warm-started chain from `n16_1.json`'s endpoint with λ = 0.1, 1e−2,
+    1e−3. This is identical to the chain's warm start.
+  - N24: bases 18 and N8end rerun with the same seeds (deterministic).
+  - N28: restarted from scratch with the same commands. The partial logs are overwritten; they are not results.
