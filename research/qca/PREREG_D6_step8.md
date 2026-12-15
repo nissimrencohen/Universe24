@@ -1980,3 +1980,34 @@ Review verdict: OK with amendments. All are adopted.
 - **Reported:** final dev (recomputed), status, iterations, path length, final c, last rejects (walls, CMIN). A stall
   at the gap or CMIN floor is reported as floor-limited, not as confinement by the family.
 - **Limits.** Local search from one start. Confinement here means within the floors and 40 iterations.
+
+### Review of N36/N37 (one fresh reviewer): BLOCK on N36 until amendments 1–3; N37 OK. All amendments adopted.
+- **N37 lemma: correct.** The reviewer checked numerically:
+  - NPRIME rows are unit face vectors; frames and NPRIME are left-covariant (error 0); U₀ commutes with every L_q to
+    1e−15.
+  - The stabiliser sectors are distinct: E1/2 e^{±iπ/4}, E5/2 e^{±3iπ/4}, T1 {1, ±i}, T2 {−1, ±i}.
+  - Seed 99: m = 1/3 exactly for E1/2 and E5/2; T m₊ = m₋ and tr/dim = 1/3 for every cluster.
+  - **Wording adopted:** C₂ₓ conjugates C₄z to its inverse, so it swaps conjugate sectors. Hence m₊ = m₋
+    independent of band ordering.
+  - Caveat: for the vector E cluster, h = 0 is degenerate. Only tr/dim is reported there.
+- **N36 amendments (applied in e48).**
+  1. 1-row Jacobian: `gap_rank_trunc` is wrapped to return rk = 1. The original crashed in preflight (confirmed by
+     the reviewer).
+  2. The structural test is reported as N/A (rank-1 residual).
+  3. Cluster tracking re-anchors REF on every accepted point (via run()'s `tcl` call) with tolerance 0.12.
+     Tracking failures are counted separately.
+  4. The signed dev at every accepted point is recorded (`dev_path`). Refutation is decided on max |dev| over the
+     path and the final point, which is robust to overshoot.
+  5. **Outcome classes (registered):**
+     - **refuted:** |dev| ≥ 0.10 is reached;
+     - **budget-limited:** maxit is reached;
+     - **confined:** the trust region collapsed with only 'no decrease' rejects;
+     - **floor-limited:** the trust region collapsed with gap, CMIN, cone, clusters or retraction rejects;
+     - **other.**
+     - **Confinement is claimed only for confined runs; floor- and budget-limited runs are inconclusive.**
+     - Note: N8end starts at the gap floor (0.25) with c = 0.113 against CMIN 0.10.
+  6. dev − dev0 and the start family-gradient norm ‖Kᵀ∇dev‖ are reported. "Exact" means e38 c₃; it agrees with the
+     closed form to 5e−14.
+- **Disclosure.** The reviewer saw only N8end values that were already public (c, gaps, ω, dev of j = 1) and seed-99
+  m values (T1 m₊ = 0.398, T2 m₊ = 0.260). No seed-7 or N36 values were seen.
+- **Frozen:** sha256 `e48_n36_37.py` = 7df0d03914ffdab361547bd33fbfd554798f5d0c79d828aaa36d4dbfe2501a38.

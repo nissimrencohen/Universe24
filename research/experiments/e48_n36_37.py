@@ -21,13 +21,16 @@ def log(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
-def dev_j(p):
+TOL = 0.12; TRACK_FAIL = [0]; PATH = []                             # amendment 3/4
+
+
+def dev_j(p, track=True):
     C = E17.coin(p[:48]); tc = matched(C)
     if tc is None:
         return None
     k = tc[J]
-    if abs(np.angle(np.exp(1j * (k['omega'] - REF)))) > 0.05:
-        return None
+    if track and abs(np.angle(np.exp(1j * (k['omega'] - REF)))) > TOL:
+        TRACK_FAIL[0] += 1; return None
     return A.decomp(C, k, Z)['dev']
 
 
@@ -36,27 +39,64 @@ def rt36(p):
     return None if d is None else np.array([d - SGN * TARGET])
 
 
+_tcl0 = N8.tcl
+
+
+def tcl_hook(p):
+    """run() calls tcl on the current (accepted) p for every history row: record signed dev and re-anchor REF."""
+    global REF
+    C = E17.coin(p[:48]); tc = matched(C)
+    if tc is not None:
+        REF = tc[J]['omega']; PATH.append(A.decomp(C, tc[J], Z)['dev'])
+    return _tcl0(p)
+
+
+_grt0 = N8.gap_rank_trunc
+
+
+def grt(Jm):                                                           # amendment 1: 1-row Jacobian
+    U, s, Vt = np.linalg.svd(Jm, full_matrices=False)
+    if len(s) <= 1:
+        return Jm, len(s), U[:, len(s):], s
+    return _grt0(Jm)
+
+
 def n36(j, sgn):
     global REF, J, SGN
     J, SGN = int(j), (1 if sgn == '+' else -1)
     p0 = np.array(json.loads((N8.OUT / 'n8_14.json').read_text())['p'])
     REF = matched(E17.coin(p0[:48]))[J]['omega']
-    d0 = dev_j(p0); log('N36 start', J, sgn, 'dev0 %.5f target %+.2f c %.4f' % (d0, SGN * TARGET, N8.cval(p0)))
-    N8.rt = rt36
+    d0 = dev_j(p0)
+    K = N8.kernel_nogap(p0); t = 1e-4
+    g0 = np.array([(dev_j(p0 + t * K[:, i]) - dev_j(p0 - t * K[:, i])) / (2 * t) for i in range(K.shape[1])])
+    log('N36 start', J, sgn, 'dev0 %.5f target %+.2f c %.4f |K^T grad| %.4f' % (d0, SGN * TARGET, N8.cval(p0), np.linalg.norm(g0)))
+    N8.rt = rt36; N8.tcl = tcl_hook; N8.gap_rank_trunc = grt
     tag = f'_n36_{J}{sgn}'
     N8.run(14, maxit=40, start='n8_14.json', tag=tag)
     d = json.loads((N8.OUT / f'n8{tag}_14.json').read_text())
     pe = np.array(d['p']) if 'p' in d else None
-    hist_res = [h['norm_rt'] for h in d['hist']]
-    de = dev_j(pe) if pe is not None else None
-    summ = {'j': J, 'sgn': sgn, 'dev_start': d0, 'dev_final': de, 'status': d.get('status'), 'n_it': len(d['hist']),
-            'path': d['hist'][-1]['path'] if d['hist'] else 0.0, 'c_final': float(N8.cval(pe)) if pe is not None else None,
-            'res_hist_min': float(min(hist_res)) if hist_res else None, 'last_rejects': d['hist'][-1]['rejects'] if d['hist'] else None,
-            'final_p_saved': pe is not None}
-    # dev reached along the path = target - sgn*residual (residual = |dev - target| for a single row)
-    if hist_res:
-        summ['max_abs_dev_path'] = float(max([abs(d0)] + [abs(SGN * TARGET - SGN * r) for r in hist_res]))
-    summ['H36_confined'] = bool(summ.get('max_abs_dev_path', abs(d0)) <= 0.10)
+    de = dev_j(pe, track=False) if pe is not None else None
+    hist = d['hist']; res = [h['norm_rt'] for h in hist]
+    last = hist[-1]['rejects'] if hist else {}
+    st = d.get('status')
+    floor_keys = ('acc:gap', 'acc:c<CMIN', 'acc:cone', 'acc:clusters', 'retraction')
+    maxdev = float(max(abs(x) for x in [d0] + PATH + ([de] if de is not None else [])))
+    if maxdev >= 0.10:
+        cls = 'refuted'
+    elif st == 'maxit':
+        cls = 'budget-limited'
+    elif st == 'trust region collapsed' and set(last) <= {'no decrease'}:
+        cls = 'confined'
+    elif st == 'trust region collapsed' and any(k in last for k in floor_keys):
+        cls = 'floor-limited'
+    else:
+        cls = 'other:' + str(st)
+    summ = {'j': J, 'sgn': sgn, 'dev_start': d0, 'dev_final': de, 'dev_change': (de - d0) if de is not None else None,
+            'start_family_grad_norm': float(np.linalg.norm(g0)), 'status': st, 'n_it': len(hist),
+            'path': hist[-1]['path'] if hist else 0.0, 'c_final': float(N8.cval(pe)) if pe is not None else None,
+            'res_min': float(min(res)) if res else None, 'last_rejects': last, 'dev_path': PATH, 'max_abs_dev_path': maxdev,
+            'tracking_failures': TRACK_FAIL[0], 'structural_obstruction': 'N/A (rank-1 residual)', 'class': cls,
+            'H36_refuted': cls == 'refuted', 'H36_confined_claim': cls == 'confined'}
     (N8.OUT / f'n36_{J}{sgn}.json').write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
 
 
