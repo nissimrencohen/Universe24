@@ -2687,3 +2687,16 @@ Review verdict: OK with amendments. All are adopted.
 - **H51 (no faster than linear in the gap):** final max|c₃|/c ≥ 0.050. Below 0.050 means faster than linear in the
   gap. ≤ 0.01 would be a significance claim (e38 cross-check plus an adversarial reviewer).
 - **Reported:** max history, gaps at the 0.10 floor, the equalisation count, c, max|t₂|.
+
+### Review of N51 (one fresh reviewer): OK with amendments; adopted
+- **Checks (reviewer).** The e37 sha matches. The env gives GFL 0.10, CFL 0.06, PN 8 and E17.GAP 0.10 (the
+  retraction hinge). `resume 0_n46 0` writes the new file `n16_0_n51.json`; nothing is overwritten. At the start
+  the hinge is inactive at 0.10; retraction move 7e−11, U1 7e−15, c 0.0899.
+1. **Grey band.** 0.050–0.054 is reported as "grey: faster than linear in the gap, slower than 1/g". H51 is met
+   (linear or slower) only if the final value is ≥ 0.054. < 0.050 reads as at least 1/g-fast.
+2. **Both prediction variants** are reported. Using N41's ℓ₂ 0.0636 instead of 0.0613: 0.058 (linear in gap),
+   0.049 (1/g), 0.046 at gap 0.
+3. **CMIN.** If the final c is within 1e−3 of 0.06, the result is read as c-limited. c − 0.06 is reported.
+4. **A "clusters" or FD-failure ending** is read as inconclusive (structural stop); the last accepted value is
+   reported.
+- **Bar change disclosed:** the H51 bar moves from ≥ 0.050 to ≥ 0.054 before any run.
