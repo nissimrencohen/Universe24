@@ -67,7 +67,9 @@ def run(lam, maxit=30, p=None):
                 'max_t2': float(np.abs(pr[1]).max() * N8.cval(p)), 'c': N8.cval(p), 'min_gap': float(N8.gaps(p).min()),
                 'cone_slopes': N8.slopes(p)},
                 'hist': hist, 'p': p.tolist(), 'secs': time.time() - t0})
-    (OUT / f'n16_{lam:g}{os.environ.get("N16_TAG", "")}.json').write_text        # N39: tag avoids overwriting(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
+    sl = N8.slopes(p); out['final']['max_c3_over_slope'] = float(np.abs(c3_res(p)).max() / min(sl[-4:]))   # N39 amendment 2
+    out['final']['slope_vs_c_diff'] = float(abs(out['final']['max_c3_over_slope'] - out['final']['max_c3_over_c']))
+    (OUT / f'n16_{lam:g}{os.environ.get("N16_TAG", "")}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')  # N39: tag
     log('N16 DONE', lam, status, out['final'])
     return p
 

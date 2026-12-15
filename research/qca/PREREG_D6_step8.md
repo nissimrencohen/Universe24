@@ -2096,3 +2096,22 @@ Review verdict: OK with amendments. All are adopted.
   history of max|c₃|/c.
 - **Limits.** Local LM from one start; the objective is the norm, not the max.
 - **Frozen (pending review):** sha256 `e37_n16_pareto.py` = 3fe0c4e15928cab5759300a4e2a83a20a3fffb5abdb10406270587c5ffac7095.
+
+### Review of N39 (one fresh reviewer): BLOCK on a bug (mine); all amendments adopted
+- **Bug.** My comment was placed inside the `write_text(...)` call, so the frozen version would have written no JSON.
+  Fixed. A smoke test (`N16_MAXIT=1`, tag `_smoke`, one iteration) checks the write; its value is disclosed when
+  it lands.
+- **Checks (reviewer).**
+  - Tagging and maxit are correct, and defaults are unchanged.
+  - The λ = 0 zero rows are harmless.
+  - **No p₄₈ bias:** U1 pins h² = c², so the measured slope equals cval to ~1e−10 after retraction.
+- **Amendments.**
+  1. Bug fixed, re-frozen, smoke test.
+  2. The endpoint reports max|c₃|/min(cone slopes) and its difference from max|c₃|/c (expected ≤ 1e−6).
+  3. **H39 is judged on the final p**, not on the history minimum. The history records obj (= norm²) and c per
+     iteration.
+  4. A final value in 0.01–0.04 refutes H39, but no significance is claimed.
+  5. A final value ≤ 0.01 also requires an e38 exact-formula / eigenphase cross-check on all 12 components, plus the
+     adversarial reviewer.
+- **Reviewer disclosure.** No N39 outputs seen.
+- **Frozen:** sha256 `e37_n16_pareto.py` = 5d9af207916a801919054d838fe03d93f2967a599a14b20431feffbaf0c80ec0.
