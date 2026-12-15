@@ -1615,3 +1615,22 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.**
   - If c again runs to the floor with Weyl max still > 0.01, the spinor-sector reduction is c-limited, mirroring N10b.
   - If the descent instead stalls with c above the floor, there is a genuine obstruction.
+
+### Review of N28 (one fresh reviewer) and amendments (before the registered run)
+- **Verdict: OK with amendments.**
+- **Reviewer checks.**
+  - The env overrides work as stated; N27 outputs are not overwritten.
+  - The node argument also seeds the structural-probe RNG (harmless).
+  - Preflight (a) moves are 8e−15.
+  - The cone check cannot bind; c < CMIN binds first.
+- **Confound noted.** In N27 the Weyl max sat flat at ≈ 0.25 while c fell from 0.15 to 0.10 (at T8 it rose from 0.231
+  to 0.257). This is the N10b pattern.
+- **Amendments (all adopted).**
+  1. A run ending with c at the floor is **inconclusive**, not "c-limited". "c-limited" is claimed only if Weyl max
+     falls steadily with c over the history. Report Weyl max and ‖r̃‖ against c.
+  2. **Stall above floor** = TR collapsed, c ≥ 0.065, and no `c<CMIN` rejects in the last 5 iterations.
+  3. **maxit 150.** If status = maxit, the run is inconclusive (still creeping).
+  4. Commands:
+     - `N27_START=n8_n27weyl_n8end_14.json N27_CMIN=0.06 N27_TAG=_c06 e44 n8end 150 > n28_n8end.log`
+     - `N27_START=n8_n27weyl_8_8.json N27_CMIN=0.06 N27_TAG=_c06 e44 8 150 > n28_8.log`
+- **Frozen:** sha256 `e44_n27_weyl_descent.py` = 598822dcf0099a437e82dfd465445dceb195008e89a2685a78ad2f284be03389.
