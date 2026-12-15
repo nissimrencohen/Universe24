@@ -2479,3 +2479,17 @@ Review verdict: OK with amendments. All are adopted.
 - **Reported:** the history of the max, the gaps at the floor, c, max|t₂|, and the number of components within 5% of
   the max (equalisation).
 - **Frozen (pending review):** sha256 `e37_n16_pareto.py` = 56a949c7652ebde36d0929e294ac471cac0ccfd48c023854b644f175a8e9dc91.
+
+### Review of N46 (one fresh reviewer): OK with amendments; adopted
+- **Checks (reviewer).**
+  - Defaults are identical to N39/N41.
+  - The FD Jacobian of the surrogate agrees with the chain rule 4|r|³J to 5.7e−8.
+  - At the N41 endpoint, the 1e−6 SVD cutoff drops 2 of 24 directions, both noise. No conditioning issue.
+1. c3_res returns **24 entries in equal pairs** (12 distinct), so max ≤ ℓ₈ ≤ 24^{1/8}·max ≈ 1.49·max. At the start,
+   ℓ₈/max = 0.0773/0.0636 = 1.215.
+2. The equalisation count (out of 24) and the gaps at the floor are computed post hoc from the final p. Baseline at
+   the N41 endpoint: 4 entries within 5% of the max; 7 gaps at 0.15.
+3. Comparator: N41's own ℓ₂ trend over its last 60 iterations was 0.0640 → 0.0636. H46 needs a 21% drop, which is
+   non-trivial.
+4. A 1-iteration smoke test runs first. The reviewer's own smoke attempt timed out (115 s) without producing a value
+   or a file; no process remains.
