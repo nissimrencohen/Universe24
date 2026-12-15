@@ -93,7 +93,8 @@ A PASS is called significant only after a fresh break-it review.
 - Prefilter check (coin 46, first main K, n = 8, all 640 roots of both φ refined): 57 tight, **0 lost by the prefilter**
   (smallest p0_est of a tight root 0.44 > 0.3; max |p0_est − p0| 0.08); residual ≤ 2.2e−12; min hgap 1.2e−5;
   median |v1 − v2| 1.7e−4. p0 histogram (bins of 0.1): [0,0,5,11,567,9,0,18,15,15]: the bulk sits at 0.4–0.5, and a
-  separate group of 48 roots has p0 ≥ 0.7, so the p0 = 0.5 cut falls in a gap of the distribution, not on its bulk.
+  separate group of 48 roots has p0 ≥ 0.7 (0.6–0.7 is empty). The p0 = 0.5 cut sits at the upper edge of the bulk:
+  9 of the 57 tight roots are borderline (0.5–0.6). Tight-root speeds will also be reported for p0 ≥ 0.7 (descriptive).
 - Disclosure: this check computed the full root set of one main K (coin 46) before the run; its velocities were not looked at.
 - Engineering: two earlier attempts ran out of memory (commit limit 40 GB, ~20 GB held by other programs) and one
   lost its output to a JSON int64 error. Fixed: one Pair per worker, recycled workers, retry on MemoryError, 12 processes,
