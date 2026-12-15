@@ -1048,5 +1048,6 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 ## F96 — N57/N58: removing the cubic anisotropy pushes the third order toward an isotropic −1/6, not toward zero
 - Targeting b (one cluster, N57) or all four b_j (N58) lowers |b| (0.091 → 0.0009; max 0.235 → 0.102), while a_j + b_j
   (the axial value) stays near −1/6. The anisotropy is converted into the isotropic part a ≈ −0.12 to −0.16.
-- Both runs end at the CMIN floor (c 0.06). Joint isotropy is not reached (j = 2 holds out at b −0.10).
+- Both runs end at the CMIN floor (c 0.06), but in N58 most of the loss (0.235 → 0.142) happened while c was rising
+  (0.113 → 0.152); only the tail coincides with falling c. Joint isotropy is not reached (j = 2 holds out at b −0.10).
   Floor B, one start each.

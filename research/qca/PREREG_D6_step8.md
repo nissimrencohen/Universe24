@@ -3016,3 +3016,22 @@ Review verdict: OK with amendments. All are adopted.
   - A budget ending while still falling is inconclusive (stall rule as N58).
 - **Reported:** the trajectory, c, best (a_j, b_j), a_j + b_j, the ending, and the swap flag (|Δb_j| > 0.05).
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 9ddd8339b607d482b6118bbc8048b95b470e86cbbddd19acd36cfe613b4eeeab.
+
+### Review of N59 (one fresh reviewer): not ready; N59 redesigned before any run
+- **Reviewer finding.** Under floor F the run would replay N58 exactly until c drops below 0.10 (iteration 23; c rose
+  0.113 → 0.152 first) and stop near 0.115. H59 would be nearly guaranteed, not a test. Also, max|b| fell
+  0.235 → 0.142 while c was rising, which already contradicts "isotropy needs small c". F96's wording is corrected.
+- **N59 as now registered (replaces the floor-F design; floor F stays in the code, unused).**
+  - **Code.** `N36_OBJ=ballc`: the 'ball' residual plus a fifth row 10·(c − c₀), with c₀ = the start c. The c pin is
+    soft (least squares, weight 10). Full-rank Jacobian as for 'ball'. Check at N8end: row 5 = 0, and a +0.01 change
+    in p[48] gives 0.051.
+  - **Run.** `N36_OBJ=ballc N36_FLOOR=B N36_SUFFIX=_ballc N36_MAXIT=100 e48 n36 0 +` from N8end → `n36_0+_B_ballc.json`.
+  - **H59 (isotropy does not need c to move):** min max_j |b_j| ≤ 0.12 with |c − 0.113| ≤ 0.01 at that point.
+    - Supports a c-link if ≥ 0.15 (worse than N58's level at iteration 13, 0.142).
+    - Graded in between.
+    - Any floor or budget ending while still falling: inconclusive.
+    - A CMIN ending cannot occur while c is pinned near 0.113; if it does, the pin failed and the run is reported as
+      invalid.
+  - **Reported:** max|c − c₀| along the path, the trajectory, the best (a_j, b_j), a_j + b_j, and the swap flag.
+- **Frozen (pending a second, fresh review of the redesign):** sha256 `e48_n36_37.py` =
+  e6fee37dd077fc4fe61b746201c783d6aa7350db013f69e079c7ec4370371f5b.
