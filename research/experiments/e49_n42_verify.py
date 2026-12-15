@@ -15,7 +15,7 @@ Z = A.AX[0]
 
 
 def eig_fit(C, k, kmax=0.01, n=21):
-    """+ band axial dispersion from eigenphases; returns (c1, c2, c3) by odd/even least squares, degree 6."""
+    """+ band axial dispersion from eigenphases; returns (c1, c2, c3, s) from a joint least-squares fit, degree 6."""
     e = np.linalg.eigvalsh(H1(k['B'], Z)); s = e[2]; w0 = k['omega']
     ks = np.concatenate([-np.linspace(kmax, kmax / n, n), np.linspace(kmax / n, kmax, n)]); ws = []
     for q in ks:
@@ -38,10 +38,18 @@ def verify(f, j, gap_floor):
         c1, c2, c3, s = eig_fit(C, k, kmax=kmax)
         out[f'eig_{kmax}'] = {'c1': float(c1), 'c2': float(c2), 'c3': float(c3), 'dev': float(c3 / s + 1 / 6)}
     out['eig_vs_e38_c3'] = float(abs(out['eig_0.005']['c3'] - r['c3_e38']))
+    # review amendments: band identity, tracked cluster, components
+    out['band_ok'] = bool(abs(out['eig_0.005']['c1'] - r['c']) <= 1e-8 and abs(out['eig_0.01']['c3'] - out['eig_0.005']['c3']) <= 1e-6)
+    out['c2_eig'] = out['eig_0.005']['c2']; out['c2_e38'] = r['c2_e38']
+    s36 = json.loads((N8.OUT / f.replace('n8_n36_', 'n36_').replace('_14.json', '.json')).read_text())
+    out['track_ok'] = bool(abs(r['dev'] - s36['dev_final']) <= 1e-10 and abs(r['c'] - s36['path_terms'][-1]['c']) <= 1e-10)
+    out.update({'T0': r['T0_c2over6'], 'T1': r['T1_P0weight'], 'T2': r['T2_K'], 'dev_minus_T0': r['dev'] - r['T0_c2over6'],
+                'n40b_status': s36['status'], 'n40b_last_rejects': s36['last_rejects']})
     sl = out['slopes']
-    out['checks_ok'] = bool(u1 <= 1e-10 and t2 <= 1e-10 and out['min_gap'] >= gap_floor - 1e-9 and len(sl) == 6
+    r2, mask = E19.so_residuals(p, E19.roles_full(p), with_mask=True); out['t2_at_p'] = float(np.abs(r2[~mask]).max())
+    out['checks_ok'] = bool(out['retract_move'] <= 1e-9 and out['t2_at_p'] <= 1e-9 and u1 <= 1e-10 and t2 <= 1e-10 and out['min_gap'] >= gap_floor - 1e-9 and len(sl) == 6
                             and min(sl[-4:]) >= out['c'] / 2 and sl[-5] < 0.03)
-    out['refutes'] = bool(out['checks_ok'] and abs(out['eig_0.005']['dev']) >= 0.10 and out['eig_vs_e38_c3'] <= 1e-4)
+    out['refutes'] = bool(out['checks_ok'] and out['band_ok'] and out['track_ok'] and abs(out['eig_0.005']['dev']) >= 0.10 and out['eig_vs_e38_c3'] <= 1e-4)
     return out
 
 

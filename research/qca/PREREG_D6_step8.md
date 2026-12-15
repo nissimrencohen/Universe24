@@ -2278,3 +2278,21 @@ Review verdict: OK with amendments. All are adopted.
   - Note: 1− ended at |dev| 0.107 (final), so its margin is small.
 - If P42 holds for ≥ 2 endpoints, F67's "frozen" is refuted at floor B for those clusters.
 - **Frozen (pending review):** sha256 `e49_n42_verify.py` = 07d36d45a829e0e70254574d5cb93fc33bbafd644329c6008df1dfda486fbcc1.
+
+### Review of N42 (one fresh reviewer): OK with amendments; adopted
+- **Reviewer test (non-test endpoint 0+_B, j = 0).** dev 0.0701. |eigenphase c₃ − e38| = 6.6e−9 (kmax 0.005) and
+  2e−9 (0.01); a kmax scan gives ≤ 1.8e−7.
+  - Band selection is safe; at 1− there is a ≥ 2× margin.
+  - The 1e−4 tolerance corresponds to ~1.7e−3 in dev, inside 1−'s 0.0066 margin.
+- **Amendments.**
+  1. retract returns U1 and t₂ at the retracted point. I gate retract_move ≤ 1e−9 (a small relaxation of the
+     reviewer's 1e−10: earlier endpoints showed 1e−10-level re-retraction noise). I also compute the tensor
+     residual at p directly (so_residuals, ≤ 1e−9).
+  2. Band identity: |c₁ − s| ≤ 1e−8 and |c₃(0.01) − c₃(0.005)| ≤ 1e−6. c₂(eig) is reported against c₂(e38).
+  3. Tracked cluster: |dev_closed − N40b dev_final| ≤ 1e−10, and s equals the last path_terms c.
+  4. T0, T1, T2 and dev − T0 are reported. 1− ended at c = CMIN (trust region collapsed on c<CMIN); this does not
+     affect refutation.
+  5. The bar reads "≥ 2 of 3". Docstring corrected.
+- **Reviewer disclosure (from the n36 json).** dev_final −0.1760, −0.1066, −0.1731 (each the path maximum); c_final
+  0.319, 0.060, 0.317; tracking failures 0; min gap 0.1500.
+- **Frozen:** sha256 `e49_n42_verify.py` = ecbcb727374de88265fc53ff42fdfbd64aa6684b7c9fca0564cb9c8fa703ef98.
