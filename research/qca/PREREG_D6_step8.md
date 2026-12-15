@@ -2537,3 +2537,26 @@ Review verdict: OK with amendments. All are adopted.
 - **Code change.** e48 floor 'D' added (4 lines). The running N40b 1+ and N43 loaded the earlier file and are not
   affected.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 48face8cdef03c312db7a75d216c8f86703463095b833eda72d60fb9798d4844.
+
+### Review of N47/N48 (one fresh reviewer): OK with amendments; adopted
+- **Checks (reviewer).** sha matches 48face8c…. The diff only adds floor D, so A/B/C behaviour and names are
+  unchanged. A_c 0.0614, B_c 0.0749 and the 0.082 trend are correct.
+1. **Index convention.** dev_path[0] is the state after iteration 1, so "@k" = dev_path[k−1], as in N44 and the A/B
+   references. N47 references corrected: A dev@20 0.0354, @40 0.0575; B dev@20 0.0443, @40 0.0701.
+2. **N45 erratum (verified).** The N45 result used dev_path[20]/[40] for C against [19]/[39] for A and B. Corrected:
+   dev@40 = −0.0584, **f@40 = 0.30** (not 0.32); dev@20 = −0.0227, f@20 = 0.35 (not 0.46). H45 is still met.
+   Replication distance 0.05.
+3. **H47 primary made restart-free:** dev@40 (dev_path[39]).
+   - Linear A → B trend at gap 0.10: 0.0764.
+   - A "−-like" response (the − side moved about 3.5× more from A to B at iteration 40): about 0.095.
+   - **H47 met (weakly floor-sensitive) if dev@40 < 0.086** (the midpoint); a −-like response otherwise.
+   - Secondary: max dev over 100 iterations against 0.10, plus dev vs path length (100 restart-free iterations are
+     not comparable to A/B's 40 + 60 with a restart).
+4. **Gap 0.10 is below TOL 0.12,** so a swap between adjacent same-irrep clusters could pass tracking. The frozen code
+   does not log the per-step Δω. Adopted as: post hoc, any |Δdev| step > 0.05 is flagged as a possible swap, and the
+   closest same-irrep distance at the endpoint is computed. gap_rank_trunc and walls read E17.GAP dynamically.
+5. **N48 is now descriptive only** (amendment 6: the N42 and N44 term tables were already published, so H48 is
+   close to post hoc). Δ is over the stored segment, path_terms[0] → [−1]; path_terms[0] is after iteration 1.
+   - Runs: the C runs (3−, 2−) and the continuations 0+_c, 1+_c, 2−_c, 3−_c, 0+_B_c, 1−_B_c, 2−_B_c, 3−_B_c.
+   - Added when finished: 1+_B_c, 3+_B_x (N43), 0+_D (N47).
+   - The "> 100%" criterion constrains only ΔT0 + ΔT1, not each term separately.
