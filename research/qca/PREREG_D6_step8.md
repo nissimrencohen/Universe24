@@ -2261,3 +2261,20 @@ Review verdict: OK with amendments. All are adopted.
 - **Reviewer disclosure.** The N39 endpoint values (already recorded) and its slopes (~1e−14 ×2, 0.10934 ×4).
 - **Smoke test (disclosed).** The JSON is written. After 1 iteration at floor B: max|c₃|/c 0.0695 and min gap 0.150,
   i.e. the gap immediately moves to the new floor. The registered N41 run starts from the N39 endpoint.
+
+## N42 (verification, registered after 3 N40b runs crossed |dev| ≥ 0.10): independent check of the refuting endpoints
+- **Disclosed before registration.** N40b runs 3−, 1− and 2− (floor B) reported final or path |dev| of 0.176, 0.107
+  and 0.173 (e38 c₃). Before reading this as "the family does not freeze the axial c₃/c", check each endpoint
+  independently.
+- **Method** (`e49_n42_verify.py`, floor B). At `n8_n36_<run>_B_c_14.json` for runs 3−, 1− and 2− (j = 3, 1, 2):
+  - U1 and tensor residuals: `N8.retract`;
+  - min gap ≥ 0.15 and the cone slopes check;
+  - the tracked cluster's + band axial c₃ from a **direct eigenphase polynomial fit** of U(kz), degree 6, |k| ≤
+    0.01 and ≤ 0.005. This uses no perturbation theory.
+- **P42 (per endpoint):**
+  - checks pass (U1 ≤ 1e−10, t₂ ≤ 1e−10, gap ≥ 0.15 − 1e−9, cone);
+  - |eigenphase c₃ − e38 c₃| ≤ 1e−4;
+  - |dev_eig| ≥ 0.10.
+  - Note: 1− ended at |dev| 0.107 (final), so its margin is small.
+- If P42 holds for ≥ 2 endpoints, F67's "frozen" is refuted at floor B for those clusters.
+- **Frozen (pending review):** sha256 `e49_n42_verify.py` = 07d36d45a829e0e70254574d5cb93fc33bbafd644329c6008df1dfda486fbcc1.
