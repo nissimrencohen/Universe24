@@ -1739,3 +1739,33 @@ Review verdict: OK with amendments. All are adopted.
   3. Check that every N30 point's c equals N21's to 1e−10 (`same_points_as_n21`).
   4. Clusters 3–4 passing on their own will **not** be called "bar met".
 - **Frozen:** sha256 `e40_n21_lockmap.py` = d41b0437c59e83bf969e0fbb2abf265d54c84a865929a2ecb3c81745836ba3e2.
+
+## N28 result (`n27_c06_<start>.json`, `n8_n27weyl_c06_*.json`): **inconclusive** (c at floor), and **not c-limited**
+- Both starts end with TR collapsed at c = 0.060 (`c<CMIN` rejects). Per the amended rule (c at floor), the result
+  is inconclusive.
+- Weyl max|c₃|/c along the history (c, value):
+  - N8end: (0.100, 0.250) → (0.067, 0.254) → (0.060, **0.256**);
+  - T8: (0.100, 0.257) → (0.062, 0.270) → (0.060, **0.268**).
+  - It does **not** fall with c (it rises slightly), so the "c-limited" reading is ruled out by the pre-stated rule.
+- Vector max|c₃|/c rose: 0.167 → 0.255 (N8end) and 0.211 → 0.261 (T8).
+- **Reading.** The Weyl reduction (N27: 1.9 → 0.25) plateaus at ≈ 0.25 regardless of c. The descent moves c down
+  without improving the Weyl residual. This is the N10b pattern; a second, softer floor (~0.25) for the spinor
+  sector in this family is suggested but not established.
+
+## N30 result (`runs/E26_tnodes/n30.json`): N21 bar **not met** on corrected ratios (as expected in advance)
+- Same 42 points as N21 (`same_points_as_n21` True, c to 1e−10); `ymeas` True; 0 rejects.
+- **Pooled (corrected):** median **0.086**, p90 **0.129** (bar: ≤ 0.05 and ≤ 0.10). N21's biased values were 0.018 and
+  0.035. No base passes on its own (medians 0.056–0.115).
+- **Per cluster:**
+  | cluster | median | p90 |
+  |---|---|---|
+  | cl1 | 0.114 | 0.146 |
+  | cl2 | 0.094 | 0.165 |
+  | cl3 | 0.038 | 0.079 |
+  | cl4 | 0.043 | 0.083 |
+  - Clusters 3–4 would pass alone, but per the amendment this is not called "bar met".
+- Spearman(c, ratio) = +0.34 (p ≈ 1e−4); log-log slope 1.5. The c dependence is weaker than N21's biased +0.76.
+- Null 0.77.
+- **Reading (corrected F72).** Across the sampled family the axial c₃/c gradient is suppressed about 9× (median) below
+  the null for all clusters, and about 20× for clusters 3–4. That is a real but partial constraint, not a 1–2% lock.
+  N23/N24's bars are not rerun; their family-side numbers stand, and their ratios are biased low (F79).

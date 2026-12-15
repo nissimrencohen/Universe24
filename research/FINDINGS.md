@@ -923,3 +923,14 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   c-dependent, persisting with distance. The quoted numbers do not.
 - F76 (Weyl unlocked) used the same y = c₃/c form, so its ratios are also biased low. Since they were already
   0.22–0.94, the "unlocked" reading strengthens.
+
+## F80 — N30 (corrected N21): the family suppresses the axial c₃/c gradient ~9× overall and ~20× for clusters 3–4, not 50–100×
+- On N21's 42 points, with y = c₃/(measured slope) (no p₄₈ artefact): median family/full ratio 0.086 and p90 0.129
+  (null 0.77). The N21 bar fails on corrected ratios.
+- Per-cluster medians are 0.114, 0.094, 0.038, 0.043. The c trend is weaker (Spearman 0.34).
+- This supersedes F72's numbers. The axial third order is partially, not nearly, locked by the tensor-null family;
+  the strong lock holds only for the mutual-partner clusters 3–4.
+
+## F81 — N28: the spinor (Weyl) third order plateaus at ≈ 0.25 as c is lowered to 0.06
+- Continuing the N27 Weyl descent with CMIN 0.06: c goes 0.10 → 0.06 while Weyl max|c₃|/c stays 0.25–0.27. Formally
+  inconclusive (c at floor), but not c-limited. The vector cones' max rises to 0.26.
