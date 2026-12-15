@@ -1015,3 +1015,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - After 100 iterations: −0.058, −0.111 and −0.176.
 - At gap 0.25 the drift saturates in 3 of 4 directions (N40). At 0.20 it continues at ~0.005 per unit path, with 5
   gaps at the wall.
+
+## F92 — N41: the U1-only third-order plateau is only weakly gap-limited
+- With the gap floor lowered to 0.15 (CMIN 0.06), max|c₃|/c falls from 0.0755 to 0.0636 in 120 iterations and
+  stalls. 7 gaps are at the floor, and c (0.085) is not.
+- Cone third-order flatness (≤ 0.01) is not approached, even without the tensor constraint.

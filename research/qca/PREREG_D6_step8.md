@@ -2450,3 +2450,16 @@ Review verdict: OK with amendments. All are adopted.
 2. Also reported: f@20, dev vs path length (N44 at iteration 40: C 6.53, A 6.67, B 6.68 path units), n_pinned and
    the walls.
 3. The commit message's "cluster 3" counts from 1 (F90 convention); N45 is j = 2.
+
+## N41 result (`n16_0_n41.json`): H41 **met**. With U1 alone and lower floors, max|c₃|/c stalls at 0.064.
+- maxit 120; all iterations accepted.
+- max|c₃|/c: 0.0695 (it 0) → 0.0646 (it 19) → 0.0640 (it 59) → **0.0636** (final). Bar ≥ 0.04.
+  max|c₃|/(measured slope) agrees to 2e−15.
+- **At the end (amendment 2):**
+  - 7 gaps within 1e−4 of the 0.15 floor;
+  - c − 0.06 = 0.025 (c 0.085, not at the CMIN floor);
+  - sl[−5] = 3e−15. max|t₂| 0.068.
+- **Reading.**
+  - Lowering the gap floor from 0.25 to 0.15 moves the U1-only plateau from 0.0755 to 0.0636, with gaps pinned at
+    the new floor.
+  - The third order stays far from zero (≥ 6× the 0.01 level). The plateau is floor-sensitive, but only weakly.
