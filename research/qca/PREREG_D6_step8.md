@@ -2174,3 +2174,36 @@ Review verdict: OK with amendments. All are adopted.
 - **Reviewer disclosure.** It saw the four retract moves and the N36 json/n8 trajectories (already recorded above).
   It ran nothing that changes state.
 - **Frozen:** sha256 `e48_n36_37.py` = da3fbcd9a7821941dd798cce727177a5527d3b51692f68fa9d33fa4b44c644a6. Defaults are unchanged; the new path_terms field is additive.
+
+## N38 result (floor B, 8 runs, `n36_<j><sgn>_B.json`): H38 **inconclusive**. No run refuted, none confined.
+
+| run | class | dev start → final | max\|dev\| | c final | iterations | path |
+|---|---|---|---|---|---|---|
+| 0+ | budget-limited | 0.0177 → 0.0701 | 0.0701 | 0.266 | 40 | 6.67 |
+| 0− | floor-limited (CMIN) | 0.0177 → 0.0073 | 0.0177 | 0.060 | 31 | 1.65 |
+| 1+ | budget-limited | 0.0389 → 0.0638 | 0.0638 | 0.281 | 40 | 6.67 |
+| 1− | budget-limited | 0.0389 → −0.0893 | 0.0893 | 0.069 | 40 | 6.63 |
+| 2+ | floor-limited (CMIN) | 0.0008 → 0.0046 | 0.0046 | 0.060 | 20 | 1.33 |
+| 2− | budget-limited | 0.0008 → −0.0894 | 0.0894 | 0.301 | 40 | 6.68 |
+| 3+ | floor-limited (CMIN) | 0.0000 → 0.0040 | 0.0040 | 0.060 | 25 | 1.26 |
+| 3− | budget-limited | 0.0000 → −0.0997 | **0.0997** | 0.296 | 40 | 6.68 |
+
+- No tracking failures.
+- **Reading.**
+  - The lower floors let dev move further than floor A: up to 0.0997 in 3− (bar 0.10, not reached), and
+    −0.089 in 1− and 2−.
+  - The 1− run crossed zero and moved by 0.128 in total.
+  - The family moves dev at ~0.013–0.015 per unit path in the − direction. This is a slow drift, not a freeze.
+
+## N40b (registered after N38, before any continuation): continue the 5 budget-limited floor-B runs
+- **Runs and settings.** Same protocol, amendments and H40-type bar as N40, at floor B (env \`N36_FLOOR=B\`).
+  - Runs: 0+, 1+, 1−, 2−, 3−, from \`n8_n36_<run>_B_14_r.json\`, 60 iterations each.
+- **Retraction of the start points (at floor B).**
+  - Moves: 5.8e−11, 2.8e−12, 8.5e−14, 3.9e−12, and 1.6e−9 for 2−.
+  - The 2− endpoint needed 4 retractions (linear convergence: 9.1e−10, 4.1e−10, 1.9e−10, 8.5e−11) before the next
+    move fell below run()'s 1e−10 preflight. Its total move is 1.6e−9 and Δc 5e−12.
+- **H40b:** at least 3 of the 5 reach |dev| ≥ 0.10, on the path or at the final point.
+  - 3− (0.0997), 1− and 2− (0.089) are expected to cross 0.10 unless dev saturates.
+  - Budget-limited again means inconclusive. The late-rate slowdown criterion is as in N40.
+- **Limits.** Not independent of N36, N38 or N40. The reviewer for N40 covered the protocol. Only the floor and the
+  starts differ.
