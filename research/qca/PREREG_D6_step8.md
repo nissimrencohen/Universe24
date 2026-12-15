@@ -2677,3 +2677,13 @@ Review verdict: OK with amendments. All are adopted.
   equalisation); 8 gaps at the 0.15 floor (baseline 7); c 0.0899; max|t₂| 0.061.
 - **Reading.** Targeting the max directly does not lower the U1-only plateau, which sits at the gap floor (one more
   gap pinned). The plateau reflects the coin space under the floors, not the ℓ₂ objective (one start, local).
+
+## N51 (own idea): dose-response of the U1-only cone plateau at gap 0.10
+- **Data so far:** max|c₃|/c plateau 0.0755 at gap 0.25 (N39), 0.0636 → 0.0613 at gap 0.15 (N41, N46).
+- **Method.** e37 `resume 0_n46 0` with `N16_P=8`, `N16_GAP=0.10`, `N16_CMIN=0.06`, `N16_TAG=_n51`,
+  `N16_MAXIT=120`. U1 exact; start from the N46 endpoint. Output `n16_0_n51.json`. e37 is unchanged (sha 56a949c7…).
+- **Predictions at gap 0.10:** linear in the gap 0.054; linear in 1/g 0.044. A linear-in-gap extrapolation to gap 0
+  gives about 0.040, so cone flatness is not expected even at zero gap unless the response accelerates.
+- **H51 (no faster than linear in the gap):** final max|c₃|/c ≥ 0.050. Below 0.050 means faster than linear in the
+  gap. ≤ 0.01 would be a significance claim (e38 cross-check plus an adversarial reviewer).
+- **Reported:** max history, gaps at the 0.10 floor, the equalisation count, c, max|t₂|.
