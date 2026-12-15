@@ -2245,3 +2245,17 @@ Review verdict: OK with amendments. All are adopted.
   - ≤ 0.01 would be a significance claim, handled as for N39: an e38 cross-check and an adversarial reviewer.
 - **Reported:** final max|c₃|/c and its slope version, c, min gap, max|t₂|, history.
 - **Frozen (pending review):** sha256 `e37_n16_pareto.py` = 933bae1807eb3d7a6fe93add38dea5e37c579e54abb54a229169d6ff0d159d5c.
+
+### Review of N41 (one fresh reviewer): OK with amendments; adopted
+- **Checks (reviewer).**
+  - E17.GAP is set at module level and read at call time by smooth_residuals, which the retraction uses. No
+    import-time copies exist. Defaults are unchanged.
+  - Resume from n16_0_n39.json is correct; the output file is new.
+  - Start check at GAP 0.15: retraction move 7e−12, U1 2e−15.
+- **Amendment 1 (exact command):** `N16_GAP=0.15 N16_CMIN=0.06 N16_TAG=_n41 N16_MAXIT=120 e37 resume 0_n39 0`.
+- **Amendment 2:** both floors are lowered, and c (0.109) was also near its floor. A refutation therefore reads
+  "floor-limited (gap and/or c)", not "gap-limited". At the end I report the number of gaps within 1e−4 of 0.15,
+  c − 0.06 and sl[−5].
+- **Amendment 3:** 1-iteration smoke test (tag `_n41smoke`) for the new acceptance line. Its value is disclosed.
+- **Amendment 4:** a final value in 0.01–0.04 triggers a recheck of c₃ at Cauchy r = 0.01.
+- **Reviewer disclosure.** The N39 endpoint values (already recorded) and its slopes (~1e−14 ×2, 0.10934 ×4).
