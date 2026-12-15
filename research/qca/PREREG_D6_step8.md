@@ -2668,3 +2668,12 @@ Review verdict: OK with amendments. All are adopted.
    dev at path 11.70, dev@100, and dev@40 vs 0.0638.
 3. **Possible c ceiling.** In 1+_B_c, c goes 0.3316 → 0.3328 → 0.3332, apparently approaching 1/3. Max c and the
    walls/reject keys are reported. If c ≥ 0.333 and dev < 0.085, the ceiling is attributed to c, not to the gap.
+
+## N46 result (`n16_0_n46.json`, ℓ₈ surrogate, U1 only, floor B): H46 **met** (final max|c₃|/c 0.0613 ≥ 0.05)
+- maxit 120, all iterations accepted. max|c₃|/c: 0.0636 (N41 endpoint) → 0.0630 (it 0) → **0.0613** from about
+  iteration 10 to the end. The drop is 3.6%, against the 21% needed to refute.
+- max|c₃|/(measured slope) agrees to 3e−12.
+- **At the end (computed post hoc from the final p):** 4 of 24 entries within 5% of the max (baseline 4, so no
+  equalisation); 8 gaps at the 0.15 floor (baseline 7); c 0.0899; max|t₂| 0.061.
+- **Reading.** Targeting the max directly does not lower the U1-only plateau, which sits at the gap floor (one more
+  gap pinned). The plateau reflects the coin space under the floors, not the ℓ₂ objective (one start, local).
