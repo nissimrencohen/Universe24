@@ -2040,3 +2040,21 @@ Review verdict: OK with amendments. All are adopted.
     earlier file).
 - **H38:** as H36. Confinement is claimed only for 'confined' runs.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 06f9214c3eab7701a7374ab0b20de77a63d5eb3e28a9e484cfabccc95cad84d1.
+
+### Review of N38 (one fresh reviewer): BLOCK on a path bug; all amendments adopted
+- **Bug (mine).** `OUT / f'…' + …` raised TypeError at the summary write. It would have hit every run started with
+  the N38 version of e48, including the floor-A runs.
+  - Fixed: `OUT / (… + '.json')`.
+  - **No run loaded the buggy file.** The two running N36 processes started at 02:09 and 02:17, before the edit. The
+    queued N36 runs will load the fixed file. Their floor-A behaviour is unchanged.
+- **Floors (reviewer-checked).** accept_ok, trial pinning, walls and the retraction read E17.GAP and N8.CMIN at call
+  time. Nothing is copied at import. The N8end start is feasible under B. Floor B is N11's pre-existing pair, not
+  tuned.
+- **Added.**
+  - N38 is not independent of N36.
+  - The other 7 floor-A N36 results were unseen when N38 was registered.
+  - All 8 B runs will be reported; floor-A N36 is not superseded.
+  - Tracking TOL 0.12 is below the B gap of 0.15.
+  - B runs log to `n36_<j><sgn>_B.log`.
+- **Reviewer disclosure.** It saw file names only, no values.
+- **Frozen:** sha256 `e48_n36_37.py` = 1d0927881761c9b944c884b00b537bc240a147881f19f3f66306dbf4859c98b5.

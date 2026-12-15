@@ -101,7 +101,7 @@ def n36(j, sgn):
             'tracking_failures': TRACK_FAIL[0], 'structural_obstruction': 'N/A (rank-1 residual)', 'class': cls,
             'H36_refuted': cls == 'refuted', 'H36_confined_claim': cls == 'confined'}
     summ['floor'] = FL
-    (N8.OUT / f'n36_{J}{sgn}' + ('' if FL == 'A' else '_B') + '.json').write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
+    (N8.OUT / (f'n36_{J}{sgn}' + ('' if FL == 'A' else '_B') + '.json')).write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
 
 
 def n37():
