@@ -1898,8 +1898,9 @@ Review verdict: OK with amendments. All are adopted.
 - **Frozen:** sha256 `e46_n33_axial.py` = e72b9b3aba7b45fce03c6a4cacdc463f718026ea70ac0ff136c4a2b48483e009; `e47_n35_weyl_ymeas.py` = 8c04d3488ccf1a17e89c64b74df098c0b4d924799492518594da2fed107ea022.
 
 ## N33 result (`n33.json`): P1 ✓, P2 ✓ (by construction), **P3 ✗**, P4 ✓
-- Data: 13 family points (all 20 lm_tensor points plus N8end, N11end and N10b passed the filters except those logged
-  as skipped), 52 family clusters, and 28 generic clusters (23 with gap ≥ 0.05). Axis spread 1.4e−15.
+- Data: 13 family points (lm_tensor 0, 2, 4, …, 18, N8end, N11end and N10b), 52 family clusters, and 28 generic
+  clusters (23 with gap ≥ 0.05). Axis spread 1.4e−15.
+  - Skipped by the t₂ ≤ 1e−6 filter: the 10 odd lm_tensor points, with t₂ = 2e−5 to 7e−3. T7 is also unmatched.
 - **P1 ✓.** Closed form vs e38: c₃ 5.0e−14, c₂ 4.4e−16.
 - **P2 ✓.** R_in ≤ 5e−26 on the family and 1.5e−23 generic, so the C₄ lemma holds off the family too.
 - **P3 ✗.** Family max |dev| = **0.046** (bar 0.02); median 0.018. The family minimum gap is 0.150.
