@@ -1818,3 +1818,55 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.**
   - With the p₄₈ artefact removed, the locked combination is the axial one (s ≈ 1), as in F71.
   - The lock strength is F79/F80's: ~0.1 for clusters 1–2 and ~0.02–0.04 for clusters 3–4.
+
+## Round 8, batch after N32: N33 (analytic, F67), N34 and N35 (own ideas). Pre-registered before running; one reviewer for the batch.
+
+### N33 (analytic, F67): exact axial closed form for the cone third order
+- **Derivation (done before registration; checked only on a coin outside the test set, seed 99).**
+  - Along an axis D³ = D, so e^{−ikD} = I − i sin k D + (cos k − 1) D².
+  - Reduce U(k) = E(k)U₀ to a cone cluster P (Schur/Feshbach). For an h = PDP eigenband b with eigenvalue s = c:
+    - c₃ = −s/6 + s³/6 + Re(−A/2 + iC) + c·R_in, where
+    - A = ⟨b|DGD²|b⟩ + ⟨b|D²GD|b⟩ with G = U₀(l₀ − U₀)⁻¹ on Q = 1 − P;
+    - C = i⟨b|DG(QDU₀ − l₀s)R₀D|b⟩ with R₀ = (l₀ − U₀)⁻¹ on Q;
+    - R_in = −(1/c)Re Σ_{b′≠b} Y_{bb′}Y_{b′b}/(s − s′), where Y = −PD²P/2 − PDGDP is the in-cluster O(k²) mixing.
+  - With G = −1/2 + iK, where K = ½cot((ω₀ − ω_m)/2) on Q, this reduces to
+    - **c₃/c = −1/6 + c²/6 + (1 − m_b)/4 + ⟨Ku|(D − s)|Ku⟩/s + R_in**, where u = QDb and m_b = ⟨b|D²|b⟩;
+    - and c₂ = ⟨u|K|u⟩.
+  - The lattice "1/6" is the first-order sin k term. The geometric term T1 = (1 − m_b)/4 ≥ 0 is the weight of b on
+    the D = 0 channels. All coin dependence beyond h is in T2 = ⟨Ku|(D − s)|Ku⟩/s.
+  - **Symmetry lemma (prediction, not yet checked on the test set).** D along an axis commutes with C₄ about that
+    axis, and C₄ splits a T cluster (eigenvalues 1, ±i) and a Weyl cluster (e^{±iπ/4}) into distinct sectors. So Y is
+    diagonal in the h basis and **R_in ≡ 0 along the axes for every O-covariant coin**, on or off the family.
+    - Consequence: F69/F70's in-cluster mechanism (ψ′ = 0 on the family) cannot be what keeps the *axial* c₃ near
+      1/6, since axially it vanishes everywhere.
+  - Seed-99 dev check (all T and Weyl rows): identity ≤ 4.5e−11; c₂ closed form ≤ 2e−15; R_in ≤ 1e−29.
+- **Test set.**
+  - Family points: lm_tensor_0..19 with matched 4 T clusters and max |t₂| ≤ 1e−6, plus N8end, N11end and N10b.
+  - Rows: 4 matched clusters × 3 axes, + band.
+  - Generic: the N18 coins (seed 7, 5 coins), all non-spinor T clusters with axial min h splitting > 0.03.
+- **Predictions (registered).**
+  - **P1:** |c₃ closed form − e38 c₃| ≤ 1e−9 and |c₂ closed − e38| ≤ 1e−9 on all rows.
+  - **P2:** |R_in| ≤ 1e−8 on all family rows. I also report the generic max, where the symmetry lemma predicts ~0.
+  - **P3 (risky; F67's "near 1/6"):** max |dev| = max |c₃/c + 1/6| ≤ 0.02 over family rows. In code, `P3` is
+    |R_out| ≤ 0.02. **I register dev as the decisive quantity** and report both.
+  - **P4:** median generic |dev| ≥ 5 × median family |dev|. The coded P4 (|R_in|/|R_out| ≥ 3) is **withdrawn before
+    the run**: the symmetry lemma predicts R_in ≡ 0, which makes it meaningless.
+  - Descriptive: T0 = c²/6, T1, T2 on the family vs generic; tightness of the crude bound.
+- **Limits.** This is an exact identity, not an explanation of why T1 + T2 ≈ −c²/6 on the family. It gives no bound
+  sharper than the crude triangle bound.
+
+### N34 (own idea): which closed-form term carries the partial axial lock (F80)?
+- At N8end, T8 and N10b, take FD gradients (h = 1e−5, all 49 coordinates) of T0, T1, T2 and dev for the 4 matched
+  clusters (z axis, + band). Family/full ratio as in N29 (Euclidean, K = kernel_nogap).
+- **Control:** the dev ratio equals N29's Euclidean y_meas ratio (same quantity) to 2% relative; sum_check ≤ 1e−9.
+- **H34 (cancellation):** at every point, for ≥ 3 of 4 clusters, ratio(T1) > 2·ratio(dev) and ratio(T2) >
+  2·ratio(dev).
+  - If not met, the lock sits in one term. That term's identity is reported either way.
+
+### N35 (own idea + correction): Weyl cones with y_meas and the closed form
+- N26 rerun (`e47_n35_weyl_ymeas.py`, same points and FD) with y = c₃/s, s = measured axial slope (F79 correction).
+  Adds the N33 closed form for the Weyl + bands.
+- **H35a (as N26):** n_unlocked (ratio ≥ 0.2) ≥ 3 of 4 at every point.
+- **H35b:** |T2| > |T0| + |T1| in ≥ 75% of the 12 Weyl rows (the spread of Weyl c₃/c, −0.17 to −4.4, is the
+  coin term).
+- Closed-form identity ≤ 1e−9 and R_in ≤ 1e−8 on Weyl rows (symmetry lemma).
