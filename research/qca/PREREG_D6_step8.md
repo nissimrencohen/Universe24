@@ -2115,3 +2115,6 @@ Review verdict: OK with amendments. All are adopted.
      adversarial reviewer.
 - **Reviewer disclosure.** No N39 outputs seen.
 - **Frozen:** sha256 `e37_n16_pareto.py` = 5d9af207916a801919054d838fe03d93f2967a599a14b20431feffbaf0c80ec0.
+- **Smoke test (disclosed).** The JSON is written. After 1 iteration from the λ = 0.001 endpoint: max|c₃|/c 0.0744;
+  slope vs c difference 1.8e−15. The registered N39 run starts from the same λ = 0.001 endpoint, not from the smoke
+  point.
