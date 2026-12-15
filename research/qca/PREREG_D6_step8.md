@@ -2874,3 +2874,28 @@ Review verdict: OK with amendments. All are adopted.
    - Refuted otherwise: the drift then mainly changes the cubic anisotropy b.
 3. **Tracked cluster fixed:** 3−_* → j = 3, 2−_* → j = 2, 0+_D → j = 0 (descriptive).
 - **Frozen:** sha256 `e51_n55_aniso.py` = a543cd5795717b883f8830d6da54bb4309a1168bfb805841821d52f9e7d6c38f.
+
+## N55 result (`n55.json`): H55 **refuted**. The − drift is mainly cubic anisotropy (|Δb| > |Δa| at 4 of 4)
+- **The fit is exact.** c₃/s = a + b·Σk̂⁴ over z, [110] and [111] has residual ≤ 1e−15 at every point and for every
+  cluster (two cubic harmonics up to degree 4). Along [110], s = c to ≤ 8e−13 everywhere.
+- **Tracked cluster (Δ from N8end):**
+
+| point | j | c | a | b | Δa | Δb |
+|---|---|---|---|---|---|---|
+| N8end | 3 | 0.113 | −0.026 | −0.140 | | |
+| 3−_B_c | 3 | 0.319 | −0.045 | −0.298 | −0.019 | −0.158 |
+| 3−_D | 3 | 0.318 | +0.025 | −0.391 | +0.051 | −0.251 |
+| N8end | 2 | 0.113 | −0.075 | −0.091 | | |
+| 2−_B_c | 2 | 0.317 | +0.051 | −0.391 | +0.126 | −0.300 |
+| 2−_D | 2 | 0.319 | +0.134 | −0.501 | +0.209 | −0.410 |
+| N8end | 0 | 0.113 | +0.086 | −0.235 | | |
+| 0+_D | 0 | 0.333 | −0.260 | +0.172 | −0.345 | +0.407 |
+
+- **Reading.**
+  - The lattice baseline is a = 0, b = −1/6. The − drift drives b to 2–3× the lattice anisotropy. In 3 of 4 cases
+    the isotropic part a moves the other way, partly offsetting it on the axis.
+  - The + run (j = 0) flips the sign of b and drives a to −0.26. Axial c₃ → 0 (a + b = 0) is therefore not
+    approached through isotropy. An isotropic (Lorentz-like) third order needs a = b = 0. At 0+_D, c₃/c is −0.088
+    on z and −0.174 on [110].
+  - F67's "axial value frozen near −1/6" concerns a + b only. Direction-resolved, the descents mainly trade a
+    against b. This is one start per cluster, at fixed endpoints only.

@@ -1036,3 +1036,11 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - Consequence for nulling (dev = +1/6): with T0 capped, nulling needs T1 + T2 ≥ 1/6 − 1/54 ≈ 0.148. That means
   raising T2 by about 0.09 at fixed T1, which no descent has done. The obstruction to axial nulling is therefore not
   the gap floor. (One cluster at gap 0.10; the j = 1 run at gap 0.10 ended at CMIN while still rising, N50.)
+
+## F95 — N55: the third-order cone is exactly a + b·Σk̂⁴; the drift is mostly cubic anisotropy
+- For every T cluster and point tested, c₃/c = a + b·Σk̂⁴ over z, [110] and [111], to 1e−15. The lattice baseline
+  is a = 0, b = −1/6.
+- Along the − descents, b reaches −0.30 to −0.50 (2–3× the lattice), while a moves the other way in 3 of 4 cases.
+  Along the + descent (j = 0), b flips sign (+0.17) and a = −0.26.
+- So "axial nulling" (a + b = 0, the F67/F94 target) is not the isotropic goal. An isotropic third order needs
+  a = b = 0, and no descent so far moves toward both.
