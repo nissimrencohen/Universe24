@@ -1020,3 +1020,18 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - With the gap floor lowered to 0.15 (CMIN 0.06), max|c₃|/c falls from 0.0755 to 0.0636 in 120 iterations and
   stalls. 7 gaps are at the floor, and c (0.085) is not.
 - Cone third-order flatness (≤ 0.01) is not approached, even without the tensor constraint.
+
+## F93 — N45/N49/N52 (j = 3 and 2): the − drift grows faster than linearly as the gap floor falls
+- j = 3, dev at iteration 40: −0.049 (gap 0.25), −0.067 (0.20), −0.100 (0.15), −0.156 (0.10); at gap 0.10 the
+  solver's −0.20 target is reached by iteration 54. j = 2 at gap 0.20 replicates the grading (f@40 0.30 vs 0.35).
+- The drift is carried by the coin term T2 (N48: 86–129% of Δdev on every − run).
+- Direction: − makes |c₃/c| larger (up to 0.37 on the axis), i.e. away from third-order nulling.
+
+## F94 — N47/N53: the + side stalls at an exact bound, c ≤ 1/3
+- Lemma (verified on 52 endpoints to 1e−12): each Weyl cluster has m = ⟨b|D²|b⟩ = 1/3 per state, and the universal
+  cone sets its axial speed s = c. D³ = D gives |s| ≤ m, so c ≤ 1/3 for every cone solution of an O-covariant coin.
+- Hence T0 = c²/6 ≤ 1/54. The + runs gain mostly through T0 (N48) and stall with c within 1.4e−4 of 1/3. Lowering the
+  gap floor to 0.10 moves the j = 0 + level only from 0.075 to 0.079 (N47).
+- Consequence for nulling (dev = +1/6): with T0 capped, nulling needs T1 + T2 ≥ 1/6 − 1/54 ≈ 0.148. That means
+  raising T2 by about 0.09 at fixed T1, which no descent has done. The obstruction to axial nulling is therefore not
+  the gap floor. (One cluster at gap 0.10; the j = 1 run at gap 0.10 ended at CMIN while still rising, N50.)

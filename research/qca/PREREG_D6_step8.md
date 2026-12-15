@@ -2800,3 +2800,11 @@ Review verdict: OK with amendments. All are adopted.
    and D³ = D are used), not just this family.
 - **Script:** `experiments/e50_n53_cbound.py`, frozen sha256 d5d42c0f7883cf7a89fe1ab9ef0df6ae00d7f1d5f9df02efe4296f08f2d27352.
   It runs as a short analysis (minutes) alongside the 4 jobs.
+
+## N53 result (`n53.json`, 52 frozen endpoints): lemma **holds**; c ≤ 1/3
+- (a) max(c − 1/3) = −2.8e−5 (1+_B_c, c 0.333306); next 0+_D (−1.2e−4) and 0+_c (−1.4e−4). Weyl s ≤ 1/3 everywhere.
+- (b) max |s − c| = 1.3e−12 (positive band, all 4 Weyl clusters × 3 axes); max |m − 1/3| = 2.7e−15.
+- (c) identity |w₋ − (1/3 − s)/2| ≤ 1.3e−15. At the + endpoints, w₋ ≈ 1e−5 to 7e−5: the Weyl states have almost no
+  weight on D = −1, so the bound is nearly saturated.
+- **Reading.** The + direction's late c²/6 lever is capped at 1/54 by an exact bound valid for any O-covariant
+  cone solution. The three + runs that stall (0+_c, 0+_D, 1+_B_c) sit within 1.4e−4 of it.
