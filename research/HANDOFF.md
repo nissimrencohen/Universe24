@@ -93,3 +93,14 @@ Updated 2026-12-14 17:20 UTC. Branch: `research/audit` (push only here; never ma
 - `e22_weyl_iso.py`: Cauchy Taylor coefficients (`band_coeffs`), r3prime. `e23_spinor_gn.py`: note-4/4a–c solvers. `e24_cert.py`: independent Riesz-projector certification.
 - `e18_dirac_mass.py` and `e18_dirac_scaling.py`; `e20_chirality.py`.
 - To run: `cd research && OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD:$PWD/experiments ../.venv/bin/python experiments/<script>`.
+
+### Round 8 update (N30–N35)
+- **F79 correction:** every lock ratio since N14 was biased low by the p₄₈ artefact (y = c₃/c(p₄₈)). The corrected
+  ratios use y_meas = c₃/(measured slope).
+  - N30 (F80): the corrected N21 bar fails, median 0.086. Clusters 3–4 are locked at ~0.04; clusters 1–2 at ~0.1.
+  - N32 (F82): the partial lock is axial.
+  - N31 (N24 rerun with y_meas) is running.
+- **N33 (analytic F67):** exact axial closed form c₃/c = −1/6 + c²/6 + (1 − m_b)/4 + ⟨Ku|(D − s)|Ku⟩/s. A C₄ lemma
+  gives R_in ≡ 0 along the axes. Pre-registered; under review.
+- N34 (which term carries the lock) and N35 (Weyl with y_meas + closed form) are pre-registered.
+- N16 Pareto: max|c₃|/c ≥ 0.165 whenever max|t₂| ≤ 6e−4. The λ = 0.01 and 0.001 resumes are running.
