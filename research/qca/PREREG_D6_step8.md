@@ -2942,3 +2942,19 @@ Review verdict: OK with amendments. All are adopted.
 3. PATHX records s₁₁₀ − c (code change, 2 lines), and c is already recorded.
 4. The JSON fields `class` and `H36_refuted` fire on |b + 1/6| ≥ 0.10 and are meaningless here.
 - **Frozen:** sha256 `e48_n36_37.py` = 7e12257931fbccc07599f839d4317da9097d1390738a50ad7fd0bfd55d1ea1ad
+
+## N57 result (`n36_2+_B_b.json`, target b, j = 2, floor B): H57 **refuted by the registered ending rule**; b reached −0.0009, then CMIN
+- **Path.** b: −0.091 → −0.061 (it 9) → −0.026 (it 12) → −0.0017 (it 15) → **−0.0009** (it 21 to the end). a:
+  −0.075 → **−0.162**. c fell 0.113 → 0.060 (the CMIN floor). The trust region collapsed at iteration 26 with
+  rejects {c < CMIN: 3}; path 1.54; no tracking failures; |s₁₁₀ − c| ≤ 4e−16 throughout; min gap 0.161.
+- **Rule (amendment 1).** max b < 0, and the ending is a floor with b in [−0.03, 0), so it is refuted. The anisotropy
+  was 99% removed (|b| 0.091 → 0.0009) when CMIN stopped the run.
+- **Secondary.** At the near-crossing, a = −0.162, so it is not isotropic-like (|a| ≤ 0.03 fails). Cluster j = 2's
+  third order becomes nearly isotropic at c₃/c ≈ −0.162 ≈ −1/6 in every direction. The axial value stayed near −1/6
+  throughout (axial dev 0.0008 → 0.0037), and the run moved weight from b into a.
+- **Control (post hoc, descriptive).** b_j is not fixed at low c. At other c = 0.06 endpoints, j = 2 has b from −0.059
+  to +0.058 (1−_B_c: b +0.058, a −0.257), and j = 3 sits at a ≈ 0, b ≈ −1/6 (lattice-like) everywhere. At the N57
+  endpoint the other clusters are far from isotropic (j = 1: b −0.547, j = 0: b −0.361).
+- **Reading.** One cluster's cubic anisotropy can be removed (here only by trading it into the isotropic part), while
+  its axial value stays near −1/6. Isotropy for all four clusters together, and a = b = 0, remain untested and
+  unapproached. Not a significance claim.
