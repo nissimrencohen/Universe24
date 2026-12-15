@@ -2011,3 +2011,11 @@ Review verdict: OK with amendments. All are adopted.
 - **Disclosure.** The reviewer saw only N8end values that were already public (c, gaps, ω, dev of j = 1) and seed-99
   m values (T1 m₊ = 0.398, T2 m₊ = 0.260). No seed-7 or N36 values were seen.
 - **Frozen:** sha256 `e48_n36_37.py` = 7df0d03914ffdab361547bd33fbfd554798f5d0c79d828aaa36d4dbfe2501a38.
+
+## N37 result (`n37.json`): P37 **met**
+- Σ D² = I exactly. Weyl |m − 1/3| ≤ 2.1e−15. T |m₊ − m₋| ≤ 5.3e−15; |Σm − 1| ≤ 2.2e−15.
+- All other clusters have tr/dim = 1/3 to 1.3e−15.
+- Control: T m₊ ranges 0.158–0.468 at generic coins (spread 0.31), so it is not fixed, as the lemma predicts.
+- **Reading.** For every O-covariant coin, the axial Weyl third order is c₃/c = c²/6 + ⟨Ku|(D − s)|Ku⟩/s exactly. The
+  lattice 1/6 is cancelled by geometry, so the Weyl axial value is set entirely by the coin term. For vector cones,
+  T1 = (1 − m₊)/4 ∈ [0.13, 0.21] is not fixed.

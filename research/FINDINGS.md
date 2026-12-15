@@ -961,3 +961,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - With y = c₃/s, the Weyl family/full ratios are 0.33–0.99, so the "unlocked" result strengthens.
 - Observed (not registered; 12 rows): m_b = 1/3 exactly for the Weyl + bands, so axial c₃/c = c²/6 + T2 (the coin
   term alone). For vector cones, T1 ≈ 0.14 and the family keeps T2 ≈ −T1 (F83).
+
+## F86 — N37: symmetry lemma for the axial geometric weight (verified)
+- Unit face shifts give Σ_axes D² = I. C₃ gives tr_V = dim/3; C₂ₓ gives m₊ = m₋. So every 2-dim spinor cluster has
+  m = 1/3 exactly, and axial Weyl c₃/c = c²/6 + coin term (to 2e−15, generic coins).
+- Vector cones: m₊ is free (0.16–0.47), so their near −1/6 (F83) is not a symmetry consequence.
