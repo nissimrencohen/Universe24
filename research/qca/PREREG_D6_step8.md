@@ -2320,3 +2320,24 @@ Review verdict: OK with amendments. All are adopted.
   - So F67/F83's near-1/6 values describe the neighbourhood of the descent endpoints, not the family as a whole.
 - **Limits.** Floor B only. At floor A, the continuations of 2− and 3− stalled (path ≤ 1.7). One start point.
   Significance: an adversarial reviewer is requested before this is quoted outside the audit.
+
+### Adversarial review of F90 (second reviewer, significance): the claim stands, with corrections (adopted)
+- **Could not break.**
+  - At all 3 endpoints the U1 residuals (hinge 0 at 0.15, rest ≤ 5e−13) and the tensor so_residuals (≤ 1.7e−13,
+    with both roles_full(p) and the N8end roles) hold.
+  - Role counts are unchanged and irreps are preserved (j = 3 T2, j = 1 T2, j = 2 T1). The cone slopes are
+    (−c, 0, +c) on z, and the 6 T slopes are 2×0 and 4×c.
+  - Optimal-assignment tracking shows a maximum per-step ω jump of 0.046 (< gap), so there is no relabelling.
+  - Independent recomputation (odd-part eigenphase fit in h², 3 axes): dev −0.175953, −0.173090, −0.106635,
+    matching n42.json to ~1e−6.
+- **Corrections adopted in F90.**
+  1. Direction: only the − direction (away from flatness) passed 0.10. The + direction saturates near 0.07 (the 0+_B
+     continuation is at dev ≈ 0.075 at path 3.65, rate ≈ 0.001 per unit). The nulling obstruction is untouched.
+  2. "Refutes frozen" is replaced by "F83's bound and F67's 'nearly frozen' reading are local". The drift (0.176 over
+     path ~14) matches F67's own 12–33-unit extrapolation.
+  3. c is stated next to each value. The two largest values are at c ≈ 0.32, outside the earlier c range.
+  4. "Only with the gap floor active at 0.15." At floor A, |dev| ≤ 0.07 so far.
+  5. **Correction to my N42 Limits line.** The floor-A continuation of 2− did not stall at path ≤ 1.7. It reached
+     dev −0.070 over path 5.6 and then slowed, with 10–11 gaps pinned. I wrote that line before the run finished.
+     Only 3− (floor A) stalled at path 1.7.
+  6. F90 counts clusters from 1; N42's j counts from 0.

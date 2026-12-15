@@ -982,11 +982,30 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   floor (0.25) is active.
 - Together with F88: max|c₃|/c ≈ 0.075 is the local floor without the tensor constraint, and ≈ 1/6 with it.
 
-## F90 — N40b/N42: the tensor-null family does NOT freeze the axial cone third order (floor B)
-- With gap ≥ 0.15 and c ≥ 0.06, constrained descent on the family reaches axial c₃/c = −0.34, −0.27 and −0.34 for
-  cone clusters 4, 2 and 3 (dev −0.176, −0.107, −0.173).
-- The values are verified by a direct eigenphase fit (agrees with the exact formula to ≤ 4e−8), with all family
-  constraints holding to ≤ 2e−13.
-- F67's "frozen near 1/6" (and F83's max |dev| 0.046) describe only the region around the earlier descent endpoints,
-  where the family gradient is small. Further along the family the coin term T2 moves freely.
-- At floor A (gap ≥ 0.25) the drift stalled within the budget. The + directions saturate.
+## F90 — N40b/N42 (adversarially reviewed): the near-1/6 axial value is local; in the − direction the family moves it
+- Within the tensor-null family, constrained descent pushes axial c₃/c **away from flatness**. Clusters are counted
+  from 1 (N42's j = 3, 1, 2):
+
+  | cluster | c₃/c | dev | c |
+  |---|---|---|---|
+  | 4 | −0.34 | −0.176 | 0.32 |
+  | 3 | −0.34 | −0.173 | 0.32 |
+  | 2 | −0.27 | −0.107 | 0.060 |
+
+  - Conditions: U1 and tensor second order exact (≤ 2e−13), with the **gap floor active at 0.15**.
+- **Verification.**
+  - My direct eigenphase fit agrees with the exact formula to ≤ 4e−8.
+  - The adversarial reviewer independently recomputed the values (odd-part eigenphase fit on 3 axes, to 1e−6).
+  - It confirmed the same irreps, cone structure and constraint set, with no relabelling.
+- **Scope.**
+  - Only the − direction (|c₃/c| growing) passed |dev| 0.10. The + direction (toward third-order nulling) saturates
+    near dev 0.06–0.075, so the obstruction to nulling (F60/F65/F88) is untouched.
+  - The two largest values are at c ≈ 0.32, outside the c range sampled earlier (0.06–0.21), where the lock was
+    already known to weaken with c. The in-range endpoint (c 0.060) clears 0.10 by only 0.007.
+  - At floor A (gap ≥ 0.25) no point exceeded |dev| 0.07.
+- **What changes.**
+  - F83's family maximum (0.046) and F67's small family gradient hold only near the earlier descent endpoints; the
+    gradient grows along the path (0.005 → 0.04–0.09).
+  - F67 itself said "not an exact identity" and extrapolated 12–33 units of family motion. The observed drift (0.176
+    over a path of ~14) is in line with that. So this localises F67's "nearly frozen" reading; it does not overturn
+    an exact claim.
