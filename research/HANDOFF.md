@@ -66,16 +66,23 @@ Updated 2026-12-14 17:20 UTC. Branch: `research/audit` (push only here; never ma
   - **N14:** the family nearly locks the axial c₃ (family/full gradient ratio 1–2%) (F67).
   - **N15:** the exact formula c₃ = ⅓Re(⟨ψ″|D|ψ⟩ + ⟨ψ′|D|ψ′⟩) is verified to 9e−11. The axial lock is an out /
     ⟨ψ′|D|ψ′⟩ cancellation, and in-cluster ψ′ = 0 on the family (F69).
-  - **N16 (running):** Pareto front of ‖c₃/c‖ vs ‖t₂/c‖ in the U1 tangent (`n16_chain.log` and `n16_0.log`; outputs
-    `n16_<lam>.json`). Record the results as achieved upper bounds.
-  - **N17:** an eigenphase k⁴ fit confirms the N11 zero (slope 4.03) (F68).
-  - **N18–N20 (running, e39):**
-    - N18 is a lemma: tensor c₂ = 0 ⇒ the cluster M commutes with h ⇒ in-cluster ψ′ = 0.
-    - N19 asks whether the lock is axial-specific.
-    - N20 asks whether there is a fifth-order lock. The reviewer saw N8end failing that bar before the run (disclosed).
-    - Logs: `runs/E26_tnodes/n18–20.log`.
+  - **N16 (Pareto, running):** in progress. λ = 10³…1 stay at max|c₃|/c ≈ 0.165–0.167 with max|t₂| ≤ 6e−4.
+    λ = 0 reaches 0.087, but only with t₂ = 0.108. After the container restart the chain was resumed
+    (`n16_resume.log`, λ = 0.1, 1e−2, 1e−3).
+  - **N17:** an eigenphase k⁴ fit confirms the N11 zero (F68).
+  - **N18:** lemma: tensor c₂ = 0 ⇒ [M,h] = 0 ⇒ in-cluster ψ′ = 0 (F70). The registered bar failed on a basis-phase
+    bug in the check; after the fix the lemma holds.
+  - **N19/N20:** the lock is near-axial, and there is no fifth-order lock (F71).
+  - **N21/N23/N24:** the lock holds at 42 + 10 + 23 family points (median 0.018), out to distance ~2. It is tighter at
+    small c for 3 of 4 clusters; cluster 2 is the exception (F72, F74, F78).
+  - **N22/N25:** the cancellation is diffuse among the 6 T clusters, and no two-cluster model explains it (F73, F75).
+  - **N26:** the Weyl (spinor) cones are not locked, so the lock is tied to the tensor c₂ = 0 conditions (F76).
+  - **N27:** Weyl c₃ descent 1.9 → 0.25, stopped by the c floor (F77).
+  - **N28 (running):** the same descent with CMIN 0.06 (`n28_<start>.log`; summary `n27_c06_<start>.json`).
+  - **N29 (reviewer pending):** coin-metric robustness of the lock (`e45_n29_metric.py`).
   - Scripts: e29 (N6), e30 (N7), e31 (N6-KKT, unused), e32 (N8/N8b), e33 (N9), e34 (N10), e35 (N11), e36 (N17),
-    e37 (N16), e38/e38b (N15), e39 (N18–N20). The scratch env with scipy is needed
+    e37 (N16), e38/e38b (N15), e39 (N18–N20), e40 (N21/N23/N24), e41 (N22),
+    e42 (N25), e43 (N26), e44 (N27/N28), e45 (N29). The scratch env with scipy is needed
     for e28c and e30.
 
 **Key code.**
