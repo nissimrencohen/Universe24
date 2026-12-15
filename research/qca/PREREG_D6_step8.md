@@ -2614,3 +2614,18 @@ Review verdict: OK with amendments. All are adopted.
   amendment 4), min c, walls, terms, and tracking failures.
 - **Limits.** One cluster, one start, deterministic. The comparison is at a fixed iteration count, not a fixed
   path length; path at iteration 40 is reported.
+
+### Review of N49 (one fresh reviewer; blind to N47's output): OK with amendments; adopted
+- **Checks (reviewer).** The references and the sha (48face8c…) match. Fits: quadratic 0.1471, 1/g line 0.1627,
+  power law 0.174, exponential 0.140. At j = 3 the nearest dim-3 cluster is ≥ 0.83 rad away; the nearest cluster is
+  dim-1, at 0.27 rad (start) and 0.18 (B endpoint). B's run had max step 0.0054, min c 0.113, no tracking failures.
+1. **Lower bar raised to 0.132.** A constant increment (the line through B and C) gives 0.1323. H49 (accelerating)
+   is met iff |dev@40| ≥ 0.132; 0.12–0.132 would be a decelerating response.
+2. **Upper edge non-informative.** TARGET = 0.2, and 40 steps at B's largest step give at most about 0.216. Values
+   above 0.20 are reported, not used as a test.
+3. **Fit choice descriptive:** report which prediction is closer (midpoint 0.155). For j = 2 the same fits give 0.138
+   and 0.145, so the spread between clusters is about the size of the gap between models.
+4. **Path confound:** path@40 was 6.67 / 6.68 / 6.53 (A/B/C). Report dev at path 6.67 (interpolated) and flag if
+   path@40 differs by more than 3%.
+5. **n_pinned trajectory reported.** If the 0.10 floor never binds, dev@40 measures the unconstrained rate, not a
+   dose point.
