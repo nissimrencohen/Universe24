@@ -1658,3 +1658,15 @@ Review verdict: OK with amendments. All are adopted.
   0.10–0.21.
 - **Reading.** The lock holds at retraction distances up to ~2, about 7× N21's scope, with the same median (0.018).
   It does not weaken with distance; its tightness is set by c (F72/F74).
+
+## N29 (own idea; robustness bar): is the axial lock an artefact of the Euclidean parameter metric?
+- **Concern.** The ratio ‖P_K∇y‖/‖∇y‖ uses the Euclidean metric on p, which is chart-dependent.
+- **Test.** At N8end, T8 and N10b, for the 4 cone clusters' z + band y₃:
+  - compute the family/full ratio of the **dual norm** of ∇y in the coin metric
+    G = J_Cᵀ J_C + (2p₄₈)² e₄₈e₄₈ᵀ, where J_C = ∂vec(C)/∂p (real and imaginary parts);
+  - family part: covector Kᵀ∇y in the induced metric KᵀGK;
+  - eigenvalues below 1e−10·max are dropped, with the ranks reported.
+  - The Euclidean ratio is recomputed as a control (must match N14/N21/N23 to 10%). The null is the median over 200
+    random covectors.
+- **Prediction (H29).** ratio_coin ≤ 0.05 for all 12 cluster × point values: the lock is chart-robust.
+- Script: `experiments/e45_n29_metric.py` (FD gradients h = 1e−5, as N21).
