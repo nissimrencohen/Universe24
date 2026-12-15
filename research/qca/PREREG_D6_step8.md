@@ -2493,3 +2493,5 @@ Review verdict: OK with amendments. All are adopted.
    non-trivial.
 4. A 1-iteration smoke test runs first. The reviewer's own smoke attempt timed out (115 s) without producing a value
    or a file; no process remains.
+- **N46 smoke (disclosed).** The JSON is written. After 1 ℓ₈ iteration from the N41 endpoint: max|c₃|/c 0.0630 (from
+  0.0636). The registered run starts from the N41 endpoint.
