@@ -1605,3 +1605,13 @@ Review verdict: OK with amendments. All are adopted.
 - Vector cones unchanged at ≈ 1/6 (F67 lock).
 - **Reading.** The spinor sector is not locked, but nulling it within the family is limited by the c floor here. A
   CMIN 0.06 rerun (as N10b did for the vector sector) is the natural follow-up and needs its own prereg.
+
+## N28 (own idea; follow-up of N27; bar): Weyl third-order descent with c floor 0.06
+- **Starts:** the two N27 endpoints (`n8_n27weyl_n8end_14.json`, `n8_n27weyl_8_8.json`). The N27 descent continues
+  unchanged except for **CMIN = 0.06** (gap floor stays 0.25).
+- maxit 60. Env: `N27_START`, `N27_CMIN=0.06`, `N27_TAG=_c06`. e44 gained these env overrides; defaults are unchanged.
+- **Bar.** Final Weyl max|c₃|/c ≤ 0.01 at ≥ 1 of 2 starts. Report the vector max|c₃|/c, final c and the reject
+  causes.
+- **Reading.**
+  - If c again runs to the floor with Weyl max still > 0.01, the spinor-sector reduction is c-limited, mirroring N10b.
+  - If the descent instead stalls with c above the floor, there is a genuine obstruction.
