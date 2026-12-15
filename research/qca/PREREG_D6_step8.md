@@ -2357,3 +2357,33 @@ Review verdict: OK with amendments. All are adopted.
   - Note: moving back toward −1/6 retraces part of the path; Δdev > 0.10 alone does not mean nulling is reachable.
     **Reaching dev ≥ +0.10 would be the significant outcome** (|c₃/c| ≤ 0.067, below the N40 plateau).
 - **Limits.** One start, one cluster, floor B.
+
+## N40 result (floor A continuations, `n36_<run>_c.json`): H40 **not met** (0 of 4 reached |dev| ≥ 0.10)
+
+| run | class | dev start → final | c final | path | late rate: N36 → N40 |
+|---|---|---|---|---|---|
+| 0+ | budget-limited | 0.0575 → 0.0614 | 0.333 | 3.96 | 0.0050 → **0.0001** |
+| 1+ | budget-limited | 0.0614 → 0.0643 | 0.324 | 1.63 | 0.0029 → **0.0013** |
+| 2− | budget-limited | −0.0451 → −0.0704 | 0.282 | 5.60 | −0.0067 → −0.0086 |
+| 3− | budget-limited | −0.0493 → −0.0577 | 0.315 | 1.70 | −0.0049 → **−0.0006** |
+
+- dev − T0 at the end: 0.043, 0.047, −0.084, −0.074. The min gap is at the 0.25 floor in all four.
+- **Slowdown criterion** (late rate < ½ of N36's): met for 0+, 1+ and 3−; not for 2−, which is still moving at
+  −0.0086 per unit.
+- **Reading.** At floor A the drift saturates in 3 of 4 runs, with the gap pinned at 0.25. 2− still moves slowly.
+  Combined with N40b (floor B, 3 of 5 runs pass 0.10): at the larger gap floor the axial value stays within ~0.07 of
+  −1/6 over the explored region. The gap floor, not the family alone, sets the confinement.
+
+### Review of N43 (one fresh reviewer): OK with amendments; adopted
+1. e48's `class` would be trivially 'refuted' because |dev₀| = 0.176. `class` and `H36_*` are ignored for N43;
+   classification is by hand from the signed dev_path, dev_final, status and last_rejects.
+2. **Primary test replaced (H43 as written does not discriminate):** going back toward 0 retraces the 3− path.
+   - Primary: **max signed dev_path ≥ +0.10 means non-local, i.e. the + saturation is not global.**
+   - Secondary: crossing +0.076 (beyond the 0+_B plateau).
+   - Δdev is reported only.
+3. **Budget:** maxit 120. A budget-limited run that ends below +0.10 is inconclusive. Reported: the rate in the band
+   0 to +0.07 vs N38/N40's + rate (~0.006 per unit), and dev − T0.
+4. **Naming.** The empty `n36_3+_B_x.log` was created by my monitor's `touch`; no N43 process ran. The launch is
+   guarded on the json.
+- **Reviewer disclosure.** Start check: re-retraction 1.6e−14, u1 2.6e−15, t₂ 8.4e−16, dev −0.17595, c 0.3194,
+  4 gaps pinned at 0.15.
