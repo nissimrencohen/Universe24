@@ -2196,8 +2196,8 @@ Review verdict: OK with amendments. All are adopted.
   - The family moves dev at ~0.013–0.015 per unit path in the − direction. This is a slow drift, not a freeze.
 
 ## N40b (registered after N38, before any continuation): continue the 5 budget-limited floor-B runs
-- **Runs and settings.** Same protocol, amendments and H40-type bar as N40, at floor B (env \`N36_FLOOR=B\`).
-  - Runs: 0+, 1+, 1−, 2−, 3−, from \`n8_n36_<run>_B_14_r.json\`, 60 iterations each.
+- **Runs and settings.** Same protocol, amendments and H40-type bar as N40, at floor B (env `N36_FLOOR=B`).
+  - Runs: 0+, 1+, 1−, 2−, 3−, from `n8_n36_<run>_B_14_r.json`, 60 iterations each.
 - **Retraction of the start points (at floor B).**
   - Moves: 5.8e−11, 2.8e−12, 8.5e−14, 3.9e−12, and 1.6e−9 for 2−.
   - The 2− endpoint needed 4 retractions (linear convergence: 9.1e−10, 4.1e−10, 1.9e−10, 8.5e−11) before the next
@@ -2207,3 +2207,19 @@ Review verdict: OK with amendments. All are adopted.
   - Budget-limited again means inconclusive. The late-rate slowdown criterion is as in N40.
 - **Limits.** Not independent of N36, N38 or N40. The reviewer for N40 covered the protocol. Only the floor and the
   starts differ.
+
+### Review of N40b (one fresh reviewer): OK with amendments; adopted
+- **Preflight at floor B (reviewer-checked).**
+  - Re-retraction moves: 3.0e−12, 3.8e−13, 2.2e−11, 3.9e−11, 7.6e−13, all under 1e−10.
+  - u1 ≤ 2e−14, t₂ ≤ 1.2e−15, min gap 0.1500, c ≥ 0.0688.
+  - The 4× retraction changed 2−'s dev by 3.5e−12.
+- **Amendment 1: stated expectation.**
+  - Late rates per unit path (last 10 iterations): 3− −0.0070, 1− −0.025, 2− −0.009, 0+ +0.006, 1+ +0.0026.
+  - Linear extrapolation predicts **4 of 5 crossings** (all but 1+). 3− starts 0.0003 short of the bar.
+  - So H40b (≥ 3 of 5) is near-trivial **unless dev saturates**. The discriminating test is the late-rate slowdown
+    criterion: a late rate below half of the N38 late rate means soft saturation.
+- **Amendment 2:** 1− starts at c 0.069 against CMIN 0.06 and may end floor-limited.
+- **Amendment 3:** frozen sha256 `e48_n36_37.py` is unchanged since N40 (da3fbcd9…).
+- **Amendment 4:** the launch is guarded: N36_FLOOR=B is set explicitly, and a run is skipped if its output file
+  exists.
+- **Amendment 5:** escaped backticks fixed.
