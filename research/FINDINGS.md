@@ -966,3 +966,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - Unit face shifts give Σ_axes D² = I. C₃ gives tr_V = dim/3; C₂ₓ gives m₊ = m₋. So every 2-dim spinor cluster has
   m = 1/3 exactly, and axial Weyl c₃/c = c²/6 + coin term (to 2e−15, generic coins).
 - Vector cones: m₊ is free (0.16–0.47), so their near −1/6 (F83) is not a symmetry consequence.
+
+## F87 — N31 (corrected N24): the partial lock persists over the explored family, strongly c-dependent
+- At t = 1.6, the family/full ratio has median 0.079 and p90 0.129. The N24 bar (0.05 / 0.10) **fails**.
+- No dependence on distance (to 2.2); Spearman(c) +0.92. Supersedes F78's numbers.

@@ -2019,3 +2019,14 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** For every O-covariant coin, the axial Weyl third order is c₃/c = c²/6 + ⟨Ku|(D − s)|Ku⟩/s exactly. The
   lattice 1/6 is cancelled by geometry, so the Weyl axial value is set entirely by the coin term. For vector cones,
   T1 = (1 − m₊)/4 ∈ [0.13, 0.21] is not fixed.
+
+## N31 result (`n31.json`, corrected N24): bar **failed**, as expected after F79
+- **Full run (decides):** 24 probes, 12 at t = 1.6.
+  - t = 1.6: median **0.079**, p90 **0.129** (bar: median ≤ 0.05 and p90 ≤ 0.10).
+  - t = 0.8: median 0.085, p90 0.130.
+- Distance range 0.59–2.17. Spearman(distance) 0.002 (p = 1.0); Spearman(c) **+0.92** (p ≈ 1e−4).
+- **N24-matched subset** (11 probes at t = 1.6, 44 ratios): median 0.080, p90 0.130.
+- **Prefix check:** passes at all 6 bases.
+- Rejects: base 12 had 3 retractions at t = 1.6; base 16 had 1.
+- **Reading.** Corrected for the p₄₈ artefact, the partial lock (~0.08, null 0.77) persists out to family distance
+  ~2, with no decay with distance, and strengthens at lower c. N24's "median 0.018" (F78) is superseded.
