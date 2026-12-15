@@ -21,7 +21,7 @@ def log(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
-TOL = 0.12; TRACK_FAIL = [0]; PATH = []                             # amendment 3/4
+TOL = 0.12; TRACK_FAIL = [0]; PATH = []; PATHX = []                             # amendment 3/4
 
 
 def dev_j(p, track=True):
@@ -47,7 +47,9 @@ def tcl_hook(p):
     global REF
     C = E17.coin(p[:48]); tc = matched(C)
     if tc is not None:
-        REF = tc[J]['omega']; PATH.append(A.decomp(C, tc[J], Z)['dev'])
+        r = A.decomp(C, tc[J], Z); REF = tc[J]['omega']; PATH.append(r['dev'])
+        PATHX.append({'dev': r['dev'], 'c': r['c'], 'T0': r['T0_c2over6'], 'T1': r['T1_P0weight'], 'T2': r['T2_K'],
+                      'min_gap': float(N8.gaps(p).min()) if N8.gaps(p) is not None else None})   # N40 amendments 5-6
     return _tcl0(p)
 
 
@@ -100,7 +102,7 @@ def n36(j, sgn):
             'start_family_grad_norm': float(np.linalg.norm(g0)), 'status': st, 'n_it': len(hist),
             'path': hist[-1]['path'] if hist else 0.0, 'c_final': float(N8.cval(pe)) if pe is not None else None,
             'res_min': float(min(res)) if res else None, 'last_rejects': last, 'dev_path': PATH, 'max_abs_dev_path': maxdev,
-            'tracking_failures': TRACK_FAIL[0], 'structural_obstruction': 'N/A (rank-1 residual)', 'class': cls,
+            'tracking_failures': TRACK_FAIL[0], 'path_terms': PATHX, 'structural_obstruction': 'N/A (rank-1 residual)', 'class': cls,
             'H36_refuted': cls == 'refuted', 'H36_confined_claim': cls == 'confined'}
     summ['floor'] = FL
     summ['start_file'] = START

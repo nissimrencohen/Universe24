@@ -2152,3 +2152,25 @@ Review verdict: OK with amendments. All are adopted.
   registered separately.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 42b2fa112ed280e35544be4bed878af2f9ab30a97348487cdd89bf8c18e1bfb0. The defaults are unchanged; the running N38 chain
   loads this file for its remaining runs.
+
+### Review of N40 (one fresh reviewer): BLOCK on preflight; all amendments adopted
+1. **Preflight blocker.** Re-retracting the endpoints moves 0+ by 1.41e−10 and 1+ by 1.08e−10, above run()'s
+   1e−10 preflight (a). Both would have failed.
+   - Fix: each endpoint is retracted once and saved as `n8_n36_<run>_14_r.json`. e32 is not loosened.
+   - Moves: 1.4e−10, 1.1e−10, 2.9e−11, 1.9e−11; Δc ≤ 3e−13. Second-retraction moves 8.0e−11, 4.0e−11, 1.6e−11,
+     8.9e−12, all under the preflight. U1 ≤ 1e−13, t₂ ≤ 1.1e−15.
+2. **Restart cost.** delta restarts at 1e−3 and needs ~7 accepted steps to reach 0.2, i.e. ~1.2 path units (~6
+   steps' worth).
+3. **Expectation corrected.** N36's late rate (path 5.3 → 6.7) is 0.0026–0.0052 per unit. About 10.8 more units
+   projects final |dev| ≈ 0.08–0.10, not the +0.06–0.07 from the average rate. H40 (≥ 2 of 4 reach 0.10) is
+   therefore a close call. It is kept as registered.
+4. **Outcome meanings.** Budget-limited again means inconclusive. Slowdown criterion: N40's late rate (per unit path,
+   last third) is reported against N36's late rate. A late rate below half of N36's is read as soft saturation.
+5. **Components.** The per-step path records dev, c, T0 = c²/6, T1, T2 and min gap. dev − c²/6 is reported; T0 grows
+   with c and helps the + runs. **2− and 3− are the cleaner tests.**
+6. **Trajectories.** c, n_pinned, walls and min gap along the path, and dev against path length (from the n8 files
+   and path_terms). 'acc:clusters' rejects are reported separately from the gap and CMIN floors.
+7. Logs go to `n36_<run>_c.log`.
+- **Reviewer disclosure.** It saw the four retract moves and the N36 json/n8 trajectories (already recorded above).
+  It ran nothing that changes state.
+- **Frozen:** sha256 `e48_n36_37.py` = da3fbcd9a7821941dd798cce727177a5527d3b51692f68fa9d33fa4b44c644a6. Defaults are unchanged; the new path_terms field is additive.
