@@ -185,8 +185,8 @@ def analyse_n23():
 def analyse_n24():
     """N24 decision (frozen): pooled median of probes at t = 1.6 (all bases x 4 clusters) <= 0.05 AND p90 <= 0.10; inconclusive if < 9
     t = 1.6 probes. Descriptive: medians per t (0.8, 1.6) and distance, Spearman(distance, ratio) over probes."""
-    B = ('8', '10', '12', '16', '18', 'n8end')
-    pts = [m for b in B for m in json.loads((OUT / f'n24_{b}.json').read_text())['points'] if m['t'] > 0]
+    B = ('8', '10', '12', '16', '18', 'n8end'); T24 = 'n24' if TAG == 'n21' else TAG     # N31: tag-aware
+    pts = [m for b in B for m in json.loads((OUT / f'{T24}_{b}.json').read_text())['points'] if m['t'] > 0]
     by_t = {t: [x for m in pts if m['t'] == t for x in m['ratio']] for t in (0.8, 1.6)}
     n16 = sum(1 for m in pts if m['t'] == 1.6)
     dist = [m['dist'] for m in pts]; r = [float(np.median(m['ratio'])) for m in pts]; cc = [m['c'] for m in pts]   # per-probe median
@@ -196,9 +196,12 @@ def analyse_n24():
            'dist_range': [float(min(dist)), float(max(dist))] if dist else None,
            'spearman_dist': spearman(dist, r) if len(r) > 3 else None, 'spearman_c': spearman(cc, r) if len(r) > 3 else None,
            'dist_kernel0': [m.get('dist_kernel0') for m in pts], 'dist_coin': [m.get('dist_coin') for m in pts], 'c': cc,
-           'rejects': {b: json.loads((OUT / f'n24_{b}.json').read_text())['rejects'] for b in B},
+           'rejects': {b: json.loads((OUT / f'{T24}_{b}.json').read_text())['rejects'] for b in B},
            'bar_met': bool(n16 >= 9 and by_t[1.6] and np.median(by_t[1.6]) <= 0.05 and np.percentile(by_t[1.6], 90) <= 0.10)}
-    (OUT / 'n24.json').write_text(json.dumps(res, indent=1) + '\n'); log('N24 ANALYSE', res)
+    if T24 != 'n24':
+        ref = [m['c'] for b in B for m in json.loads((OUT / f'n24_{b}.json').read_text())['points'] if m['t'] > 0]
+        res['same_points_as_n24'] = bool(len(ref) == len(cc) and np.allclose(ref, cc, atol=1e-10, rtol=0)); res['ymeas'] = YMEAS
+    (OUT / f'{T24}.json').write_text(json.dumps(res, indent=1) + '\n'); log('N24 ANALYSE', T24, res)
 
 
 if __name__ == '__main__':
