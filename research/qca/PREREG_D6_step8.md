@@ -2415,3 +2415,18 @@ Review verdict: OK with amendments. All are adopted.
    at 0.20, and the late-rate criterion.
 4. `assert FL in ('A','B','C')`; GAP and CMIN are written into the summary.
 - **Frozen:** sha256 `e48_n36_37.py` = d035c6b22d8d257227e71ef26745147bae1f3fa1d74841429fd7d9b5fd28ea30.
+
+## N44 result (`n36_3-_C.json`, gap floor 0.20, j = 3, −): H44 **met** (max |dev| 0.111); graded, intermediate
+- **Primary (iteration 40, restart-free):** dev@40 = −0.0671 (A −0.0493, B −0.0997), f = **0.35**. dev@20 = −0.0278
+  (A −0.0199, B −0.0423), f = 0.35.
+- **Over 100 iterations:**
+  - final dev −0.1107; path 14.5; budget-limited (maxit);
+  - f vs the A/B totals (0.058 / 0.176) = 0.45 (confounded by A/B's restarts).
+- **Other quantities.**
+  - min c along the path 0.113, so there is no CMIN confound.
+  - Final c 0.297; T0 0.015, T1 0.132, T2 −0.258.
+  - min gap at the 0.20 floor, with 5 walls ((9,10)…(13,14)); n_pinned 10 at the end.
+  - Rate per unit path: −0.0055 mid, −0.0050 late (no saturation within budget).
+- **Reading (descriptive, one start).** The drift rate grows as the gap floor is lowered: f ≈ 0.35 at gap 0.20,
+  between A (0.25) and B (0.15). The confinement of the axial value near −1/6 seen earlier is set largely by the
+  gap floor, which pins an increasing number of cluster gaps as dev moves.

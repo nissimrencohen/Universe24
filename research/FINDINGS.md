@@ -1009,3 +1009,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - F67 itself said "not an exact identity" and extrapolated 12–33 units of family motion. The observed drift (0.176
     over a path of ~14) is in line with that. So this localises F67's "nearly frozen" reading; it does not overturn
     an exact claim.
+
+## F91 — N40/N44: the gap floor sets how far the axial value drifts (dose-response, one start)
+- Cluster 4, − direction, from N8end, dev at iteration 40: −0.049 (gap ≥ 0.25), −0.067 (≥ 0.20), −0.100 (≥ 0.15).
+- After 100 iterations: −0.058, −0.111 and −0.176.
+- At gap 0.25 the drift saturates in 3 of 4 directions (N40). At 0.20 it continues at ~0.005 per unit path, with 5
+  gaps at the wall.
