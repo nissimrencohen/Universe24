@@ -43,6 +43,8 @@ def cauchy_ok(p):
 
 
 YMEAS = os.environ.get('N21_YMEAS') == '1'                 # N30: y = c3 / measured + band slope (no p48 artefact)
+if YMEAS and TAG == 'n21':
+    raise SystemExit('N21_YMEAS=1 requires a non-default N21_TAG (would overwrite frozen n21 evidence)')
 
 
 def ymeas(p, with_omega=False):
@@ -76,7 +78,7 @@ def _measure(p, yf):
 
 
 def run(b):
-    p0 = base_p(b); out = {'base': b, 'points': [], 'rejects': {}}
+    p0 = base_p(b); out = {'base': b, 'points': [], 'rejects': {}, 'ymeas': YMEAS}
     m = measure(p0)
     if m is None:
         out['base_failed'] = True; (OUT / f'{TAG}_{b}.json').write_text(json.dumps(out, indent=1) + '\n'); log('N21 DONE', b, 'base measure failed'); return
@@ -155,6 +157,11 @@ def analyse():
            'spearman_c': spearman(c, r), 'alpha_loglog': float(np.polyfit(np.log(c), np.log(r), 1)[0]),
            'c_range': [float(c.min()), float(c.max())], 'null_ratio': float(np.sqrt(np.mean([m['dimK'] for m in pts]) / 49))}
     res['bases_passing'] = int(sum(v['pass'] for v in res['per_base'].values()))
+    res['ymeas'] = YMEAS or bool(all(D[b].get('ymeas') for b in B))
+    if TAG != 'n21':                                       # N30 amendment 3: same points as N21 (c to 1e-10)
+        ref = {b: [m['c'] for m in json.loads((OUT / f'n21_{b}.json').read_text())['points']] for b in B}
+        cur = {b: [m['c'] for m in D[b]['points']] for b in B}
+        res['same_points_as_n21'] = bool(all(len(ref[b]) == len(cur[b]) and np.allclose(ref[b], cur[b], atol=1e-10, rtol=0) for b in B))
     (OUT / f'{TAG}.json').write_text(json.dumps(res, indent=1) + '\n'); log('N21 ANALYSE', TAG, res)
 
 

@@ -1724,3 +1724,18 @@ Review verdict: OK with amendments. All are adopted.
   corrected ratios. Clusters 3–4 are expected to pass on their own (reported per cluster; not a separate bar).
 - Run on 1 core: `N21_YMEAS=1 N21_TAG=n30 e40 8 10 12 16 18 n8end`, then `N21_TAG=n30 e40 analyse`.
 - e40 changes: `ymeas`, `_measure(p, yf)`, and the tagged analyse output (default behaviour unchanged).
+
+### Review of N30 (one fresh reviewer) and amendments (before the run)
+- **Verdict: OK with amendments.**
+- **Reviewer checks.**
+  - Defaults are unchanged.
+  - No accept rule depends on measure(), so the same points are accepted. Base 8's first t = 0.1 probe reproduces c
+    and y exactly.
+  - y_meas = y on the family (≤ 5e−13), ∂y_meas/∂p₄₈ = 0, and the FD is stable from h = 1e−3 to 1e−5.
+- **Amendments (all applied).**
+  1. `N21_YMEAS=1` with the default tag is refused (it would overwrite the frozen n21 files). A `ymeas` flag is
+     recorded in the JSONs.
+  2. **Disclosure:** 2 of the 6 base points (8 = T8 and N8end) are already known from N29.
+  3. Check that every N30 point's c equals N21's to 1e−10 (`same_points_as_n21`).
+  4. Clusters 3–4 passing on their own will **not** be called "bar met".
+- **Frozen:** sha256 `e40_n21_lockmap.py` = d41b0437c59e83bf969e0fbb2abf265d54c84a865929a2ecb3c81745836ba3e2.
