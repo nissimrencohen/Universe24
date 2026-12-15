@@ -23,7 +23,7 @@ def log(*a):
 
 TOL = 0.12; TRACK_FAIL = [0]; PATH = []; PATHX = []                             # amendment 3/4
 OBJ = os.environ.get('N36_OBJ', 'dev'); assert OBJ in ('dev', 'b', 'ball', 'ballc'), OBJ
-C0 = None; WC = 10.0                                                     # N59: 'ballc' pins c to its start value          # N57: 'b' = cubic anisotropy + 1/6
+C0 = None; WC = 40.0                                                     # N59: 'ballc' pins c to its start value          # N57: 'b' = cubic anisotropy + 1/6
 XY = np.array([1.0, 1.0, 0.0]) / np.sqrt(2)
 
 

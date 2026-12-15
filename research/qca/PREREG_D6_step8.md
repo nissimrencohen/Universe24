@@ -3035,3 +3035,14 @@ Review verdict: OK with amendments. All are adopted.
   - **Reported:** max|c − c₀| along the path, the trajectory, the best (a_j, b_j), a_j + b_j, and the swap flag.
 - **Frozen (pending a second, fresh review of the redesign):** sha256 `e48_n36_37.py` =
   e6fee37dd077fc4fe61b746201c783d6aa7350db013f69e079c7ec4370371f5b.
+
+### Second review of N59 (redesign; fresh reviewer): code correct; amendments adopted
+- **Checks (reviewer).** C0 = 0.11304; 5×29 Jacobian singular values [0.55, 0.24, 0.11, 0.032, 0.016]. 'bar met'
+  cannot trigger here, so runs end by budget or trust-region collapse. Linearised at N8end, ∇c is strongly aligned
+  with the b row space (cos 0.79). With WC = 10, early steps are identical with and without the pin, and the only
+  hard bound, from monotone acceptance, is |c − c₀| ≤ ‖r₀‖/WC = 0.036.
+1. **WC = 40.** Monotone acceptance then guarantees |c − c₀| ≤ 0.356/40 = 0.0089 < 0.01. No null-space step is needed.
+2. If max|b| ≤ 0.12 occurs with drift > 0.01 (excluded by amendment 1), the run is reported as invalid.
+3. Stalls are judged on the max|b| trajectory, not on the 5-row norm.
+4. Reported: the best max|b| among points with |c − c₀| ≤ 0.01, beside the overall best.
+- **Frozen:** sha256 `e48_n36_37.py` = f3bd901f587f8386a61b3f548f57f26b093df0a832be691a19ddb1f5c6f137b0 (only WC changed from the reviewed version).
