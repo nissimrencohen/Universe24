@@ -1569,3 +1569,25 @@ Review verdict: OK with amendments. All are adopted.
   - A pass means the spinor third order is tunable within the family; only the vector sector is locked.
   - A fail would be a second obstruction.
 - Script: `experiments/e44_n27_weyl_descent.py`. Output: `n8_n27weyl_<start>_<node>.json`.
+
+### Review of N27 (one fresh reviewer) and amendments (before the registered run)
+- **Verdict: OK with amendments.**
+- **Reviewer checks.**
+  - The patch of `N8.rt` reaches run, accept_ok, jac_dirs and the structural test. Output names do not overwrite N8
+    files. Both starts retract (≤ 3e−12) and pass accept_ok, sitting at the gap wall 0.25.
+  - The − band c₃ is exactly minus the + band (≤ 1.1e−9), and a + bΣk̂⁴ holds to ≤ 7e−10 over 8 directions.
+  - Cauchy is safe along all three directions (≤ 7e−9), and CUT is ≥ 0.98 rad from any Weyl cluster.
+  - The Jacobian on K has **rank 8** (next singular value ~1e−6). The minimum-norm linear nulling step |z| ≈ 2.0–2.1, vs
+    N8's path of 4.0, so nulling is plausible.
+  - About 20–50 s per iteration, i.e. 30–50 min per start.
+- **Amendments.**
+  1. (Applied) The residual has rank ≤ 8 by construction: the 111 row = −⅓·z + 4/3·110 exactly. All 12 rows are kept.
+     Because Σk̂⁴ ∈ [1/3, 1], the max over z/110/111 equals the max over all directions.
+  2. (Applied) e32's `structural_obstruction` (rank ≤ 6 rule) is tensor-specific. It is outside N27's reading and
+     stored under a renamed key.
+  3. (Applied) The vector cones' max|c₃|/c is computed at start and end (reviewer: start 0.1666 at N8end, 0.2284 at
+     T8).
+  4. (Applied) The bar is judged on the final point. The minimum over the history is also reported.
+  5. **Not adopted: sequential on 1 core.** Two cores are free (nproc 4; N24 and N16 use two), so the starts run in
+     parallel as registered. The docstring output name is fixed.
+- **Frozen:** sha256 `e44_n27_weyl_descent.py` = a5c7e397bc1773bc6336a2b0d06479661599043f276c24c341c13119e1bec1d1.

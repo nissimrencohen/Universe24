@@ -1,6 +1,6 @@
 """N27 (PREREG_D6_step8): on the tensor-null family, descend the spinor (Weyl) cones' third-order coefficients.
 Reuses e32 (N8) run() with rt patched to the Weyl residual vector. usage: e44_n27_weyl_descent.py <n8end|8> [maxit]
--> runs/E26_tnodes/n8_n27weyl_<start>.json"""
+-> runs/E26_tnodes/n8_n27weyl_<start>_<node>.json (+ n27_<start>.json summary)"""
 import json, sys
 import numpy as np
 import e17_universal_cone as E17
@@ -9,6 +9,7 @@ from e22_weyl_iso import band_coeffs
 import e32_n8_family as N8
 from e33_n9_sumrule import DIRS
 from qca.dispersion import clusters, H1
+from e29_n6_tensor3 import c3_res
 
 CUT = None
 
@@ -39,5 +40,18 @@ if __name__ == '__main__':
     gaps_ = np.diff(np.concatenate([w, [w[0] + 2 * np.pi]])); j = int(np.argmax(gaps_)); CUT = float(w[j] + gaps_[j] / 2)
     N8.rt = weyl_rt
     print('N27 start', st, 'CUT %.3f' % CUT, 'weyl rt0', np.round(weyl_rt(p0), 4), flush=True)
-    N8.run(14 if st == 'n8end' else int(st), maxit=maxit, start=start, tag=f'_n27weyl_{st}')
-    print('N27 DONE', st, flush=True)
+    node = 14 if st == 'n8end' else int(st)
+    N8.run(node, maxit=maxit, start=start, tag=f'_n27weyl_{st}')
+    d = json.loads((N8.OUT / f'n8_n27weyl_{st}_{node}.json').read_text())
+    pe = np.array(d['p']) if 'p' in d else None
+    hist = [h['max_c3_over_c'] for h in d['hist']]
+    summ = {'start': st, 'status': d.get('status'), 'weyl_max_start': float(np.abs(weyl_rt(p0)).max()),
+            'weyl_max_final': float(np.abs(weyl_rt(pe)).max()) if pe is not None else (hist[-1] if hist else None),
+            'weyl_max_min_hist': float(min(hist)) if hist else None,
+            'vector_max_start': float(np.abs(c3_res(p0)).max() / N8.cval(p0)),
+            'vector_max_final': float(np.abs(c3_res(pe)).max() / N8.cval(pe)) if pe is not None else None,
+            'c_final': float(N8.cval(pe)) if pe is not None else None, 'ranks': d.get('ranks'),
+            'structural_obstruction_tensor_rule_not_used': d.get('structural_obstruction')}
+    summ['bar_point'] = bool(summ['weyl_max_final'] is not None and summ['weyl_max_final'] <= 0.01)
+    (N8.OUT / f'n27_{st}.json').write_text(json.dumps(summ, indent=1, default=str) + '\n')
+    print('N27 DONE', st, summ, flush=True)
