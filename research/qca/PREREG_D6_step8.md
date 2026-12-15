@@ -2560,3 +2560,23 @@ Review verdict: OK with amendments. All are adopted.
    - Runs: the C runs (3−, 2−) and the continuations 0+_c, 1+_c, 2−_c, 3−_c, 0+_B_c, 1−_B_c, 2−_B_c, 3−_B_c.
    - Added when finished: 1+_B_c, 3+_B_x (N43), 0+_D (N47).
    - The "> 100%" criterion constrains only ΔT0 + ΔT1, not each term separately.
+
+## N48 result (descriptive; Δ over the stored segment path_terms[0] → [−1]): T2 carries the − drift; the + side has no T2 lever
+| run | Δdev | ΔT0 | ΔT1 | ΔT2 | ΔT2/Δdev |
+|---|---|---|---|---|---|
+| 3−_C | −0.1107 | +0.0125 | −0.0016 | −0.1216 | 1.10 |
+| 2−_C | −0.1079 | +0.0121 | +0.0120 | −0.1320 | 1.22 |
+| 2−_c | −0.0252 | −0.0012 | +0.0023 | −0.0263 | 1.04 |
+| 3−_c | −0.0083 | +0.0013 | −0.0025 | −0.0072 | 0.86 |
+| 1−_B_c | −0.0173 | −0.0002 | +0.0053 | −0.0223 | 1.29 |
+| 2−_B_c | −0.0836 | +0.0017 | −0.0033 | −0.0821 | 0.98 |
+| 3−_B_c | −0.0762 | +0.0024 | +0.0013 | −0.0799 | 1.05 |
+| 0+_c | +0.0039 | +0.0037 | −0.0011 | +0.0013 | 0.34 |
+| 1+_c | +0.0029 | +0.0017 | −0.0003 | +0.0015 | 0.50 |
+| 0+_B_c | +0.0048 | +0.0052 | +0.0067 | −0.0070 | −1.46 |
+- **− runs.** ΔT2 carries 86–129% of Δdev; it exceeds 100% in 5 of 7 runs (the not-registered H48 form would be
+  refuted by 3−_c and 2−_B_c). T1 moves by ≤ 0.012.
+- **+ runs.** The small late + gains come mostly from T0 = c²/6 (c rising toward 0.33), not from T2. In 0+_B_c, T2
+  moves against the + direction. The + saturation is therefore a ceiling on raising T2 (making the coin term less
+  negative), with only the c²/6 term left to move.
+- 1+_B_c, N43 and N47 are added when they finish.
