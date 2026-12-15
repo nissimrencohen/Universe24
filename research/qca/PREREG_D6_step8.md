@@ -2845,3 +2845,18 @@ Review verdict: OK with amendments. All are adopted.
   - Refuted if max dev ≥ 0.10, or if it ends at CMIN 0.10 (the falling route is still preferred; inconclusive for F94).
 - **Reported:** dev@20/@40/max, c trajectory, terms (which carries the gain), n_pinned, tracking checks as N47.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 59a092b49ea97c565c45b574f110d83331044252700bec4ea47b8375010eb16c.
+
+### Review of N56 (one fresh reviewer): code OK; the prereg is amended (start point changed before any run)
+- **Checks (reviewer).** sha matches; only floor E is added. CMIN is read only in the accept rule. In N50 the accepted
+  c stays ≥ 0.1048 to iteration 44 (dev 0.0713) and first drops below 0.10 at iteration 45. So from N8end, floor E
+  would replay D to iteration 44 and then stall at c ≈ 0.10: CMIN shortens the falling route rather than closing it.
+- **Adopted amendments.**
+  1. A CMIN ending is **inconclusive**, not refuted (wording fixed; the code already labels it floor-limited).
+  2. **Start changed** (reviewer option 6, to avoid the predictable CMIN ending): `N36_START=n8_n36_1+_B_14_r.json`
+     (the B endpoint, c 0.28, dev 0.0638, already on the rising-c route), `N36_SUFFIX=_x`. Output
+     `n36_1+_E_x.json`. Comparator: the floor-B continuation from the same start (1+_B_c) ended at 0.0707 with c
+     0.3333.
+  3. **Windows:** the run's middle and last thirds, as rates per unit path.
+  4. **H56 met** iff max dev < 0.10, the final c ≥ 0.33, and the late rate < half the mid rate. Graded if max dev is
+     in 0.085–0.10. Refuted if max dev ≥ 0.10.
+  5. Any other ending (CMIN, c stalling < 0.33, tracking failure) is inconclusive.
