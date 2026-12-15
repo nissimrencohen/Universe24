@@ -49,7 +49,7 @@ def run(lam, maxit=30, p=None):
             Uj, sj, Vtj = np.linalg.svd(J, full_matrices=False); kp = sj > 1e-6 * sj[0]
             z = -Vtj[kp].T @ ((sj[kp] / (sj[kp] ** 2 + mu * sj[0] ** 2)) * (Uj[:, kp].T @ r))
             q, u1 = retract_u1(p + T @ z); rn = R(q) if u1 <= 1e-10 else None
-            ok = rn is not None and N8.gaps(q) is not None and N8.gaps(q).min() >= 0.25 - 1e-10 and N8.cval(q) >= 0.10
+            ok = rn is not None and N8.gaps(q) is not None and N8.gaps(q).min() >= GFL - 1e-10 and N8.cval(q) >= CFL
             if ok:
                 sl = N8.slopes(q); ok = len(sl) == 6 and min(sl[-4:]) >= N8.cval(q) / 2 and sl[-5] < 0.03
             if ok and rn @ rn < r @ r:
@@ -72,6 +72,10 @@ def run(lam, maxit=30, p=None):
     (OUT / f'n16_{lam:g}{os.environ.get("N16_TAG", "")}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')  # N39: tag
     log('N16 DONE', lam, status, out['final'])
     return p
+
+
+GFL, CFL = float(os.environ.get('N16_GAP', '0.25')), float(os.environ.get('N16_CMIN', '0.10'))   # N41: floors; defaults unchanged
+E17.GAP = GFL                                                                                      # retraction hinge uses the same floor
 
 
 if __name__ == '__main__':

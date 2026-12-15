@@ -2234,3 +2234,14 @@ Review verdict: OK with amendments. All are adopted.
   - Near this start, U1-preserving coins cannot lower the cone third order much below ~0.075 without hitting the gap
     floor. The run ends at it with a pinned gap.
   - Third-order cone flatness is not reachable locally with U1 alone (local; one start; the gap floor is active).
+
+## N41 (own idea, discriminating; follow-up of N39): is the U1-only floor 0.075 set by the gap floor?
+- **Method.** e37 `resume 0_n39 0` from the N39 endpoint. λ = 0, U1 exact, 120 iterations.
+  - Floors lowered to gap 0.15 and CMIN 0.06 (env `N16_GAP=0.15`, `N16_CMIN=0.06`; E17.GAP is set to the same
+    value for the retraction hinge).
+  - Tag `_n41`. Defaults are unchanged.
+- **H41:** final max|c₃|/c ≥ 0.04.
+  - Refuted if it falls below 0.04; then the 0.075 floor was gap-limited.
+  - ≤ 0.01 would be a significance claim, handled as for N39: an e38 cross-check and an adversarial reviewer.
+- **Reported:** final max|c₃|/c and its slope version, c, min gap, max|t₂|, history.
+- **Frozen (pending review):** sha256 `e37_n16_pareto.py` = 933bae1807eb3d7a6fe93add38dea5e37c579e54abb54a229169d6ff0d159d5c.
