@@ -2808,3 +2808,16 @@ Review verdict: OK with amendments. All are adopted.
   weight on D = −1, so the bound is nearly saturated.
 - **Reading.** The + direction's late c²/6 lever is capped at 1/54 by an exact bound valid for any O-covariant
   cone solution. The three + runs that stall (0+_c, 0+_D, 1+_B_c) sit within 1.4e−4 of it.
+
+## N52 result (`n36_2-_D.json`, gap 0.10, j = 2, −): H52 **met** (|dev@40| 0.144 ≥ 0.120); the acceleration replicates
+- **Primary:** dev@40 = **−0.1436**. dev@20 −0.0500 (A −0.0156, C −0.0227, B −0.0361). Path@40 6.672 (no flag);
+  dev at path 6.67 −0.1436.
+- **Dose-response (j = 2):** 0.045, 0.058, 0.089, 0.144. Increments 0.013, 0.031, 0.054; the last ratio is **1.75**,
+  against j = 3's 1.72, which predicted 0.143. Fits: quadratic 0.138, 1/g 0.145, exponential 0.122. The value is
+  above the exponential, so this is not weak acceleration.
+- **The run.** Target −0.20 reached at iteration 54 (status "bar met"), path 9.02, no tracking failures, largest step
+  0.027. n_pinned 6–8 from about iteration 18; min gap at the 0.10 floor at iterations 20 and 40. Endpoint wall
+  (4,5).
+- **Nearest neighbour (amendment 4).** The spinor doublet E1/2 is 0.313 rad away at the start and 0.118 at the
+  endpoint, above the floor, so the run is not wall-limited on that pair.
+- **Terms start → end:** T0 0.002 → 0.017, T1 0.164 → 0.169, T2 −0.165 → −0.386. T2 carries the drift. Min c 0.113.
