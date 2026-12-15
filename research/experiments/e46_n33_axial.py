@@ -110,30 +110,34 @@ def run():
                 if np.min(np.diff(e)) > 0.03:
                     res['generic'].append(decomp(C, k, d))
         log('N33 generic coin done', len(res['generic']))
-    fam = [r for v in res['family'].values() if 'rows' in v for rr in v['rows'] for r in rr]
-    gen = res['generic']
+    fam_all = [r for v in res['family'].values() if 'rows' in v for rr in v['rows'] for r in rr]
+    fam = [rr[0] for v in res['family'].values() if 'rows' in v for rr in v['rows']]      # amendment 4: one row per cluster (z)
+    gen_all = res['generic']; assert len(gen_all) % 3 == 0; gen = gen_all[::3]                                          # generic appended as x,y,z triplets per cluster
     S = {}
-    S['n_family_points'] = sum('rows' in v for v in res['family'].values()); S['n_family_rows'] = len(fam); S['n_generic_rows'] = len(gen)
-    S['P1_identity_max'] = float(max(abs(r['c3_pred'] - r['c3_e38']) for r in fam + gen))
-    S['P1_c2_max'] = float(max(abs(r['c2_pred'] - r['c2_e38']) for r in fam + gen))
-    S['P2_Rin_family_max'] = float(max(abs(r['R_in']) for r in fam))
-    S['P3_Rout_family_max'] = float(max(abs(r['R_out']) for r in fam))
-    S['dev_family_max'] = float(max(abs(r['dev']) for r in fam))
-    S['P4_generic_median_ratio_in_out'] = float(np.median([abs(r['R_in']) / max(abs(r['R_out']), 1e-300) for r in gen]))
-    S['generic_dev_median'] = float(np.median([abs(r['dev']) for r in gen]))
+    S['axis_spread_max'] = float(max(max(abs(rr[0]['dev'] - rr[j]['dev']) for j in (1, 2)) for v in res['family'].values() if 'rows' in v for rr in v['rows']))
+    S['n_family_points'] = sum('rows' in v for v in res['family'].values()); S['n_family_clusters'] = len(fam); S['n_generic_clusters'] = len(gen)
+    S['P1_identity_max'] = float(max(abs(r['c3_pred'] - r['c3_e38']) for r in fam_all + gen_all))
+    S['P1_c2_max'] = float(max(abs(r['c2_pred'] - r['c2_e38']) for r in fam_all + gen_all))
+    S['P2_Rin_family_max'] = float(max(abs(r['R_in']) for r in fam_all)); S['Rin_generic_max'] = float(max(abs(r['R_in']) for r in gen_all))
+    S['Rout_family_max'] = float(max(abs(r['R_out']) for r in fam))
+    S['dev_family_max'] = float(max(abs(r['dev']) for r in fam)); S['dev_family_median'] = float(np.median([abs(r['dev']) for r in fam]))
+    S['family_gap_min'] = float(min(r['gap'] for r in fam))
+    gf = [r for r in gen if r['gap'] >= 0.05]                                              # amendment 3
+    S['n_generic_gapfiltered'] = len(gf)
+    S['generic_dev_median_gap005'] = float(np.median([abs(r['dev']) for r in gf])) if gf else None
+    S['generic_dev_median_nofilter'] = float(np.median([abs(r['dev']) for r in gen]))
     S['generic_Rout_median'] = float(np.median([abs(r['R_out']) for r in gen]))
+    S['terms_family_median'] = {t: float(np.median([r[t] for r in fam])) for t in ('T0_c2over6', 'T1_P0weight', 'T2_K')}
+    S['terms_generic_median'] = {t: float(np.median([r[t] for r in gf or gen])) for t in ('T0_c2over6', 'T1_P0weight', 'T2_K')}
     S['bound_tightness_family_median'] = float(np.median([abs(r['R_out']) / r['bound_out'] for r in fam]))
     S['bound_family_max'] = float(max(r['bound_out'] for r in fam))
     S['P1'] = S['P1_identity_max'] <= 1e-9 and S['P1_c2_max'] <= 1e-9
     S['P2'] = S['P2_Rin_family_max'] <= 1e-8
-    S['P3'] = S['P3_Rout_family_max'] <= 0.02
-    S['P4'] = S['P4_generic_median_ratio_in_out'] >= 3
+    S['P3'] = S['dev_family_max'] <= 0.02                                                  # amendment 1
+    S['P4'] = bool(gf) and S['generic_dev_median_gap005'] >= 5 * S['dev_family_median']    # amendment 2 (decisive: gap-filtered)
+    S['P4_nofilter'] = S['generic_dev_median_nofilter'] >= 5 * S['dev_family_median']
     res['summary'] = S
     (OUT / 'n33.json').write_text(json.dumps(res, indent=1, default=JD) + '\n'); log('N33 DONE', S)
-
-
-if __name__ == '__main__':
-    {'dev': dev, 'run': run, 'n34': lambda: None}[sys.argv[1]]()
 
 
 # ---------------- N34: which closed-form term carries the partial axial lock ----------------
@@ -179,5 +183,5 @@ def n34():
     (OUT / 'n34.json').write_text(json.dumps(res, indent=1, default=JD) + '\n'); log('N34 DONE H34', res['H34_met'])
 
 
-if __name__ == '__main__' and sys.argv[1] == 'n34':
-    n34()
+if __name__ == '__main__':
+    {'dev': dev, 'run': run, 'n34': n34}[sys.argv[1]]()

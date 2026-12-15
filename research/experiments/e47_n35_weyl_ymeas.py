@@ -50,7 +50,7 @@ if __name__ == '__main__':
         cf = [A.decomp(C, k, Z, band=1) for k in weyl(C)]
         res[lab + '_closed'] = cf
         res[lab] = {'c': c, 'omega': ref, 'irreps': [str(list(k['irreps'])[0]) for k in weyl(C)], 'y3': y.tolist(),
-                    'cauchy_r01_vs_r02': float(np.abs(y - y01).max()), 'lattice': -1 / 6 + c ** 2 / 6,
+                    'cauchy_r01_vs_r02': float(np.abs(y - y01).max()), 'lattice': [-1 / 6 + r['c'] ** 2 / 6 for r in cf], 'y3_vs_e38': float(np.abs(y - np.array([r['c3_e38'] / r['c'] for r in cf])).max()),
                     'full': np.linalg.norm(J, axis=1).tolist(), 'family': np.linalg.norm(J @ K, axis=1).tolist(), 'ratio': ratio.tolist(),
                     'n_unlocked': int(np.sum(ratio >= 0.2)), 'n_locked': int(np.sum(ratio <= 0.05)),
                     'class': ['locked' if x <= 0.05 else 'unlocked' if x >= 0.2 else 'intermediate' for x in ratio],
@@ -59,11 +59,12 @@ if __name__ == '__main__':
     ok = [l for l in PTS if 'failed' not in res[l]]
     res['H35a_met'] = bool(len(ok) == len(PTS) and all(res[l]['n_unlocked'] >= 3 for l in ok))
     res['lock_present'] = bool(len(ok) == len(PTS) and all(res[l]['n_locked'] >= 3 for l in ok))
-    cf = [r for l in PTS for r in res[l + '_closed']]
+    cf = [r for l in PTS for r in res.get(l + '_closed', [])]
     res['closed_identity_max'] = float(max(abs(r['c3_pred'] - r['c3_e38']) for r in cf))
     res['closed_Rin_max'] = float(max(abs(r['R_in']) for r in cf))
     res['H35b_frac'] = float(np.mean([abs(r['T2_K']) > abs(r['T0_c2over6']) + abs(r['T1_P0weight']) for r in cf]))
-    res['H35b_met'] = res['H35b_frac'] >= 0.75
+    res['H35b_met'] = res['H35b_frac'] >= 0.75                          # descriptive only (review)
+    res['closed_rows'] = len(cf)
     (OUT / 'n35.json').write_text(json.dumps(res, indent=1, default=A.JD) + '\n')
     print('N35 DONE H35a(no lock)', res['H35a_met'], 'lock_present', res['lock_present'], 'H35b', res['H35b_met'], res['H35b_frac'],
           'identity %.1e Rin %.1e' % (res['closed_identity_max'], res['closed_Rin_max']), flush=True)

@@ -1870,3 +1870,29 @@ Review verdict: OK with amendments. All are adopted.
 - **H35b:** |T2| > |T0| + |T1| in ≥ 75% of the 12 Weyl rows (the spread of Weyl c₃/c, −0.17 to −4.4, is the
   coin term).
 - Closed-form identity ≤ 1e−9 and R_in ≤ 1e−8 on Weyl rows (symmetry lemma).
+
+### Review of N33–N35 (one fresh reviewer): OK with amendments; all adopted before the runs
+- **Derivation.** The reviewer independently fitted eigenphase polynomials of U(kz) on the seed-99 coin only. The
+  fit matches e38, c3_pred and the closed form to ~1e−5 for all T and Weyl clusters, including a near-degenerate pair
+  (Q-gap 0.0135, c₃ ≈ ±33). The sign and wrapping of K were checked.
+- **C₄ lemma: correct.** Y, h and G commute with the order-8 stabiliser of z, whose sectors are 1-dimensional.
+  - Wording corrected: T2 has rotation eigenvalues −1, ±i; E5/2 has e^{±3iπ/4}. Still distinct.
+  - **P2 therefore holds by construction.** It is a consistency check, not a risky prediction.
+- **Amendments (applied).**
+  1. P3 decides on max |dev| over family clusters (≤ 0.02); R_out is descriptive.
+  2. P4 = median generic |dev| ≥ 5 × median family |dev|; the R_in/R_out ratio test is removed.
+  3. Generic Q-gap filter: **gap ≥ 0.05 is decisive for P4.** P4 without the filter and the family gap minimum are
+     reported.
+  4. Medians and counts are per cluster (z row). The x and y rows are a consistency check (axis spread reported).
+  5. **The t₂ ≤ 1e−6 filter applies to all family points, including N8end, N11end and N10b.** Skipped points are
+     logged with t₂ and matched status.
+  6. e47: the KeyError path is fixed (`res.get`).
+  7. e47: lattice is per cluster (−1/6 + s²/6); a check of y3 (Cauchy) against c3_e38/s is added.
+  8. H35b is relabelled descriptive: it is largely fixed in advance (T1 ≤ 0.25, T0 tiny, N26 spread known). **H35a
+     decides N35.**
+  - The e46 `__main__` dispatch is consolidated.
+- **N34 control** is valid per the reviewer: same z direction, band index 2, Euclidean ‖Kᵀg‖/‖g‖ and matched
+  ordering as N29. The only difference is Cauchy vs exact c₃; the 2% tolerance stands.
+- **Disclosure.** The reviewer evaluated only the seed-99 coin. One attempted family-point script (t₂ and
+  h-splittings only) was blocked before running. No test-set values were seen.
+- **Frozen:** sha256 `e46_n33_axial.py` = e72b9b3aba7b45fce03c6a4cacdc463f718026ea70ac0ff136c4a2b48483e009; `e47_n35_weyl_ymeas.py` = 8c04d3488ccf1a17e89c64b74df098c0b4d924799492518594da2fed107ea022.
