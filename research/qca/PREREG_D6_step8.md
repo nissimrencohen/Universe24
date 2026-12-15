@@ -2430,3 +2430,12 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading (descriptive, one start).** The drift rate grows as the gap floor is lowered: f ≈ 0.35 at gap 0.20,
   between A (0.25) and B (0.15). The confinement of the axial value near −1/6 seen earlier is set largely by the
   gap floor, which pins an increasing number of cluster gaps as dev moves.
+
+## N45 (replication of N44 on a second cluster): gap floor 0.20 for j = 2, −
+- **Method.** Same frozen e48 (sha d035c6b2…), floor C, j = 2, sign −, from N8end, maxit 100. Output
+  `n36_2-_C.json`.
+- **Primary:** f@40 = (|dev_C@40| − 0.0451)/(0.0894 − 0.0451), with A and B dev@40 from N36 and N38. Also f@20
+  (A −0.0156, B −0.0361).
+- **H45 (graded replication):** 0.15 ≤ f@40 ≤ 0.85, i.e. strictly between the A-like and B-like regimes. Outside
+  that range the N44 grading does not replicate.
+- min c reported (CMIN confound if < 0.10). Descriptive only.
