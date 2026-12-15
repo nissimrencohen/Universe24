@@ -3060,3 +3060,16 @@ Review verdict: OK with amendments. All are adopted.
     so N58's CMIN ending was incidental. The stall coincides with the gap floor, not c.
   - The pattern of F96 holds: a_j + b_j stays near −1/6 (−0.15 to −0.18), so the third order tends toward an isotropic
     −1/6. Joint isotropy (≤ 0.03) is not reached at floor B.
+
+## N60 (own idea; follows N59): is the isotropy stall set by the gap floor?
+- **Why.** N59 stalls at max|b| ≈ 0.080 with the min gap at the 0.15 floor from about iteration 20. The − drift was
+  gap-set (F93). Is isotropy also gap-limited?
+- **Run.** Same frozen e48 (f3bd901f…), `N36_OBJ=ballc N36_FLOOR=D N36_START=n8_n36_0+_B_ballc_14.json
+  N36_SUFFIX=_ballc_x N36_MAXIT=60 e48 n36 0 +` → `n36_0+_D_ballc_x.json`. c₀ is the start c (0.1130), so the pin
+  continues. The gap hinge at 0.10 is inactive at the start (gaps ≥ 0.15).
+- **H60 (the stall is gap-set):** min max_j |b_j| ≤ 0.050.
+  - Refuted (not gap-set) if ≥ 0.075 (a drop under about 6% from 0.0799).
+  - Graded in between.
+  - Budget ending while still falling: inconclusive (stall rule on the max|b| trajectory).
+- **Reported:** trajectory, min gap and walls (does the 0.10 floor bind?), max|c − c₀|, best (a_j, b_j, a_j + b_j),
+  swap flag.
