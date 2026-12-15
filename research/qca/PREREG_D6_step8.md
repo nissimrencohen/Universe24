@@ -2774,3 +2774,12 @@ Review verdict: OK with amendments. All are adopted.
   (≥ 0.0710). A drop below 0.0710 means ℓ₈ matters at gap 0.25, and N51's dose points must then be compared ℓ₈
   to ℓ₈ only.
 - **Reported:** max history, gaps at 0.25, equalisation count, c − 0.10.
+
+### Review of N54 (one fresh reviewer): OK with amendments; adopted
+- **Checks (reviewer).** sha matches. Defaults GFL 0.25, CFL 0.10, E17.GAP 0.25, PN 8. Loads n16_0_n39.json
+  (max 0.07547) and writes the new n16_0_n54.json. Retraction move 6e−12; 4 of 24 within 5% of the max.
+1. N51's dose comparison uses this ℓ₈ value at gap 0.25 whatever H54's outcome (ℓ₈ against ℓ₈ only).
+2. **H54 is a robustness check, not a discriminating test.** The start has 11 gaps at the 0.25 floor (N46 had 7), so
+   a smaller drop is expected.
+3. **c − 0.10 is 0.0093.** If the final c is within 1e−3 of 0.10, the result is read as c-limited.
+4. The max's trend over the last 10 iterations is reported.
