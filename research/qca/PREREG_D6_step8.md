@@ -2597,3 +2597,20 @@ Review verdict: OK with amendments. All are adopted.
     c₃/c, i.e. well past F67's "frozen near −1/6" range.
   - Budget-limited + runs stay formally inconclusive; the soft saturation is the registered descriptive reading.
 - **N48 table addition:** 1+_B_c Δdev +0.0070, ΔT0 +0.0053, ΔT1 −0.0021, ΔT2 +0.0037 (ΔT2/Δdev 0.53).
+- **Correction (N40b reading above).** dev −0.17 means c₃/c ≈ −1/6 − 0.17 ≈ −0.34, i.e. the axial third order is
+  about twice its frozen value. The − direction moves c₃ away from zero, not toward it. Nulling (c₃ = 0) needs
+  dev = +1/6, which is the + side that soft-saturates near 0.07.
+
+## N49 (own idea): shape of the − dose-response at a fourth gap floor
+- **Data so far (j = 3, −, dev@40 = dev_path[39], restart-free from N8end):** gap 0.25 → −0.0493, 0.20 → −0.0671,
+  0.15 → −0.0997. The successive increments grow (0.0178, then 0.0326).
+- **Method.** Frozen e48 (sha 48face8c…), floor D (gap 0.10, CMIN 0.06), j = 3, −, from N8end, maxit 60. Output
+  `n36_3-_D.json`.
+- **Predictions for |dev@40| at gap 0.10:** a quadratic in the gap gives 0.147; a line in 1/g gives about 0.16.
+- **H49 (accelerating response):** 0.12 ≤ |dev@40| ≤ 0.20.
+  - < 0.12: the response saturates below gap 0.15.
+  - > 0.20: it runs away faster than either fit.
+- **Reported:** dev@20, the per-step |Δdev| > 0.05 flag and the endpoint closest same-irrep distance (as N47
+  amendment 4), min c, walls, terms, and tracking failures.
+- **Limits.** One cluster, one start, deterministic. The comparison is at a fixed iteration count, not a fixed
+  path length; path at iteration 40 is reported.
