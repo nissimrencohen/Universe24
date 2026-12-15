@@ -2058,3 +2058,25 @@ Review verdict: OK with amendments. All are adopted.
   - B runs log to `n36_<j><sgn>_B.log`.
 - **Reviewer disclosure.** It saw file names only, no values.
 - **Frozen:** sha256 `e48_n36_37.py` = 1d0927881761c9b944c884b00b537bc240a147881f19f3f66306dbf4859c98b5.
+
+## N16 result (`n16_<λ>.json`; descriptive Pareto front, achieved points = upper bounds)
+- U1 is kept exactly. maxit 30 per λ; every λ ended at maxit. Warm-started chain from N8end. A container restart
+  killed the chain; λ = 0.1 → 0.01 → 0.001 were resumed from n16_1.json and n16_0.1.json as recorded.
+
+  | λ | max\|c₃\|/c | max\|t₂\| | c |
+  |---|---|---|---|
+  | 10³ | 0.1666 | 2e−6 | 0.113 |
+  | 10² | 0.1666 | 1e−5 | 0.113 |
+  | 10 | 0.1664 | 8e−5 | 0.113 |
+  | 1 | 0.1650 | 5.9e−4 | 0.113 |
+  | 0.1 | 0.1506 | 6.0e−3 | 0.117 |
+  | 0.01 | 0.1078 | 0.045 | 0.188 |
+  | 0.001 | 0.0771 | 0.080 | 0.174 |
+  | 0 (separate, from N8end) | 0.0867 | 0.108 | 0.113 |
+
+  - The λ = 0 run is dominated by the λ = 0.001 point: local optimiser, 30 iterations.
+- **Reading (registered criterion).** max|c₃|/c ≤ 0.01 was not reached at any λ. Even giving up the tensor second
+  order entirely (max|t₂| ~ 0.1) gets only to ~0.08.
+  - Lowering max|c₃|/c by 0.016 costs max|t₂| 6e−3; by 0.09 it costs ~0.08.
+  - The second- and third-order targets are in direct conflict near this family, and the third order is also hard
+    with U1 alone.

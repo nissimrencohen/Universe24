@@ -970,3 +970,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 ## F87 — N31 (corrected N24): the partial lock persists over the explored family, strongly c-dependent
 - At t = 1.6, the family/full ratio has median 0.079 and p90 0.129. The N24 bar (0.05 / 0.10) **fails**.
 - No dependence on distance (to 2.2); Spearman(c) +0.92. Supersedes F78's numbers.
+
+## F88 — N16: Pareto front of tensor second order vs cone third order (U1 exact)
+- max|c₃|/c stays ≥ 0.165 while max|t₂| ≤ 6e−4. It falls to 0.151 at max|t₂| 6e−3, to 0.108 at 0.045, and to 0.077
+  at 0.080. The best unconstrained point (λ ≤ 0.001) is ~0.08.
+- No point gets near max|c₃|/c ≤ 0.01. The tensor-null constraint costs about 0.08–0.09 in max|c₃|/c, and U1 alone
+  still leaves ~0.08 (local, 30 iterations per λ).
