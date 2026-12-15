@@ -2821,3 +2821,16 @@ Review verdict: OK with amendments. All are adopted.
 - **Nearest neighbour (amendment 4).** The spinor doublet E1/2 is 0.313 rad away at the start and 0.118 at the
   endpoint, above the floor, so the run is not wall-limited on that pair.
 - **Terms start → end:** T0 0.002 → 0.017, T1 0.164 → 0.169, T2 −0.165 → −0.386. T2 carries the drift. Min c 0.113.
+
+## N55 (own idea; physics-facing): is the − drift axial only, i.e. does the cone's third order become anisotropic?
+- **Question.** F93's drift is measured on the cube axis. If [110] stays near its start value while z moves, the
+  third-order dispersion becomes strongly anisotropic. That is a different physical statement from a uniform shift.
+- **Method.** `experiments/e51_n55_aniso.py`, exact e38 c123, top band of each matched T cluster j = 0..3, along z and
+  [110]/√2. dev_d = c₃/s + 1/6, with s the H1 eigenvalue. Points: N8end, 3−_B_c, 3−_D, 2−_B_c, 2−_D, 0+_D.
+  Analysis only, minutes.
+- **H55 (the drift is not axis-specific):** for the tracked cluster at the four − endpoints, |Δdev_[110]| ≥
+  0.5 |Δdev_z| (Δ from N8end). Refuted if the ratio is < 0.5 at 3 or more of the 4 endpoints: the drift is then
+  mainly axial, and the anisotropy grows.
+- **Sanity reported:** s along [110] vs c (top band on the cone), the minimum in-cluster splitting (c123 needs a
+  non-degenerate band), and the other clusters' values (descriptive).
+- **Frozen (pending review):** sha256 `e51_n55_aniso.py` = 2ff768896713459207350ea940c82dac88f6962359315cfb0c70980db1762e87.
