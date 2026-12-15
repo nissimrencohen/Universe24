@@ -2989,3 +2989,18 @@ Review verdict: OK with amendments. All are adopted.
 - **Checks (reviewer).** 'dev' and 'b' are unchanged; rt36 gives the 4 values; no crash path. Cost about 15–20 s per
   iteration (about 30 min for 100 iterations). A CMIN ending (c ≥ 0.06) is likely, as in N57.
 - **Frozen:** sha256 `e48_n36_37.py` = c97194f0f3219769f42c44a6a937a06a1e796cca1e81608e7afa64e9ccef5e38.
+
+## N58 result (`n36_0+_B_ball.json`, all four b_j, floor B): H58 **inconclusive** (max|b| 0.235 → 0.102, then the CMIN floor)
+- **Path.** max_j |b_j|: 0.235 → 0.143 (it 10) → 0.119 (it 20) → 0.104 (it 30) → **0.102** (it 38). The trust region
+  collapsed at iteration 40 with {c < CMIN: 2}; c went 0.113 → 0.145 (it 15) → 0.060. Path 4.81, no tracking
+  failures. The largest step |Δb_j| is 0.031, so there is no swap flag.
+- **Rule (amendment 2).** Not ≤ 0.03. It is a floor ending, and the late rate (−0.0117 per unit path) is not below
+  half the mid rate (−0.0129), so it counts as still falling: inconclusive.
+- **Best point (a_j, b_j):** (−0.117, −0.039), (−0.132, +0.003), (−0.062, −0.102), (−0.139, −0.026). The a_j spread is
+  0.077. Three clusters are nearly isotropic (|b| ≤ 0.04); j = 2 holds out at −0.102.
+- **Pattern (with N57).** The sum a_j + b_j (the axial value) stays near −1/6 (−0.156, −0.129, −0.164, −0.165) while
+  b_j falls. Removing the anisotropy moves the third order toward an isotropic c₃/c ≈ −1/8 to −1/6, not toward zero.
+  In both runs the descent drives c down to the CMIN floor.
+- **Reading.** Joint isotropy is not reached under floor B. The family seems to trade cubic anisotropy for an
+  isotropic negative third order, with the axial lock (F67) acting as an approximate constraint. Not a significance
+  claim.
