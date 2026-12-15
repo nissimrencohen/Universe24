@@ -2723,3 +2723,18 @@ Review verdict: OK with amendments. All are adopted.
 - **H52 (accelerating, as N49):** |dev@40| ≥ 0.120. Below that, the acceleration does not replicate.
 - **Reported (as in N49):** dev@20, path@40 (flag if > 3% from 6.67), dev at path 6.67, n_pinned trajectory, the
   largest step (swap flag at 0.05), the endpoint cluster separation, min c, and terms.
+
+## N47 result (`n36_0+_D.json`, gap 0.10, j = 0, +): H47 **met** (dev@40 0.073 < 0.086); the + side is weakly floor-sensitive
+- **Primary (restart-free):** dev@40 = **0.0729** (A 0.0575, B 0.0701; linear-trend prediction 0.0764, −-like
+  0.095). dev@20 0.0467 (A 0.0354, B 0.0443). Path@40 6.66.
+- **Secondary:** max dev over 100 iterations **0.0790** (< 0.10). Budget-limited (maxit), path 14.10, no tracking
+  failures, largest step 0.0024 (no swap flag). At the end: 1 wall ((11,12)) at the 0.10 floor; n_pinned 5–7 late.
+- **Saturation.** Rate per unit path: +0.0017 (iterations 33–66), +0.0006 (66–99). dev by tens: 0.018, 0.026,
+  0.049, 0.064, 0.073, 0.076, 0.077, 0.078, 0.078, 0.079.
+- **c ceiling.** c rises 0.113 → **0.3332** and flattens just below 1/3, as in the A/B + continuations (0.333,
+  0.319). Final terms: T0 0.019, T1 0.152, T2 −0.092.
+- **N48 addition (from N8end):** Δdev +0.061 = ΔT0 +0.016, ΔT1 +0.007, ΔT2 +0.038.
+- **Reading (one cluster, one start).** Lowering the gap floor from 0.15 to 0.10 raises the j = 0 + level only
+  from 0.075 to 0.079, against 0.100 → 0.156 on the − side. The + side stalls where c approaches 1/3, with dev near
+  0.08, about half of the +1/6 needed for c₃ = 0 on the axis. The obstruction to axial nulling is therefore not the
+  gap floor. Whether c ≤ 1/3 is a structural bound of the family is open (candidate for an analytic check).
