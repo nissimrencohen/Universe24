@@ -1802,3 +1802,19 @@ Review verdict: OK with amendments. All are adopted.
   - **Disclosure:** the reviewer computed N32 at N8end in smoke: argmin 1.0 for all 4 clusters; s = 1 ratios 0.094,
     0.094, 0.019 and 0.021 (matching N29).
 - **Frozen:** sha256 `e40_n21_lockmap.py` = 6e4205d717ed0a12528b896dc3c5cb8ed28d9fb67fc2d237c4a401ecb8bfbd12; `e39_n18_20.py` = c4ec39094c7923ed038cdf668b08568627cdd5889d4919891136041938b3d3cd.
+
+## N32 result (`n32.json`): re-judged prediction **met**; control passes
+- **Prediction (argmin_s ≥ 0.9): met.**
+  - N8end: argmin s = 1.0, 1.0, 1.0, 1.0.
+  - T8: argmin s = 1.0, 1.0, **0.933**, 1.0. N19's failing cluster (0.867) moves inside the bar with y_meas.
+  - None is flat-unresolved.
+- **Control (s = 1 ratios vs N29 Euclidean y_meas, 10%): passes.**
+  - N8end: 0.0936, 0.0936, 0.0187, 0.0207 (N29: 0.0936, 0.0936, 0.0187, 0.0207).
+  - T8: 0.1203, 0.0966, 0.0402, 0.0439 (N29: 0.1203, 0.0966, 0.0402, 0.0439).
+- **Descriptive.**
+  - Ratio at s = 0: 0.14–0.50. Clusters 1–2 fall steeply only for s > 0.8.
+  - For T8 cl3 the minimum is 0.0396 at s = 0.933, vs 0.0402 at s = 1.
+- **Disclosure.** The reviewer had seen the N8end values before the run. T8 was not seen.
+- **Reading.**
+  - With the p₄₈ artefact removed, the locked combination is the axial one (s ≈ 1), as in F71.
+  - The lock strength is F79/F80's: ~0.1 for clusters 1–2 and ~0.02–0.04 for clusters 3–4.

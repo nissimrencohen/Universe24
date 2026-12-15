@@ -934,3 +934,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 ## F81 — N28: the spinor (Weyl) third order plateaus at ≈ 0.25 as c is lowered to 0.06
 - Continuing the N27 Weyl descent with CMIN 0.06: c goes 0.10 → 0.06 while Weyl max|c₃|/c stays 0.25–0.27. Formally
   inconclusive (c at floor), but not c-limited. The vector cones' max rises to 0.26.
+
+## F82 — N32 (corrected N19): the partial lock is axial
+- With y = c₃/(measured slope), the minimising direction is s = 1 (pure axial) for 7 of 8 cluster×point cases, and
+  s = 0.933 for the other (bar s ≥ 0.9; N19's biased run failed by that one cluster).
+- s = 1 ratios reproduce N29's corrected values exactly. Off-axis ratios rise to 0.14–0.50.
