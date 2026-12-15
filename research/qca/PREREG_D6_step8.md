@@ -2629,3 +2629,21 @@ Review verdict: OK with amendments. All are adopted.
    path@40 differs by more than 3%.
 5. **n_pinned trajectory reported.** If the 0.10 floor never binds, dev@40 measures the unconstrained rate, not a
    dose point.
+
+## N49 result (`n36_3-_D.json`, gap floor 0.10, j = 3, −): H49 **met** (|dev@40| 0.156 ≥ 0.132); the response accelerates
+- **Primary:** dev@40 = **−0.1555**. dev@20 = −0.0564. Path@40 6.674 (A/B/C 6.67/6.68/6.53, within 3%, no flag).
+  dev at path 6.67 = −0.1555.
+- **Dose-response at iteration 40 (j = 3):** gap 0.25 → 0.049, 0.20 → 0.067, 0.15 → 0.100, 0.10 → **0.156**.
+  Increments 0.018, 0.033, 0.056. The value sits at the midpoint of the two fits (quadratic 0.147, 1/g line 0.163);
+  neither fit is preferred.
+- **The run.** It reached the solver target (dev = −0.20) at iteration 54, status "bar met", path 9.03, with no
+  tracking failures. Largest |Δdev| step 0.031 (< 0.05; no swap flag).
+  - At the endpoint, the tracked cluster (ω 2.186) is 0.32 rad from the nearest T cluster (0.83 at the start).
+- **Floor binding (amendment 5).** n_pinned (active linearised gap constraints) is 0 until about iteration 15, then
+  3–8 to the end. The retracted min gap stays at 0.1012–0.102, with no walls at the endpoint. The floor binds in the
+  step, so dev@40 is a dose point, not an unconstrained rate.
+- **Other quantities.** Min c 0.113 (the start; no CMIN confound). Terms start → end: T0 0.002 → 0.017,
+  T1 0.134 → 0.134, T2 −0.136 → −0.351. T2 carries all of the drift (consistent with N48).
+- **Reading (one cluster, one start).** At gap 0.10, c₃/c on the axis reaches −0.37, more than twice the "frozen"
+  −1/6. The − side's departure from −1/6 grows faster than linearly as the gap floor falls. On the − side, F67's
+  freeze is a gap-floor effect.
