@@ -25,6 +25,11 @@ NE = 64                                     # E scan points across the window
 P0_TIGHT = 0.5
 P0_REFINE = 0.3                             # roots whose bracket estimate of p0 is below this are counted, not refined
 RES_OK = 1e-6
+
+
+def jdump(o, **kw):
+    """json.dumps that accepts numpy scalars (a prefilter run was lost to an int64 once)."""
+    return json.dumps(o, default=lambda x: x.item() if hasattr(x, 'item') else str(x), **kw)
 NWIN = 192
 
 
@@ -71,7 +76,7 @@ def windows(procs, idxs=None):
     f = OUT / 'windows.json'
     old = json.loads(f.read_text()) if f.exists() else {}
     old.update(out)
-    f.write_text(json.dumps(old, indent=1))
+    f.write_text(jdump(old, indent=1))
     S.log('windows', out)
 
 
@@ -153,7 +158,24 @@ def roots_at_K(C, K, n, win, phis=PHIS, refine_all=False):
     return out
 
 
+def retry_mem(f, *a, tries=6):
+    """memory headroom is small (other programs hold ~20 GB of the 40 GB commit): wait and retry on MemoryError."""
+    import gc
+    for i in range(tries):
+        try:
+            return f(*a)
+        except MemoryError:
+            gc.collect()
+            S.log('MemoryError, retry', i + 1)
+            time.sleep(60 * (i + 1))
+    return f(*a)
+
+
 def job(t):
+    return retry_mem(_job, t)
+
+
+def _job(t):
     kind, idx, K, n = t
     c, C = coin(idx)
     win = json.loads((OUT / 'windows.json').read_text())[str(idx)]
@@ -173,12 +195,12 @@ def run(procs):
         jobs.append(('flat', FLAT, K, N_MAIN))
     S.log('P1b2 jobs', len(jobs))
     res = []
-    with mp.get_context('spawn').Pool(procs) as pool:
+    with mp.get_context('spawn').Pool(procs, maxtasksperchild=1) as pool:
         for r in pool.imap_unordered(job, jobs, chunksize=1):
             res.append(r)
             S.log('done', r['kind'], r['idx'], r['n'], round(r['sec']),
                   {k: (v['n_roots'], len(v['refined'])) for k, v in r['res'].items()})
-            (OUT / 'p1b2_runs.json').write_text(json.dumps(res))
+            (OUT / 'p1b2_runs.json').write_text(jdump(res))
     S.log('P1b2 saved', len(res))
 
 
@@ -251,7 +273,7 @@ def analyze():
         key = f'{ph:.6f}'
         out['control_flat'][key] = summary([r for r in res if r['kind'] == 'flat'], key)
     out['H_P1b2'] = 'PASS (pending break-it review)' if passed else 'FAIL'
-    (OUT / 'analysis.json').write_text(json.dumps(out, indent=1))
+    (OUT / 'analysis.json').write_text(jdump(out, indent=1))
     S.log('H-P1b2', out['H_P1b2'])
     for k, v in out['per'].items():
         S.log(k, {kk: v[kk] for kk in ('n_tight', 'mean_perK_vrms', 'free_pair_cm_vrms', 'ratio_to_constituent',
@@ -285,28 +307,43 @@ def tests():
             print(f'roots K={np.round(K, 3)} phi={phi:.3f} green={len(g)} brute={len(inside)} maxdiff={d} '
                   f'max_res={max(x["res"] for x in r["refined"]):.1e}', flush=True)
             assert d is not None and d < 1e-8
+            # velocities at n = 3: at n = 2 every root is exactly 2-fold degenerate (k = -k on the grid), so a finite
+            # difference on one sorted branch cannot test v1 there; at n = 3 and n = 8 no H gap is below 1e-8.
             t = 1.0 / np.tan(phi / 2)
-            rows = sorted(r['refined'], key=lambda x: -x['p0'])[:4] + r['refined'][:2]
+            r3 = roots_at_K(C, K, 3, win, [phi], refine_all=True)[f'{phi:.6f}']['refined']
+            rows = [x for x in sorted(r3, key=lambda x: -x['p0']) if x['hgap'] > 1e-6][:4] + \
+                   [x for x in r3 if x['hgap'] > 1e-6][:2]
             dk = 1e-5
             for x in rows:
                 for ax in range(3):
                     e = np.zeros(3); e[ax] = dk
-                    v2 = (fd_root(C, K + e, 2, (0, 0, 0), x['j'], t, x['E']) - fd_root(C, K - e, 2, (0, 0, 0), x['j'], t, x['E'])) / (2 * dk)
-                    sh = e * 2 / TWO_PI                      # grid shift of k1 by dk (n = 2)
-                    v1 = (fd_root(C, K + e, 2, sh, x['j'], t, x['E']) - fd_root(C, K - e, 2, -sh, x['j'], t, x['E'])) / (2 * dk)
+                    v2 = (fd_root(C, K + e, 3, (0, 0, 0), x['j'], t, x['E']) - fd_root(C, K - e, 3, (0, 0, 0), x['j'], t, x['E'])) / (2 * dk)
+                    sh = e * 3 / TWO_PI                      # grid shift of k1 by dk (n = 3)
+                    v1 = (fd_root(C, K + e, 3, sh, x['j'], t, x['E']) - fd_root(C, K - e, 3, -sh, x['j'], t, x['E'])) / (2 * dk)
                     err = max(abs(v2 - x['v2'][ax]), abs(v1 - x['v1'][ax]))
                     worst_v = max(worst_v, err)
                     if err > 1e-5:
                         print('   VELOCITY MISMATCH', x['E'], ax, v1, x['v1'][ax], v2, x['v2'][ax], x['hgap'])
-            print(f'   velocity FD check on {len(rows)} roots: worst |HF - FD| = {worst_v:.1e}', flush=True)
+            print(f'   n = 3 velocity FD check on {len(rows)} roots (p0 up to {max(x["p0"] for x in rows):.3f}): '
+                  f'worst |HF - FD| = {worst_v:.1e}', flush=True)
     assert worst_v < 1e-5
     print('ALL PASS (n = 2)')
 
 
+_PAIR = {}
+
+
 def prefilter_task(t):
+    return retry_mem(_prefilter_task, t)
+
+
+def _prefilter_task(t):
     idx, K, n, win, phi, j, Ea, Eb, p0_est = t
-    _, C = coin(idx)
-    pr = Pair(C, K, n)
+    key = (idx, tuple(np.round(K, 12)), n)
+    if key not in _PAIR:                                  # one Pair per worker (all tasks share K)
+        _PAIR.clear()
+        _PAIR[key] = Pair(coin(idx)[1], K, n)
+    pr = _PAIR[key]
     tt = 1.0 / np.tan(phi / 2)
     Er = brentq(lambda E: pr.eig(E)[j] - tt, Ea, Eb, xtol=1e-12, rtol=1e-12, maxiter=60)
     r = pr.analyse(Er, phi)
@@ -330,8 +367,8 @@ def prefilter_check(procs):
                 slope = (hs[i + 1, j] - hs[i, j]) / (Es[i + 1] - Es[i])
                 jobs.append((idx, K, N_MAIN, win, phi, j, Es[i], Es[i + 1], 1.0 / (2 * np.sin(phi / 2) ** 2 * slope)))
     S.log('prefilter roots', len(jobs))
-    with mp.get_context('spawn').Pool(procs) as pool:
-        rows = pool.map(prefilter_task, jobs, chunksize=2)
+    with mp.get_context('spawn').Pool(procs, maxtasksperchild=40) as pool:
+        rows = pool.map(prefilter_task, jobs, chunksize=4)
     tt = [x for x in rows if good(x) and x['p0'] >= P0_TIGHT]
     out = {'n_roots': len(rows), 'n_tight': len(tt), 'min_p0_est_of_tight': min([x['p0_est'] for x in tt], default=None),
            'max_abs_p0_est_err': max(abs(x['p0_est'] - x['p0']) for x in rows),
@@ -339,7 +376,7 @@ def prefilter_check(procs):
            'p0_hist': np.histogram([x['p0'] for x in rows if good(x)], bins=[0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1.0])[0].tolist(),
            'max_res': max(x['res'] for x in rows), 'min_hgap': min(x['hgap'] for x in rows),
            'dv12_median': float(np.median([x['dv12'] for x in rows]))}
-    (OUT / 'prefilter_check.json').write_text(json.dumps({'summary': out, 'rows': rows}))
+    (OUT / 'prefilter_check.json').write_text(jdump({'summary': out, 'rows': rows}))
     S.log('prefilter check', out)
 
 

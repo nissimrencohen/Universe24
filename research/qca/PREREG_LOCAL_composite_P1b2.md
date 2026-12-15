@@ -84,3 +84,17 @@ A PASS is called significant only after a fresh break-it review.
 ## Compute
 - 30 jobs (24 main + 2 convergence + 4 flat control), 16 processes, EcoQoS opt-out. One H(E) ≈ 1 s at n = 8, ≈ 3–4 s at n = 12.
   Estimated 2–3 h wall time. Outputs in ignored runs/P1b2_composite/.
+
+## Pre-run checks (2026-12-15, before the main run)
+- Windows (n = 192): coin 46 width 1.1080 (H-W2 1.1073 with one more bin), 21: 1.1034, 17: 1.0950; flat46: 3.0754.
+- n = 2 brute force: roots equal to 1e−12 (counts equal). Velocity test moved to n = 3: at n = 2 every root is exactly
+  2-fold degenerate (288 of 575 H gaps < 1e−8; none at n = 3 or n = 8), so a finite difference along one sorted branch
+  gives 0 for v1 there (first test run failed for this reason, not for a code error). At n = 3, HF v1 and v2 = FD to 2.6e−9.
+- Prefilter check (coin 46, first main K, n = 8, all 640 roots of both φ refined): 57 tight, **0 lost by the prefilter**
+  (smallest p0_est of a tight root 0.44 > 0.3; max |p0_est − p0| 0.08); residual ≤ 2.2e−12; min hgap 1.2e−5;
+  median |v1 − v2| 1.7e−4. p0 histogram (bins of 0.1): [0,0,5,11,567,9,0,18,15,15]: the bulk sits at 0.4–0.5, and a
+  separate group of 48 roots has p0 ≥ 0.7, so the p0 = 0.5 cut falls in a gap of the distribution, not on its bulk.
+- Disclosure: this check computed the full root set of one main K (coin 46) before the run; its velocities were not looked at.
+- Engineering: two earlier attempts ran out of memory (commit limit 40 GB, ~20 GB held by other programs) and one
+  lost its output to a JSON int64 error. Fixed: one Pair per worker, recycled workers, retry on MemoryError, 12 processes,
+  numpy-safe JSON. No result was read from the failed attempts.
