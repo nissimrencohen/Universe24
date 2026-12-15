@@ -1670,3 +1670,24 @@ Review verdict: OK with amendments. All are adopted.
     random covectors.
 - **Prediction (H29).** ratio_coin ≤ 0.05 for all 12 cluster × point values: the lock is chart-robust.
 - Script: `experiments/e45_n29_metric.py` (FD gradients h = 1e−5, as N21).
+
+### Review of N29 (one fresh reviewer) and amendments (before the registered run)
+- **Verdict: OK with amendments.**
+- **Reviewer checks.**
+  - The dual-norm ratio is basis-independent, ≤ 1, and equals the Euclidean ratio when G = I.
+  - G has full rank 49 (condition 12.6–25); KᵀGK has rank 29.
+- **Important caveat raised (affects F67/F72/F78).** The lock quantity y = c₃(C)/c uses c = 0.05 + p₄₈², a parameter
+  the coin does not depend on.
+  - On the family, c equals the cone slopes (≤ 1e−13). Off the family, moving p₄₈ changes y without changing the walk.
+  - So ∂y/∂p₄₈ = −2p₄₈·y/c is an artefact of the full gradient. The reviewer estimates it at 0.40–0.74 of the
+    Euclidean full-gradient norm (0.6–0.8), and it adds |y|/c to the coin-metric norm.
+  - This inflates the denominators of the lock ratios and biases them low.
+- **Amendments (all applied).**
+  1. **Primary quantity: y_meas = c₃(C)/s**, with s the measured + band H1 slope along z, so ∂y_meas/∂p₄₈ = 0.
+     - Checks: y_meas = y, and Kᵀ∇y_meas = Kᵀ∇y, both reported.
+     - Report the Euclidean and coin ratios for both y_meas (primary) and the registered y.
+  2. Coin-only metric G_C with K_C = K[:48]; the arbitrary (2p₄₈)² weight drops out.
+  3. Null from G-isotropic covectors g = Lξ (L = Cholesky factor of G_C).
+- **Decision.** H29 is judged on ratio_coin (y_meas) ≤ 0.05 for all 12 values. If the Euclidean y_meas ratios differ
+  materially from N14/N21's, F67/F72/F78 must be corrected.
+- **Frozen:** sha256 `e45_n29_metric.py` = bfd9569c46ec0ba96305da645787668a65a463256e32efa148d72348acc83977.
