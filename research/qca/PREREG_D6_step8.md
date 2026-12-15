@@ -2259,3 +2259,5 @@ Review verdict: OK with amendments. All are adopted.
 - **Amendment 3:** 1-iteration smoke test (tag `_n41smoke`) for the new acceptance line. Its value is disclosed.
 - **Amendment 4:** a final value in 0.01–0.04 triggers a recheck of c₃ at Cauchy r = 0.01.
 - **Reviewer disclosure.** The N39 endpoint values (already recorded) and its slopes (~1e−14 ×2, 0.10934 ×4).
+- **Smoke test (disclosed).** The JSON is written. After 1 iteration at floor B: max|c₃|/c 0.0695 and min gap 0.150,
+  i.e. the gap immediately moves to the new floor. The registered N41 run starts from the N39 endpoint.
