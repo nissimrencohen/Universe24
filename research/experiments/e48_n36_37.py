@@ -78,7 +78,9 @@ def n36(j, sgn):
     FL = os.environ.get('N36_FLOOR', 'A')                               # N38: floor B = (gap 0.15, CMIN 0.06); default unchanged
     if FL == 'B':
         E17.GAP, N8.CMIN = 0.15, 0.06
-    tag = f'_n36_{J}{sgn}' + ('' if FL == 'A' else '_B') + SUF
+    elif FL == 'C':                                                     # N44: intermediate gap floor
+        E17.GAP, N8.CMIN = 0.20, 0.06
+    tag = f'_n36_{J}{sgn}' + ('' if FL == 'A' else '_' + FL) + SUF
     N8.run(14, maxit=int(os.environ.get('N36_MAXIT', '40')), start=START, tag=tag)
     d = json.loads((N8.OUT / f'n8{tag}_14.json').read_text())
     pe = np.array(d['p']) if 'p' in d else None
@@ -106,7 +108,7 @@ def n36(j, sgn):
             'H36_refuted': cls == 'refuted', 'H36_confined_claim': cls == 'confined'}
     summ['floor'] = FL
     summ['start_file'] = START
-    (N8.OUT / (f'n36_{J}{sgn}' + ('' if FL == 'A' else '_B') + SUF + '.json')).write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
+    (N8.OUT / (f'n36_{J}{sgn}' + ('' if FL == 'A' else '_' + FL) + SUF + '.json')).write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
 
 
 def n37():

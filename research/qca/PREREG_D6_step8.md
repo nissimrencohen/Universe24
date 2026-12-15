@@ -2387,3 +2387,17 @@ Review verdict: OK with amendments. All are adopted.
    guarded on the json.
 - **Reviewer disclosure.** Start check: re-retraction 1.6e−14, u1 2.6e−15, t₂ 8.4e−16, dev −0.17595, c 0.3194,
   4 gaps pinned at 0.15.
+
+## N44 (own idea; dose-response of the gap floor): intermediate floor gap 0.20
+- **Question.** N40 vs N40b suggest that the gap floor sets the confinement. For cluster j = 3, − direction, from
+  N8end: floor A (0.25) reached |dev| 0.058 in 100 iterations; floor B (0.15) reached 0.176.
+- **Method.** e48 n36 j = 3, sign −, from N8end, floor C (gap 0.20, CMIN 0.06), maxit 100 (one run, same total
+  budget as N36 + N40). Env N36_FLOOR=C, N36_MAXIT=100. Output `n36_3-_C.json`.
+- **H44 (graded):** max |dev| ≥ 0.10.
+  - Also reported: the final |dev| relative to A (0.058) and B (0.176); the gap at the floor; c; late rate; T0, T1,
+    T2.
+  - Classes as in N36; the start |dev| ≈ 0, so the class logic is valid here.
+- **Code change.** Floor 'C' was added to e48; output names use `_<FL>`. B and A names are unchanged (`_B`, none),
+  and default behaviour is unchanged. The running N40b chain loads this file for its last run (1+, floor B,
+  identical behaviour).
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 82dd2546eb60ae0404d5ed9e6c5df643a1dfdb359e5e9d5c10ee46d5c30f139f.
