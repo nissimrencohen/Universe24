@@ -2764,3 +2764,13 @@ Review verdict: OK with amendments. All are adopted.
    endpoint, the wall). The frozen code stores no intermediate p, so this is adopted as: the separation at the
    endpoint, plus the min_gap trajectory from path_terms at iterations 20 and 40. The run is flagged wall-limited if
    the separation sits at 0.10.
+
+## N54 (own idea; supports N51's dose comparison): an ℓ₈ point at gap 0.25
+- **Why.** The N51 review noted that the dose points mix objectives (gap 0.25 ℓ₂ in N39; gap 0.15 ℓ₈ in N46). This
+  gives an ℓ₈ point at gap 0.25.
+- **Method.** e37 `resume 0_n39 0` with `N16_P=8`, `N16_TAG=_n54`, `N16_MAXIT=60`, and default floors (gap 0.25,
+  CMIN 0.10, as in N39). Output `n16_0_n54.json`. e37 unchanged (56a949c7…).
+- **H54 (the objective matters little, as in N46's −3.6%):** final max|c₃|/c within 6% of N39's 0.0755
+  (≥ 0.0710). A drop below 0.0710 means ℓ₈ matters at gap 0.25, and N51's dose points must then be compared ℓ₈
+  to ℓ₈ only.
+- **Reported:** max history, gaps at 0.25, equalisation count, c − 0.10.
