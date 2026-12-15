@@ -2927,3 +2927,19 @@ Review verdict: OK with amendments. All are adopted.
   tracking failures.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a42f2ef307f29024d26708c7b16d8c1f32a0dd0b1df7fa1c5c316c1f1532d0ab.
   The running N56 loaded the earlier file.
+
+### Review of N57 (one fresh reviewer): code correct; OK with amendments; adopted
+- **Checks (reviewer).** b = 2(y_z − y_[110]) matches N55 to 1e−16, with the [111] residual ≤ 1.4e−15. Both axes use
+  the top (+c) band, and y = c₃/s is invariant under a band flip. An objective evaluation takes 0.018 s (vs 0.016 s
+  for dev), about +1 s per iteration against 5 s for kernel_nogap. Tracking is unchanged.
+1. **Ending order.** max b ≥ 0 → met. Otherwise, a floor or budget ending with b < −0.03 → the stall rule (middle vs
+   last third, Δb per unit path; late < half of mid → refuted-by-stall, else inconclusive). Every other ending
+   (no-decrease, or b in [−0.03, 0)) → refuted.
+2. **Informative outcome:** H57 is close to predictable (N55's 0+_D already reached b = +0.17 for j = 0, at floor D;
+   floor B here is more conservative). Pre-registered secondary: **|a| ≤ 0.03 at the b = 0 crossing reads
+   "isotropic-like"** (c₃ nearly zero in all directions); otherwise a at the crossing is reported as the isotropic
+   third order.
+3. PATHX records s₁₁₀ − c (code change, 2 lines), and c is already recorded.
+4. The JSON fields `class` and `H36_refuted` fire on |b + 1/6| ≥ 0.10 and are meaningless here.
+- **Frozen:** sha256 `e48_n36_37.py` = 
+7e12257931fbccc07599f839d4317da9097d1390738a50ad7fd0bfd55d1ea1ad

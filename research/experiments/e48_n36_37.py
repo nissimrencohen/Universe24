@@ -63,7 +63,8 @@ def tcl_hook(p):
     if tc is not None:
         r = A.decomp(C, tc[J], Z); REF = tc[J]['omega']; PATH.append(objval(C, tc[J], r))
         aa, bb = ab(C, tc[J], r) if OBJ == 'b' else (None, None)
-        PATHX.append({'a': aa, 'b': bb, 'dev': r['dev'], 'c': r['c'], 'T0': r['T0_c2over6'], 'T1': r['T1_P0weight'], 'T2': r['T2_K'],
+        s110 = float(np.linalg.eigvalsh(H1(tc[J]['B'], XY))[2]) - r['c'] if OBJ == 'b' else None   # N57 amendment 3
+        PATHX.append({'a': aa, 'b': bb, 's110_minus_c': s110, 'dev': r['dev'], 'c': r['c'], 'T0': r['T0_c2over6'], 'T1': r['T1_P0weight'], 'T2': r['T2_K'],
                       'min_gap': float(N8.gaps(p).min()) if N8.gaps(p) is not None else None})   # N40 amendments 5-6
     return _tcl0(p)
 
