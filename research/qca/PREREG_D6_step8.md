@@ -2341,3 +2341,19 @@ Review verdict: OK with amendments. All are adopted.
      dev −0.070 over path 5.6 and then slowed, with 10–11 gaps pinned. I wrote that line before the run finished.
      Only 3− (floor A) stalled at path 1.7.
   6. F90 counts clusters from 1; N42's j counts from 0.
+
+## N43 (own idea, discriminating; follows F90): is the + saturation (toward third-order nulling) local too?
+- **Motivation.** F90: the − direction moves dev freely once away from N8end, while the + direction saturated near
+  0.06–0.075, starting from N8end-region points.
+  - If the saturation is a local feature like the old "freeze", a + descent started from a refuting endpoint (where
+    the family gradient is large) should move dev upward substantially.
+- **Method.** e48 n36 with j = 3, sign +, floor B, 60 iterations.
+  - Start: the N40b 3− endpoint (`n8_n36_3-_B_c_14_r.json`, retracted once: move 1.3e−12, next move 1.6e−14).
+  - Start dev = −0.176. Target +0.2. Env N36_START, N36_SUFFIX=_x, N36_FLOOR=B, N36_MAXIT=60.
+  - Output `n36_3+_B_x.json`. Same classes as before.
+- **H43 (saturation is global):** the final dev stays ≤ −0.076, i.e. the upward change Δdev ≤ +0.10 from −0.176.
+  - Refuted if Δdev > +0.10.
+  - Reported: Δdev; the late rate; whether dev crosses 0 and +0.07 (the N40 + plateau); c trajectory; T0, T1, T2.
+  - Note: moving back toward −1/6 retraces part of the path; Δdev > 0.10 alone does not mean nulling is reachable.
+    **Reaching dev ≥ +0.10 would be the significant outcome** (|c₃/c| ≤ 0.067, below the N40 plateau).
+- **Limits.** One start, one cluster, floor B.
