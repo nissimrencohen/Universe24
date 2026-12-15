@@ -2080,3 +2080,19 @@ Review verdict: OK with amendments. All are adopted.
   - Lowering max|c₃|/c by 0.016 costs max|t₂| 6e−3; by 0.09 it costs ~0.08.
   - The second- and third-order targets are in direct conflict near this family, and the third order is also hard
     with U1 alone.
+
+## N39 (own idea, discriminating): with U1 alone, can the cone third order be driven toward zero?
+- **Motivation.** F88's λ ≤ 0.001 points reached max|c₃|/c ≈ 0.08, but every λ ended at maxit (30 iterations).
+  "Hard with U1 alone" is untested beyond 30 iterations.
+- **Method.** e37 `resume 0.001 0` (env `N16_TAG=_n39`, `N16_MAXIT=120`): λ = 0, minimising ‖c₃/c‖ over the
+  12 cone components with U1 exact.
+  - Start: the λ = 0.001 endpoint (max|c₃|/c 0.077).
+  - Same acceptance as N16: gap ≥ 0.25, c ≥ 0.10, cone check. Output `n16_0_n39.json`.
+- **H39:** after ≤ 120 iterations, max|c₃|/c ≥ 0.04.
+  - **Refuted** if it falls below 0.04.
+  - If it reaches ≤ 0.01 with the cone checks passing, that is a significant claim ("third-order cone flatness is
+    reachable with U1 alone"). It would get a second, adversarial reviewer before being reported as such.
+- **Reported:** status (maxit, no decrease, or clusters in FD), max|t₂| (descriptive), c, min gap, the iteration
+  history of max|c₃|/c.
+- **Limits.** Local LM from one start; the objective is the norm, not the max.
+- **Frozen (pending review):** sha256 `e37_n16_pareto.py` = 3fe0c4e15928cab5759300a4e2a83a20a3fffb5abdb10406270587c5ffac7095.

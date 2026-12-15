@@ -1,7 +1,7 @@
 """N16 (PREREG_D6_step8): Pareto front between third-order c3/c and tensor second order t2, with U1 kept exact.
 Minimise ||r~||^2 + lam ||t2/c||^2 in the U1 tangent; LM step; retraction onto U1 (+gap hinge) via e19 lm_combined(sectors=()).
 Run (repo venv): python e37_n16_pareto.py <lam> -> runs/E26_tnodes/n16_<lam>.json"""
-import json, sys, time
+import json, os, sys, time
 import numpy as np
 import e17_universal_cone as E17
 import e19_second_order as E19
@@ -67,7 +67,7 @@ def run(lam, maxit=30, p=None):
                 'max_t2': float(np.abs(pr[1]).max() * N8.cval(p)), 'c': N8.cval(p), 'min_gap': float(N8.gaps(p).min()),
                 'cone_slopes': N8.slopes(p)},
                 'hist': hist, 'p': p.tolist(), 'secs': time.time() - t0})
-    (OUT / f'n16_{lam:g}.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
+    (OUT / f'n16_{lam:g}{os.environ.get("N16_TAG", "")}.json').write_text        # N39: tag avoids overwriting(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + '\n')
     log('N16 DONE', lam, status, out['final'])
     return p
 
@@ -80,6 +80,6 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'resume':                      # container restart: continue the chain from a finished lambda's endpoint
         p = np.array(json.loads((OUT / f'n16_{sys.argv[2]}.json').read_text())['p'])
         for lam in [float(x) for x in sys.argv[3].split(',')]:
-            p = run(lam, p=p)
+            p = run(lam, p=p, maxit=int(os.environ.get('N16_MAXIT', '30')))
     else:
         run(float(sys.argv[1]))
