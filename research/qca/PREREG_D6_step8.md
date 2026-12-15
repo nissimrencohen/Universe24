@@ -2439,3 +2439,14 @@ Review verdict: OK with amendments. All are adopted.
 - **H45 (graded replication):** 0.15 ≤ f@40 ≤ 0.85, i.e. strictly between the A-like and B-like regimes. Outside
   that range the N44 grading does not replicate.
 - min c reported (CMIN confound if < 0.10). Descriptive only.
+
+### Review of N45 (one fresh reviewer): OK with amendments; adopted
+- **Checks (reviewer).**
+  - The reference values are correct: dev_path[i] is iteration i, all of the first 40 iterations were accepted, and
+    there were no tracking failures.
+  - The frozen sha is current.
+  - The starts match: dev₀ 0.00076, min c 0.113.
+1. **H45 aligned to N44's cutoffs: 0.25 ≤ f@40 ≤ 0.75.** |f@40 − 0.35| is reported as the replication distance.
+2. Also reported: f@20, dev vs path length (N44 at iteration 40: C 6.53, A 6.67, B 6.68 path units), n_pinned and
+   the walls.
+3. The commit message's "cluster 3" counts from 1 (F90 convention); N45 is j = 2.
