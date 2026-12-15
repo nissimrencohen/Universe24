@@ -2941,5 +2941,4 @@ Review verdict: OK with amendments. All are adopted.
    third order.
 3. PATHX records s₁₁₀ − c (code change, 2 lines), and c is already recorded.
 4. The JSON fields `class` and `H36_refuted` fire on |b + 1/6| ≥ 0.10 and are meaningless here.
-- **Frozen:** sha256 `e48_n36_37.py` = 
-7e12257931fbccc07599f839d4317da9097d1390738a50ad7fd0bfd55d1ea1ad
+- **Frozen:** sha256 `e48_n36_37.py` = 7e12257931fbccc07599f839d4317da9097d1390738a50ad7fd0bfd55d1ea1ad
