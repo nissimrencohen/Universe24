@@ -1712,3 +1712,15 @@ Review verdict: OK with amendments. All are adopted.
 - **Implementation error (mine, recorded).** Since N14 the lock ratios used y = c₃/c(p₄₈), whose full gradient includes
   a direction (p₄₈ off the family) that does not change the walk. N21, N23 and N24 inherit this: their family-side
   numbers are valid, but their ratios are biased low. Their bars (median ≤ 0.05 etc.) were judged on biased ratios.
+
+## N30 (correction rerun of N21 with y_meas; bar re-judged)
+- **Same sample as N21:** 6 bases, seeds 2100 + node (N8end 2199), t ∈ {0.1, 0.2, 0.4}, 2 per t. The same accept rules
+  give the same points, since retraction is deterministic.
+- **Only change:** the ratio uses y_meas = c₃/(measured + band slope) (env `N21_YMEAS=1`, tag `n30`). This removes
+  the p₄₈ artefact (F79).
+- **Re-judged N21 bar.** Pooled median ≤ 0.05 and p90 ≤ 0.10 (bases included). Also report per base, per cluster
+  and Spearman(c, ratio).
+- **Expectation, stated in advance from N29.** Clusters 1–2 at ~0.1, so p90 > 0.10 and the N21 bar likely fails on
+  corrected ratios. Clusters 3–4 are expected to pass on their own (reported per cluster; not a separate bar).
+- Run on 1 core: `N21_YMEAS=1 N21_TAG=n30 e40 8 10 12 16 18 n8end`, then `N21_TAG=n30 e40 analyse`.
+- e40 changes: `ymeas`, `_measure(p, yf)`, and the tagged analyse output (default behaviour unchanged).

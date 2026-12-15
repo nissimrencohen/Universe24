@@ -42,10 +42,28 @@ def cauchy_ok(p):
     return d <= 1e-8, d
 
 
+YMEAS = os.environ.get('N21_YMEAS') == '1'                 # N30: y = c3 / measured + band slope (no p48 artefact)
+
+
+def ymeas(p, with_omega=False):
+    from e29_n6_tensor3 import H1
+    C = E17.coin(p[:48]); tc = matched(C)
+    if tc is None:
+        return None
+    y = np.array([cplus(C, k, DIRS[0]) / np.linalg.eigvalsh(H1(k['B'], DIRS[0]))[2] for k in tc])
+    return (y, np.array([k['omega'] for k in tc])) if with_omega else y
+
+
 def measure(p):
-    K = kernel_nogap(p); rows = []; _, w0 = yz(p, True)
+    if YMEAS:
+        return _measure(p, ymeas)
+    return _measure(p, yz)
+
+
+def _measure(p, yf):
+    K = kernel_nogap(p); rows = []; _, w0 = yf(p, True)
     for e in np.eye(49):
-        A, B = yz(p + H * e, True), yz(p - H * e, True)
+        A, B = yf(p + H * e, True), yf(p - H * e, True)
         if A is None or B is None:
             return None
         if max(np.abs(np.angle(np.exp(1j * (A[1] - w0)))).max(), np.abs(np.angle(np.exp(1j * (B[1] - w0)))).max()) > 1e-3:
@@ -53,7 +71,7 @@ def measure(p):
         rows.append((A[0] - B[0]) / (2 * H))
     J = np.array(rows).T
     g = gaps(p)
-    return {'c': cval(p), 'y': yz(p).tolist(), 'ratio': (np.linalg.norm(J @ K, axis=1) / np.linalg.norm(J, axis=1)).tolist(),
+    return {'c': cval(p), 'y': yf(p).tolist(), 'ratio': (np.linalg.norm(J @ K, axis=1) / np.linalg.norm(J, axis=1)).tolist(),
             'dimK': int(K.shape[1]), 'min_gap': None if g is None else float(g.min())}
 
 
@@ -137,7 +155,7 @@ def analyse():
            'spearman_c': spearman(c, r), 'alpha_loglog': float(np.polyfit(np.log(c), np.log(r), 1)[0]),
            'c_range': [float(c.min()), float(c.max())], 'null_ratio': float(np.sqrt(np.mean([m['dimK'] for m in pts]) / 49))}
     res['bases_passing'] = int(sum(v['pass'] for v in res['per_base'].values()))
-    (OUT / 'n21.json').write_text(json.dumps(res, indent=1) + '\n'); log('N21 ANALYSE', res)
+    (OUT / f'{TAG}.json').write_text(json.dumps(res, indent=1) + '\n'); log('N21 ANALYSE', TAG, res)
 
 
 def analyse_n23():
