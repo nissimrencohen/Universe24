@@ -830,7 +830,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - rms deviation from the lattice term is 0.041–0.042 for c = 0.113 → 0.060.
 - The max component stays at the lattice-baseline z-band ≈ 1/6.
 
-## F67 — N14: the family nearly locks the axial third-order coefficients
+## F67 — N14: the family nearly locks the axial third-order coefficients **[ratios biased low — see F79]**
 - The z-components of cone c₃/c have full-space gradients of 0.6–0.8, but within the tensor-null family only
   0.005–0.014 (1–2%).
 - So the max component (≈ 1/6, at the lattice baseline) is nearly frozen on the family. This explains F60, F62 and
@@ -861,7 +861,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - Fifth-order axial y₅: ratio 0.05–0.30 (bar 0.05, not met), vs 0.006–0.025 for y₃. y₅ is not at the sin-law value.
 - The lock is a third-order, axial near-degeneracy, not an all-orders axial structure.
 
-## F72 — N21: the axial third-order lock holds across sampled neighbourhoods of the family, and weakens with c
+## F72 — N21: the axial third-order lock holds across sampled neighbourhoods of the family, and weakens with c **[ratios biased low — see F79]**
 - 42 family points (6 bases + 36 probes within distance ≲ 0.3): the family/full gradient ratio of the z c₃/c has
   median 0.018, p90 0.035, max 0.049 (null 0.77). Every base passes on its own.
 - The ratio grows with c (Spearman 0.76, p ≈ 1e−4; pooled log-log slope 2.1, per cluster 0.7–3.2; c = 0.11–0.21).
@@ -875,7 +875,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - So no few-pair reduced model explains the lock (in this frozen attribution convention). F67 stands as a collective
   near-degeneracy, supported by F70/F72, but without an analytic mechanism.
 
-## F74 — N23: at c ≈ 0.06 the axial lock tightens for three of four cone clusters
+## F74 — N23: at c ≈ 0.06 the axial lock tightens for three of four cone clusters **[ratios biased low — see F79]**
 - Near the N10b endpoint (c = 0.057–0.062, gap floor 0.15), the pooled median family/full ratio is 0.0077, vs 0.018
   at c = 0.11–0.21 (N21).
 - Clusters 3 and 4 tighten ~4× (to 0.0035 and 0.0037) and cluster 1 1.4×. Cluster 2 loosens (0.025 → 0.039).
@@ -904,9 +904,22 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - The family's third-order obstruction is therefore sector-specific: locked for vectors, merely c-limited for spinors
   (so far).
 
-## F78 — N24: the axial lock persists to distance ~2 from the bases, and its strength depends on c, not distance
+## F78 — N24: the axial lock persists to distance ~2 from the bases, and its strength depends on c, not distance **[ratios biased low — see F79]**
 - 23 family probes at t = 0.8 and 1.6 from 6 bases (distance 0.6–2.0): median family/full ratio 0.018–0.019, p90
   ≤ 0.035 (bar met).
 - The ratio is uncorrelated with distance (Spearman −0.05) and strongly correlated with c (+0.94).
 - With F72/F74, the axial third-order lock is a property of the tensor-null family at large, controlled by c, within
   the sampled region (c 0.06–0.21).
+
+## F79 — N29 CORRECTION: the axial-lock ratios since N14 were biased low by a parameter artefact; the lock is real but weaker for clusters 1–2
+- The ratio used y = c₃/c with c = 0.05 + p₄₈², a parameter the coin does not depend on. Its full gradient contained
+  an artefact direction (p₄₈ off the family) worth 0.4–0.74 of the norm.
+- With y_meas = c₃/(measured slope), the family gradient is unchanged (to 2e−9) but the full gradient is smaller. The
+  corrected ratios (Euclidean, and coin metric, which agree within ~30%) at N8end, T8 and N10b are:
+  - clusters 3–4: **0.008–0.044** (still strongly locked; null 0.78);
+  - clusters 1–2: **0.085–0.15**, vs the 0.012–0.039 reported.
+- F67's "1–2%" holds only for clusters 3–4. F72/F78's bars (median ≤ 0.05) were judged on biased ratios, and their
+  medians would roughly triple to sextuple. The qualitative findings survive: a lock well below the null, near-axial,
+  c-dependent, persisting with distance. The quoted numbers do not.
+- F76 (Weyl unlocked) used the same y = c₃/c form, so its ratios are also biased low. Since they were already
+  0.22–0.94, the "unlocked" reading strengthens.

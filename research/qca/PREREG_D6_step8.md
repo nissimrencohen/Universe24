@@ -1691,3 +1691,24 @@ Review verdict: OK with amendments. All are adopted.
 - **Decision.** H29 is judged on ratio_coin (y_meas) ≤ 0.05 for all 12 values. If the Euclidean y_meas ratios differ
   materially from N14/N21's, F67/F72/F78 must be corrected.
 - **Frozen:** sha256 `e45_n29_metric.py` = bfd9569c46ec0ba96305da645787668a65a463256e32efa148d72348acc83977.
+
+## N29 result (`runs/E26_tnodes/n29.json`): primary prediction **not met**. Registered version met. **Correction to F67/F72/F74/F78.**
+- Checks: y_meas = y to ≤ 5e−14; Kᵀ∇y_meas = Kᵀ∇y to ≤ 2e−9 (the family gradient is unchanged; only the full gradient
+  had the artefact). Null (G-isotropic) 0.78.
+- Ratios per cluster (cl1, cl2, cl3, cl4):
+  | pt | Euclid, registered y | Euclid, y_meas | coin metric, y_meas |
+  |---|---|---|---|
+  | N8end | 0.012, 0.022, 0.006, 0.007 | **0.094, 0.094, 0.019, 0.021** | **0.121, 0.105, 0.019, 0.020** |
+  | T8 | 0.017, 0.025, 0.015, 0.016 | **0.120, 0.097, 0.040, 0.044** | **0.152, 0.107, 0.039, 0.041** |
+  | N10b | 0.012, 0.039, 0.004, 0.004 | **0.085, 0.102, 0.008, 0.009** | **0.133, 0.120, 0.010, 0.010** |
+- **H29 (coin metric, y_meas ≤ 0.05 for all 12):** not met. Clusters 1–2 are at 0.10–0.15; clusters 3–4 at 0.010–0.041
+  pass. The registered-y version would pass (all ≤ 0.05), but it carries the p₄₈ artefact.
+- **Reading.**
+  - The p₄₈ artefact inflated the full-gradient denominators of every lock ratio since N14. Removing it raises the
+    ratios 3–8×.
+  - The lock is real but weaker than reported. Clusters 3–4 stay strongly locked (0.01–0.04, i.e. 20–80× below the
+    null). Clusters 1–2 are only moderately constrained (0.09–0.15, about 5–8× below the null).
+  - Coin-metric and Euclidean y_meas ratios agree within ~30%, so the chart is not the issue; the denominator was.
+- **Implementation error (mine, recorded).** Since N14 the lock ratios used y = c₃/c(p₄₈), whose full gradient includes
+  a direction (p₄₈ off the family) that does not change the walk. N21, N23 and N24 inherit this: their family-side
+  numbers are valid, but their ratios are biased low. Their bars (median ≤ 0.05 etc.) were judged on biased ratios.
