@@ -3004,3 +3004,15 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** Joint isotropy is not reached under floor B. The family seems to trade cubic anisotropy for an
   isotropic negative third order, with the axial lock (F67) acting as an approximate constraint. Not a significance
   claim.
+
+## N59 (own idea; control for F96): does removing the anisotropy need small c?
+- **Why.** N57 and N58 both drove c to the CMIN floor (0.06) while |b| fell. If isotropy is tied to small c, a CMIN
+  of 0.10 should stop N58's descent near the max|b| it had when c passed 0.10 (≈ 0.115 at iterations 20–25).
+- **Code.** e48 floor 'F' = (gap 0.15, CMIN 0.10), floor B's gap with floor A's CMIN; A–E unchanged.
+- **Run.** `N36_OBJ=ball N36_FLOOR=F N36_SUFFIX=_ball N36_MAXIT=100 e48 n36 0 +` from N8end → `n36_0+_F_ball.json`.
+- **H59 (isotropy is tied to small c):** min over the path of max_j |b_j| ≥ 0.11.
+  - Refuted (another route at c ≥ 0.10 does better) if ≤ 0.09.
+  - Graded in between.
+  - A budget ending while still falling is inconclusive (stall rule as N58).
+- **Reported:** the trajectory, c, best (a_j, b_j), a_j + b_j, the ending, and the swap flag (|Δb_j| > 0.05).
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 9ddd8339b607d482b6118bbc8048b95b470e86cbbddd19acd36cfe613b4eeeab.
