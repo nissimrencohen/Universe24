@@ -2783,3 +2783,20 @@ Review verdict: OK with amendments. All are adopted.
    a smaller drop is expected.
 3. **c − 0.10 is 0.0093.** If the final c is within 1e−3 of 0.10, the result is read as c-limited.
 4. The max's trend over the last 10 iterations is reported.
+
+### Review of N53 (one fresh reviewer): OK with amendments; adopted
+- **Checks (reviewer, on the N47 endpoint only).**
+  - hmats(B)[i] equals H1(B, e_i), and |s − c| ≈ 1e−14 on every axis.
+  - m = 1/3 holds per state (C₄z sectors), to 5e−16, for both bands of all 4 Weyl clusters, all labelled 'weyl'.
+  - The identity 1/3 − s = 2⟨b|P₋|b⟩ holds to 1e−16.
+1. The cone condition acts on the x axis (h₀); s on z follows from C₃, and h is traceless (C₂ₓ), so its eigenvalues
+   are ±s.
+2. **(c) becomes an identity check:** |w₋ − (1/3 − s)/2| ≤ 1e−12. It is algebraic, not an independent test.
+3. **(a) checks both s and cval.** The file list is frozen: all 52 `n8*_14*.json` present now (including `_r` files),
+   saved in `runs/E26_tnodes/n53_files.txt`. Files of runs still in progress are excluded.
+4. **(b) covers all 4 Weyl clusters, both bands, and all 3 axes.** cval and s agree only up to the U1 tolerance
+   (about 1e−10), so the bar in (b) is |s − c| ≤ 1e−8.
+5. **Broadened claim:** c ≤ 1/3 holds for every cone solution of any O-covariant coin (only the cone condition, m = 1/3
+   and D³ = D are used), not just this family.
+- **Script:** `experiments/e50_n53_cbound.py`, frozen sha256 d5d42c0f7883cf7a89fe1ab9ef0df6ae00d7f1d5f9df02efe4296f08f2d27352.
+  It runs as a short analysis (minutes) alongside the 4 jobs.
