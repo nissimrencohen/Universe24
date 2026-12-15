@@ -2752,3 +2752,15 @@ Review verdict: OK with amendments. All are adopted.
   - (c) At the N47 endpoint: the weight of b on D = −1 is ≤ (1/3 − c)/2 + 1e−8. This follows from
     1/3 − s = 2⟨b|P₋|b⟩, with P₋ the projector on D = −1.
 - Any failure of (a)–(c) refutes the lemma as stated.
+
+### Review of N52 (one fresh reviewer): OK with amendments; adopted
+- **Checks (reviewer).** sha matches; references per the N45 erratum (−0.0584). Predictions recompute (0.1382,
+  0.1447, 0.1205). Swap risk is low: the nearest other dim-3 cluster is ≥ 0.52 rad away.
+1. **Early target.** If the target is reached before iteration 40, H52 counts as met, and this is stated.
+2. **Exponential fit** gives 0.122, so 0.120–0.13 is reported as weak acceleration. The increment ratio is reported
+   against j = 3's 1.72 (which predicts 0.143 for j = 2).
+3. **dev@20 references:** A −0.0156, C −0.0227, B −0.0361.
+4. **Nearest neighbour.** j = 2's nearest neighbour is the spinor doublet (0.313 rad at the start, 0.200 at the C
+   endpoint, the wall). The frozen code stores no intermediate p, so this is adopted as: the separation at the
+   endpoint, plus the min_gap trajectory from path_terms at iterations 20 and 40. The run is flagged wall-limited if
+   the separation sits at 0.10.
