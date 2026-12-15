@@ -1946,3 +1946,37 @@ Review verdict: OK with amendments. All are adopted.
   - So for the Weyl cones the lattice −1/6 cancels exactly and c₃/c = c²/6 + T2.
   - For T clusters, T1 varies (0.13–0.21 generic).
   - Likely a spinor-sector symmetry, not checked analytically.
+
+## Round 8, batch after N35: N36 and N37 (own ideas). Pre-registered before running; one reviewer for the batch.
+
+### N37 (analytic lemma, cheap check): the axial geometric weight m_b is fixed by symmetry for Weyl cones
+- **Lemma.**
+  - Every N′ row is a unit face vector (checked: entries in {−1, 0, 1}, one nonzero per row). So
+    Σ_axes D_axis² = I.
+  - For an O-covariant coin, a cluster space V is invariant. A C₃ about the body diagonal conjugates D_z² into D_x²
+    and D_y², so tr_V(P D_axis² P) = dim V / 3 for each axis.
+  - C₈ (the stabiliser of z) commutes with P D_z² P, and its sectors in V are 1-dimensional, so P D_z² P is diagonal
+    in the h basis.
+  - C₂ about x maps z → −z. It leaves D_z² invariant, flips h, and swaps the ± bands, so m_+ = m_−.
+  - Hence: **a 2-dim (Weyl) cluster has m_± = 1/3 exactly**, and a T cluster has m_+ = m_− = (1 − m₀)/2 with m_+
+    free.
+  - With N33: **axial Weyl c₃/c = c²/6 + T2 exactly** (T1 = 1/6 cancels the lattice −1/6), for every O-covariant
+    coin. This explains N35's observation.
+- **P37 (check on the seed-7 generic coins, all clusters, 3 axes):** Weyl |m − 1/3| ≤ 1e−12; T |m_+ − m_−| ≤
+  1e−12 and |Σm − 1| ≤ 1e−12; Σ D² = I exactly.
+  - Control (not a bar): the T m_+ spread across generic clusters is reported; the lemma predicts it is not fixed.
+  - Other clusters (4-dim spinor, 1-, 2-dim vector): tr/dim = 1/3 is reported.
+
+### N36 (own idea, discriminating): can the family move one cone's axial c₃/c away from −1/6?
+- F83 says the family keeps |dev| ≤ 0.046 at 13 points, but the points came from descents with other objectives.
+  This asks whether the family *confines* dev.
+- **Method.** From N8end, run N8's constrained trust-region descent (e32.run, retraction onto U1 + tensor null, gap
+  floor 0.25, CMIN 0.10, maxit 40) with rt patched to the single residual dev_j − (±0.2).
+  - dev_j is the exact closed form (z axis, + band) for matched cluster j.
+  - 8 runs: j = 0..3 × sign ±.
+- **H36 (confinement):** in every run, max |dev| along the accepted path ≤ 0.10. Start |dev| ≤ 0.039.
+  - If any run reaches |dev| ≥ 0.10 with all acceptance checks passed, the family does not freeze the axial value
+    near 1/6. "Frozen" (F67) is then refuted for that cluster.
+- **Reported:** final dev (recomputed), status, iterations, path length, final c, last rejects (walls, CMIN). A stall
+  at the gap or CMIN floor is reported as floor-limited, not as confinement by the family.
+- **Limits.** Local search from one start. Confinement here means within the floors and 40 iterations.
