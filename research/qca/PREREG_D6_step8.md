@@ -2974,3 +2974,18 @@ Review verdict: OK with amendments. All are adopted.
 - **Reported:** the max_j |b_j| trajectory, all (a_j, b_j) at the best point, c, n_pinned, walls, tracking failures.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 0c4b016522eeb8c125a52b5a1f26a3e1e0ba821d35614daf57fee943394fba9f.
   The running N56 loaded an earlier file.
+
+### Review of N58 (one fresh reviewer): not ready as frozen; amendments adopted before any run
+1. **Required fix.** For 4 rows, grt fell through to gap_rank_trunc, which keeps at most 3 singular values (at N8end
+   [0.290, 0.140, 0.034, 0.017] → rank 2, predicted residual 0.172 vs 2e−16 at full rank). That would have produced an
+   optimiser-made refutation. Fixed: grt returns the full Jacobian for 'ball' (tr_step already drops values below
+   1e−8·s0). One-line change, exactly as the reviewer specified.
+2. **Ending order:** ≤ 0.03 → met. Then a floor or budget ending while still falling → inconclusive. Then ≥ 0.06 →
+   refuted. Otherwise graded. A stall does not override the 0.03–0.06 band.
+3. **Ordering of matched clusters.** Only J is tracked. The frozen code stores no ω per cluster, so this is adopted
+   as: any step-to-step jump |Δb_j| > 0.05 in PATHX is flagged as a possible order swap.
+4. The run minimises the ℓ₂ norm while H58 is judged on the max; stated. The spread of a_j at the best point is
+   reported.
+- **Checks (reviewer).** 'dev' and 'b' are unchanged; rt36 gives the 4 values; no crash path. Cost about 15–20 s per
+  iteration (about 30 min for 100 iterations). A CMIN ending (c ≥ 0.06) is likely, as in N57.
+- **Frozen:** sha256 `e48_n36_37.py` = c97194f0f3219769f42c44a6a937a06a1e796cca1e81608e7afa64e9ccef5e38.

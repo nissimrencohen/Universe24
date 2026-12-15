@@ -80,7 +80,7 @@ _grt0 = N8.gap_rank_trunc
 
 def grt(Jm):                                                           # amendment 1: 1-row Jacobian
     U, s, Vt = np.linalg.svd(Jm, full_matrices=False)
-    if len(s) <= 1:
+    if len(s) <= 1 or OBJ == 'ball':                                    # N58 amendment 1: no rank cut for 'ball'
         return Jm, len(s), U[:, len(s):], s
     return _grt0(Jm)
 
