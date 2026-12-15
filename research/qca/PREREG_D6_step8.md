@@ -2223,3 +2223,14 @@ Review verdict: OK with amendments. All are adopted.
 - **Amendment 4:** the launch is guarded: N36_FLOOR=B is set explicitly, and a run is skipped if its output file
   exists.
 - **Amendment 5:** escaped backticks fixed.
+
+## N39 result (`n16_0_n39.json`): H39 **met**. With U1 alone, max|c₃|/c stays at 0.075.
+- The run reached maxit (120 iterations, all accepted).
+- **Final p:** max|c₃|/c = **0.0755** (bar ≥ 0.04). max|c₃|/(measured slope) agrees to 5e−13.
+  - max|t₂| 0.101, c 0.109, min gap 0.250 (at the floor).
+- **History.** 0.0744 (it 0) → 0.0757 (it 9) → 0.0755 from it 19 to it 119. The norm keeps falling slightly (it is
+  the objective) while the max stays flat.
+- **Reading.**
+  - Near this start, U1-preserving coins cannot lower the cone third order much below ~0.075 without hitting the gap
+    floor. The run ends at it with a pinned gap.
+  - Third-order cone flatness is not reachable locally with U1 alone (local; one start; the gap floor is active).

@@ -976,3 +976,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   at 0.080. The best unconstrained point (λ ≤ 0.001) is ~0.08.
 - No point gets near max|c₃|/c ≤ 0.01. The tensor-null constraint costs about 0.08–0.09 in max|c₃|/c, and U1 alone
   still leaves ~0.08 (local, 30 iterations per λ).
+
+## F89 — N39: with U1 alone the cone third order stalls at max|c₃|/c ≈ 0.075
+- 120 accepted LM iterations from the best N16 point leave max|c₃|/c flat at 0.0755 (H39 bar ≥ 0.04: met). The gap
+  floor (0.25) is active.
+- Together with F88: max|c₃|/c ≈ 0.075 is the local floor without the tensor constraint, and ≈ 1/6 with it.
