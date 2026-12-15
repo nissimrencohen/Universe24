@@ -2580,3 +2580,20 @@ Review verdict: OK with amendments. All are adopted.
   moves against the + direction. The + saturation is therefore a ceiling on raising T2 (making the coin term less
   negative), with only the c²/6 term left to move.
 - 1+_B_c, N43 and N47 are added when they finish.
+
+## N40b result (all 5 floor-B continuations): H40b **met** (3 of 5 reach |dev| ≥ 0.10); the + side soft-saturates
+| run | class | max \|dev\| | late rate / unit path (last third) | N38 late rate | ratio | path |
+|---|---|---|---|---|---|---|
+| 0+ | budget-limited | 0.0749 | +0.0003 | +0.006 | 0.05 | 4.60 |
+| 1+ | budget-limited | 0.0707 | +0.0002 | +0.0026 | 0.08 | 5.03 |
+| 1− | refuted (then CMIN, 21 it) | 0.1066 | −0.041 | −0.025 | 1.66 | 0.75 |
+| 2− | refuted | 0.1731 | −0.0019 | −0.009 | 0.21 | 7.29 |
+| 3− | refuted | 0.1760 | −0.0073 | −0.0070 | 1.05 | 7.40 |
+- **Slowdown criterion (late rate < half of N38's = soft saturation):** met by 0+, 1+ and 2−; not met by 3− and 1−.
+- **Reading.**
+  - Both + runs soft-saturate at 0.07–0.075 with c rising to 0.32–0.33. For 1+, ΔT0 +0.0053, ΔT1 −0.0021,
+    ΔT2 +0.0037 over the segment; as in N48, the + gain is mostly c²/6.
+  - The − side crosses 0.10 on 3 clusters. 2− slows only after −0.17, about 0.34 of the way from −1/6 to 0 for
+    c₃/c, i.e. well past F67's "frozen near −1/6" range.
+  - Budget-limited + runs stay formally inconclusive; the soft saturation is the registered descriptive reading.
+- **N48 table addition:** 1+_B_c Δdev +0.0070, ΔT0 +0.0053, ΔT1 −0.0021, ΔT2 +0.0037 (ΔT2/Δdev 0.53).
