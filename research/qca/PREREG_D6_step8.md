@@ -3073,3 +3073,16 @@ Review verdict: OK with amendments. All are adopted.
   - Budget ending while still falling: inconclusive (stall rule on the max|b| trajectory).
 - **Reported:** trajectory, min gap and walls (does the 0.10 floor bind?), max|c − c₀|, best (a_j, b_j, a_j + b_j),
   swap flag.
+
+### Review of N60 (one fresh reviewer): ready with amendments; adopted
+- **Checks (reviewer).** sha matches; no name clash. Re-retracting the start at floor D moves it 6.2e−12 (then
+  2.0e−13; Δc 9e−14), so no `_r` file is needed. Start min gap 0.1501; c₀ 0.113030; new drift bound 0.0871/40 = 0.0022.
+  The bars are not rigged: from gap 0.15 to 0.10 the − drift grew 56% and the + side 5%, and the 37% "met" drop sits
+  between them.
+1. **Restart confound.** A restart (fresh δ 1e−3 and Jacobian; N59 ended with δ ≈ 1e−5) could lower max|b| even at
+   floor B. Adopted both ways:
+   - a floor-B control from the same start, `N36_FLOOR=B`, same suffix `_ballc_x`, run as N60c (`n36_0+_B_ballc_x.json`);
+   - "gap-set" (H60 met) also requires that at the best point the min gap be < 0.15 with the 0.10 floor binding, and
+     that the D run beat the B control by ≥ 0.02.
+2. **Inconclusive:** any floor or budget ending while still falling.
+3. **Reported:** wall pairs (is j = 2 the held cluster?), and the restart cost (about 1.2 path units).
