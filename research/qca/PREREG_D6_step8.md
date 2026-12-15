@@ -2700,3 +2700,17 @@ Review verdict: OK with amendments. All are adopted.
 4. **A "clusters" or FD-failure ending** is read as inconclusive (structural stop); the last accepted value is
    reported.
 - **Bar change disclosed:** the H51 bar moves from ≥ 0.050 to ≥ 0.054 before any run.
+
+## N50 result (`n36_1+_D.json`, gap 0.10, j = 1, +): H50 formally **met** (max 0.0778 < 0.085), but ended at the CMIN floor still rising
+- **Primary:** max dev 0.0778 (start 0.0389). dev@20 0.0579, dev@40 0.0682 (B 0.0638). Ratio
+  (max − 0.0707)/0.0064 = 1.11, within the smooth predictions (0.074–0.079).
+- **End.** Trust region collapsed at iteration 79 with rejects {c < CMIN: 2}, class floor-limited. Path 8.71, so the
+  comparison at path 11.70 is not available. No tracking failures; largest |Δdev| step 0.0025.
+- **c went down, not up.** c rose 0.113 → 0.171, then fell to the 0.06 floor from about iteration 50. The 1/3
+  c-ceiling of amendment 3 does not apply here. The late rate (iterations 52–78) is +0.0072 per unit path, so dev
+  was still rising when CMIN stopped it.
+- **Terms.** Segment Δ: T0 −0.0015, T1 +0.030, T2 +0.011. Unlike the A/B + continuations (N48), the gain comes from
+  T1 and T2, not c²/6. n_pinned 3–7 from iteration 16; min gap at the 0.10 floor.
+- **Reading.** At gap 0.10 the j = 1 + run found a different route (falling c), and the CMIN floor, not a dev
+  ceiling, ended it. So N50 does not show that the + ceiling persists; it shows CMIN now binds first. H50's "met" is
+  formal only, and the + side at gap 0.10 is inconclusive for j = 1.
