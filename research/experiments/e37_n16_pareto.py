@@ -31,7 +31,10 @@ def run(lam, maxit=30, p=None):
 
     def R(q):
         pr = parts(q)
-        return None if pr is None else np.concatenate([pr[0], np.sqrt(lam) * pr[1]])
+        if pr is None:
+            return None
+        r3 = pr[0] if PN == 2 else np.sign(pr[0]) * np.abs(pr[0]) ** (PN / 2)   # N46: l_p surrogate, sum|r|^p as least squares
+        return np.concatenate([r3, np.sqrt(lam) * pr[1]])
     q0, u0 = retract_u1(p); r = R(p); mu = 1e-3; hist = []; status = 'maxit'
     out = {'lam': lam, 'sanity_retract_move': float(np.linalg.norm(q0 - p)), 'sanity_U1': u0}
     for it in range(maxit):
@@ -74,6 +77,7 @@ def run(lam, maxit=30, p=None):
     return p
 
 
+PN = float(os.environ.get('N16_P', '2'))                                                           # N46; default unchanged
 GFL, CFL = float(os.environ.get('N16_GAP', '0.25')), float(os.environ.get('N16_CMIN', '0.10'))   # N41: floors; defaults unchanged
 E17.GAP = GFL                                                                                      # retraction hinge uses the same floor
 

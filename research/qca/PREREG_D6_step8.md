@@ -2463,3 +2463,19 @@ Review verdict: OK with amendments. All are adopted.
   - Lowering the gap floor from 0.25 to 0.15 moves the U1-only plateau from 0.0755 to 0.0636, with gaps pinned at
     the new floor.
   - The third order stays far from zero (≥ 6× the 0.01 level). The plateau is floor-sensitive, but only weakly.
+
+## N46 (own idea, discriminating): is the U1-only plateau an artefact of the ℓ₂ objective?
+- N39/N41 minimise ‖c₃/c‖₂ over the 12 cone components. The max can stay flat while the norm falls (N39: the norm
+  fell and the max held at 0.0755).
+- **Method.**
+  - Command: e37 `resume 0_n41 0` with `N16_P=8`, `N16_GAP=0.15`, `N16_CMIN=0.06`, `N16_TAG=_n46`,
+    `N16_MAXIT=120`.
+  - Minimises Σ|c₃/c|⁸, an ℓ₈ surrogate of the max, as least squares on sign(r)|r|⁴.
+  - U1 exact. Floors as N41. Start: the N41 endpoint (max 0.0636).
+  - Code: `N16_P` env (default 2, unchanged). final/hist report the true max|c₃|/c.
+- **H46:** final max|c₃|/c ≥ 0.05.
+  - Refuted if < 0.05; the plateau then reflects the objective, not the coin space.
+  - ≤ 0.01 would be a significance claim (e38 cross-check plus an adversarial reviewer).
+- **Reported:** the history of the max, the gaps at the floor, c, max|t₂|, and the number of components within 5% of
+  the max (equalisation).
+- **Frozen (pending review):** sha256 `e37_n16_pareto.py` = 56a949c7652ebde36d0929e294ac471cac0ccfd48c023854b644f175a8e9dc91.
