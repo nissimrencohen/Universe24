@@ -3046,3 +3046,17 @@ Review verdict: OK with amendments. All are adopted.
 3. Stalls are judged on the max|b| trajectory, not on the 5-row norm.
 4. Reported: the best max|b| among points with |c − c₀| ≤ 0.01, beside the overall best.
 - **Frozen:** sha256 `e48_n36_37.py` = f3bd901f587f8386a61b3f548f57f26b093df0a832be691a19ddb1f5c6f137b0 (only WC changed from the reviewed version).
+
+## N59 result (`n36_0+_B_ballc.json`, all four b_j with c pinned): H59 **met**. Isotropy improves without moving c (best 0.079)
+- **Pin.** max |c − c₀| = 5.4e−4 over the whole path (bound 0.0089). The best max|b| among pinned points equals the
+  overall best.
+- **Path.** max_j |b_j|: 0.235 → 0.167 (it 10) → 0.118 (it 20) → 0.110 (it 30) → 0.081 (it 40) → **0.079** (it 52);
+  flat 0.0795–0.0800 to iteration 100 (maxit). Mid rate −0.0050, late +0.0055 per unit path: stalled. min gap at the
+  0.15 floor from about iteration 20. No tracking failures; largest |Δb_j| step 0.045 (< 0.05, no swap flag).
+- **Best point (a_j, b_j, a_j + b_j):** (−0.115, −0.039, −0.154), (−0.148, −0.001, −0.149), (−0.097, −0.079,
+  −0.176), (−0.191, +0.008, −0.183). Two clusters are isotropic within 0.01; j = 2 holds out again (b −0.08).
+- **Reading.**
+  - Removing the anisotropy does not need small c. At fixed c = 0.113 the run does better than N58 (0.079 vs 0.102),
+    so N58's CMIN ending was incidental. The stall coincides with the gap floor, not c.
+  - The pattern of F96 holds: a_j + b_j stays near −1/6 (−0.15 to −0.18), so the third order tends toward an isotropic
+    −1/6. Joint isotropy (≤ 0.03) is not reached at floor B.

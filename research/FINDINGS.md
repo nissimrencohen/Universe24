@@ -1050,4 +1050,6 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   (the axial value) stays near −1/6. The anisotropy is converted into the isotropic part a ≈ −0.12 to −0.16.
 - Both runs end at the CMIN floor (c 0.06), but in N58 most of the loss (0.235 → 0.142) happened while c was rising
   (0.113 → 0.152); only the tail coincides with falling c. Joint isotropy is not reached (j = 2 holds out at b −0.10).
+- N59 (c pinned at 0.113): max|b| reaches 0.079, better than N58, and stalls at the 0.15 gap floor. So the reduction
+  does not need small c. a_j + b_j stays in −0.15 to −0.18, and j = 2 holds out (b −0.08).
   Floor B, one start each.
