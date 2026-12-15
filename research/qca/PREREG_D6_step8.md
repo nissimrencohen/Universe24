@@ -2511,3 +2511,29 @@ Review verdict: OK with amendments. All are adopted.
     within budget.
 - **Reading (descriptive, two starts).** Both − clusters at gap 0.20 sit about a third of the way from A-like to
   B-like at iteration 40 (f 0.35 and 0.32). The dose-response of the − drift on the gap floor replicates.
+- **Correction (N45 result above):** |dev| ≥ 0.10 is first reached at iteration 71, not "near iteration 65".
+
+## N47 (own idea, discriminating): is the + saturation set by the gap floor too?
+- **Motivation.** The − drift follows the gap floor (N44, N45). The + direction for j = 0 saturates at 0.0614
+  (floor A, 100 iterations) and 0.0749 (floor B), +0.0135 for a 0.10 drop in the gap floor. c₃ = 0 on the axis
+  needs dev = +1/6. If the + level is gap-set in the same way, a lower floor should move it well past the trend.
+- **Method.**
+  - Same e48 with a new floor 'D' = (gap 0.10, CMIN 0.06); A, B and C are unchanged.
+  - Command: `N36_FLOOR=D N36_MAXIT=100 e48 n36 0 +` from N8end. Output `n36_0+_D.json`.
+- **Prediction from the A → B trend (linear in the gap):** about 0.082 at gap 0.10.
+- **H47 (+ saturation weakly floor-sensitive):** max dev < 0.085 over 100 iterations.
+  - Refuted if max dev ≥ 0.10: the + side then responds like the − side.
+  - Between 0.085 and 0.10: graded, reported as such.
+- **Reported:** dev@20/@40 vs A (0.0367 / 0.0575) and B (0.0458 / 0.0701); late rate per unit path; T0/T1/T2
+  start → end; walls and n_pinned; min gap; min c; tracking failures.
+- **Caveat.** One cluster and one start; gap 0.10 may stress cluster tracking (TOL 0.12), which is reported.
+
+## N48 (own idea, zero compute): which term carries the drift?
+- From the stored path_terms of every run that has them (C runs and continuations), report Δdev and ΔT0, ΔT1,
+  ΔT2 start → end.
+- **H48:** in every − run with |dev_final| ≥ 0.10, ΔT2 is more than 100% of Δdev (T1 and T0 move against it).
+  Refuted by any such run where |ΔT2| < |Δdev|. For + runs, the carrying term is reported, descriptive only.
+- **Disclosure.** N45 already shows ΔT2 −0.132 vs Δdev −0.108 (seen before this registration).
+- **Code change.** e48 floor 'D' added (4 lines). The running N40b 1+ and N43 loaded the earlier file and are not
+  affected.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 48face8cdef03c312db7a75d216c8f86703463095b833eda72d60fb9798d4844.
