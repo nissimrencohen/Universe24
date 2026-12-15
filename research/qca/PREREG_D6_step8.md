@@ -2656,3 +2656,15 @@ Review verdict: OK with amendments. All are adopted.
   between.
 - **Reported:** dev@20/@40, late rate, terms (which term carries the gain), n_pinned, min gap, min c, and the
   tracking checks of N47 amendment 4.
+
+### Review of N50 (one fresh reviewer; blind to N47's output): OK with amendments; adopted
+- **Checks (reviewer).** References confirmed (A 0.0614, B 0.0638 at dev_path[39]; ceilings 0.0643 and 0.0707).
+  sha matches. The nearest other T2 cluster is ≥ 2.5 rad away; the largest + step is 0.0005; CMIN cannot bind
+  because c rises.
+1. **Smooth predictions stated.** At gap 0.10 the + ceiling is expected at 0.074 (linear in the gap), 0.079 (linear
+   in 1/g) or 0.078 (accelerating like N49). All are below 0.085, so "H50 met" does not mean no floor effect.
+   - Descriptive ratio reported: (max_D − 0.0707)/0.0064, where 0.0064 is the A → B rise of the ceiling.
+2. **Matched path.** The A/B ceilings came from 100 iterations with a restart (path: A 8.31, B 11.70). Also reported:
+   dev at path 11.70, dev@100, and dev@40 vs 0.0638.
+3. **Possible c ceiling.** In 1+_B_c, c goes 0.3316 → 0.3328 → 0.3332, apparently approaching 1/3. Max c and the
+   walls/reject keys are reported. If c ≥ 0.333 and dev < 0.085, the ceiling is attributed to c, not to the gap.
