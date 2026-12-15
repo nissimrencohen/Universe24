@@ -2714,3 +2714,12 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** At gap 0.10 the j = 1 + run found a different route (falling c), and the CMIN floor, not a dev
   ceiling, ended it. So N50 does not show that the + ceiling persists; it shows CMIN now binds first. H50's "met" is
   formal only, and the + side at gap 0.10 is inconclusive for j = 1.
+
+## N52 (own idea): replicate N49's accelerating − dose-response on cluster j = 2
+- **Data (j = 2, −, dev@40 = dev_path[39]):** gap 0.25 → −0.0451, 0.20 → −0.0584, 0.15 → −0.0894.
+- **Method.** Frozen e48 (48face8c…), floor D, j = 2, −, from N8end, maxit 60. Output `n36_2-_D.json`.
+- **Predictions for |dev@40| at gap 0.10:** quadratic 0.138, 1/g line 0.145. A constant increment (the line
+  through C and B) gives 0.120.
+- **H52 (accelerating, as N49):** |dev@40| ≥ 0.120. Below that, the acceleration does not replicate.
+- **Reported (as in N49):** dev@20, path@40 (flag if > 3% from 6.67), dev at path 6.67, n_pinned trajectory, the
+  largest step (swap flag at 0.05), the endpoint cluster separation, min c, and terms.
