@@ -956,3 +956,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 ## F84 — N34: the partial axial lock is a suppression of the coin term, not mainly a cancellation
 - dev's full gradient is ~all T2. The family cuts T2's gradient to 0.015–0.24 of full; T1 is unlocked but small.
 - T1/T2 cancellation adds ≲ 3× for some clusters. Pre-registered H34 (cancellation-dominated) was not met.
+
+## F85 — N35 (corrected N26): Weyl cones are unlocked; their geometric term exactly cancels the lattice 1/6
+- With y = c₃/s, the Weyl family/full ratios are 0.33–0.99, so the "unlocked" result strengthens.
+- Observed (not registered; 12 rows): m_b = 1/3 exactly for the Weyl + bands, so axial c₃/c = c²/6 + T2 (the coin
+  term alone). For vector cones, T1 ≈ 0.14 and the family keeps T2 ≈ −T1 (F83).

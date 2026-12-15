@@ -1929,3 +1929,20 @@ Review verdict: OK with amendments. All are adopted.
     0.005).
 - **Reading.** The tensor-null family mainly suppresses the variation of the coin term T2 = ⟨Ku|(D − s)|Ku⟩/s,
   where all generic variation lives. T1–T2 cancellation adds a further factor ≲ 3 for some clusters.
+
+## N35 result (`n35.json`): H35a **met**. The Weyl cones stay unlocked with y_meas (corrected N26).
+- Weyl family/full ratios (y = c₃/s), with N26's biased values for comparison:
+
+  | Point | N35 ratios | N26 (biased) |
+  |---|---|---|
+  | N8end | 0.84, 0.99, 0.45, 0.92 | 0.37, 0.78, 0.27, 0.46 |
+  | T8 | 0.94, 0.99, 0.44, 0.97 | — |
+  | N10b | 0.70, 0.97, 0.33, 0.83 | — |
+
+  - n_unlocked = 4/4 at every point; none locked.
+- **Checks.** Cauchy y3 vs c3_e38/s ≤ 4.5e−10. Closed form ≤ 4.6e−16. R_in ≤ 5e−29.
+- **Descriptive (H35b, labelled descriptive):** 12/12.
+- **Unregistered observation.** On all 12 Weyl rows **T1 = (1 − m_b)/4 = 1/6 to 5e−16**, i.e. m_b = 1/3 exactly.
+  - So for the Weyl cones the lattice −1/6 cancels exactly and c₃/c = c²/6 + T2.
+  - For T clusters, T1 varies (0.13–0.21 generic).
+  - Likely a spinor-sector symmetry, not checked analytically.
