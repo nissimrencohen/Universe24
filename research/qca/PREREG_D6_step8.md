@@ -2296,3 +2296,27 @@ Review verdict: OK with amendments. All are adopted.
 - **Reviewer disclosure (from the n36 json).** dev_final −0.1760, −0.1066, −0.1731 (each the path maximum); c_final
   0.319, 0.060, 0.317; tracking failures 0; min gap 0.1500.
 - **Frozen:** sha256 `e49_n42_verify.py` = ecbcb727374de88265fc53ff42fdfbd64aa6684b7c9fca0564cb9c8fa703ef98.
+
+## N42 result (`n42.json`): P42 **holds at all 3 endpoints**. F67's "frozen near 1/6" is refuted at floor B.
+
+| run (j) | dev, eigenphase fit | \|eig − e38\| c₃ | c | T0 | T1 | T2 |
+|---|---|---|---|---|---|---|
+| 3− (j = 3) | **−0.1760** | 4.0e−8 | 0.319 | 0.017 | 0.133 | −0.326 |
+| 1− (j = 1) | **−0.1066** | 1.0e−10 | 0.060 | 0.0006 | 0.144 | −0.251 |
+| 2− (j = 2) | **−0.1731** | 4.8e−10 | 0.317 | 0.017 | 0.170 | −0.360 |
+
+- **All gates pass.**
+  - Retract moves ≤ 5.8e−11; tensor residual at p ≤ 1.7e−13; min gap 0.1500 (floor B); cone check OK.
+  - Band identity holds. c₂(eig) ≤ 5e−10 vs c₂(e38) ~ 1e−13.
+  - Tracked cluster: dev equals N40b's dev_final.
+- **Reading.**
+  - Within the tensor-null family (U1 + tensor second order exact, gap ≥ 0.15, c ≥ 0.06), the axial c₃/c of three
+    of the four vector cones can be moved to −0.27 to −0.34. That is |dev| up to 0.176, 4× F83's family maximum.
+  - The move comes from the coin term T2 (−0.25 to −0.36), with T1 roughly unchanged.
+  - The N36/N38/N40 runs show where the earlier "freeze" came from:
+    - the family gradient of dev is tiny near the N8end start (0.005–0.014);
+    - in the − direction the gradient grows along the path (0.04–0.09 at the N40b starts);
+    - in the + directions the drift slowed (soft saturation, N40 floor A: 0+ and 1+).
+  - So F67/F83's near-1/6 values describe the neighbourhood of the descent endpoints, not the family as a whole.
+- **Limits.** Floor B only. At floor A, the continuations of 2− and 3− stalled (path ≤ 1.7). One start point.
+  Significance: an adversarial reviewer is requested before this is quoted outside the audit.

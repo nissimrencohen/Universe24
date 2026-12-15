@@ -981,3 +981,12 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - 120 accepted LM iterations from the best N16 point leave max|c₃|/c flat at 0.0755 (H39 bar ≥ 0.04: met). The gap
   floor (0.25) is active.
 - Together with F88: max|c₃|/c ≈ 0.075 is the local floor without the tensor constraint, and ≈ 1/6 with it.
+
+## F90 — N40b/N42: the tensor-null family does NOT freeze the axial cone third order (floor B)
+- With gap ≥ 0.15 and c ≥ 0.06, constrained descent on the family reaches axial c₃/c = −0.34, −0.27 and −0.34 for
+  cone clusters 4, 2 and 3 (dev −0.176, −0.107, −0.173).
+- The values are verified by a direct eigenphase fit (agrees with the exact formula to ≤ 4e−8), with all family
+  constraints holding to ≤ 2e−13.
+- F67's "frozen near 1/6" (and F83's max |dev| 0.046) describe only the region around the earlier descent endpoints,
+  where the family gradient is small. Further along the family the coin term T2 moves freely.
+- At floor A (gap ≥ 0.25) the drift stalled within the budget. The + directions saturate.
