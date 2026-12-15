@@ -2401,3 +2401,17 @@ Review verdict: OK with amendments. All are adopted.
   and default behaviour is unchanged. The running N40b chain loads this file for its last run (1+, floor B,
   identical behaviour).
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 82dd2546eb60ae0404d5ed9e6c5df643a1dfdb359e5e9d5c10ee46d5c30f139f.
+
+### Review of N44 (one fresh reviewer): OK with amendments; adopted
+- **Checks (reviewer).** Naming is unchanged for A and B (the N40b 1+ run writes `n36_1+_B_c.json` as before).
+  N8end is feasible at floor C. CMIN enters only the accept test, and the 3− runs never had c < 0.113, so CMIN 0.06
+  is not a confound so far.
+1. **Primary comparison at iteration 40** (deterministic and restart-free, so it repeats N36/N38's first 40
+   iterations): dev@40 vs A −0.0493 and B −0.0997. Also dev@20 vs A −0.0199 and B −0.0423. The 100-iteration totals
+   are confounded by A/B's restart; dev vs path length is reported.
+2. Any accepted point with c < 0.10 makes the A vs C comparison CMIN-confounded. min c along the path is reported.
+3. **Grading** (descriptive only, one start): f = (|dev_C| − |dev_A|)/(|dev_B| − |dev_A|) at iteration 40 and at
+   the end. f < 0.25 reads A-like, f > 0.75 B-like, otherwise graded. Also reported: n_pinned, the pinned gap pairs
+   at 0.20, and the late-rate criterion.
+4. `assert FL in ('A','B','C')`; GAP and CMIN are written into the summary.
+- **Frozen:** sha256 `e48_n36_37.py` = d035c6b22d8d257227e71ef26745147bae1f3fa1d74841429fd7d9b5fd28ea30.

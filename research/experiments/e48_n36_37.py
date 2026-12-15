@@ -75,7 +75,8 @@ def n36(j, sgn):
     g0 = np.array([(dev_j(p0 + t * K[:, i]) - dev_j(p0 - t * K[:, i])) / (2 * t) for i in range(K.shape[1])])
     log('N36 start', J, sgn, 'dev0 %.5f target %+.2f c %.4f |K^T grad| %.4f' % (d0, SGN * TARGET, N8.cval(p0), np.linalg.norm(g0)))
     N8.rt = rt36; N8.tcl = tcl_hook; N8.gap_rank_trunc = grt
-    FL = os.environ.get('N36_FLOOR', 'A')                               # N38: floor B = (gap 0.15, CMIN 0.06); default unchanged
+    FL = os.environ.get('N36_FLOOR', 'A')
+    assert FL in ('A', 'B', 'C'), FL                                     # N44 amendment 4                               # N38: floor B = (gap 0.15, CMIN 0.06); default unchanged
     if FL == 'B':
         E17.GAP, N8.CMIN = 0.15, 0.06
     elif FL == 'C':                                                     # N44: intermediate gap floor
@@ -106,7 +107,7 @@ def n36(j, sgn):
             'res_min': float(min(res)) if res else None, 'last_rejects': last, 'dev_path': PATH, 'max_abs_dev_path': maxdev,
             'tracking_failures': TRACK_FAIL[0], 'path_terms': PATHX, 'structural_obstruction': 'N/A (rank-1 residual)', 'class': cls,
             'H36_refuted': cls == 'refuted', 'H36_confined_claim': cls == 'confined'}
-    summ['floor'] = FL
+    summ['floor'] = FL; summ['GAP'] = E17.GAP; summ['CMIN'] = N8.CMIN
     summ['start_file'] = START
     (N8.OUT / (f'n36_{J}{sgn}' + ('' if FL == 'A' else '_' + FL) + SUF + '.json')).write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
 
