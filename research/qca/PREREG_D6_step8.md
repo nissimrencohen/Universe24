@@ -2030,3 +2030,13 @@ Review verdict: OK with amendments. All are adopted.
 - Rejects: base 12 had 3 retractions at t = 1.6; base 16 had 1.
 - **Reading.** Corrected for the p₄₈ artefact, the partial lock (~0.08, null 0.77) persists out to family distance
   ~2, with no decay with distance, and strengthens at lower c. N24's "median 0.018" (F78) is superseded.
+
+## N38 (own idea; N36 variant, registered after N36's first run): confinement descent with the lower floors B
+- **Motivation (disclosed).** The first N36 run (j = 2, +) ended floor-limited: c reached CMIN 0.10 with dev moving
+  only 0.001. With the floors at gap 0.25 / CMIN 0.10, N36 may be inconclusive.
+- **Method.** As N36, with the same code, H36 bar (|dev| ≥ 0.10 refutes), outcome classes and runs (j = 0..3 × ±),
+  but floor B: E17.GAP = 0.15 and CMIN = 0.06 (env `N36_FLOOR=B`). Start N8end; maxit 40.
+  - Output: n36_<j><sgn>_B.json. The default floor A behaviour is unchanged (the running N36 processes loaded the
+    earlier file).
+- **H38:** as H36. Confinement is claimed only for 'confined' runs.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 06f9214c3eab7701a7374ab0b20de77a63d5eb3e28a9e484cfabccc95cad84d1.

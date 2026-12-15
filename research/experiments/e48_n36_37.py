@@ -4,7 +4,7 @@ N36: can the tensor-null family move one cone's axial c3/c away from -1/6?  Reus
      usage: e48_n36_37.py n36 <j 0..3> <+|->      -> runs/E26_tnodes/n8_n36_<j><sgn>_14.json + n36_<j><sgn>.json
 N37: symmetry lemma for the axial geometric weight m_b = <b|D^2|b>: every 2-dim (Weyl) cluster has m = 1/3; T clusters have
      m_+ = m_- and m_+ + m_0 + m_- = 1.   usage: e48_n36_37.py n37  -> runs/E26_tnodes/n37.json"""
-import json, sys, time
+import json, os, sys, time
 import numpy as np
 import e17_universal_cone as E17
 import e19_second_order as E19
@@ -71,7 +71,10 @@ def n36(j, sgn):
     g0 = np.array([(dev_j(p0 + t * K[:, i]) - dev_j(p0 - t * K[:, i])) / (2 * t) for i in range(K.shape[1])])
     log('N36 start', J, sgn, 'dev0 %.5f target %+.2f c %.4f |K^T grad| %.4f' % (d0, SGN * TARGET, N8.cval(p0), np.linalg.norm(g0)))
     N8.rt = rt36; N8.tcl = tcl_hook; N8.gap_rank_trunc = grt
-    tag = f'_n36_{J}{sgn}'
+    FL = os.environ.get('N36_FLOOR', 'A')                               # N38: floor B = (gap 0.15, CMIN 0.06); default unchanged
+    if FL == 'B':
+        E17.GAP, N8.CMIN = 0.15, 0.06
+    tag = f'_n36_{J}{sgn}' + ('' if FL == 'A' else '_B')
     N8.run(14, maxit=40, start='n8_14.json', tag=tag)
     d = json.loads((N8.OUT / f'n8{tag}_14.json').read_text())
     pe = np.array(d['p']) if 'p' in d else None
@@ -97,7 +100,8 @@ def n36(j, sgn):
             'res_min': float(min(res)) if res else None, 'last_rejects': last, 'dev_path': PATH, 'max_abs_dev_path': maxdev,
             'tracking_failures': TRACK_FAIL[0], 'structural_obstruction': 'N/A (rank-1 residual)', 'class': cls,
             'H36_refuted': cls == 'refuted', 'H36_confined_claim': cls == 'confined'}
-    (N8.OUT / f'n36_{J}{sgn}.json').write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
+    summ['floor'] = FL
+    (N8.OUT / f'n36_{J}{sgn}' + ('' if FL == 'A' else '_B') + '.json').write_text(json.dumps(summ, indent=1, default=JD) + '\n'); log('N36 DONE', summ)
 
 
 def n37():
