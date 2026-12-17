@@ -4953,3 +4953,32 @@ Review verdict: OK with amendments. All are adopted.
   - e49 at GAP 0.20, serialised; e53.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N97 and the envelope check (fresh reviewer): go with amendments.** The reviewer reproduced every table
+  value (e.g. Σλ_B(N80) = 0.5719). Shas match. No n36_2+_C* output exists; the n36_2-_C files are N45's old c-free run.
+- **Amendments adopted (before the run).**
+  1. **Envelope conditions.**
+     - Minimum: dL/dfloor = +Σλ. Maximum: dU/dfloor = −Σλ, so the table's + column is |dU/dfloor|.
+     - The soft c-penalty only reweights, so first order holds.
+     - The 18 gaps sum to 2π (the gap rows have rank 16 on K). A dependency arises only with ≥ 17 active gaps.
+     - rank(A) is reported. Σλ is "ambiguous" if 1 is not orthogonal to null(Aᵀ).
+     - The theorem holds along one continuous KKT branch, at the certifying 2e−4 threshold. Σλ depends on the
+       threshold: N80 gives 0.572 at 2e−4, about 0.35 at 1e−4.
+     - A is full rank at N80 (11), N95 (9) and N92 (10).
+  2. **Scoring on the rise ρ = (L_C − L_B)/0.0286.**
+     - **H97 met** if |L_C + 0.0847| ≤ 0.012.
+     - **Refuted** if L_C ≤ −0.1033 (rise < 0.010) or L_C ≥ −0.055.
+     - Graded otherwise.
+     - A "met" cannot favour the envelope over the plain D → B secant extrapolation (−0.0812, 0.0035 away). This is
+       stated explicitly.
+  3. **Tolerance rationale restated.** The matching error is J1's first-order-from-B error: 0.05·1.865 − 0.061 = 0.032
+     raw, about 0.010 scaled by 0.572/1.865.
+  4. **H97b (new):** Σλ_C < Σλ_B, predicted about 0.43 (linear extrapolation of 0.713 → 0.572). Trapezoid
+     consistency: met if |trap − measured|/measured ≤ 0.25; refuted if > 0.5.
+  5. **c-corrected levels:** L = dev + λ_c(c₀ − c), with λ_c = e54's lam[0], for both B and C. N97's c-pin is about
+     10× softer than N80's (DTARGET −1.0 against −0.2).
+  6. **Scoring rules.**
+     - At maxit or an uncertified end, the best-so-far is an upper bound on the level. If it is ≤ −0.1147, H97 is
+       scored one-sided as refuted.
+     - L_C < L_B is labelled "B minimum not global", not a dose effect.
+     - The active-set pattern is reported but not used to excuse a miss.
+     - J3's distance from J2 is reported.
