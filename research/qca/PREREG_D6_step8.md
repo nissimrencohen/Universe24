@@ -5763,3 +5763,24 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   n42.json restored). J1 swap against −0.437 and N103's J1 ω (0.1029).
 - **Prediction (mine):** replicated.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
+- **Review of N108 (fresh reviewer): go with amendments.** Shas match (N77 endpoint 56928aa9…, N103 a8d589f3…).
+  Reproduced: N77 at 0.15, 9 active, Σλ 1.86491, λ_c 0.2312 (groups 3 × 0.21432, 4 × 0.16815, T2[J3]|E 0.16384,
+  T1|E 0.38549); N103 at 0.08, Σλ 6.57222, λ_c 1.69785, groups 0.53421 / 0.88286 / 1.43818. The start is feasible
+  (min gap 0.150); N103's 8 labels are 8 of N77's 9 binding gaps. Risks: E|T2[J1] (0.276 → 0.136 on the old path),
+  G3/2|G3/2, T2[J3]|E.
+- **Limitation stated:** N108 checks that N103's endpoint is path-independent, not the power-law prediction itself
+  (same driver, objective, e54; N103's result is known to me). Only a different or lower minimum would change H103.
+  A real second test of the power law needs a new floor (e.g. 0.07, extrapolation ≈ −0.50): to be registered after N106.
+- **Amendments adopted (before the run).**
+  1. c₀ (pin) = **0.1130388** (N77's endpoint c); common c = 0.1130428 (N8end), as in N103's scoring.
+  2. **DTARGET −0.7** (primary; expected end drift ≈ 2.9e−4, peak ≈ 5–6e−4; a different target makes the path more
+     independent). At most one rerun, only on a void, and it replaces the primary.
+  3. **Tolerance:** replicated if |ΔL| ≤ 5e−4 (c-corrected, common c); graded 5e−4–2e−3; not replicated > 2e−3.
+     λ_c at N108's end reported; both the linear and the trapezoid ½(λ_c,108 + λ_c,103)·Δc corrections computed;
+     if either flips a label: "c-sensitive". L_fc (pin buffer) reported for both runs.
+  4. **Same face** also requires the multiplier groups within 5% of 0.534 / 0.883 / 1.438 and Σλ within 5%. If the KKT
+     point is on another face with L < −0.4373, the level is path-dependent and "power law favoured" holds only for
+     N103's branch.
+  5. Outcome order as N103 amendment 7. Maxit 400 while still falling: inconclusive if best > −0.4292; if already
+     below, "lower than N103 (one-sided)". J1 adjacency to an active gap reported.
+- **Launched** after these amendments.
