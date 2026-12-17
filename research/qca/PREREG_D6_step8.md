@@ -4026,3 +4026,28 @@ Review verdict: OK with amendments. All are adopted.
   0.255 / 0.32.
   - The floor keeps falling at low c, but slowly (−0.007 from c 0.113 to 0.072). It is consistent with a nonzero
     limit as c → 0, not with the floor vanishing.
+
+## Exploratory (not pre-registered): which Γ-point gaps block at the fixed-c endpoints?
+- **Method.** At each endpoint, list the active gaps: adjacent Γ quasi-energy spacings of the 18 clusters below
+  GAP + 2e−4. Then check whether the tracked cone cluster J is one of the two clusters bounding an active gap. This is
+  an inline analysis, not committed as a script.
+- **+ runs:**
+  - N67 (J1, 0.15): 7 active gaps, J adjacent (its neighbour gap is active).
+  - N68 (J1, 0.10): 4 active, J adjacent.
+  - N71 (J2, 0.15): 4 active, J adjacent.
+  - N74 (J0, 0.15): 10 active, J adjacent.
+  - N69b (J3, 0.15): 8 active, J **not** adjacent.
+- **− run:** N77 (J1, 0.15): 9 active gaps, J **not** adjacent.
+- **Reading (exploratory, n = 6).** In 4 of 5 + runs the + stall coincides with the cone cluster's own Γ quasi-energy
+  pressed against a neighbour at the gap floor. In the − run the cone cluster is free while other gaps are active.
+  This suggests a mechanism for the one-sided freeze: raising the axial c₃ pushes the cone cluster's ω into a
+  neighbour.
+
+## N82 (pre-registered prediction from the exploratory pattern, scored on runs already launched)
+- **H82:** at the endpoints of N80 (J2, −) and N81 (J1, −, c 0.20), the tracked cluster J is **not** adjacent to an
+  active gap (same method as above, active = below 0.1502).
+- **Scoring:** met if both are not adjacent; refuted if both are adjacent; mixed otherwise.
+- **Registration timing:** this is registered before either run has finished; neither endpoint exists at the time of
+  writing.
+- **Reviewer:** no separate reviewer. This is a scoring rule on existing runs with no new code or run; noted as a
+  protocol exception.
