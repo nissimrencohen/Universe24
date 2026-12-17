@@ -3525,3 +3525,19 @@ Review verdict: OK with amendments. All are adopted.
 - **N70 stage 1 (log; not a result).** CSTOP at c = 0.25505 after 24 rows, at the edge of the ±0.005 stop window.
   - Stop max|b| 0.193. Stage 2 pins at 0.25505, inside the |c − 0.26| ≤ 0.01 scoring window.
   - Stage 2 was launched automatically at 05:26Z (`n36_0+_B_ballc_c26.log`).
+
+## N69 + N69b combined result (200 iterations; `n36_3+_B_devc{,_b}.json`): H69 **met**. The axial freeze and the a/b trade replicate on cluster 3
+- **dev:** 0.0000 → 0.0136 (it 80, end of N69) → 0.0163 (100) → 0.0182 (120) → **0.0183** (flat from about iteration
+  130 to 200).
+  - Combined path-rate: mid 0.00082, late 0.00032, ratio 0.40 < ½, so stalled.
+  - The trust radius collapsed to 2e−5 at the 0.15 gap floor. Total gain 0.018 ≤ 0.06, so **met** (single
+    classification, as committed).
+- **Bookkeeping:** max|c − 0.11304| 1.9e−4 (valid); no tracking failures. The trust-radius restart was logged
+  (δ 1e−3 → 0.2 within about 8 iterations).
+- **Trade:** in the continuation, (a, b) went from (−0.004, −0.150) to (**−0.447, +0.299**) while a + b went from
+  −0.153 to −0.148.
+  - Combined: |Δa| 0.42 and |Δb| 0.44 against |Δ(a + b)| 0.018. Amendment 2's condition |Δa|, |Δb| ≫ |Δ(a + b)| holds.
+  - T1 0.152 → 0.129 and T2 −0.140 → −0.113 also trade against each other.
+- **Correction to the N69-only reading.** "The trade does not replicate" held only for the first 80 iterations. Over
+  the combined run, cluster 3 shows the same pattern as cluster 1: large a/b motion, an axial value moving by ≤ 0.02,
+  and a stall at the gap floor.
