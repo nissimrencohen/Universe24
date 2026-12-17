@@ -5600,3 +5600,25 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   5. **Logic:** met ⇒ J0 is the second cluster (after J2) with an intrinsic fixed-c + maximum. Refuted ⇒ J0's + side
      is still gap-limited at λ ≈ 0.034 below 0.10. Level and interior/binding test are co-primary.
 - **Launched** after these amendments.
+
+## N104 result (`n36_2+_G08_devcm104.json`): L(0.08) = **−0.16006** (c-corrected), R = **1.03**; Σλ = **0.759**. H104 **met** on both co-primaries; my prediction **correct**
+- **Run:** −0.145373 → **−0.160390** (best, iteration 134; |best − end| 1e−8); trust-region collapse at iteration 142
+  (path 1.21; last rejects "no decrease" ×2); best-so-far moved 3.3e−7 over the last 40 iterations; no tracking
+  failures. max|c − c₀| 7.0e−4 (valid). GAP 0.08, CMIN 0.06 recorded.
+- **KKT (labelled read-only copy of e54, GAP 0.08):** at 2e−4, 8 active, projected gradient 1.1e−8, all λ > 0
+  (T1|E 0.0436; T1[J2]|E1/2, E1/2|A2, A2|T2[J3] 0.04296 each; T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 0.14658 each): a
+  **KKT minimum**. **Σλ = 0.7588**; rank 9, σ_min 0.0184 (not singular); λ_c −0.792. At 1e−4: 1 active, projected
+  gradient 0.030 (pin buffer).
+- **Branch (amendment 3, by label):** the active set is exactly N95's 8 labelled gaps, all now at 0.0801; no new active
+  gap (nearest G3/2|G3/2 0.140, E5/2|G3/2 0.151, T2[J1]|E5/2 0.151). Same face.
+- **c-corrected:** L = −0.160390 + (−0.792)(0.1133809 − 0.1137964) = **−0.16006**. R = (−0.145373 + 0.16006)/0.014263
+  = **1.03** (raw 1.05). Both ≤ 1.24: **met**, not c-sensitive.
+- **Σλ co-primary:** 0.759 ∈ [0.70, 0.95]: **met** (the no-blow-up fits predicted 0.77–0.81; first order 0.713).
+- **Contrast (amendment 5):** scored when N103 finishes.
+- **Identity:** matched ω (−2.6469, 0.7395, 1.4419, 1.6822): J2 is 0.015 from its reference 1.4567, J0 far: no swap.
+  J3 is 0.24 from J2 (0.30 at the start).
+- **Checks:** e49 (`n104_verify.json`, GAP 0.08, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 1.3e−14, fit dev −0.1603899, eig vs e38 c3 1.8e−8.
+- **Reading:** on a fixed face with non-singular A, the J2 − level follows the envelope to the new floor within 3% of
+  the first-order rise, with Σλ growing by 6% (0.713 → 0.759). This is the expected envelope behaviour, measured
+  prospectively at a floor no run had used.
