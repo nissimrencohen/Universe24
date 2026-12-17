@@ -4537,3 +4537,31 @@ Review verdict: OK with amendments. All are adopted.
 - **To test next:** identify the symmetry. Is it a global quasi-energy phase combined with a map that is not a lattice
   symmetry, or a continuous degenerate direction? Check at N74 whether a one-parameter family exists that shifts all ω
   uniformly at fixed axial values while changing b.
+
+## N91 (own idea): are the N74 and N87 endpoints axially equivalent? (descriptive check, seconds)
+- **Test.** At both endpoints, compute all 98 eigenphases of U(k·n̂) for n̂ = ẑ, x̂, [111] and k ∈ {0, 0.02, 0.05,
+  0.1, 0.2, 0.5}. Compare the sorted spectra after removing the best uniform phase shift φ (fitted at k = 0).
+- **H91 (axial equivalence, not cubic):** along ẑ, max residual ≤ 1e−6 at every k, and φ ≈ 0.0147. Along [111], the
+  residual is > 1e−3 at some k ≥ 0.05 (because b differs).
+  - Also scored: x̂, which tests whether the equivalence covers all cube axes.
+- **Alternatives:**
+  - Full equivalence (≤ 1e−6 along [111] too): then b cannot differ, and the ab_all splits must be inconsistent. That
+    would point to a bug in the a/b fit.
+  - No equivalence (ẑ residual > 1e−6 at k ≥ 0.05): the equal axial values are coincidental to third order only.
+- Script: scratch, using `qca.dispersion.U_of_k` and `E17.coin` exactly as e49 does.
+
+## N92 (own idea): the − level at gap 0.20 (third point of the − dose curve, cluster 1)
+- **Why.** L_B = −0.1725 (gap 0.15) and L_D = −0.3224 (gap 0.10) give a slope of −3.0. A third point at gap 0.20 tests
+  linearity against convexity, and whether the − limit approaches the + ceiling as the floor rises.
+- **Run.** `N36_OBJ=devc N36_DTARGET=-1.0 N36_FLOOR=C N36_SUFFIX=_devcm92 N36_MAXIT=300 e48 n36 1 +` from N8end (the
+  default start, dev 0.0388, c 0.11304, min gap 0.25) → `n36_1+_C_devcm92.json`. Floor C = gap 0.20, CMIN 0.06.
+- **H92 (finite level):** N89's rules apply, with GAP 0.20. A collapse with min gap within 2e−4 of 0.20 and a KKT
+  projected gradient < 1e−6 at the 2e−4 threshold, with all multipliers ≥ 0, gives L_C = best. Otherwise the outcome
+  is "other wall", "non-KKT collapse", "settled, no collapse" or "no level within budget", as defined for N89.
+- **Void** if max|c − c₀| > 1e−3, if tracking failures appear among the last rejects, or on a J1 swap. Score from the
+  signed min only.
+- **Shape (descriptive):** linear predicts L_C ≈ −0.02; convex (slope magnitude growing as the floor falls) predicts
+  L_C > −0.02.
+- **Prediction (mine):** a finite level, L_C ∈ [−0.08, 0.0].
+- **Checks:** e49 at GAP 0.20, CMIN 0.06, set explicitly; e53.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
