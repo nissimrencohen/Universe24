@@ -4777,3 +4777,24 @@ Review verdict: OK with amendments. All are adopted.
   - The descent direction that opens the wrong-signed gap is weak: |Pg| 4.3e−3 against a free gradient of 0.052 (N94
     review). It evidently does not survive the nonlinear acceptance test at this trust radius.
   - So "collapse" alone does not certify a level, and the KKT test remains needed for every level claim.
+
+## N95 (own idea): the J2 − level at gap 0.10 (gap-limitation on a third cluster with a certified floor-B level)
+- **Why.** The − side is gap-limited on J1 (N86/N89) and J0 (N90), each with a KKT-certified floor-B level. J3's B level
+  is uncertified (N94a). J2's B level is certified: N80, −0.11328, a KKT minimum (audit above). A third cluster tests
+  whether gap-limitation is generic.
+- **Run.** `N36_OBJ=devc N36_DTARGET=-1.0 N36_FLOOR=D N36_START=n8_n36_2+_B_devcm_14.json N36_SUFFIX=_devcm95
+  N36_MAXIT=300 e48 n36 2 +` → `n36_2+_D_devcm95.json`.
+- **No floor-B control.** The start is a certified KKT minimum at floor B, so gain_B = 0 to first order; ctl88, from a
+  KKT start, moved 4e−6.
+- **H95 (gap-limited):** gain = d0 − signed min, with d0 = −0.11328. ≥ 0.03 is met; ≤ 0.01 is "not gap-set"; graded
+  between.
+- **H95b:** a finite level at gap 0.10 under N89's rules, with N93 amendment 1's multiplier tolerance and NNLS rule.
+- **Rules.**
+  - J2 swap per N90 amendment 4. J2's matched reference ω is 1.457 at N8end; the comparator is the other T1, J0.
+  - Void if max|c − c₀| > 1e−3, on tracking failures among the last rejects, or on preflight or "cone count changed".
+  - Maxit while still falling gives a lower bound and "no level within budget".
+  - e49 at GAP 0.10, run serially; e53; c-corrected values; active sets; last rejects.
+- **Prediction (mine):** gap-limited, with gain 0.08–0.15. The J0/J1 slopes of 2.5–3.0 per unit give 0.125–0.15;
+  J2's smaller B-side move suggests the lower end.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
