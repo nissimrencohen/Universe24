@@ -4450,3 +4450,26 @@ Review verdict: OK with amendments. All are adopted.
 - **Checks:** e49 on (b) at GAP 0.10, CMIN 0.06, set explicitly. e53 adjacency.
 - **Prediction (mine):** gap-limited, gain ≥ 0.10; a finite L_D(J0) within 0.05 of L_D(J1).
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N90 (fresh reviewer): go with amendments.** Checks 1–3 pass. N83's endpoint has status maxit and
+  5 gaps pinned at 0.15. N87 reads the same start file, which does not clash.
+- **Pre-launch KKT test on N83's endpoint (amendment 1), `kkt.py`, GAP 0.15:**
+  - **Not KKT.** 3 gaps active (at 2e−4 and at 1e−4). The projected gradient is 0.118, against a free gradient of 0.119.
+    One multiplier is negative (−0.0012).
+  - So N83's −0.1606 was not a wall limit. The run was stalled by step control (zig-zag at trust radius 0.0125–0.025),
+    although the window rule called it settled (6e−5 over 40 iterations).
+  - N83's Δ− 0.178 is therefore a lower bound on the J0 − reach at floor B, and the window rule alone does not certify
+    stationarity. From here on, any "level" needs the KKT test.
+- **Amendments adopted (before the run).**
+  1. The control's MAXIT is raised to 200. It stops only on a collapse or the settle rule; if unsettled, gain_B is
+     reported as unsettled. The KKT test is also run at the control's endpoint.
+  2. gain_D is also reported at iteration 40 and at the control's last iteration, for iteration-matched comparison.
+  3. Cross-cluster comparisons with N86 are "≥" only (N86 was capped at −0.3). The L_D(J0)-versus-L_D(J1) comparison is
+     descriptive and path-dependent (two stages against one), and scorable only if N89 scores a finite level.
+  4. **J0 swap**, defined: at any row, J0's angular distance to the reference −2.507 is ≥ the other T1's; or J0's (a, b)
+     and another cluster's (a, b) jump by > 0.05 on the same row. Report the minimum margin along the path and J0's ω
+     at the end against −2.781.
+  5. FD "cone count changed" or a preflight failure voids the run. A main run that hits maxit while still falling scores
+     H90 as a lower bound, and H90b as "no level within budget".
+  6. e49 calls run one at a time, restoring n42.json.
+  7. Report the c-corrected gain, the active gap sets at start and end, and the last rejects for both runs.
+- **Launch order:** the control now; the main run when the next core frees (4-job cap).
