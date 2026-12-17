@@ -1082,6 +1082,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   Meanwhile (a, b) moves (−0.026, −0.140) → (−0.447, +0.299). The freeze and the a/b trade replicate on a second
   cluster. This corrects an earlier N69-only line saying the trade was cluster-specific. The first-order ratio
   |∇(a + b)|/|∇a| still differs (0.26 against 0.05).
+- First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
+  |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
+  across the clusters at this start.
   Floor B, one start each.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects

@@ -3552,3 +3552,17 @@ Review verdict: OK with amendments. All are adopted.
 - **Trade replicates** if |Δa| and |Δb| ≥ 5·|Δ(a + b)| over the run.
 - **Reported:** as N69, plus the start first-order ratio |∇(a + b)|/|∇a| at fixed c.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
+- **Review of N71 (fresh reviewer): ready with amendments; "met" is close to certain.**
+  - At the J = 0 start, with ∇c projected out: |∇a| 0.117, |∇b| 0.114, |∇(a + b)| 0.0074, cos −0.998, ratio 0.063.
+    That closely resembles J = 1, so the reviewer suggested J = 2.
+- **Own pre-run check for J = 2 (N8end):** (a, b) = (−0.075, −0.091), dev ≈ 0.000. |∇a| 0.036, |∇b| 0.034,
+  |∇(a + b)| 0.0030, cos −0.997, ratio 0.086.
+  - First-order survey across all four T clusters at N8end and fixed c, ratio |∇(a + b)|/|∇a|: J0 0.063, J1 0.05,
+    J2 0.086, J3 0.26, each with cos(∇a, ∇b) between −0.965 and −0.999.
+- **Amendments adopted (before the run).**
+  1. Run on **J = 2** instead: `N36_OBJ=devc N36_FLOOR=B N36_SUFFIX=_devc N36_MAXIT=200 e48 n36 2 +` →
+     `n36_2+_B_devc.json`.
+  2. Bars are stated as gain from the start dev: met ≤ 0.06; refuted at best dev ≥ 0.15 (stated as unreachable at
+     first order); graded between. The code's `class` field is ignored.
+  3. Prediction logged: gain about 0.02 (met), trade holds.
+  4. Trade is measured from the start to the best point. Void rule max|c − c₀| > 1e−3.
