@@ -3466,3 +3466,17 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** At fixed c the gap wall is what stops the descent at first order, but releasing 0.05 of it moves the
   axial value only 0.003, against 0.11 needed for a null. Together with F94 (c ≤ 1/3) and N67, the axial
   third-order lock at fixed c is neither c-set nor materially gap-set over gap 0.10–0.15. One cluster, one start.
+
+## N70 (own idea): a fourth c point for joint isotropy (c = 0.26), to separate convexity from N61's start
+- **Run.** Same two-stage protocol as N66, with C0 = 0.26.
+  - Stage 1: `N36_OBJ=ballc N36_FLOOR=B N36_C0=0.26 N36_CSTOP=0.005 N36_SUFFIX=_c26s1 N36_MAXIT=100 e48 n36 0 +` from N8end.
+  - Stage 2: `N36_OBJ=ballc N36_FLOOR=B N36_START=stop_c26s1.json N36_SUFFIX=_ballc_c26 N36_MAXIT=100 e48 n36 0 +`.
+- **Predictions.**
+  - The chord from N66 (0.099 at c 0.200) to N61 (0.185 at c 0.319) gives 0.143 at c 0.26.
+  - The chord from N59 (0.079 at 0.113) to N66 gives 0.113 at c 0.26 (the "N61 is start-inflated" line).
+- **H70 (N61 is start-inflated):** best stage-2 max|b| (rows with |c − 0.26| ≤ 0.01) ≤ 0.125.
+  - Refuted (convex c effect) if ≥ 0.135. Graded between.
+  - Same stall rules as N66 (still falling at a budget or floor ending → inconclusive). Inconclusive if stage 1
+    misses the window.
+- **Reported:** as N66.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
