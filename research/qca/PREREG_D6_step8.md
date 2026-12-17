@@ -5161,3 +5161,25 @@ Review verdict: OK with amendments. All are adopted.
   - N96's floor-C maximum lies on a different branch, which explains the envelope's 4.6× miss there.
 - **Follow-up:** N99's registered C → B release now has a precedent. On the + side the C optimum did not continue to the
   B optimum.
+
+## N100 (own idea): J1 analogue of N98. Release N93's floor-C maximum to floor B
+- **Why.** On J0 the floor-C + maximum jumped to the global floor-B ceiling (N98). On J1, the floor-B + ceiling has been
+  reached twice: 0.05662 (N67, from N8end) and 0.05711 (N84, from N77's − endpoint, a KKT maximum). N93's floor-C
+  maximum, 0.05114, was a KKT maximum of 9 gaps. Does it continue to a floor-B ceiling, and to which?
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_START=n8_n36_1+_C_devc93_14.json N36_SUFFIX=_devc100 N36_MAXIT=300 e48 n36 1 +`
+  → `n36_1+_B_devc100.json`.
+- **Hypotheses.**
+  - **H100 ("joins a known J1 ceiling"):** the certified KKT maximum U lies within 0.002 of 0.05711 or of 0.05662. The
+    nearest is named, with active sets and axial signatures compared against N84 and N67 (axial sums within 1e−4 mark
+    the same maximum).
+  - **Same-branch envelope alternative:** the trapezoid ½(0.1735 + 0.161) × 0.05 = 0.0084 gives U ≈ 0.0595. That is
+    beyond the known ceilings; a new maximum would be labelled "B ceiling local".
+  - **Other:** U < 0.0546 at collapse is "stuck below"; report the active-set overlap with N93's 9. U > 0.0591 is
+    "B ceiling local (new maximum)".
+- **Rules.** As N98: KKT by `e54` at GAP 0.15, both thresholds, NNLS per N96 amendment 5, signed max only. Collapse /
+  settled / maxit classes as in N89; a rising maxit is a lower bound. J1 swap by matched labels against −0.437 (start
+  −0.560), comparator J3. Void if max|c − c₀| > 1e−3, on tracking failures among the last rejects, or on preflight or
+  "cone count changed". e49 at GAP 0.15, serialised; e53; |p − p_N84|, |p − p_N67|, |p − p_N93|.
+- **Prediction (mine, informed by N98):** H100, joining N84's 0.05711.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
