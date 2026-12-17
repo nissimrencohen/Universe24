@@ -1138,6 +1138,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **N89: the − level at gap 0.10 is finite.** L_D = −0.3224 (KKT: 8 active gaps, projected gradient 7e−8;
   e49-verified, c₃/c = −0.489), against L_B = −0.1725. The − limit falls about 3.0 per unit of gap floor. The +
   ceiling moves 0.06–0.10 per unit, so the wall acts about 30–50× more strongly on the − side.
+- **N92: the − dose curve is nonlinear.** Cluster 1's KKT − level is −0.1117 / −0.1725 / −0.3224 at gap floors
+  0.20 / 0.15 / 0.10 (e49-verified). The slope steepens from −1.2 to −3.0 per unit as the floor falls. My
+  pre-registered band [−0.08, 0] for gap 0.20 failed.
 - **N90 replicates this on cluster 0.** The KKT − level is −0.1617 at gap 0.15 (ctl90) and −0.2892 at gap 0.10
   (e49-verified), a slope of −2.55. Both endpoints show 5 active gaps with 4 equal multipliers.
 - **N82 (gap adjacency predicts the side) is refuted.** 2 of 3 − endpoints are adjacent to an active gap.
