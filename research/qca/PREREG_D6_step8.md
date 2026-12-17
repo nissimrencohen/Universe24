@@ -5809,3 +5809,22 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   A second void ends the J3 0.08 test (no further rerun).
 - **Prediction (mine):** the same KKT point as N107 (L within 5e−4 after c-correction), so "graded" (R ≈ 1.17).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
+- **Review of N107b (fresh reviewer): go with amendments.** Shas match. Cause of N107's transient: at iteration 9 the
+  trust region was at its 0.2 cap while the iterate arrived at the 0.08 floor (8 gaps pinned); dev moved −0.006 while c
+  moved +8.7e−4. The c-pin weight is not the cause; DTARGET acts only through acceptance (a step is accepted while
+  800[(c_new − c₀)² − (c_old − c₀)²] < (d − T)·|Δd|), so the peak is bounded by ≈ √((d − T)·|Δd|/800), not linear in
+  d − T. At T −0.25 the bound at iteration 9 is ≈ 1.0e−3 (a coin flip). No env var caps the step or WC.
+- **Amendments adopted (before the run).**
+  1. **DTARGET −0.18** (bound ≈ 6.4e−4; settled drift < 1e−4; c-correction ≈ 0.003 in R). T was chosen using N107's
+     descriptive minimum (disclosed). The "4× ≈ 6e−4" sentence above is withdrawn.
+  2. If any accepted iterate has d ≤ T + 1e−6 ("bar met"): report L ≤ −0.18 and score pole-like one-sided, uncertified
+     as a minimum.
+  3. The prediction is a **replication check**, not prospective; it is not counted as a hit.
+  4. Distances of each co-primary to its nearest bar reported (R vs 1.10/1.18, ρ vs 1.22/1.40); "graded (c- or
+     buffer-sensitive)" whenever raw, c-corrected or buffer-corrected values fall on different sides of a bar.
+  5. **Path dependence:** if N107b ends > 5e−4 (corrected L) from N107 or on a different active set: "path-dependent",
+     scored as registered. N107 stays void either way.
+  6. The void bar is max|c − c₀| over accepted iterates; the iteration of floor arrival, the step there and the excess
+     over the drift model are reported.
+  7. Shas registered: `e32_n8_family.py` = 47f02d674fd668a9d0c5371b4df940401800480606430e851a7924538f942bd0; start file = c32dca0289ba5893e422d3fd38da270bb028eee2c6859a8a30067a8748e18f4b.
+- **Launched** after these amendments.
