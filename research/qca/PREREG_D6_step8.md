@@ -4761,3 +4761,19 @@ Review verdict: OK with amendments. All are adopted.
   - Descriptive, path-dependent (L_D came in three stages).
 - **Reading.** Even at gap 0.20 the − level sits 0.15 below its N8end start and 0.17 below the + ceiling (U_B 0.057).
   The fixed-c − freedom shrinks as the floor rises but does not vanish over the floors tested.
+
+## N94(a) control result (`n36_3+_B_devcm_ctl94.json`): gain_B = 0.0004; **L_B(J3) uncertified** (still non-KKT)
+- **dev:** −0.05152 → **−0.051913**. The trust region collapsed at iteration 26 (path 0.0125). The last rejects with
+  content were "no decrease" ×3; the final rows show none.
+- **KKT (`e54`, GAP 0.15):** 9 active gaps; projected gradient 1.9e−9. The same gap as at N85 still carries a negative
+  multiplier (−0.0324); the others are ≥ 0 (one −2.6e−11 counts as zero).
+  - At 1e−4: 6 active, projected gradient 0.038.
+  - Per amendment 3: L_B(J3) is uncertified and gain_B ≥ 0.0004 is a lower bound. H94's verdict (from (b)) will be
+    provisional.
+- **Checks:** max|c − c₀| 4.4e−4 (valid). Cumulative drift from N8end's 0.113043 is 5.6e−4. No tracking failures.
+- **Method note (descriptive).**
+  - `trial()` pins only gaps whose linearised value would fall below GAP + 1e−4. A gap on the floor that the step
+    would open is not pinned, so release is allowed in principle.
+  - The descent direction that opens the wrong-signed gap is weak: |Pg| 4.3e−3 against a free gradient of 0.052 (N94
+    review). It evidently does not survive the nonlinear acceptance test at this trust radius.
+  - So "collapse" alone does not certify a level, and the KKT test remains needed for every level claim.
