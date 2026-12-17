@@ -1074,6 +1074,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   T2. In the same run the isotropic part a moves 0.081 → −0.001 and b moves −0.209 → −0.109.
 - The run stalls at the 0.15 gap floor; N68 (gap 0.10) tests whether the lock is floor-set. [111] = a + b/3 to 3e−15.
   One start and one cluster.
+- Second cluster (N69 review, start Jacobian at N8end, J = 3): the trade is weaker, with cos(∇a, ∇b) = −0.965 and
+  |∇(a + b)|/|∇a| = 0.26 (against 0.05 at J = 1). The first-order freeze is therefore cluster-dependent. N69 is running.
   Floor B, one start each.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects

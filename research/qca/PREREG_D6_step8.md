@@ -3445,3 +3445,14 @@ Review verdict: OK with amendments. All are adopted.
   2. "Met" is tightened to best dev ≤ 0.075, a gain at most N67's whole gain. Refuted stays ≥ 0.12, graded between.
   3. Report the number of gaps below GAP + 2e−4, at the start and at the end.
   4. If max|c − c₀| > 1e−3, the run is void (or dev is reported corrected for c).
+- **Review of N69 (fresh reviewer): ready with amendments.**
+  - The sha matches. At the J = 3 start: (a, b) = (−0.026, −0.140), dev 3.7e−5.
+  - With c projected out: |∇a| 0.021, |∇b| 0.020, |∇(a + b)| 0.0056, and cos(∇a, ∇b) = −0.965. The ratio
+    |∇(a + b)|/|∇a| is 0.26, against 0.05 at J = 1.
+  - Not a symmetry copy: the T ω are −2.438, −0.437, 1.457 and 2.291, and all four (a, b) differ. Nearest T cluster is
+    0.83 away, against TOL 0.12.
+- **Amendments adopted (before the run).**
+  1. Prediction logged: a first-order gain of about 0.02. A "met" therefore shows little by itself.
+  2. F98's trade claim (a and b moving opposite while a + b barely moves) replicates only if the path shows
+     |Δa| and |Δb| ≫ |Δ(a + b)|. Its first-order version is already weaker at J = 3.
+  3. Classify from dev_path by H69's bars, ignoring the code's `class` field. "Still falling" reads "still rising".
