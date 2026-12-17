@@ -1068,6 +1068,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   0.146 / 0.185 at c 0.113 / 0.200 / 0.255 / 0.319, rising convexly with c.
 - N73: starting from N61's endpoint and bringing c down to 0.20 gives a joint floor of 0.107, against N66's 0.099
   from N8end (H73 met, start-independent within 0.015). This favours a genuine convex c effect.
+- N76: bringing N8end up to c 0.318 gives 0.173, against N61's 0.185 from a different start (met, within 0.015).
+  With N73, the joint isotropy floor is start-independent at two c values and rises convexly with c:
+  0.079 / ~0.10 / 0.146 / ~0.18 at c 0.113 / 0.20 / 0.255 / 0.32.
 - N65: relaxing j = 0 and j = 3 lets b₂ fall to 0.032 with b₁ ≈ 0. The anisotropy moves into j = 3 (+0.29) and
   j = 0 (−0.17), so the hold-out is not a strict pair conflict (inconclusive by its budget rule).
 - Across N58–N66, Σ_j(a_j + b_j) stays within −0.61 to −0.68.

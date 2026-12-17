@@ -3862,3 +3862,18 @@ Review verdict: OK with amendments. All are adopted.
   2. First-order prediction logged: extra gain about 0.002–0.007 (0.0016 along the free direction, about 0.0074 from
      the multipliers).
   3. Report tracking failures and J0's nearest-neighbour ω separation at the end.
+
+## N76 result (stage 2 from the retracted stop, `n36_0+_B_ballc_c32.json`): H76 **met**. The high-c floor is start-independent (0.173 vs N61's 0.185)
+- **max_j |b_j|:** 0.233 (start) → 0.200 (it 10) → **0.1734** (best, it 18) → 0.181 (30) → 0.1907 (it 40 to the end).
+  - Trust region collapsed at iteration 82 at the 0.15 gap floor. Best-so-far fall over the last 40 iterations is 0,
+    so not falling.
+- **Comparison:** |0.1734 − 0.185| = 0.012 ≤ 0.015, so **met**. The difference is within the bar, so neither
+  registered direction reading (N61 inflated or unconverged; N8end path worse) applies.
+- **Bookkeeping:** all rows have |c − 0.3193| ≤ 0.01 (c₀ 0.3181; max|c − c₀| 3.8e−4); no tracking failures.
+- **Best point (a_j, b_j, a_j + b_j):** (−0.061, −0.062, −0.123), (−0.111, −0.006, −0.117), (−0.003, −0.173, −0.176),
+  (−0.007, −0.172, −0.178). Σ(a_j + b_j) = −0.594, the lowest of the series and just outside −0.61 to −0.68 (the
+  c²/6 terms are larger here).
+- **Reading.** Start-independence now holds at c 0.20 (N73) and c 0.32 (N76).
+  - The joint isotropy floor is a function of c: 0.079 / 0.099–0.107 / 0.146 / 0.173–0.185 at c 0.113 / 0.20 /
+    0.255 / 0.32, rising convexly.
+  - N61's value was not start-inflated.
