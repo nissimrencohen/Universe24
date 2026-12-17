@@ -6060,3 +6060,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Bearing on N109 (registered, running; nothing changed):** the mechanism expects J1's aggregate exponent to drift
   rather than follow one power law, consistent with my registered "steepening (per-group)" prediction, but it was
   derived after N109's registration and is not used for scoring.
+
+## N111 (own idea; mechanism test): J2 − at gap 0.06. Does the cancellation that keeps J2 flat persist?
+- **Why.** The k = 2 analysis says J2's Σλ stays near-flat because T2[J3]'s diagonal term (+0.75) is cancelled by its
+  cross term with T2[J1] (−1.79). If the cancellation persists to 0.06, J2 keeps k ≈ 0.3 while J1 (N109) grows; if it
+  breaks (or the face changes), J2's Σλ will jump. Registered blind to N109's outcome (running).
+- **Run.** `N56_GAP=0.06 N36_OBJ=devc N36_DTARGET=-0.20 N36_START=n8_n36_2+_G08_devcm104_14.json
+  N36_SUFFIX=_G06_devcm111 N36_MAXIT=400 e56 2 +` → `n36_2+_G06_devcm111.json`. c₀ = N104's end c (0.1137964); start
+  sha 75850451bd7c7e534de9686c61638291c4f8c8e89bf2975f4308138b326800f5. DTARGET near the expected raw level (≈ −0.176) to limit the c transient.
+- **Predictions** (ΔL = L(0.06) − L(0.08), at N104's c): aggregate power (k 0.278) ΔL −0.01577, Σλ(0.06) 0.822;
+  per-group power ΔL −0.01583, Σλ 0.831 (T1|E 0.0715, J2-group 0.0419 each, J0-group 0.1584 each); first order
+  −0.01518 (Σλ 0.759, a lower bound under rising Σλ).
+- **H111 (cancellation persists):** met if, on N104's 8-label face, Σλ(0.06) ∈ [0.76, 0.92] (ρ = Σλ/0.7588 ≤ 1.21).
+  "Growth" if Σλ ≥ 1.0 (ρ ≥ 1.32); graded between. Face change (any other label binding with λ ≥ 0.01, or one of the
+  8 with λ < 0.01 or gap > 0.0602): "cross-face", reported with Σλ, not scored. Secondary: ΔL within 1e−3 of −0.0158.
+- **Rules (as N109/N110).** Binding = gap ≤ floor + 1e−5, unrounded λ ≥ 0.01, active at 2e−4 and 1e−4 (the J2 face
+  showed a pin-buffer pattern at 1e−4 in N104: if the 1e−4 band disagrees, score on 2e−4 and label "graded (buffer)").
+  Void if max|c − c₀| > 1e−3 over accepted iterates (final; descriptive only). Any KKT-certified endpoint scored;
+  non-KKT collapse uncertified; maxit still falling inconclusive; "bar met" (d ≤ −0.20) one-sided. c-correction linear
+  and trapezoid. e49 via the wrapper at GAP 0.06. J2 swap against N104's J2 ω (1.4419).
+- **Prediction (mine):** met (Σλ ≈ 0.82–0.83).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0.
