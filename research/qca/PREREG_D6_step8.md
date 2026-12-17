@@ -5279,3 +5279,24 @@ Review verdict: OK with amendments. All are adopted.
   8. J3 swap rule is N94 amendment 4. λ_c and active indices are read with a read-only printing copy of e54 (not
      committed; same code plus prints). Keep N97 amendment 1's rank/ambiguity check for Σλ_B.
 - **Launched** after these amendments.
+
+## N100 result (`n36_1+_B_devc100.json`): U = **0.056625**, the **N67 maximum** (identity). H100 **met**; my prediction ("joins N84") **failed**; same-branch envelope ρ = 0.92
+- **Run:** 0.051137 → **0.056625**; trust-region collapse at iteration 99 (path 1.60; last rejects "no decrease" ×2);
+  no tracking failures. c 0.1130432 → 0.1130391 (drift 4e−6, valid); c-correction (λ_c −0.060) is < 1e−6.
+- **KKT (`e54`, GAP 0.15):** at 2e−4, 7 active {3,4,5,7,8,14,16}; projected gradient 6.0e−9; multipliers
+  (−0.00706 × 3, −0.02254 × 2, +2e−10 [zero], −0.00122), all ≤ 0: a KKT maximum. Σλ = −0.0667; rank(A) 8 of 8
+  (σ_min 0.044). At 1e−4: 0 active, projected gradient 0.0073 (pin-buffer pattern). Min gap 0.1501000009.
+- **Identity (amendment 3):** axial a + b = (−0.152107, −0.110042, −0.174724, −0.176992), identical to N67's to 1e−6;
+  active set identical to N67's; |p − p_N67| = 0.057, |p − p_N84| = 3.90, |p − p_N93| = 0.90. So this is **N67's
+  maximum**, reached from N93's floor-C maximum. It is not a third maximum.
+- **H100:** U ∈ [0.0546, 0.0591], **met**. The registered prior (start 0.90 from N67, 3.64 from N84) was right; my
+  prediction (N84, by analogy with N98 on J0) **failed**.
+- **Envelope (amendment 5):** with N67's Σλ the trapezoid gives 0.0571; ρ = (0.056625 − 0.05114)/0.00596 = **0.92**, a
+  same-branch envelope success on the + side (cf. the factor-2 retrospective + side). Against N84's estimate
+  (0.0595), ρ = 0.65.
+- **J1 identity:** matched ω (−2.6389, −0.6325, 1.7942, 2.2445); J1 is 0.195 from its reference −0.437, the comparator
+  J3 is far: no swap.
+- **Checks:** e49 (`n100_verify.json`, GAP 0.15, CMIN 0.06, serialised, n42.json restored): checks_ok True,
+  retract_move 1e−14, fit dev 0.0566249, eig vs e38 c3 1.4e−8. e53: J adjacent (base rate 0.61, not informative).
+- **Reading:** on J1 the C → B release continues the same branch to the nearer local maximum (N67). Unlike J0 (N98),
+  it does not jump to the other known maximum. N84 (0.05711) remains the highest known J1 floor-B + value.

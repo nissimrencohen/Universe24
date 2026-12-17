@@ -1165,6 +1165,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   matches the trapezoid of its KKT gap-multiplier sums, within 0–25% on the − side and a factor of 2 on the + side.
   - The − side has Σλ 0.6–4.4; the + side |Σλ| 0.06–0.17.
   - So the one-sided freeze is quantitative: the + optimum's active gaps carry 10–30× smaller multipliers.
+  - **N100 (J1 +, floor C → B release):** lands exactly on N67's KKT maximum (0.056625; identical axial signature
+    and active set, |Δp| 0.057). The C → B trapezoid with N67's multipliers predicted 0.0571 (ρ 0.92). My guess that
+    it would join N84, by analogy with J0's N98, failed.
   - **Prospective test N97 (J2, gap 0.15 → 0.20): met.** Predicted −0.0847 from N80's multipliers alone; the
     certified KKT level is −0.0854 (rise ρ 0.98, e49-verified, same branch). This does not separate the envelope from
     the D → B secant (−0.0812). The companion prediction that Σλ falls with the floor failed (0.572 → 0.596).
