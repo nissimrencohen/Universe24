@@ -3903,3 +3903,11 @@ Review verdict: OK with amendments. All are adopted.
   4. N58's c-free values near c 0.07 (0.102–0.107) are not comparable and are not used.
 - **Tooling:** the retract-to-convergence step is `experiments/e52_retract_stop.py`, committed as run. The launcher
   invoked an identical scratch copy.
+- **N79 stage 1 (log; not a result).** CSTOP at c = 0.07188 after 12 rows. Stop b = (−0.334, −0.279, −0.065, −0.147),
+  so max|b| 0.334 (b grew in transit).
+- **Implementation error (logged).** The automatic launcher ran the scratch copy of the retract helper. That copy
+  resolved OUT relative to its own directory, raised FileNotFoundError, and stage 2 did not start.
+  - Fix: the committed `experiments/e52_retract_stop.py` was run by hand. It took 2 calls (last move 7.9e−13, total
+    1.8e−11, Δc −4e−13).
+  - Stage 2 was launched at about 08:33Z with preflight a_ok True (move 4e−14). About 2 minutes of core time were lost;
+    no result is affected.
