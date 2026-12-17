@@ -5905,3 +5905,27 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   a label. e49 at GAP 0.06 (CMIN 0.06, serialised, n42.json restored). J1 swap against N103's J1 ω (0.1029) and −0.437.
 - **Prediction (mine):** "steepening" (per-group power), because J1's Σλ mixes groups with different exponents.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
+- **Review of N109 (fresh reviewer): go with amendments.** Shas match. Reproduced: N89 groups 0.44662 / 0.50562 /
+  1.00192, Σλ 4.36423, λ_c 1.1485; N103 groups 0.53421 / 0.88286 / 1.43818, Σλ 6.57222, λ_c 1.6978; the whole
+  prediction table (per-group per-gap 0.673 / 1.811 / 2.292). Bars contiguous (log midpoints 10.69, 11.34, 12.46).
+  Driver: nothing assumes gap ≥ 0.08 (all gap logic reads E17.GAP live; preflight is gap-independent); e49's
+  `__main__` hardcodes 0.15, so the wrapper is used. c transient: expected peak ≈ 5–8e−4 (void risk ≈ 10–20%). Face:
+  projected inactive gaps at 0.06 stay ≥ 0.110 (E|T2[J1]); low face-change risk.
+- **Amendments adopted (before the run).**
+  1. "Bar met" (only if ΔL ≤ −0.1894, beyond the pole): "pole or beyond, one-sided; Σλ unscored". T −0.62 kept.
+  2. **Void is final:** descriptive results only, no rerun.
+  3. **Bands relabelled:** [10.9, 11.4] = "k ≈ 1.8–1.9 or a + b/f² (not separable)"; [11.45, 12.2] = "steepening
+     (per-group / k = 2)".
+  4. **Σλ systematics reported:** the fit points are at different c (∂Σλ/∂c ≈ −27; N89's Σλ at N103's c ≈ 4.380, moving
+     the aggregate prediction to ≈ 11.10); pin buffer ≈ −0.3%. "c/buffer-sensitive" if either flips a bar.
+  5. **Per-group λ is a scored co-primary:** per-group power predicts 0.673 / 1.811 / 2.292; aggregate scaling predicts
+     0.906 / 1.497 / 2.438 (6–35% apart). Nearest (summed squared log error) wins; local exponents reported against
+     0.803 / 2.498 / 1.620.
+  6. **Face rule:** any of the 8 labels with λ ≤ 1e−6 or gap > 0.0602 → cross-face. Σλ at 2e−4 and 1e−4 reported;
+     J1 adjacency reported (E|T2[J1] is J1's neighbour).
+  7. Shas: `e32_n8_family.py` 47f02d674fd668a9d0c5371b4df940401800480606430e851a7924538f942bd0; start (N103 endpoint) a8d589f3e924796b0c7e8c7faad944be94ecd7af33e5967701349c0923faa9e0; N89 endpoint 872b4ab739c42019b50628452e07b5584b5287c9c4d2b871e9915124b8526106. e49 via the wrapper
+     `verify(f, 1, 0.06)` with E17.GAP 0.06, CMIN 0.06.
+  8. If N108 finds a different or lower 0.08 minimum, N109 speaks only for N103's branch.
+  9. **MAXIT 400.** Outcome order: void → other wall → non-KKT collapse → maxit (inconclusive) → bar met → cross-face →
+     H109.
+- **Launched** after these amendments.
