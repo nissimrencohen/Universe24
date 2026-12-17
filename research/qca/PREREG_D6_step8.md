@@ -3237,3 +3237,26 @@ Review verdict: OK with amendments. All are adopted.
   - Floor endings (CMIN, gap) are reported; a CMIN ending while still falling is inconclusive.
 - **Reported:** max|b| history, final (a_j, b_j) if computed, c, gaps at the floor, max|t₂| (how far from tensor-null).
 - **Frozen (pending review):** sha256 `e37_n16_pareto.py` = d49adb554ac225b47a5e39368b612cdb9cb29689ac3c9b4bed7e9bc4a49532e2.
+
+### Review of N63 (one fresh reviewer): not ready. N63 is **withdrawn** before any run
+- **Critical finding (reviewer).** The two-harmonic form c₃/s = a + b·Σk̂⁴ is exact only on tensor-null points. At
+  the U1-only N46 endpoint, the [111] residual of the z/[110] fit is 0.028–0.046 for all four clusters. An
+  8-direction fit leaves about 9e−4, and adding Σk̂⁶ does not make it exact. So b is not an isotropy measure off the
+  family, and the optimiser could exploit unseen directions.
+- In U1-only space the second-order anisotropy t₂ is also nonzero, a lower-order isotropy violation. The question
+  needs a different design (a multi-direction measure plus a t₂ bar). The e37 `N16_OBJ=b` code stays committed,
+  unused (defaults unchanged).
+- **Scope note for F95:** the exact a + b·Σk̂⁴ form is a property of tensor-null points (as F63 also measured on the
+  family), not of general O-covariant coins.
+
+## N65 (own idea): is the isotropy conflict pairwise (j = 1 vs j = 2)?
+- **Why.** N59/N60: b₁ ≈ 0 while b₂ ≈ −0.08. N62: b₂ = 0 forces b₁ = +0.31.
+- **Code.** e48 env `N36_JSET` (default '0,1,2,3', unchanged) restricts 'ball'/'ballc' to a subset of clusters. Check
+  at the N60 endpoint with JSET = 1,2: residual (b₁, b₂, pin) = (0.0002, −0.0757, 0).
+- **Run.** `N36_OBJ=ballc N36_JSET=1,2 N36_FLOOR=D N36_START=n8_n36_0+_D_ballc_x_14.json N36_SUFFIX=_pair12
+  N36_MAXIT=60 e48 n36 1 +` → `n36_1+_D_pair12.json` (c pinned at 0.1130, gap 0.10).
+- **H65 (strict pair conflict):** min max(|b₁|, |b₂|) ≥ 0.05.
+  - Refuted if ≤ 0.02: the pair can be isotropic together, so the joint hold-out needs j = 0 or j = 3.
+  - Graded in between. Still falling at a floor or budget ending: inconclusive.
+- **Reported:** the (b₁, b₂) path, b₀ and b₃ at the best point, max|c − c₀|, min gap, walls.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 64acb08f9f32fdfc6a0e101e4a3b9833f043b1f3b1c9d99deb21f08eac50d71d.

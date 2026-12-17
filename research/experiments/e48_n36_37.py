@@ -23,6 +23,7 @@ def log(*a):
 
 TOL = 0.12; TRACK_FAIL = [0]; PATH = []; PATHX = []                             # amendment 3/4
 OBJ = os.environ.get('N36_OBJ', 'dev'); assert OBJ in ('dev', 'b', 'ball', 'ballc', 'bc'), OBJ
+JSET = [int(x) for x in os.environ.get('N36_JSET', '0,1,2,3').split(',')]        # N65: clusters in 'ball*'; default all
 C0 = None; WC = 40.0                                                     # N59: 'ballc' pins c to its start value          # N57: 'b' = cubic anisotropy + 1/6
 XY = np.array([1.0, 1.0, 0.0]) / np.sqrt(2)
 
@@ -37,7 +38,7 @@ def ab(C, k, r=None):
 def objval(C, k, r=None):
     r = r if r is not None else A.decomp(C, k, Z)
     if OBJ in ('ball', 'ballc'):                                       # N58: max_j |b_j| over the 4 T clusters
-        return float(max(abs(ab(C, t)[1]) for t in matched(C)))
+        return float(max(abs(ab(C, t)[1]) for j, t in enumerate(matched(C)) if j in JSET))
     return r['dev'] if OBJ == 'dev' else ab(C, k, r)[1] + 1 / 6         # 'b' and 'bc' (N62)
 
 
@@ -55,7 +56,7 @@ def rt36(p):
     if OBJ in ('ball', 'ballc'):                                       # N58: residual vector (b_0..b_3), target 0
         if dev_j(p) is None:
             return None
-        C = E17.coin(p[:48]); r = [ab(C, t)[1] for t in matched(C)]
+        C = E17.coin(p[:48]); r = [ab(C, t)[1] for j, t in enumerate(matched(C)) if j in JSET]
         return np.array(r + ([WC * (N8.cval(p) - C0)] if OBJ == 'ballc' else []))
     d = dev_j(p)
     if OBJ == 'bc':                                                    # N62: b_J -> 0 with c pinned
