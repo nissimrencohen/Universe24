@@ -3179,3 +3179,18 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** Lowering the gap floor from 0.15 to 0.10 improves joint isotropy by only about 6%, against 56% for
   the − drift (F93). The isotropy stall is not mainly gap-set. The j = 2 hold-out (b ≈ −0.075) persists, with
   a_j + b_j in −0.15 to −0.19.
+
+## N62 (own idea): is the j = 2 hold-out a trade-off with c? (b₂ alone with c pinned)
+- **Why.** N57 removed b₂ (−0.091 → −0.0009), but only while c fell to the CMIN floor. In the joint runs (N58–N60),
+  j = 2 holds out at b ≈ −0.075 to −0.10, while the others go isotropic.
+- **Code.** e48 `N36_OBJ=bc`: residual (b_J, 40·(c − c₀)). PATHX records all (a_j, b_j). Full-rank Jacobian. Other
+  objectives unchanged. Check at the N60 endpoint: residual (−0.0757, 0), matching N60's (a_j, b_j).
+- **Run.** `N36_OBJ=bc N36_FLOOR=D N36_START=n8_n36_0+_D_ballc_x_14.json N36_SUFFIX=_bc N36_MAXIT=60 e48 n36 2 +`
+  → `n36_2+_D_bc.json` (j = 2; start b₂ −0.0757, c₀ 0.1130).
+- **H62 (the hold-out is a c trade-off):** with c pinned, min |b₂| ≥ 0.05.
+  - Refuted if |b₂| ≤ 0.02: then b₂ can be removed at fixed c, and the joint hold-out is a conflict with the other
+    clusters, not with c.
+  - Graded in between. Still falling at a floor or budget ending: inconclusive.
+- **Reported:** b₂ path, the other clusters' b_j at the best point (the cost to them), max|c − c₀|, min gap, walls.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 40faafdcb28554a74d0c8b847e6ed87643cc1cd9c14bb4011fce599ed724c161.
+  Running jobs loaded earlier versions (their objectives are unchanged).
