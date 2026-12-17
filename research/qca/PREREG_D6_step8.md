@@ -5494,3 +5494,30 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81;
   `e56_floor_custom.py` = 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
+- **Review of N104 (fresh reviewer): go with amendments.** Shas match; c₀ = 0.1133809 confirmed (e56 pins C0 to the
+  start c). Reproduced with a read-only labelled copy of e54: N95 Σλ 0.71315, λ_c −0.6038, rank 9, σ_min 0.0169, KKT
+  minimum; N80 Σλ 0.57187, 10 active; N97 Σλ 0.59560, 12 active. Fits: first order −0.15964; A/(f − f₀) f₀ −0.1024,
+  L −0.16039, Σλ 0.791; power law −0.16050; linear Σλ −0.16020; per-group −0.16042: all "no blow-up" models agree to
+  0.0009. **Faces by label:** N80 and N95 share the same 8 positive-multiplier gaps (N80 also has two zero-multiplier
+  gaps that N95 releases), so B sits at the edge of N95's face; N97 adds 4 gaps (a different face). The B and D fit is
+  right; the C/B/D non-monotonicity is a face change. Gap indices shift by one between N80 and N95, so an index-based
+  branch rule would misfire. Noise ≤ 1e−3 (c-correction ≈ 1.9e−4, pin buffer ≈ 1e−4).
+- **Amendments adopted (before the run).**
+  1. **Scoring on R = (L_D − L)/(0.02·0.7131):** met if L ≥ −0.1630 (R ≤ 1.24); "J1-like" if L ≤ −0.1650 (R ≥ 1.38),
+     counted as refuted; graded between. The J1-like contrast is −0.1659 (integrated, as N103's pole number) or −0.1680
+     (trapezoid), replacing −0.1678. The maxit / inconclusive bar is −0.1650 (not −0.170).
+  2. **Upper bound:** with Σλ rising as the floor falls, L is concave and first order (−0.15964) is an upper bound. If
+     L > −0.1590: "short of first order (under-converged or Σλ fell)". Replaces the −0.1550 band.
+  3. **Branch rule by labels:** the 8 gaps T1|E, T1[J2]|E1/2, E1/2|A2, A2|T2[J3], T1[J0]|A1, A1|G3/2, G3/2|E1/2,
+     E1/2|T2 stay active or release into (0.0802, 0.10). Newly active gaps reported by label (candidates T2[J1]|E5/2
+     0.1256, G3/2|G3/2 0.1401, E5/2|G3/2 0.1503). σ_min(A) reported (a blow-up on a fixed face needs σ_min → 0).
+  4. **Σλ co-primary:** met if Σλ(0.08) ∈ [0.70, 0.95]; J1-like if ≥ 1.3.
+  5. **Logic restated:** J1's steep and J2's flat Σλ over 0.15 → 0.10 are already measured; N104 only tests whether
+     something new (a face change or singular A) appears below 0.10 on J2. Contrast against N103's measured R_J1
+     (common c, −0.32183 basis): N103 pole met and N104 met → a J1-specific sub-0.10 steepening; N104 J1-like → a
+     generic regime change, read through amendment 3; N103 at first order or power law → N104 is a second envelope
+     confirmation and the contrast is not scored.
+  6. **Blindness:** registered and launched while N103's log is at iteration 14 with no level visible to me beyond
+     the log line (not inspected). e49 for N103 and N104 serialised; n42.json restored. J3's distance from J2 (0.30 at
+     start) reported descriptively.
+- **Launched** after these amendments.
