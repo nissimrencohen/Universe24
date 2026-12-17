@@ -22,7 +22,7 @@ def log(*a):
 
 
 TOL = 0.12; TRACK_FAIL = [0]; PATH = []; PATHX = []                             # amendment 3/4
-OBJ = os.environ.get('N36_OBJ', 'dev'); assert OBJ in ('dev', 'b', 'ball', 'ballc', 'bc'), OBJ
+OBJ = os.environ.get('N36_OBJ', 'dev'); assert OBJ in ('dev', 'b', 'ball', 'ballc', 'bc', 'abc'), OBJ
 JSET = [int(x) for x in os.environ.get('N36_JSET', '0,1,2,3').split(',')]        # N65: clusters in 'ball*'; default all
 C0 = None; WC = 40.0                                                     # N59: 'ballc' pins c to its start value          # N57: 'b' = cubic anisotropy + 1/6
 XY = np.array([1.0, 1.0, 0.0]) / np.sqrt(2)
@@ -39,6 +39,8 @@ def objval(C, k, r=None):
     r = r if r is not None else A.decomp(C, k, Z)
     if OBJ in ('ball', 'ballc'):                                       # N58: max_j |b_j| over the 4 T clusters
         return float(max(abs(ab(C, t)[1]) for j, t in enumerate(matched(C)) if j in JSET))
+    if OBJ == 'abc':                                                   # N67: single-cluster isotropic null, max(|a_J|,|b_J|)
+        return float(max(abs(x) for x in ab(C, k, r)))
     return r['dev'] if OBJ == 'dev' else ab(C, k, r)[1] + 1 / 6         # 'b' and 'bc' (N62)
 
 
@@ -59,6 +61,11 @@ def rt36(p):
         C = E17.coin(p[:48]); r = [ab(C, t)[1] for j, t in enumerate(matched(C)) if j in JSET]
         return np.array(r + ([WC * (N8.cval(p) - C0)] if OBJ == 'ballc' else []))
     d = dev_j(p)
+    if OBJ == 'abc':                                                   # N67: (a_J, b_J, pin) -> 0
+        if d is None:
+            return None
+        C = E17.coin(p[:48]); a_, b_ = ab(C, matched(C)[J])
+        return np.array([a_, b_, WC * (N8.cval(p) - C0)])
     if OBJ == 'bc':                                                    # N62: b_J -> 0 with c pinned
         return None if d is None else np.array([d - 1 / 6, WC * (N8.cval(p) - C0)])
     return None if d is None else np.array([d - SGN * TARGET])
@@ -75,7 +82,7 @@ def tcl_hook(p):
         r = A.decomp(C, tc[J], Z); REF = tc[J]['omega']; PATH.append(objval(C, tc[J], r))
         aa, bb = ab(C, tc[J], r) if OBJ != 'dev' else (None, None)
         s110 = float(np.linalg.eigvalsh(H1(tc[J]['B'], XY))[2]) - r['c'] if OBJ != 'dev' else None   # N57 amendment 3
-        PATHX.append({'ab_all': [list(ab(C, t)) for t in tc] if OBJ in ('ball', 'ballc', 'bc') else None, 'a': aa, 'b': bb, 's110_minus_c': s110, 'dev': r['dev'], 'c': r['c'], 'T0': r['T0_c2over6'], 'T1': r['T1_P0weight'], 'T2': r['T2_K'],
+        PATHX.append({'ab_all': [list(ab(C, t)) for t in tc] if OBJ in ('ball', 'ballc', 'bc', 'abc') else None, 'a': aa, 'b': bb, 's110_minus_c': s110, 'dev': r['dev'], 'c': r['c'], 'T0': r['T0_c2over6'], 'T1': r['T1_P0weight'], 'T2': r['T2_K'],
                       'min_gap': float(N8.gaps(p).min()) if N8.gaps(p) is not None else None})   # N40 amendments 5-6
         CS = os.environ.get('N36_CSTOP')                               # N66 amendment 1: stage-1 stop once |c-C0| <= CSTOP
         if CS is not None and abs(r['c'] - C0) <= float(CS):
@@ -89,7 +96,7 @@ _grt0 = N8.gap_rank_trunc
 
 def grt(Jm):                                                           # amendment 1: 1-row Jacobian
     U, s, Vt = np.linalg.svd(Jm, full_matrices=False)
-    if len(s) <= 1 or OBJ in ('ball', 'ballc', 'bc'):                                    # N58 amendment 1: no rank cut for 'ball'
+    if len(s) <= 1 or OBJ in ('ball', 'ballc', 'bc', 'abc'):                                    # N58 amendment 1: no rank cut for 'ball'
         return Jm, len(s), U[:, len(s):], s
     return _grt0(Jm)
 

@@ -3337,3 +3337,24 @@ Review verdict: OK with amendments. All are adopted.
     strictly pairwise (H65 not supported, but not refuted by the bar).
   - The anisotropy is displaced into the unconstrained clusters (b₃ +0.29, b₀ −0.17), as in N62. Each cluster's
     axial value stays near −1/6.
+
+## N67 (own idea): can one cluster's third-order cone be nulled isotropically at fixed c?
+- **Why.**
+  - F96, N62 and N65 show that b can be moved and shuffled between clusters while each axial value a_j + b_j
+    returns near −1/6.
+  - At N8end, cluster j = 1 has (a, b) = (+0.081, −0.209), so a is not locked at −1/6 there. The open question is
+    whether (a_J, b_J) can reach (0, 0) together: a cone with vanishing third order in every direction, at fixed c.
+- **Code.** e48 `N36_OBJ=abc` gives the residual (a_J, b_J, 40·(c − c₀)), with no rank cut. objval =
+  max(|a_J|, |b_J|). Defaults are unchanged.
+  - Check at the N60 endpoint (J = 1): residual (−0.1625, 0.0002, 0).
+- **Run.** `N36_OBJ=abc N36_FLOOR=B N36_SUFFIX=_abc N36_MAXIT=80 e48 n36 1 +` from N8end → `n36_1+_B_abc.json`.
+  This pins c at 0.1130 with a gap floor of 0.15. Start max(|a₁|, |b₁|) = 0.209.
+- **H67 (the cone third order is locked away from zero):** best max(|a₁|, |b₁|) ≥ 0.10.
+  - Refuted if ≤ 0.03. This would be significant (a near-null cone), so it needs a second adversarial review and an
+    independent recompute of c₃ along z, [110] and [111] at the endpoint.
+  - Graded in between.
+  - Ending order: refuted → still falling at a budget, floor or trust-region ending (late rate ≥ ½ mid rate) →
+    inconclusive → met → graded.
+- **Reported:** the (a₁, b₁) path, the other clusters' (a_j, b_j) at the best point, max|c − c₀|, min gap, walls and
+  tracking failures.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = 735fadbb208dfdcd0e8ba93a50cc7b4ce68117f8dbdf8c84bc5622e9d5e15289.
