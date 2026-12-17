@@ -96,7 +96,7 @@ def n36(j, sgn):
     START = os.environ.get('N36_START', 'n8_14.json')                  # N40: continue from an N36 endpoint; default unchanged
     SUF = os.environ.get('N36_SUFFIX', '')
     p0 = np.array(json.loads((N8.OUT / START).read_text())['p'])
-    global C0; C0 = float(N8.cval(p0))
+    global C0; C0 = float(os.environ.get('N36_C0', N8.cval(p0)))      # N66: optional pin target; default start c
     REF = matched(E17.coin(p0[:48]))[J]['omega']
     d0 = dev_j(p0)
     K = N8.kernel_nogap(p0); t = 1e-4

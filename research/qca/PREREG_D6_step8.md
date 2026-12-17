@@ -3283,3 +3283,16 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading (confounded, amendment 5).** At c 0.319, from a deep − start (two clusters with a + b ≈ −0.34) that is
   already gap-bound, the joint anisotropy stalls at 0.185, more than twice N59's 0.079 at c 0.113. The axial values
   a_j + b_j return toward −1/6 (−0.13 to −0.18) along the way.
+
+## N66 (own idea): joint isotropy versus c (a third c point, without the N61 start confound)
+- **Why.** Best joint max|b|: 0.079 at c 0.113 (N59, from N8end) and 0.185 at c 0.319 (N61, confounded by a deep −,
+  gap-bound start). This takes a mid-c point from the same start as N59.
+- **Code.** e48 env `N36_C0` (default: the start c, unchanged) sets the pin target.
+- **Run.** `N36_OBJ=ballc N36_C0=0.20 N36_FLOOR=B N36_SUFFIX=_ballc_c20 N36_MAXIT=100 e48 n36 0 +` from N8end →
+  `n36_0+_B_ballc_c20.json`. The pin (weight 40) first pulls c from 0.113 toward 0.20 while b is minimised.
+- **H66 (isotropy degrades with c):** the best max|b| among points with |c − 0.20| ≤ 0.01 lies in [0.09, 0.17].
+  - Below 0.09: c is not the driver (N61's value was then the start's doing).
+  - Above 0.17: steeper than linear.
+  - If no point reaches |c − 0.20| ≤ 0.01, inconclusive.
+- **Reported:** the c path, max|b| vs c, best (a_j, b_j, a_j + b_j), min gap, and a stall check.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = f60476592d097f3258934f3aba5053f336bec0be805ff5c78fe7a41378828fab.
