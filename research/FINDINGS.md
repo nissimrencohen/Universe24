@@ -1114,7 +1114,13 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - N80 (cluster 2, c 0.113): Δ− 0.114 against Δ+ 0.010 (ratio 2.3 at matched path, 5.8 at iteration 80). The − run
     slides along the gap floor to path 24, where the + run stops at 6.9.
   - N83 (cluster 0, c 0.113): Δ− 0.178 against Δ+ 0.055–0.065 (ratio 3.1 at iteration 80, 2.75 at the end).
-    The first-order prediction was a ratio of about 1.
+    The first-order prediction was a ratio of about 1. N83's endpoint is **not** a KKT point (projected gradient
+    0.118), so its Δ− is only a lower bound: the run was stalled by step control, not by the wall.
+- **KKT check (`kkt.py`):** the endpoints of N74, N77, N84 and N88 are exact KKT points of dev on the c-pinned
+  gap-wall set (projected gradient ≤ 1.3e−8, multiplier signs correct). The window stall rule alone does not certify
+  stationarity.
+- **N88:** pushed back down from N84's + endpoint, cluster 1 stops at −0.1656, at a second KKT minimum 0.007 from
+  N77's (|Δp| = 6.3). The − limit at floor B is a cluster of nearby minima, not one level.
   - In every case T2 carries the − move.
 - **N84: the + ceiling is a level, not a point.** Pushed upward from N77's − endpoint (dev −0.172), cluster 1 returns
   to dev 0.0571, against N67's ceiling of 0.0566 approached from the other side (recovery fraction 1.000). It arrives
