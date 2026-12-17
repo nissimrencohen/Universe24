@@ -1154,6 +1154,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **N95 (cluster 2):** the KKT − level moves −0.1133 → −0.1454 from gap 0.15 to 0.10, a slope of 0.64 per unit. That
   is gap-limited, but only just past the bar (0.032 against 0.03), and about 5× weaker than on clusters 0 and 1. My
   prediction band (0.08–0.15) failed.
+- **N94 (cluster 3):** the KKT − level at gap 0.10 is −0.1012 (e49-verified), a gain of 0.049 over floor B
+  (provisional, since the floor-B point is uncertified). All four clusters are now gap-limited on the − side, with
+  slopes 3.0 / 2.55 / ≈ 1.0 / 0.64 per unit for J1 / J0 / J3 / J2.
 - **Envelope reading (retrospective, reviewer-reproduced).** Each certified level's slope against the gap floor
   matches the trapezoid of its KKT gap-multiplier sums, within 0–25% on the − side and a factor of 2 on the + side.
   - The − side has Σλ 0.6–4.4; the + side |Σλ| 0.06–0.17.
