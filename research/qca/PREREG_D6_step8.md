@@ -6572,3 +6572,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   8. Invocations: `JJ=3 experiments/k2/dec.py`-style percluster on the endpoint; `JJ=3 NEAR='T1[J2]' experiments/k2/kktJ.py
      <file> 0.05`.
 - **Launched** after these amendments.
+
+## N115 result (`n36_0+_G04_devcm115.json`): valid but **uncertified by a hair** (projected gradient 1.03e−6 > 1e−6). Not scored. Descriptively: same four-equal face, per-gap λ **6.207**, in the k = 2.02 bin (my prediction 6.20 ± 0.05)
+- **Run:** −0.456280 → −0.879433 (iteration 84, trust region collapsed, path 6.33, last rejects "no decrease" ×3); the
+  dev path reached −0.879809 at iteration 39 (the objective trades dev against the c pin). Floor reached at iteration 11
+  (dev −0.7083 there). max|c − c₀| **8.50e−4** at iteration 13 (trust radius 0.2, the cap): valid, above the reviewer's
+  central 5–6e−4 and inside the 4–8e−4… range edge. No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.04):** 5 active at 2e−4 and 1e−4 (agree); T1[J0]|A1, A1|G3/2, G3/2|E1/2,
+  E1/2|T2 **6.206821** each (equal to 6e−8 relative); G3/2|G3/2 at 0.0400537, λ 5e−9; Σλ 24.8273; λ_c 2.000; σ_min 0.0388;
+  rank 6. **Projected gradient 1.028e−6: 3% above the 1e−6 certificate bar → "non-KKT collapse, uncertified"** under
+  the registered outcome order; H115a–c not scored. (Every other run in this series certified at 1e−7–6e−7; this one
+  is marginal, and the active set, signs and equalities are those of a minimum.)
+- **Descriptive (not scored):** face as registered "persists" (tensor-adjacent margins: E1/2|A2 +0.033, T2[J1]|E5/2
+  +0.055). Per-gap 6.20682 raw; Maxwell c-correction (¼·∂λ_c/∂f ≈ ¼·(1.604 − 2.000)/0.01 ≈ −9.9; |c₀ − c| 8.8e−5) ≤ 9e−4:
+  6.206–6.208. H115c bins: k = 2 6.116 (0.091), **k = 2.02 6.185 (0.022)**, k = 2.04 6.254 (0.047); 0.013 from the 6.220
+  midpoint. Would read **"k = 2.02 / smooth continuation"**, matching my 6.20 ± 0.05 and the reviewer's 6.18 ± 0.05,
+  had it certified. Local exponents (amendment 7, N113 now unblinded): 0.07 → 0.05 **2.029**, 0.05 → 0.04 **2.023**,
+  0.07 → 0.04 2.026: slowly falling. No face difference between N113 and N115 (no path dependence seen).
+- **L:** c-corrected −0.879433 + 2.000·8.82e−5 = **−0.87926** (trapezoid with N110's λ_c −0.87929); k = 2 −0.87567,
+  k = 2.04 −0.88084.
+- **Mechanism (dec.py):** Δ_T2 −0.1600 (= 4f), q_T2 **−0.12376** (reviewer projected −0.125), w/Δ 0.124 (0.125),
+  κ_T2 −6.237 (−6.24). T2 total −1.015; T1 0.133; c2 0.
+- **Checks:** e49 (`n115_verify.json`, GAP 0.04, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 3.7e−11, min_gap 0.0400000, fit dev −0.8794330, eig vs e38 c3 9.6e−9. J0 ω −2.7563: no swap.
+- **Reading:** J0's four-equal face continues to gap 0.04 with per-gap λ ∝ f^−2.02 (L −0.879 at c₀, down from the
+  1/6-locked value by 0.88). Formally uncertified (marginal projected gradient); no rerun was pre-declared for this
+  case, so none is made and the result stays descriptive.

@@ -1237,6 +1237,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   as |κ′(Δ)| ~ f^−2 and the per-gap λ follows |κ′(n·f)| times a fitted, cluster-specific factor (J0 ≈ 1.5 with q held
   fixed; J3 ≈ 1.73), giving local exponents near 2. J1 (lever, corrected post hoc) and J2 (cancellation, group 18% off)
   are post-hoc variants. No a priori amplitude or q-drift prediction: quantitative uses missed by 5–20%.
+- **N115 (J0 − at gap 0.04; formally uncertified, projected gradient 1.03e−6 vs the 1e−6 bar):** descriptively the
+  same four-equal face, per-gap λ 6.207 (k = 2.02 bin, as I predicted), local exponents 2.029 (0.07 → 0.05) and 2.023
+  (0.05 → 0.04); L −0.879 at c₀. Not scored.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
