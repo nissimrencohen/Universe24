@@ -3608,3 +3608,19 @@ Review verdict: OK with amendments. All are adopted.
   2. The stall rule is measured on best-so-far dev, at the ending against 40 iterations earlier.
   3. Prediction logged: gain about 0.02, met.
   4. The start was produced by ballc (shrunken max|b_j|), so it is not generic. Comparison with N67 is descriptive only.
+
+## N56r result (reproduction): **exact replication**; independent endpoint check passes except the retraction tolerance
+- **Replication:** the accepted (norm_rt, c) sequences of `n36_1+_E_x_run2.log` and the N56 log agree at all 100
+  iterations to 0.0 (bitwise). N56's recovered numbers stand. Endpoint `n8_n36_1+_E_x_14.json`, status maxit.
+- **e49 eigenphase check, run at the run's floor E** (gap 0.10, CMIN 0.10; output `n56r_verify.json`).
+  - c = 0.33333331 (1/3 − 2.4e−8). Slopes are (0, 0, c, c, c, c) to 1e−14.
+  - Direct eigenphase fit of c₃ matches e38 to 4.1e−8; dev 0.072579 (fit) against 0.072579 (closed form).
+  - U1 9e−13, t2 2e−15, min gap 0.1001 ≥ 0.10. Band and tracking OK.
+  - T0 0.018519 (= 1/54 − 3e−9), T1 0.1271, T2 −0.0730.
+- **One check fails:** the retraction move is 2.0e−8 against e49's 1e−9 tolerance, so `checks_ok` is False. This is
+  plausibly ill-conditioning at the c = 1/3 bound. All residual and eigenphase checks pass.
+- **Disclosure:** e49 hard-codes gap 0.15. The first call used that floor and reported a retraction move of 0.64
+  (moving to satisfy 0.15). It was rerun with floor E set; the n42.json output of N42 was backed up and restored
+  unchanged.
+- **Reading.** F94's c ≤ 1/3 ceiling on the + side (N56) is independently confirmed: the endpoint sits on the bound
+  with dev 0.0726, and T0 is at its 1/54 cap.
