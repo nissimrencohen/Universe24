@@ -3456,3 +3456,13 @@ Review verdict: OK with amendments. All are adopted.
   2. F98's trade claim (a and b moving opposite while a + b barely moves) replicates only if the path shows
      |Δa| and |Δb| ≫ |Δ(a + b)|. Its first-order version is already weaker at J = 3.
   3. Classify from dev_path by H69's bars, ignoring the code's `class` field. "Still falling" reads "still rising".
+
+## N68 result (`n36_1+_D_devc.json`): H68 **met**. Lowering the gap floor 0.15 → 0.10 buys dev only +0.003 (prediction < 0.005)
+- **dev path:** 0.0566 → 0.0592 (it 10) → 0.0597 (it 20) → **0.05971** (best at it 75), flat from about iteration 20.
+- **Ending:** trust region collapsed at iteration 78 (path 0.84). The min gap is at the new floor (0.1001).
+- **Gaps at the wall** (below GAP + 2e−4): 7 at the start (floor 0.15), 4 at the end (floor 0.10).
+- **Bookkeeping:** max|c − c₀| 2.0e−4 (< 1e−3, so the run is valid). No tracking failures. [111] residual 1e−15.
+- **Terms:** T2 −0.0709 → −0.0679 (the whole gain); T1 0.1254 → 0.1255. (a, b): (−0.001, −0.109) → (+0.008, −0.115).
+- **Reading.** At fixed c the gap wall is what stops the descent at first order, but releasing 0.05 of it moves the
+  axial value only 0.003, against 0.11 needed for a null. Together with F94 (c ≤ 1/3) and N67, the axial
+  third-order lock at fixed c is neither c-set nor materially gap-set over gap 0.10–0.15. One cluster, one start.

@@ -1076,6 +1076,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   One start and one cluster.
 - Second cluster (N69 review, start Jacobian at N8end, J = 3): the trade is weaker, with cos(∇a, ∇b) = −0.965 and
   |∇(a + b)|/|∇a| = 0.26 (against 0.05 at J = 1). The first-order freeze is therefore cluster-dependent. N69 is running.
+- N68: lowering the gap floor to 0.10 at fixed c (cluster 1) moves dev only 0.057 → 0.060, as the first-order
+  estimate predicted (< 0.005). The fixed-c lock is not materially gap-set over gap 0.10–0.15.
   Floor B, one start each.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
