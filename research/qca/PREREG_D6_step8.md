@@ -3522,3 +3522,6 @@ Review verdict: OK with amendments. All are adopted.
   3. The trust-radius restart is logged: about 8 iterations and about 1.2 path to return to the cap.
   4. Stated up front: the prediction (about 0.03, still rising) is itself the inconclusive outcome, and refutation is
      out of reach. The main reported quantity is the late/mid rate ratio, i.e. whether the axial value stalls.
+- **N70 stage 1 (log; not a result).** CSTOP at c = 0.25505 after 24 rows, at the edge of the ±0.005 stop window.
+  - Stop max|b| 0.193. Stage 2 pins at 0.25505, inside the |c − 0.26| ≤ 0.01 scoring window.
+  - Stage 2 was launched automatically at 05:26Z (`n36_0+_B_ballc_c26.log`).
