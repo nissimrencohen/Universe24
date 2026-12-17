@@ -4594,3 +4594,31 @@ Review verdict: OK with amendments. All are adopted.
   6. N89/N90 rules carried over: J1 swap as in N90 amendment 4; a preflight failure or "cone count changed" voids the
      run; maxit while still falling is "no level within budget". Report c-corrected L_C, the active sets, multipliers
      and last rejects.
+
+## N90 control result (`n36_0+_B_devcm_ctl90.json`): gain_B = 0.0011, settled. **L_B(J0) = −0.16174 (KKT)**
+- **dev:** −0.16061 → **−0.16174**. The trust region collapsed at iteration 69 (path 1.40; last rejects "no decrease"
+  ×2). The best-so-far moved 2.9e−4 over the last 40 iterations, but the run ended in a collapse.
+- **KKT (`e54_kkt_pinned.py`, GAP 0.15):** 5 active gaps (at both thresholds); projected gradient 3.3e−8; multipliers
+  4 × 0.4193 and one 1.6e−10. All are ≥ 0, so this is a KKT minimum.
+  - N83's endpoint, 0.0011 above it, was non-KKT only because two of these gaps had not yet closed onto the floor.
+- **Checks:** max|c − c₀| 3.4e−4 (valid). No tracking failures. Min gap 0.15000000013.
+- **Consequence for N90 (amendment 1):** gain_B is settled at 0.0011. H90's attribution is therefore gain_D − 0.0011.
+  - Iteration-matched comparison: gain_D is also reported at iteration 40 and at iteration 69.
+
+## N93 (own idea): the + ceiling at gap 0.20 (cluster 1). Is the accessible interval narrowing as the floor rises?
+- **Why.** At c 0.113 on J1, the fixed-c accessible dev interval runs [−0.1725, +0.0566] at gap 0.15 (N77, N67) and
+  [−0.3224, +0.0597] at gap 0.10 (N89, N68). N92 measures the − end at gap 0.20; this run measures the + end at the
+  same gap. The + ceiling has moved little so far (+0.003 per 0.05 of floor).
+- **Run.** `N36_OBJ=devc N36_FLOOR=C N36_SUFFIX=_devc93 N36_MAXIT=300 e48 n36 1 +` from N8end (target +1/6;
+  dev 0.0389; c 0.1130428; min gap 0.25) → `n36_1+_C_devc93.json`.
+- **H93 (finite + level):** a collapse with min gap within 2e−4 of 0.20, KKT projected gradient < 1e−6
+  (`e54_kkt_pinned.py`, GAP 0.20), and all multipliers ≤ 0 (a maximum). U_C = best (signed max).
+  - Other outcomes as in N89: other wall (min gap > 0.2002), non-KKT collapse, settled with no collapse, or no level
+    within budget.
+- **Void** if max|c − c₀| > 1e−3, if tracking failures appear among the last rejects, or on a J1 swap (N90 amendment 4
+  rule, against the J1 reference ω). Score from the signed max only. "Target-reached" if within 0.002 of +1/6.
+- **Shape (descriptive):** + slope ΔU/Δfloor over (0.10, 0.15, 0.20), set against N92's − slope.
+- **Prediction (mine):** U_C ∈ [0.045, 0.056]; the + ceiling falls only slightly as the floor rises.
+- **Checks:** e49 via a wrapper at GAP 0.20 and CMIN 0.06, one job at a time, restoring n42.json.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
