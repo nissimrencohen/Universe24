@@ -4332,3 +4332,23 @@ Review verdict: OK with amendments. All are adopted.
      - The gradient with the active gaps pinned (≈ 0 at a KKT point).
      - |Δp| to N77's endpoint.
      - J1's ω against N77's 0.237. An identity swap voids the run.
+
+## N86 result (`n36_1+_D_devcm86.json`): H86 **met. The − side is gap-limited** (gain ≥ 0.128 at gap 0.10, against first order 0.029)
+- **dev:** −0.17248 → −0.187 (it 6) → −0.245 (it 9) → **−0.30000**. That is the target, reached at iteration 21
+  (path 2.15, status "bar met", residual 4e−12).
+- **Gain ≥ 0.1275.** This is a lower bound: the run stopped at the target (DTARGET −0.3), not at a wall.
+  - The registered bar was ≥ 0.03; the gain is 4.4× the logged first-order prediction (0.029).
+  - Per unit of floor release: ≥ 2.55, against about 0.06–0.10 on the + side (N68 +0.003, N78 +0.005).
+  - So lowering the floor widens the asymmetry, as amendment 1 anticipated.
+- **Gaps.** The minimum gap fell from 0.1499 to 0.10015, so the run was approaching the new floor as it reached the
+  target. 2 gaps are within 2e−4 of 0.10 at the end, against 9 within 2e−4 of 0.15 at the start. J1 is not adjacent
+  to an active gap.
+- **Terms:** T2 −0.332 → −0.458 carries the move; T1 0.157 → 0.156. (a, b): (−0.132, −0.207) → (−0.054, −0.413).
+  b carries it here, unlike N77.
+- **Checks:** max|c − c₀| 3.3e−4 (valid). No tracking failures; last rejects empty. The c correction is negligible
+  against the gain.
+- **e49 (`n86_verify.json`, run with GAP 0.10, CMIN 0.06):** checks_ok True; retraction move 4e−13; eigenphase dev
+  −0.2999998 against closed form −0.3000000. c₃/c = −0.467 at c 0.113.
+- **Gap attribution (amendment 5)** is pending the floor-B control `_devcm_ctl88` (same start, DTARGET −0.3, MAXIT 40).
+  The control was not triggered by N86's own rule, since the result is far from both bars; it is run under N88's
+  amendment 3.
