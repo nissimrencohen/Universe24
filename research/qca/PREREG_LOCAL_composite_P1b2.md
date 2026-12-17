@@ -99,3 +99,18 @@ A PASS is called significant only after a fresh break-it review.
 - Engineering: two earlier attempts ran out of memory (commit limit 40 GB, ~20 GB held by other programs) and one
   lost its output to a JSON int64 error. Fixed: one Pair per worker, recycled workers, retry on MemoryError, 12 processes,
   numpy-safe JSON. No result was read from the failed attempts.
+
+## Result (main run 2026-12-15 06:16 → 2026-12-16 06:23, 30 jobs, rc 0; each job ~7.7 h because the bulk of roots has
+## p0_est 0.4–0.5 > 0.3, so almost every root was refined)
+- **H-P1b2: FAIL — "tight pairs are slower than a free pair".** Bars 1 and 3 pass; bar 2 fails in all 6 tries.
+- φ = π/2 (all three coins alike): exactly **48 tight roots at every sampled K**, all with p0 ≥ 0.7 (a separate group;
+  0.5–0.7 is empty). Tight CM speed: mean per-K rms **0.098 / 0.106 / 0.105** (coins 46 / 21 / 17), max 0.16;
+  free-pair baseline 0.199–0.203; constituent v_rms 0.281–0.287, v_max 0.46. Ratio to constituent v_rms ≈ 0.35.
+- φ = π: 6–22 tight roots per K, all borderline (p0 0.5–0.6); CM rms 0.030–0.043, max 0.07.
+- Converged (coin 46, 2 K, n = 8 vs 12): φ = π/2 counts 48/48, rms 0.0970/0.0970 and 0.0959/0.0959; φ = π counts
+  9/11 and 8/9, rms 0.043/0.039 and 0.053/0.051. No root excluded (residual, hgap). Median |v1 − v2| 1e−4 (π/2), 2e−3 (π).
+- Flat-coin control: no tight roots at either φ.
+- Reading: in this law, a tightly bound pair moves at about one third of its constituents' rms speed and at half the
+  speed of an unbound pair, robustly across three distinct coins. With H-W2 this closes the "fast composite" question
+  for on-site interactions at φ ∈ {π/2, π}: the window allows fast composites, but these pairs are slow. Not a no-go
+  for other interactions or φ.
