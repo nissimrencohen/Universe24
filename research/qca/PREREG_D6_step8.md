@@ -6287,3 +6287,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Reading:** J2's − level stays nearly flat to gap 0.06 (Σλ 0.76 → 0.83, local exponent 0.33) and its level change
   was predicted to 1.2e−5. The T2[J3] cancellation identified by the mechanism analysis holds at the same ratio. A
   pre-declared low-information test (stated by the review): it confirms, it does not discriminate.
+
+## N114 (own idea; mechanism test): does J1's T1|E exponent keep falling? J1 − at gap 0.05
+- **Why.** In N109 J1's three groups diverged. The mechanism analysis says T1|E's denominator is Δ_N = f + 0.136 (an
+  unmatched T1 not ∝ f), so its local exponent should keep falling as f falls; the J0-coupled group should keep
+  k ≈ 2.45 and the J2-coupled group stay flat. A constant-exponent extrapolation of N109 is the competitor.
+- **Data (per-gap λ at 0.10 / 0.08 / 0.06):** J2 group 0.44662 / 0.53421 / 0.52929; J0 group 0.50562 / 0.88286 /
+  1.78847; T1|E 1.00192 / 1.43818 / 2.07585. T1|E local k 1.62 (geometric midpoint 0.0894), 1.28 (0.0693).
+- **Run.** `N56_GAP=0.05 N36_OBJ=devc N36_DTARGET=-0.80 N36_START=n8_n36_1+_G06_devcm109_14.json
+  N36_SUFFIX=_G05_devcm114 N36_MAXIT=400 e56 1 +` → `n36_1+_G05_devcm114.json`. c₀ = N109's end c (0.11191494).
+  Expected L ≈ −0.73 (start d − T ≈ 0.20, as N109's 0.19 with peak 2.3e−4).
+- **Predictions for T1|E λ(0.05)** (step ratio 1.2): constant k 1.28 → **2.622**; k linear in f_mid (→ 1.035 at
+  0.0548) → **2.507**; k linear in x = f/(f + 0.136) (→ 0.99) → **2.486**; k = 2 → 2.989.
+- **H114 (primary, T1|E λ at 2e−4, c-corrected to c₀ if λ's c-slope can be estimated, else raw with the shift
+  reported):** "declining exponent" if ∈ [2.44, 2.56] (k 0.88–1.15); "constant" if ∈ [2.58, 2.68] (k 1.20–1.39);
+  "steeper" if ≥ 2.75 (k ≥ 1.54); "collapse" if ≤ 2.35 (k ≤ 0.68); graded between. **My prediction: declining.**
+- **Secondary:** J0-group per-gap 2.795 (k 2.45) and J2-group per-gap 0.53 ± 0.03 (flat); Σλ ≈ 15.3; ΔL reported.
+- **Rules (as N109).** Fixed face = N109's 8 labels (gap ≤ floor + 1.5e−4, λ ≥ 0.01 at 2e−4); any other binding gap
+  or a release → "cross-face", per-group λ reported, H114 not scored. Void if max|c − c₀| > 1e−3 (one rerun with
+  DTARGET −0.76 pre-declared; its void is final). KKT-certified endpoint scored; non-KKT collapse uncertified; maxit
+  still falling inconclusive; "bar met" (L ≤ −0.80) one-sided. e49 via the wrapper at GAP 0.05, serialised,
+  n42.json restored. J1 swap against N109's J1 ω (0.0900).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; start e05c821dbe32a2fd563ede693b95a321b752cc05e8dc751a31e267b5e6c88b09.
