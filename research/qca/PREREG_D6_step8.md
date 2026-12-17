@@ -6403,3 +6403,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   7. After N113 is unblinded, local exponents over 0.07 → 0.05 → 0.04 reported descriptively without rescoring; a face
      difference between N113 and N115 flagged as path dependence.
 - **Launched** after these amendments.
+
+## N113 result (`n36_0+_G05_devcm113.json`): valid; the four-equal face **persists** (H113a); per-gap λ **3.952**: "k ≈ 2" (H113b); sharp H113c: **a + b/f² nearest** (3.943). My prediction (3.97, mechanism/constant k) **failed**
+- **Run:** −0.456280 → −0.681197 (iteration 72, trust region collapsed, path 5.97, last rejects "no decrease" ×2);
+  min −0.6811981 at iteration 42 (end within 8e−7). Floor reached at iteration 13 (trust radius 0.2, the cap, there).
+  max|c − c₀| **6.71e−4** at iteration 12 (valid; projected ≈ 3.5e−4, range up to 8e−4). No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.05):** 5 active at 2e−4 and 1e−4 (bands agree), projected gradient 4.4e−7;
+  T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 at **3.952152** each (equal to 4e−8 relative); G3/2|G3/2 at 0.050003 with λ
+  −1.0e−8 (weakly active as before, not in (1e−6, 0.01)); Σλ 15.8086; λ_c 1.6044 (expected ≈ 1.5); σ_min 0.0387; rank 6.
+  A KKT minimum. Next gaps E5/2|G3/2 0.0758 (margin 0.026), E1/2|A2 0.0829, T2[J1]|E5/2 0.1056.
+- **H113a:** exactly the four bind, equal: **persists** (low information, as declared).
+- **H113b:** per-gap 3.95215 raw; Maxwell c-correction (∂λ_gap/∂c ≈ ¼·∂λ_c/∂f ≈ ¼·(1.158 − 1.604)/0.02 ≈ −5.6;
+  |c₀ − c| 3.9e−5) shifts it by ≤ 2.2e−4 (either sign): 3.9519–3.9524. In [3.75, 4.15]: **"k ≈ 2"**. Local exponent
+  0.07 → 0.05: ln(3.95215/1.99709)/ln 1.4 = **2.029**.
+- **H113c (nearest of three):** k = 2 3.914 (0.038 away); **a + b/f² 3.943 (0.009)**; k 2.04 / mechanism 3.97
+  (0.018). 3.6e−3 from the 3.956 midpoint (> 2e−3, not graded), robust to the c-correction: **a + b/f² nearest**. My
+  registered 3.97 failed; the reviewer's mechanism point 3.96 ± 0.02 contains it.
+- **L (secondary):** c-corrected −0.681197 + 1.604·3.89e−5 = **−0.68114** (trapezoid −0.68114); k = 2.04 −0.68155, k = 2
+  −0.67995.
+- **Mechanism (dec.py, descriptive):** q_T2 **−0.1184** (reviewer's projection −0.125 to −0.127: |q| grew less than
+  projected), w/Δ 0.119 (projected 0.125), κ_T2 −4.983 (−4.98), T2 total −0.816, T1 0.133, c2 0. The slower |q| drift is
+  why the exponent fell below the constant-k value.
+- **Checks:** e49 (`n113_verify.json`, GAP 0.05, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 1.4e−11, min_gap 0.0500000, fit dev −0.6811973, eig vs e38 c3 1.8e−8. J0 ω −2.7563 (N110 −2.7579): no
+  swap.
+- **Reading:** J0's four-equal face holds to 0.05; the per-gap multiplier grows with a slowly falling local exponent
+  (2.055 → 2.043 → 2.035 → 2.029), best matched by a + b/f² among the three registered forms. N115 (0.04, registered
+  blind to this) is running.

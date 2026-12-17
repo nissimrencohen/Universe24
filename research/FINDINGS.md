@@ -1224,6 +1224,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   T1|E's falling exponent (1.62 → 1.28) comes from a shrinking lever (dΔ_N/dg 0.645 → 0.493), not a constant offset.
 - **N108r (replication):** J1's gap-0.08 minimum reached directly from N77 matches N103 (|ΔL| 9e−5 at common c, same
   8-gap face, groups within 1.2%): the minimum is path-independent.
+- **N113 (J0 − at gap 0.05):** the four-equal face persists; per-gap λ 3.952 (local exponent 2.029, falling slowly
+  from 2.055); of three registered forms a + b/f² is nearest (3.943; k = 2.04 3.97 failed, my prediction); |q_T2| grew
+  less than projected (−0.118). L −0.68114 (c-corrected).
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
