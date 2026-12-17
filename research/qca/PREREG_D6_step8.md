@@ -3480,3 +3480,12 @@ Review verdict: OK with amendments. All are adopted.
     misses the window.
 - **Reported:** as N66.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
+- **Review of N70 (fresh reviewer): OK with amendments.** The sha matches and both chords check out (0.1424 and
+  0.1128). N66 stage 1 raised c by about 0.009 per iteration; the only known obstacle is the gap floor. Noise is about
+  0.005, so the test only just separates the two chords.
+- **Amendments adopted (before the run).**
+  1. Bars are made symmetric about the chord midpoint 0.128: ≤ 0.122 met, ≥ 0.134 refuted, graded between.
+  2. H70 is renamed "the N59–N66 line holds to c 0.26". Neither outcome establishes or excludes start inflation of
+     N61, because convexity could set in above 0.26.
+  3. Report the stage-1 stop max|b|, the stage-2 end value and the min gap.
+  4. If the gap floor stalls stage 1 below c 0.255, the result is inconclusive; report the highest c reached.
