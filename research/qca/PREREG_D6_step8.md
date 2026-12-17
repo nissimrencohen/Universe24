@@ -4863,3 +4863,29 @@ Review verdict: OK with amendments. All are adopted.
 - **Prediction (mine):** flat, U_C ∈ [0.068, 0.083].
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N96 (fresh reviewer): go with amendments.** Shas match; no collision.
+- **Amendments adopted (before the run).**
+  1. **Prediction re-anchored.** N74's path gives only a weak lower bound at gap ≥ 0.20: dev 0.0187 at iteration 6
+     (gap 0.218). The old band [0.068, 0.083] had no support and is withdrawn.
+  2. **One metric for both clusters:** the retained fraction R = (U_C − d0)/(U_B − d0).
+     - J0: d0 = 0.0177 (N8end) and U_B = 0.08250. J1's N93 value is R = (0.0511 − 0.0389)/(0.0571 − 0.0389) = 0.67.
+     - **H96 (replicates N93):** |R(J0) − 0.67| ≤ 0.15. R < 0.52 means "more gap-sensitive than J1"; R > 0.82 means
+       "less gap-sensitive than J1".
+     - **New prediction (mine):** R ∈ [0.5, 0.85], i.e. U_C ∈ [0.050, 0.073].
+     - The old ±0.02 "flat" bar and the 0.0625 line are dropped.
+  3. **The − comparator is J0's own:** L_B −0.1617 and L_D −0.2892, slope 2.55 per unit over 0.15 → 0.10. There is no
+     J0 − level at C; any cross-floor comparison is stated as such.
+  4. **Budget:** maxit 300 (about 5 h). At maxit, if the best-so-far rose > 2e−4 over the last 40 iterations, U_C is a
+     lower bound ("no level within budget"). R is then scored one-sided only: replicates or less sensitive can be
+     scored; more sensitive cannot.
+  5. **The NNLS step is defined now** (not in the frozen e54).
+     - Let A = [g_c; G_act] from e54's construction. Rank is numpy `matrix_rank(A, tol = 1e−8·s_max)`.
+     - If A is rank-deficient, project g_dev and G_act onto the complement of g_c. Then run
+       `scipy.optimize.nnls(−G_actᵀ, g_dev)` for a maximum (`nnls(G_actᵀ, g_dev)` for a minimum).
+     - KKT holds if the residual is < 1e−6. Otherwise the lstsq signs are used, with |λ| ≤ 1e−6 counted as zero.
+  6. **KKT and scoring.** e54 runs on `n8_n36_0+_C_devc96_14.json` at GAP 0.20, at both thresholds (2e−4, 1e−4). Scoring
+     uses the signed max of dev_path; e48's `class` field is ignored.
+  7. **Swap rule** by matched() labels only (not T_omega position). The minimum J0 margin is logged; N74's tightest was
+     about 0.25.
+  8. **Nesting:** U_C ≤ U_B for true maxima. U_C > 0.0845 is reported as "B ceiling local (multiple maxima)", not as a
+     dose effect.
