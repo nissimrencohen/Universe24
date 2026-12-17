@@ -4817,3 +4817,29 @@ Review verdict: OK with amendments. All are adopted.
   5. Cross-cluster slope comparisons are descriptive (two stages here, three for J1). The prediction is scored on the
      band 0.08–0.15 only.
   6. N95 takes the fourth slot; its e49 call is serialised.
+
+## N93 result (`n36_1+_C_devc93.json`): U_C = **0.05114**. Registered class **"other wall" (retraction rejects)**, but the endpoint is a KKT maximum of the gap-wall set
+- **dev:** 0.0389 → **0.051137** (best, iteration 161). The trust region collapsed at iteration 163 (path 2.07).
+  - Last rejects: "retraction" ×2. Earlier rejects were mixed ("retraction", "no decrease").
+  - The best-so-far moved 6e−8 over the last 40 iterations.
+- **Classification under the registered rules.** N89 amendment 2 says last rejects that are mainly retraction count as
+  "other wall", whatever the gap, so the registered label is **other wall**.
+  - Descriptive, not registered: `e54` (GAP 0.20) shows 9 active gaps, projected gradient 3.8e−10, and all multipliers
+    ≤ 0. So the endpoint is a first-order KKT maximum of the gap-wall set; the retraction rejects block no first-order
+    ascent.
+  - At the 1e−4 threshold: 4 active, projected gradient 0.010. The pin-buffer pattern is the same as in other runs.
+- **Nesting (amendment 3):** U_C 0.0511 < U_B + 0.002 = 0.0591, so consistent.
+- **+ shape:** |U_C − U_B| = 0.0060 > 0.003, so not flat.
+  - The + ceiling is 0.0511 / 0.0571 / 0.0597 at gap floors 0.20 / 0.15 / 0.10. Slopes: +0.12 per unit (0.20 → 0.15)
+    and +0.05 per unit (0.15 → 0.10).
+  - The − side over the same floors: −0.112 / −0.172 / −0.322, slopes −1.2 and −3.0. The + side flattens as the floor
+    falls while the − side steepens.
+- **Prediction [0.0405, 0.056]: met.** U_C ≥ 0.045, so the + ceiling at C is not gap-sensitive.
+- **Checks.**
+  - max|c − c₀| 5e−5. No tracking failures.
+  - J1 (matched) ω −0.5602, 0.12 from the reference −0.437; J3 is at 2.258, 2.69 away. No swap.
+  - J1 is adjacent to an active gap (base rate 0.67).
+- **e49 (`n93_verify.json`, GAP 0.20, CMIN 0.06):** checks_ok True; eigenphase dev 0.0511366 against closed form.
+- **Terms:** T2 −0.090 → −0.077; T1 0.126 → 0.126. (a, b): (0.081, −0.209) → (0.018, −0.134).
+- **Accessible fixed-c interval on J1 (c 0.113):** [−0.112, 0.051] at gap 0.20; [−0.172, 0.057] at 0.15;
+  [−0.322, 0.060] at 0.10. Nearly all the widening as the floor falls is on the − side.
