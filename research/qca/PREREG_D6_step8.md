@@ -3890,3 +3890,14 @@ Review verdict: OK with amendments. All are adopted.
   - Inconclusive if stage 1 misses the window. CMIN 0.06 is close; report whether c hits CMIN.
 - **Reported:** as N76.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N79 (fresh reviewer): freeze with amendments.**
+  - The sha matches. `accept_ok` rejects c < CMIN as a hard condition, so the effective window is [0.06, 0.08].
+  - N58's path passed through c 0.072 and 0.065 at floor B, so c 0.07 is reachable.
+- **Amendments adopted (before the run).**
+  1. Prediction: the convex extrapolation gives about 0.07, inside the graded band. "Met" needs a drop of about 2×
+     noise.
+  2. Gap-floor confound: N58 rows near c 0.07 had min gap 0.151–0.154. Report whether the floor binds, and label a
+     floor-limited result.
+  3. Fixed rule: stage 2 always starts from `stop_c07s1_r.json`, the stop point retracted to convergence (next move
+     < 1e−11) at floor B, whatever the preflight would say.
+  4. N58's c-free values near c 0.07 (0.102–0.107) are not comparable and are not used.
