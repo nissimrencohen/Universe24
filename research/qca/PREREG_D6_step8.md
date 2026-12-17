@@ -4565,3 +4565,32 @@ Review verdict: OK with amendments. All are adopted.
 - **Prediction (mine):** a finite level, L_C ∈ [−0.08, 0.0].
 - **Checks:** e49 at GAP 0.20, CMIN 0.06, set explicitly; e53.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N91 and N92 (fresh reviewer).**
+  - **N91: no-go as written.** The reviewer ran the check itself (about 10 s), so N91 is re-labelled **exploratory**
+    (its outcome was known before any registration). Script `experiments/e55_axial_equiv_check.py`, sha256
+    abe55c86c225506402a4001e3d68ad0d020b94cd47f69e68399bebb24f1d3bef.
+  - **N92: go with amendments.** The sha matches. The N8end start has J1 dev 0.038852, c 0.1130428 (= N77's C0),
+    min gap 0.25002, and the cone check passes. No collision.
+- **N91 exploratory finding: the "symmetry image" reading of N87 is not supported.**
+  1. U(k) is 48×48, not 98×98.
+  2. The full spectrum is not uniformly shifted. The four T clusters move by 0.014645–0.014712, but E1/2, A2 and E5/2
+     move by about −0.19, −0.66 and +0.19.
+  3. With T bands tracked per cluster and each cluster's own k = 0 shift removed, the ẑ residuals scale as k²: 1.4e−5
+     at k = 0.02 up to 8.6e−3 at k = 0.5. x̂ equals ẑ. [111] matches up to k = 0.5.
+  4. So N74 and N87 are different KKT points. The note under the N87 result ("very probably the same point modulo a
+     symmetry") is **retracted**. N87 stands as an exact J0 level reached at a different point.
+  5. What remains unexplained (descriptive): the other three clusters' axial values agree to 1e−5, and the KKT
+     multipliers agree to about 3e−5.
+- **N92 amendments adopted (before the run).**
+  1. L_C and L_B both come from N8end in one stage. L_D came in three stages, so the shape verdict is descriptive and
+     path-dependent.
+  2. Shape dead band: "linear" if |L_C + 0.0225| ≤ 0.01. "Convex" or "concave" only outside it.
+  3. The clause "approaches the + ceiling" is dropped: there is no + ceiling at floor C.
+  4. e49 is run through a wrapper calling verify(f, 1, 0.20) with E17.GAP 0.20 and N8.CMIN 0.06, one job at a time,
+     restoring n42.json.
+  5. The KKT script is frozen as `experiments/e54_kkt_pinned.py`, sha256
+     b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81 (it takes GAP as an argument), and run with GAP
+     0.20.
+  6. N89/N90 rules carried over: J1 swap as in N90 amendment 4; a preflight failure or "cone count changed" voids the
+     run; maxit while still falling is "no level within budget". Report c-corrected L_C, the active sets, multipliers
+     and last rejects.
