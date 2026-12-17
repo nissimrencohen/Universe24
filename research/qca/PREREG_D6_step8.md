@@ -3782,3 +3782,19 @@ Review verdict: OK with amendments. All are adopted.
 - **Terms:** T1 0.126 → 0.130, T2 −0.085 → −0.079. max|c − c₀| 7e−5 (valid); no tracking failures; T ω drift ≤ 0.22.
 - **Freeze c-series (cluster 1, fixed c, gap 0.15):** gain 0.018 at c 0.113 (N67), 0.019 at c 0.200 (N72), 0.010 at
   c 0.255 (N75). The gains needed for an axial null were 0.11–0.12.
+
+## N77 (own idea): is the fixed-c axial freeze one-sided? (− direction at fixed c, cluster 1)
+- **Why.** At fixed c the + side moves only 0.01–0.02 (F98; N67, N72, N75). With c free, the − side drifts to dev
+  about −0.15 to −0.20 (F90, F93), but c moved along. If the − side also moves freely at fixed c, the freeze is a
+  one-sided (upper) bound, which bears on the F67 proof.
+- **Code.** e48 env `N36_DTARGET` (default +1/6, unchanged) sets the 'devc' target. Check at N8end, J = 1, with
+  target −0.2: residual (0.2389, 0).
+- **Run.** `N36_OBJ=devc N36_DTARGET=-0.2 N36_FLOOR=B N36_SUFFIX=_devcm N36_MAXIT=200 e48 n36 1 +` from N8end →
+  `n36_1+_B_devcm.json`. Start dev 0.0389, c pinned at 0.1130.
+- **H77 (one-sided):** the − gain Δ = dev_start − min dev ≥ 0.06 is met.
+  - Refuted (symmetric freeze) if Δ ≤ 0.03. Graded between.
+  - Stall rule on best-so-far (min) dev: still falling if it fell by > 0.002 over the last 40 iterations →
+    inconclusive.
+  - Void if max|c − c₀| > 1e−3.
+- **Reported:** dev path, T1/T2 (which term carries the move), (a, b) path, gaps and stall cause, tracking, ω drift.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.

@@ -67,7 +67,7 @@ def rt36(p):
         C = E17.coin(p[:48]); a_, b_ = ab(C, matched(C)[J])
         return np.array([a_, b_, WC * (N8.cval(p) - C0)])
     if OBJ == 'devc':                                                  # N67 amended: axial null dev -> +1/6 with c pinned
-        return None if d is None else np.array([d - 1 / 6, WC * (N8.cval(p) - C0)])
+        return None if d is None else np.array([d - float(os.environ.get('N36_DTARGET', 1 / 6)), WC * (N8.cval(p) - C0)])   # N77: target env, default +1/6
     if OBJ == 'bc':                                                    # N62: b_J -> 0 with c pinned
         return None if d is None else np.array([d - 1 / 6, WC * (N8.cval(p) - C0)])
     return None if d is None else np.array([d - SGN * TARGET])
