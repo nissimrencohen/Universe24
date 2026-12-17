@@ -3948,3 +3948,10 @@ Review verdict: OK with amendments. All are adopted.
 - **Reported:** as N77, including Δ at iteration 80 and at N71's matched path, T1/T2, and e49 eigenphase verification
   at the endpoint if met.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N80 (fresh reviewer): sound, go with amendments.** The sha matches. Start residual (0.20076, 0): dev
+  0.00076, min gap 0.250. The smaller gradient (0.0030) is matched by N71's equally slow + side.
+- **Amendments adopted (before the run).**
+  1. The matched path is **6.88** (N71's total). Δ is the best-so-far min dev at the first accepted row with path ≥ 6.88.
+  2. Report Δ−/Δ+ at iteration 80 and at path 6.88, against N71's +0.0104.
+  3. First order predicts Δ− ≈ 0.01. A "refuted" result (Δ ≤ 0.03) is worded "not replicated at N77's scale", not
+     "symmetric".
