@@ -5300,3 +5300,29 @@ Review verdict: OK with amendments. All are adopted.
   retract_move 1e−14, fit dev 0.0566249, eig vs e38 c3 1.4e−8. e53: J adjacent (base rate 0.61, not informative).
 - **Reading:** on J1 the C → B release continues the same branch to the nearer local maximum (N67). Unlike J0 (N98),
   it does not jump to the other known maximum. N84 (0.05711) remains the highest known J1 floor-B + value.
+
+## N102 (own idea): prospective + side envelope test. The J2 + level at gap 0.10 from N71's floor-B maximum
+- **Why.** The + side envelope has only been checked retrospectively (within a factor of 2), and the J1 N100 check was
+  floor C → B. J2's + side has never been run below floor B, so there is no secant competitor: a hit here is
+  attributable to the multipliers alone.
+- **Start audit (`e54` with a read-only printing copy, GAP 0.15):** N71's endpoint `n8_n36_2+_B_devc_14.json`, dev
+  0.011145; at 2e−4, 4 active, projected gradient 1.0e−8, multipliers (−1.9e−9, −4.5e−9 [zero], −0.013240 × 2), all
+  ≤ 0: a KKT maximum. **Σλ_B = −0.02648**, λ_c −0.160. At 1e−4: 1 active, projected gradient 0.0026 (pin buffer).
+- **Run.** `N36_OBJ=devc N36_FLOOR=D N36_START=n8_n36_2+_B_devc_14.json N36_SUFFIX=_devc102 N36_MAXIT=300 e48 n36 2 +`
+  → `n36_2+_D_devc102.json` (DTARGET default +1/6, as N68/N78; c pinned at the start value).
+- **Envelope prediction (first order):** U_D ≈ U_B + 0.05·|Σλ_B| = 0.011145 + 0.001324 = **0.012469**.
+- **Score on ρ = (U_D − U_B)/0.001324** (c-corrected, L = dev + λ_c(c₀ − c)):
+  - **H102 met** if 0.67 ≤ ρ ≤ 1.5; **refuted** if ρ < 0.33 or ρ > 3; graded between.
+  - Only a certified KKT maximum at GAP 0.10 is scored. An endpoint not on the same branch (N71's two
+    nonzero-multiplier gaps not both active, or not released continuously) is labelled "cross-branch": reported, not
+    scored.
+  - At maxit while still rising (best-so-far > 1e−5 over the last 40 iterations), the best is a lower bound on U_D;
+    if that already gives ρ > 3, refuted one-sided.
+- **Rules (as N97/N100).** `e54` at GAP 0.10, both thresholds, NNLS per N96 amendment 5, signed max only. J2 swap by
+  matched labels (reference 1.4567, comparator J0). Void if max|c − c₀| > 1e−3, on tracking failures among the last
+  rejects, or on preflight or "cone count changed". e49 at GAP 0.10 (CMIN 0.06, serialised, n42.json restored); e53.
+  Report Σλ_D and the trapezoid ½(Σλ_B + Σλ_D)·0.05 as a secondary check.
+- **Prediction (mine):** ρ in [0.6, 1.0] (retrospective + side: J1 N68 ρ ≈ 0.94; J0 N78 ρ ≈ 0.64), so H102 met or
+  graded low.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
