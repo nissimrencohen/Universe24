@@ -4669,3 +4669,34 @@ Review verdict: OK with amendments. All are adopted.
   - L_D(J0) −0.2892 against L_D(J1) −0.3224, a difference of 0.033: my "within 0.05" prediction holds.
   - − dose slopes: J0 (−0.2892 + 0.1617)/0.05 = −2.55; J1 −3.0.
   - In both clusters the − limit is set by the gap wall. The + side gains 0.003–0.005 for the same release.
+
+## KKT audit, continued (`e54_kkt_pinned.py`, GAP 0.15)
+- **N80** (J2 −, −0.11328): 10 active gaps, projected gradient 8.2e−9. Multipliers ≥ 0 (two of order −4e−9 count as
+  zero). **KKT minimum.**
+- **N85** (J3 −, −0.05152): 9 active gaps, projected gradient 1.5e−9, but one multiplier is −0.0335 (wrong sign).
+  **Not a certified minimum.** The negative-multiplier gap can open to lower dev, so N85's Δ− is a lower bound.
+  - Caveat: lstsq signs, not NNLS (N93 amendment 1). A rank check is pending in N94.
+
+## N94 (own idea): the J3 − level, certified at floor B and gap-tested at floor D (N90 design on cluster 3)
+- **Why.** J3 has the smallest − move (N85, graded, 0.052), and its endpoint fails the KKT sign test. This finds the
+  certified L_B(J3), then tests gap-limitation on the third cluster.
+- **Runs.**
+  - **(a) Control:** `N36_OBJ=devc N36_DTARGET=-1.0 N36_FLOOR=B N36_START=n8_n36_3+_B_devcm_14.json
+    N36_SUFFIX=_devcm_ctl94 N36_MAXIT=200 e48 n36 3 +`.
+  - **(b) Main:** the same, with `N36_FLOOR=D N36_SUFFIX=_devcm94 N36_MAXIT=300` → `n36_3+_D_devcm94.json`.
+  - (a) launches now. (b) launches on the next free core (4-job cap).
+- **H94a (descriptive):** L_B(J3) = the signed min of (a), if its endpoint is a KKT minimum. KKT here means
+  `e54`, projected gradient < 1e−6, and λ ≥ 0 by NNLS if A is rank-deficient, with |λ| ≤ 1e−6 counted as zero. Also
+  report whether (a) moves more than 0.01 below N85, in which case N85's graded verdict understated the J3 − reach.
+- **H94 (gap-limited):** gain_D − gain_B ≥ 0.03, where gain = d0 − signed min and d0 = −0.05152. "Not gap-set" if
+  ≤ 0.01; graded between.
+- **H94b:** a finite level at gap 0.10 under N89's rules.
+- **Rules carried over from N90.**
+  - The control stops only on a collapse or the settle rule.
+  - J3 swap per N90 amendment 4, with J3's reference ω from N8end.
+  - Void if max|c − c₀| > 1e−3, on tracking failures among the last rejects, or on preflight or "cone count changed".
+  - Maxit while still falling gives a lower bound and "no level within budget".
+  - e49 one job at a time at the run's floor; e53; c-corrected values; active sets; last rejects.
+- **Prediction (mine):** (a) moves 0.005–0.03 below N85. (b) is gap-limited, with gain_D − gain_B ≥ 0.08.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
