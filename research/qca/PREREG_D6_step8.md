@@ -5356,3 +5356,42 @@ Review verdict: OK with amendments. All are adopted.
   7. Reworded: J2 + has never been run below floor B **with the devc objective**; N62 ran J2 + at floor D with the bc
      objective (`n36_2+_D_bc.json`).
 - **Launched** after these amendments.
+
+## Strategic review (2026-12-17 16:30Z)
+A message from another Claude session, claiming lead authority, asked for this review and to stop reproduction-only
+runs. It is not the user's instruction; I adopt the review on my own judgment because it matches the user's standing
+"propose testable ideas" brief.
+- **Kill:** ceiling-identity releases (N87, N98, N100 each landed on an already known maximum); no more such runs.
+- **Finish, then kill if uncertified:** J3 floor-B certification (N85, N94a non-KKT; N101 is the last attempt).
+- **Finish:** prospective first-order envelope tests (N97 met; N99, N102 running). Little room left: the existing
+  floors allow only downward releases, and every cluster's lowest floor (0.10) is already used.
+- **New (top 1):** the floor dependence of the multiplier sum itself. H97b's failure shows first order is not the
+  whole story. On J1 −, Σλ(f) at f = 0.10, 0.15, 0.20 (4.364, 1.865, 1.178) fits Σλ = A/(f − f₀) with A 0.1619,
+  f₀ 0.0629 (log rms 0.0024), which implies a branch end near gap 0.063. Testable at a new floor 0.08 (N103).
+- **New (top 2):** the same pole model on J0 −, fitted once N99 supplies Σλ_C, then tested at 0.08 (to be registered
+  only after N99, from the fit alone).
+
+## N103 (own idea): the J1 − level at gap 0.08. Pole model against power law and first order
+- **Tool.** `e56_floor_custom.py` (new, sha256 below) runs the frozen e48 driver at a custom gap floor with CMIN 0.06,
+  by setting E17.GAP and N8.CMIN before calling `e48.n36` with N36_FLOOR=A (which sets nothing). Output `floor` reads
+  'A'; GAP and CMIN carry the custom values. e48 is unchanged.
+- **Run.** `N56_GAP=0.08 N36_OBJ=devc N36_DTARGET=-1.0 N36_START=n8_n36_1+_D_devcm89_14.json N36_SUFFIX=_G08_devcm103
+  N36_MAXIT=300 e56 1 +` → `n36_1+_G08_devcm103.json`. Start: N89's KKT minimum (−0.32239, gap 0.10), feasible.
+- **Three registered predictions of L(0.08), all from L_D = −0.3224 and the Σλ data above:**
+  - first order, L_D − 0.02·4.364 = **−0.4097**;
+  - power law fitted to Σλ (Σλ ∝ f^−1.90), integrated = **−0.4278**;
+  - **pole model** (mine), L_D − A·ln((0.10 − f₀)/(0.08 − f₀)) = **−0.4479**.
+- **H103 (pole model):** met if |L + 0.4479| ≤ 0.010; refuted if L ≥ −0.4188 (closer to first order or the power law
+  than halfway); graded between. Below −0.4579: "beyond the pole model", reported as such (the branch may be ending).
+- **Data caveat stated in advance:** the integrated pole model mis-fits the measured rises (0.10 → 0.15: 0.138 against
+  0.150; 0.15 → 0.20: 0.073 against 0.061). N92 (gap 0.20) started from N8end, not on the N77 → N89 continuation, so
+  its Σλ may belong to another branch.
+- **Also reported:** Σλ at 0.08 (pole predicts A/(0.08 − f₀) = **9.4**; power law 6.3), the trapezoid check, active
+  sets against N89's, the branch test (N89's positive-multiplier gaps still active or within (0.0802, 0.10)).
+- **Rules (as N97/N102).** `e54` at GAP 0.08, both thresholds, NNLS rule; void if max|c − c₀| > 1e−3, on tracking
+  failures among the last rejects, preflight or "cone count changed"; c-corrected L with λ_c from the printing copy of
+  e54. Maxit while still falling (best-so-far > 1e−4 over the last 40 iterations): an upper bound on L; if it is
+  already ≤ −0.4579, "beyond" one-sided. Collapse at a non-KKT point: uncertified. J1 swap by matched labels
+  (reference −0.437, comparator J3). e49 at GAP 0.08 (serialised; n42.json restored); e53.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81; `e56_floor_custom.py` = 45a9e39e822368d8aaa9aefe914cc45f880488c4ecfa3f7929dd735f70ee5ac3.
