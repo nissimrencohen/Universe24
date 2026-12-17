@@ -51,3 +51,32 @@ Only a code test (same K as P1b2's prefilter check) was run. Engine unchanged.
 - 143 jobs (12 K × 11 φ + 11 flat), 12 processes. Runtime estimate from the n = 8 test (below); the bulk at p0 0.4–0.5
   is still refined (most of the speed-up is Newton with the exact slope, not the filter). (memory: other programs hold ~20 GB of the 40 GB commit), maxtasksperchild 1,
   retry on MemoryError, numpy-safe JSON, atomic saves, duplicate-job assert, resume after a crash. Outputs in ignored runs/P1b3_composite/.
+
+## Amendment A1 (2026-12-17 16:24, after an interim look; non-binding futility cut)
+- **Why.** The run started 05:46 with an 8 h estimate. At 16:21 only 47 of 143 jobs were done (99.8 CPU-h): jobs at
+  φ near π take 3–5 h each (many roots near p0 0.5 are refined). The full sweep needed about 20 h more.
+- **Interim look (coin 46 only, partial K; constituent v_rms 0.2812, bar = free pair 0.1988).**
+
+  | φ/π | K done | min tight/K (0.5) | mean per-K rms (0.5) | mean rms (0.6) | max speed | h/job |
+  |---|---|---|---|---|---|---|
+  | 1/6 | 6 | 17 | 0.106 | 0.117 | 0.214 | 0.43 |
+  | 2/6 | 5 | 52 | 0.113 | 0.118 | 0.218 | 1.12 |
+  | 3/6 | 5 | 48 | 0.097 | 0.097 | 0.159 | 1.97 |
+  | 4/6 | 4 | 5 | 0.047 | 0.020 | 0.089 | 2.80 |
+  | 5/6 | 3 | 2 | 0.059 | 0 (none) | 0.077 | 4.87 |
+  | 6/6 | 3 | 8 | 0.046 | 0 (none) | 0.069 | 4.95 |
+  | 7/6 | 3 | 6 | 0.049 | 0 (none) | 0.078 | 4.89 |
+  | 8/6 | 4 | 13 | 0.041 | 0.030 | 0.088 | 2.84 |
+  | 9/6 | 4 | 48 | 0.097 | 0.097 | 0.161 | 1.97 |
+  | 10/6 | 5 | 51 | 0.114 | 0.122 | 0.224 | 1.10 |
+  | 11/6 | 5 | 12 | 0.112 | 0.150 | 0.210 | 0.35 |
+
+- **Decision.** Drop φ ∈ {4, 5, 6, 7, 8}·π/6 for both coins: interim mean rms ≤ 0.06 (≤ 30 % of the bar) and no tight
+  root at the 0.6 cut for 5–7·π/6. Finish φ ∈ {1, 2, 3, 9, 10, 11}·π/6 for both coins (all K) and the full flat control.
+  The audit runs on the kept φ only (3 K × 6 φ). Driver: `experiments/p1b3r.py` (same job function, same output file,
+  finished jobs reused; 12 jobs in progress at the stop were lost).
+- **Effect on the verdict.** A cut can only remove chances to PASS, so it cannot make a false PASS. Dropped cells are
+  reported as "stopped for futility", not as measured FAILs. Even at the best kept φ the interim gap is large
+  (0.11–0.12 vs 0.199), so a PASS is very unlikely; the remaining value is the replication on coin 17 and the flat control.
+- **Not verified.** Coin 17 has no P1b3 data yet; I assume it behaves like coin 46 at the dropped φ (true in P1b2 at
+  φ = π/2 and π). The interim numbers use incomplete K sets.
