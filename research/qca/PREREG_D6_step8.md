@@ -5952,3 +5952,25 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   with tiny multipliers (Σλ 0.055), far above the B-branch level (−0.162). The − side's level is strongly
   path-dependent at gap 0.20; N97 (J2) and N92 (J1) found the deep branch from N8end, J0 does not.
 - **Prediction (mine, H99 met):** not scorable.
+
+## N110 (own idea; from the adversarial review's face projection): where J0's four-gap face ends. J0 − at gap 0.07
+- **Why.** The adversarial review projected that J0's fixed − face (four binding labels, G3/2|G3/2 at λ 0) ends near
+  f ≈ 0.079: E5/2|G3/2 sat at 0.08038 at N106 and falls ≈ 1.58 per unit of floor. This registers the face change as a
+  prediction, with the fixed-face power law as the alternative.
+- **Run.** `N56_GAP=0.07 N36_OBJ=devc N36_DTARGET=-0.55 N36_START=n8_n36_0+_G08_devcm106_14.json
+  N36_SUFFIX=_G07_devcm110 N36_MAXIT=400 e56 0 +` → `n36_0+_G07_devcm110.json`. c₀ = N106's end c (0.1122686).
+  DTARGET near the expected level (raw ≈ −0.46) to limit the c transient (N107b mechanism).
+- **Predictions.**
+  - **Face change (mine, from the projection):** at the endpoint E5/2|G3/2 (or G3/2|G3/2) binds with λ > 1e−6.
+  - Fixed-face power law (Σλ ∝ f^−2.05 from 0.15/0.10/0.08) if no face change: L(0.07) = **−0.4560** (c-corrected to
+    N106's c basis), Σλ(0.07) = 8.03.
+- **H110 (face change):** met if any label outside the four (plus G3/2|G3/2 at λ 0) binds with λ > 1e−6 at 2e−4 at a
+  KKT minimum. Refuted if the endpoint stays on the four-gap face; then the power-law level is scored as a third test
+  (|L + 0.4560| ≤ 2e−3 "power law holds", else reported with the signed error).
+- **Secondary (if met):** L − (−0.4560) (a new constraint should make L higher than the fixed-face value; registered
+  sign: positive), the new binding gap's λ and Σλ.
+- **Rules (as N106/N109).** Void if max|c − c₀| > 1e−3 over accepted iterates (void is final; descriptive only).
+  Any KKT-certified endpoint scored; non-KKT collapse uncertified; maxit still falling inconclusive. "Bar met"
+  (d ≤ T + 1e−6) → reported one-sided. c-correction linear and trapezoid; pin buffer reported. e49 via the wrapper at
+  GAP 0.07. J0 swap against N106's J0 ω (−2.761).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
