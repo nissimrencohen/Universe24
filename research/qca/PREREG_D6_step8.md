@@ -5183,3 +5183,26 @@ Review verdict: OK with amendments. All are adopted.
 - **Prediction (mine, informed by N98):** H100, joining N84's 0.05711.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N100 (fresh reviewer): go with amendments.**
+  - Shas match. Start dev 0.0511368, c 0.1130432, min gap 0.2000003. At GAP 0.15 there are 0 active gaps (free gradient
+    0.0108). No collision.
+  - **N67 endpoint audit** (`e54`, J = 1, GAP 0.15): dev 0.056625.
+    - At 2e−4: 7 active, projected gradient 1.0e−7, multipliers (−0.00706 × 3, −0.02254 × 2, −3e−8, −0.00122) all
+      ≤ 0, Σλ −0.0667. A KKT maximum.
+    - At 1e−4: 0 active, projected gradient 0.0073 (the pin-buffer pattern).
+- **Amendments adopted (before the run).**
+  1. 0.05662 (N67) and 0.05711 (N84) are **two known local KKT maxima**, not "ceilings"; neither is shown to be global.
+     They are different points (c values agree to 3e−7).
+  2. **H100 is one union band:** U ∈ [0.0546, 0.0591]. The maximum is named only by identity (amendment 3):
+     - all four a_j + b_j within 1e−4 of a reference vector;
+     - plus active-set overlap at 2e−4 and |p − p_X|.
+     - Matching neither gives "third KKT maximum within the band". U alone never names one.
+  3. **Reference signatures.**
+     - N67: active {3, 4, 5, 7, 8, 14, 16}; a + b = (−0.152107, −0.110042, −0.174724, −0.176992).
+     - N84: active {5, 7, 8, 10, 13, 14, 15}; a + b = (−0.145029, −0.109560, −0.175884, −0.179575).
+  4. **Prior stated.** N93 and N67 both started from N8end, and the start lies 0.90 from N67's p against 3.64 from N84's.
+     My prediction "joins N84" stands against that prior.
+  5. **Envelope.** The trapezoid gives 0.0595 with N84's Σλ and 0.0571 with N67's. ρ = (U − 0.05114)/ΔE is logged
+     against both. Landing on N67 (ρ ≈ 0.91) would be a same-branch envelope success.
+  6. **Classes made contiguous.** "Stuck below" is U < 0.0546; "new maximum" is U > 0.0591. Also reported: overlap with
+     N93's 9 gaps, multiplier pattern, Σλ at both thresholds, rank, NNLS, c-corrected U.
