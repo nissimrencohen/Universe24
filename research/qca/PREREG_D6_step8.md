@@ -5640,3 +5640,45 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
 - **Reading:** the "+ ceiling approaches an intrinsic one" idea is withdrawn for J0 (as the review anticipated). J2
   (N102) remains the only cluster with an interior fixed-c + maximum. Per-gap multiplier continuation is the better
   predictor on both N104 (fixed face) and N105.
+
+## N106 (own idea; strategic track 2): the J0 − level at gap 0.08. Pole against power law on a fixed four-gap face
+- **Data (labelled read-only copy of e54).** ctl90 (B, gap 0.15): 5 active, binding T1[J0]|A1, A1|G3/2, G3/2|E1/2,
+  E1/2|T2 at 0.41927 each (G3/2|G3/2 zero); Σλ 1.67709; λ_c +0.577; c 0.1127248. N90 (D, gap 0.10): **the same five
+  labelled gaps**, the same four binding at 0.96467 each; Σλ 3.85867; λ_c +0.827; dev −0.289177; c 0.1126596. So J0's −
+  optimum keeps one face from 0.15 to 0.10, with multipliers growing 2.3× (cleaner than J1, which changes face).
+- **Run.** `N56_GAP=0.08 N36_OBJ=devc N36_DTARGET=-1.0 N36_START=n8_n36_0+_D_devcm90_14.json N36_SUFFIX=_G08_devcm106
+  N36_MAXIT=300 e56 0 +` → `n36_0+_G08_devcm106.json`. c₀ = 0.1126596 (the start).
+- **Predictions of L(0.08)** (from L_D = −0.289177 and the two Σλ, at the run's start c):
+  - first order: **−0.36635**;
+  - power law (Σλ ∝ f^−2.055): **−0.38626**, Σλ(0.08) 6.10;
+  - **pole** A/(f − f₀) with f₀ 0.06156, A 0.14832: **−0.39814**, Σλ(0.08) 8.04.
+- **H106 (pole):** met if L ∈ [−0.4041, −0.3922] (pole ± half the pole–power distance); "power law favoured" if
+  L ∈ (−0.3922, −0.3763); "first order favoured" if L ≥ −0.3763; "beyond the pole" if L < −0.4041. Co-primary: Σλ(0.08)
+  at 2e−4, nearest on a log scale among 5.0 (first order 3.86 is a lower bound under rising Σλ), 6.10 and 8.04.
+- **Out-of-sample check on N99 (registered while N99 is running, its Σλ not yet seen by me):** if N99's endpoint is a
+  KKT minimum on this same four-gap face (the same four labelled gaps binding), the pole fit predicts Σλ_C(0.20) =
+  **1.071**, the power law **0.929**. Scored as the nearer of the two on a log scale; not scored if N99 is on another
+  face or uncertified.
+- **Rules (as N103/N104 with their amendments).** Face rule by label: the four binding gaps stay active (or release
+  into (0.0802, 0.10)); new active gaps reported; σ_min(A) reported. c-corrected L with λ_c from the printing copy;
+  "graded (c-sensitive)" if a bar falls between raw and corrected. Any KKT-certified endpoint is scored whatever its
+  status. Outcome order: void (max|c − c₀| > 1e−3, tracking failures among the last rejects, preflight or "cone count
+  changed", L > L_D + 1e−6) → other wall → non-KKT collapse → maxit uncertified (inconclusive; best as an upper bound;
+  "beyond" one-sided if ≤ −0.4041) → H106. J0 swap by matched labels (reference −2.438, comparator J2) and against N90's
+  J0 ω (−2.7628). e49 at GAP 0.08 (serialised; n42.json restored). Signed min only.
+- **Prediction (mine):** between power law and pole; I name **power law favoured** (J1's two-point pole needed a face
+  change; here the face is fixed).
+
+## N107 (own idea): the J3 − level at gap 0.08 (does J3 grow like J0/J1 or stay flat like J2?)
+- **Data.** N94b (D, gap 0.10): binding gaps (by the N101 review) 3, 4, 5 at 0.4132 each, 6 at 0.2049, 15 at 0.0381,
+  16 at 0.0330 (four zero-λ gaps); Σλ_D 1.5157; λ_c −1.506; dev −0.101175; c 0.113964. J3's floor-B minimum (N101) is
+  on another face, so no two-point fit on one face exists; only R is tested.
+- **Run.** `N56_GAP=0.08 N36_OBJ=devc N36_DTARGET=-1.0 N36_START=n8_n36_3+_D_devcm94_14.json N36_SUFFIX=_G08_devcm107
+  N36_MAXIT=300 e56 3 +` → `n36_3+_G08_devcm107.json`. c₀ = 0.113964.
+- **Score on R = (L_D − L)/(0.02·1.5157)** (first order −0.13149): "flat like J2" if R ≤ 1.15; "grows like J0/J1" if
+  R ≥ 1.30; graded between. Co-primary: Σλ(0.08) ratio to 1.516 (flat ≤ 1.2; grows ≥ 1.5).
+- **Rules:** as N106 (face rule by the labels of N94b's six binding gaps; e49 at GAP 0.08; J3 swap by matched labels,
+  reference 2.2914, comparator J1, and against N94b's J3 ω 2.677). Note the large |λ_c| (1.5): the predicted c drift
+  −(d + 1)·λ_c/1600 ≈ +8e−4 at the start is close to the 1e−3 void bar; void is reported as "uncertified (void)".
+- **Prediction (mine):** grows (R ≥ 1.30); J3's D multipliers (three at 0.41) look like J0's.
+- **Frozen (both, pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
