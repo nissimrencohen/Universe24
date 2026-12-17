@@ -3798,3 +3798,14 @@ Review verdict: OK with amendments. All are adopted.
   - Void if max|c − c₀| > 1e−3.
 - **Reported:** dev path, T1/T2 (which term carries the move), (a, b) path, gaps and stall cause, tracking, ω drift.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N77 (fresh reviewer): sound, go with amendments.**
+  - Fixed-c |∇dev| is 0.0135. A ±0.05 step gives Δdev ±0.0007, and min gap 0.236 either way, so no wall is active
+    in either direction at the start.
+- **Amendments adopted (before the run).**
+  1. "Why" corrected: the −0.15 to −0.20 drift was on other clusters. For this cluster (F98's j = 1, F90's "2") the
+     c-free − runs reached dev −0.089 (n36_1−_B) and −0.107 (F90, at the CMIN floor), with c falling to 0.06–0.07.
+     The old − drift is c-confounded.
+  2. First-order prediction stated: symmetric, both sides about 0.02, so refutation is expected. Only nonlinearity
+     or walls can make it one-sided.
+  3. Also report Δ at iteration 80 and at path 3.47, matching the N67 + run.
+  4. The "+" in the command and filename is inert under 'devc'.
