@@ -4106,3 +4106,15 @@ Review verdict: OK with amendments. All are adopted.
 - **Also reported:** whether dev returns to about 0.04–0.06 at all (recovery fraction), T1/T2, and whether J is
   adjacent to an active gap at the end (frozen e53).
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N84 (fresh reviewer): approve after amendments.**
+  - The sha matches and the preflight passes (move 0). Start residual 0.339, dev −0.17248, 9 active gaps (min
+    0.150077).
+  - The fixed-c dev gradient is 0.107 free and 4.8e−9 with the active gaps pinned. As inequalities, + keeps 97% and
+    − keeps 0, so the start is a KKT point for − and + is not blocked.
+- **Amendments adopted (before the run).**
+  1. Score on the signed max of dev_path. e48's `class` uses |d0| and is ignored.
+  2. **Level (met):** best dev in [0.04, 0.07] and the stall rule passes.
+  3. **Trapped (hysteresis; new outcome):** best < 0.04 at trust-region collapse. Report the limiting gaps (e53).
+  4. **Path-dependent (refuted):** best ≥ 0.10. 0.07–0.10 is graded.
+  5. Maxit while still rising → inconclusive. MAXIT is raised to **300**, since the climb is about 0.23.
+  6. Recovery fraction = (best − d0)/(0.057 − d0) is reported.
