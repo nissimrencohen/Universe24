@@ -4144,3 +4144,11 @@ Review verdict: OK with amendments. All are adopted.
   - e49 check if met. Not scored under H82, whose three cases are fixed as N80, N81, N83.
 - **Prediction:** first order is symmetric (about 0.02). Precedent (N77, N80, N81) suggests met.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N85 (fresh reviewer): sound, go with amendments.** The sha matches; start residual (0.20004, 0).
+- **Amendments adopted (before the run).**
+  1. Δ+ at iteration 80 is **0.0135** (0.013514); 0.0136 was dev_final.
+  2. Δ− at matched path is the best-so-far at the first accepted row with path ≥ 12.611. If the run ends earlier,
+     report its end value, flagged.
+  3. Also report the ratio at path 19.152 against Δ+ 0.01825.
+  4. The matched path is fair: N69 was budget-cut while still rising at δ 0.2, and the N69b restart added almost no
+     path while δ was small.
