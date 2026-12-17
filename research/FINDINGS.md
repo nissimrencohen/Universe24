@@ -1219,6 +1219,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   the predicted −0.01577. The mechanism's cancellation for J2 (T2[J3] diagonal vs cross term, ratio −2.35 vs −2.38 at
   0.08) persists; the J2-group per-gap λ (0.0493) is 18% above the mechanism's extrapolation. Low information
   (pre-declared).
+- **Correction (N114 review):** the k = 2 analysis's J1 claim "T1|E's denominator Δ_N = f + 0.136 (not ∝ f)" was a
+  one-floor snapshot and is wrong: Δ_N = T1|E + E|T2[J1] ≈ 2.2f + 0.04 (0.2623 / 0.2160 / 0.1735 at 0.10 / 0.08 / 0.06).
+  T1|E's falling exponent (1.62 → 1.28) comes from a shrinking lever (dΔ_N/dg 0.645 → 0.493), not a constant offset.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at

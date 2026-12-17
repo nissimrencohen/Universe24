@@ -6309,3 +6309,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   still falling inconclusive; "bar met" (L ≤ −0.80) one-sided. e49 via the wrapper at GAP 0.05, serialised,
   n42.json restored. J1 swap against N109's J1 ω (0.0900).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; start e05c821dbe32a2fd563ede693b95a321b752cc05e8dc751a31e267b5e6c88b09.
+- **Review of N114 (one fresh reviewer): go with amendments; the stated mechanism premise is wrong.** Shas match
+  (start e05c821d…6c88b09). Arithmetic reproduced (2.622 / 2.507 / 2.486 / 2.989; unrounded 2.619 / 2.504 / 2.483; J0
+  group 2.798; Σλ ≈ 15.26). **Δ_N is not f + 0.136:** with `dec.py`/`kktJ.py` (JJ 1, NEAR T1) at 0.10 / 0.08 / 0.06,
+  Δ_N = T1|E + E|T2[J1] = 0.2623 / 0.2160 / 0.1735 (E|T2[J1] shrinks 0.1622 / 0.1359 / 0.1134), i.e. ≈ 2.2f + 0.04;
+  q_N 0.0673 / 0.0674 / 0.0694; κ_N 3.79 / 4.61 / 5.75; |κ′| 14.6 / 21.5 / 33.3; |q|·|κ′| 0.983 / 1.451 / 2.313 vs λ
+  1.002 / 1.438 / 2.076. Raising T1|E moves Δ_N by a lever 0.645 / 0.577 / 0.493; λ/|dκ_N/dg| 0.106 / 0.116 / 0.126;
+  λ is half diag, half cross (1.03 / 1.08 at 0.06). The 0.08 → 0.06 exponent decomposes as κ′ 1.52 + lever −0.55 +
+  ratio +0.30 = 1.28: the decline comes from the falling lever. The literal "f + 0.136" mechanism predicts λ(0.05)
+  2.304 ("collapse"); the reviewer's quadratic extrapolation of Δ_N, lever and ratio gives 2.49–2.50 ("declining"), in
+  ln f 2.39–2.73: the mechanism does not separate the bands a priori. Plain 3-point fits also land in "declining"
+  (ln–ln quadratic 2.472; exponential in f 2.494), so a "declining" hit carries little news. c effect ≲ 0.002;
+  pin buffer ≈ 0.005 per 1e−4; face risk low (E|T2[J1] projected ≈ 0.102); void risk < 10% (peak ≈ 3e−4).
+- **Correction to the k = 2 analysis (recorded here and in FINDINGS):** its J1 statement "Δ_N = f + 0.136 (not ∝ f)"
+  was a single-floor snapshot and is wrong; Δ_N ≈ 2.2f + 0.04 along the family. Its "k ≈ 1.7 for T1|E" was therefore
+  not derived from a correct Δ_N; the N109 post-hoc remark citing it is withdrawn as support.
+- **Amendments adopted (before the run).**
+  1. "Why" corrected as above; the x = f/(f + 0.136) model is kept only as a trend fit; the literal mechanism's 2.30
+     (collapse) is recorded.
+  2. H114 renamed **"trend test (declining vs constant local exponent)"**; a "declining" hit is also the default of
+     plain 3-point fits (2.47, 2.49). My prediction stays "declining" and is declared low-news.
+  3. **Registered mechanism predictions (descriptive scoring, nearest/within):** Δ_N(0.05) ∈ **[0.150, 0.157]**,
+     lever 0.44–0.45, λ/|dκ_N/dg| ≈ 0.132, E|T2[J1] ≈ 0.102. Reported with kktJ.py (JJ 1, NEAR T1, gap 0.05), plus
+     q_N, κ_N and the diag/cross split. (A λ prediction built from all measured factors is an identity and is not
+     scored.)
+  4. Raw λ primary; c/buffer bound = 5·|Δc| + 44·(gap − 0.05); "c/buffer-sensitive" if either flips a band.
+  5. Band asymmetry stated (declining spans Δk 0.27, constant 0.19); bands not changed.
+- **Launched** after these amendments.
