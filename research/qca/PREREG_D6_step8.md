@@ -3974,3 +3974,14 @@ Review verdict: OK with amendments. All are adopted.
 - **N77 final classification: H77 met.** At fixed c, on the gap-floor (0.15) manifold, the axial third order moves
   freely downward but not upward. The asymmetry is a property of the wall-constrained geometry, absent at first order
   in the interior. One start; replication is N80.
+
+## N78 result (`n36_0+_D_devc.json`): H78 **met**. Cluster 0's + side is not gap-set either (+0.005 at gap 0.10, inside the predicted 0.002–0.007)
+- **dev:** 0.0825 → 0.0864 (it 20) → **0.08724** (it 100 onward). Maxit 200, path 2.77; δ fell to 6e−6 at the 0.10
+  floor from about iteration 20.
+- Best-so-far rise over the last 40 iterations is 1.7e−7, so not rising. Extra gain 0.0047 ≤ 0.02: **met**.
+- **Gaps at the wall** (below GAP + 2e−4): 10 at the start (floor 0.15), 3 at the end (floor 0.10).
+- **Bookkeeping:** max|c − c₀| 1.3e−4; no tracking failures. J0's nearest T cluster is 1.30 rad away at the end.
+- **Terms:** T1 0.192 → 0.191, T2 −0.111 → −0.106.
+- **Reading.** Both cluster 0 (N78) and cluster 1 (N68) gain ≤ 0.005 on the + side when the gap floor drops
+  0.15 → 0.10. The + ceiling at fixed c is not set by the gap-floor value, while the − side moves freely at the wall
+  (N77).
