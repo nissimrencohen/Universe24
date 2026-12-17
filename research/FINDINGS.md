@@ -1149,6 +1149,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - **N96 (cluster 0) qualifies "barely moves".** J0's + ceiling is 0.036 at gap 0.20 against 0.0825 at 0.15 (KKT,
     e49-verified). That is more gap-sensitive than J1, probably on a different KKT branch, and the envelope trapezoid
     under-predicts the drop 4.6×. My prediction failed. Still far below +1/6.
+  - **N98:** released back to floor 0.15, N96's maximum climbs to 0.082501, landing 0.48 from N74's point with the
+    identical 10-gap active set and multipliers. So the C maximum is on a different branch.
+    - J0's + ceiling of 0.0825 at floor B has now been reached from three starts, and is very likely the global one.
+    - My same-branch prediction failed.
 - **N90 replicates this on cluster 0.** The KKT − level is −0.1617 at gap 0.15 (ctl90) and −0.2892 at gap 0.10
   (e49-verified), a slope of −2.55. Both endpoints show 5 active gaps with 4 equal multipliers.
 - **N95 (cluster 2):** the KKT − level moves −0.1133 → −0.1454 from gap 0.15 to 0.10, a slope of 0.64 per unit. That
