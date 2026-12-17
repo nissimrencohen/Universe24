@@ -3937,3 +3937,14 @@ Review verdict: OK with amendments. All are adopted.
   - This reframes F98: the + side's resistance is directional (nonlinear or wall-mediated), since first order is
     symmetric.
   - One cluster, one start. An adversarial review follows.
+
+## N80 (replication of N77 on cluster 2)
+- **Run.** `N36_OBJ=devc N36_DTARGET=-0.2 N36_FLOOR=B N36_SUFFIX=_devcm N36_MAXIT=200 e48 n36 2 +` from N8end →
+  `n36_2+_B_devcm.json`. Start dev about 0.0008, c pinned at 0.113, gap 0.15. The + comparator is N71 (gain 0.010).
+- **H80 (one-sided, replicates):** Δ = dev_start − min dev ≥ 0.06 is met.
+  - Refuted (symmetric) if Δ ≤ 0.03. Graded between.
+  - Stall rule on best-so-far min dev (fell > 0.002 over the last 40 iterations → inconclusive, final).
+  - Void if max|c − c₀| > 1e−3.
+- **Reported:** as N77, including Δ at iteration 80 and at N71's matched path, T1/T2, and e49 eigenphase verification
+  at the endpoint if met.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
