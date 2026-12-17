@@ -3378,3 +3378,19 @@ Review verdict: OK with amendments. All are adopted.
   - **Reported per row:** a + b, a, b, ℓ₂ and dev. Also a post-hoc ω swap/continuity check on all four clusters, and
     [111] at the best point.
 - **Frozen.** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69 (adds 'devc').
+
+## N67 result (`n36_1+_B_devc.json`): H67′ **met**. At fixed c the axial value rises only 0.039 → 0.057, then stalls at the gap floor
+- **dev path:** 0.0389 → 0.0478 (it 10) → 0.0550 (20) → 0.0565 (30) → **0.0566** (it 79; best = last).
+  - From iteration 30 on, the gap sits at the 0.15 floor (0.1501) and δ collapses from 0.05 to 6e−6, with dev unchanged
+    to 1e−4.
+  - Status maxit 80; path 3.47. Path-quartile rates: mid 0.0027, late 0.0012 (ratio 0.46 < ½), so the run is not
+    "still falling".
+  - c held at 0.11304 (max |c − c₀| 4e−5). No tracking failures; largest per-step |Δω| over the T clusters 0.041.
+- **Terms (start → end):** T1 0.1263 → 0.1254, T2 −0.0895 → −0.0709. The gain is entirely T2.
+  - a + b: −0.128 → −0.110. a: +0.081 → −0.001. b: −0.209 → −0.109.
+  - The descent moved the isotropic part a to about 0 and halved b, while a + b moved only 0.018.
+- **[111] check at the endpoint** (all four clusters): y₁₁₁ = a + b/3 to ≤3e−15.
+  - Cluster 1's band of c₃/s over directions is [a + b, a + b/3] = [−0.110, −0.037].
+  - Other clusters (a, b): (−0.209, +0.057), (−0.050, −0.125), (−0.020, −0.157).
+- **Reading.** H67′ is met: the axial value is nearly locked at fixed c (gain 0.018 against 0.128 needed for a null).
+  The stall coincides with the 0.15 gap floor, so whether the lock is gap-set at fixed c is open (N68).
