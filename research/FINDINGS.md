@@ -1132,6 +1132,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - The floor-B control from the same start, aiming at −0.3, moves 4e−6 (ctl88). So N77's −0.172 is a level for any
     target, and the gain is all gap release.
   - The + side gains only 0.003–0.005 for the same release (N68, N78). The asymmetry widens as the floor falls.
+- **N89: the − level at gap 0.10 is finite.** L_D = −0.3224 (KKT: 8 active gaps, projected gradient 7e−8;
+  e49-verified, c₃/c = −0.489), against L_B = −0.1725. The − limit falls about 3.0 per unit of gap floor. The +
+  ceiling moves 0.06–0.10 per unit, so the wall acts about 30–50× more strongly on the − side.
 - **N82 (gap adjacency predicts the side) is refuted.** 2 of 3 − endpoints are adjacent to an active gap.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
