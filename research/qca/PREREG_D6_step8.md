@@ -5135,3 +5135,29 @@ Review verdict: OK with amendments. All are adopted.
      stands. Both levels are compared at N8end's c.
   7. **Minor rules.** L ≤ −0.1517 and L < L_B can both apply. e48's `class` is ignored. H99b is not scored if Σλ is
      ambiguous or A is rank-deficient. Classes as in N89. N97's in-progress result does not adjust N99.
+
+## N98 result (`n36_0+_B_devc98.json`): **H98b. The C maximum releases to N74's ceiling.** My prediction (H98a) **failed**
+- **dev:** 0.03575 → **0.082501** (best, iteration 188). The trust region collapsed at iteration 193 (path 16.4). The
+  best-so-far moved 7.6e−7 over the last 40 iterations.
+  - |U − 0.0825| = 2.0e−6; c-corrected, Δc to N74's C0 is 7e−6, which is negligible.
+  - ρ = (U − 0.03575)/0.0129 = 3.6, far above the single-branch envelope bound.
+- **Branch identity (amendment 3).**
+  - (i) The active gap indices at the end are {0, 1, 2, 3, 7, 10, 11, 12, 13, 16}, **identical** to N74's ten. N96's
+    floor-C set was {3, 4, 5, 7, 8, 9, 10, 11, 12}: an overlap of 5, so N96's set does not continue.
+  - The multipliers equal N74's to about 5e−5 (−0.01996 × 4, −0.01084, −0.00491 × 4, −0.0377), all ≤ 0.
+  - Projected gradient 7.1e−9: a KKT maximum.
+  - (ii) The axial signature matches N74's within 1e−4: a_j + b_j = (−0.084166, −0.137073, −0.159083, −0.152616).
+  - The matched T ω are within 0.011 of N74's.
+  - **|p − p_N74| = 0.48** (|p − p_N96| = 7.92; |p − p_N87| = 8.22). This is essentially N74's own maximum.
+- **Classification:** H98b, "joins N74's level". Per amendment 1, this is a branch or basin switch (fold or jump), not
+  a single-branch envelope failure. The registered prior (amendment 2) was right; my H98a prediction failed.
+- **Checks.** max|c − c₀| 2.5e−4. No tracking failures; the final rows have no rejects. J0's ω −2.318 against −2.307
+  for N74.
+- **e49 (`n98_verify.json`, GAP 0.15):** checks_ok True; eigenphase dev 0.0825008 against closed form.
+- **Reading.**
+  - The J0 floor-B + ceiling 0.0825 has now been reached from three different starts: N8end (N74), N83's − endpoint
+    (N87) and N96's floor-C maximum (N98). The last lands within 0.48 of N74's point, with the identical active set.
+  - That is strong evidence that 0.0825 is the global floor-B + maximum for J0 at c 0.113.
+  - N96's floor-C maximum lies on a different branch, which explains the envelope's 4.6× miss there.
+- **Follow-up:** N99's registered C → B release now has a precedent. On the + side the C optimum did not continue to the
+  B optimum.
