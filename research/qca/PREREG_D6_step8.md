@@ -5974,3 +5974,23 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   (d ≤ T + 1e−6) → reported one-sided. c-correction linear and trapezoid; pin buffer reported. e49 via the wrapper at
   GAP 0.07. J0 swap against N106's J0 ω (−2.761).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
+
+## N107b result (`n36_3+_G08_devcm107b.json`): valid. L(0.08) = **−0.13664** (c-corrected), **R = 1.170**, **ρ = 1.229**: **graded** on both co-primaries (between "flat" and "power-like"); a replication check, not a hit
+- **Run:** −0.101175 → −0.136718 at the end (iteration 68, collapse, path 1.33, last rejects empty); min −0.136725 at
+  iteration 36. max|c − c₀| **3.8e−4** at iteration 10 (valid; the acceptance-bound estimate 6.4e−4 held). No tracking
+  failures.
+- **KKT (labelled copy, GAP 0.08):** 7 active at 2e−4, projected gradient 7.2e−8; binding T1[J2]|E1/2, E1/2|A2,
+  A2|T2[J3] 0.48475 each, E|T2[J1] 0.38568, T1|E 0.02225; E|E5/2 and G3/2|E1/2 at λ 0: a **KKT minimum**. Σλ 1.8622
+  (ρ = 1.229); λ_c −1.678; σ_min 0.0242.
+- **c-corrected:** L = −0.136718 + (−1.678)(0.113964 − 0.1140096) = **−0.13664**; R = 1.170 (raw 1.1725; pin-buffer
+  corrected 1.171). No correction crosses a bar. Distances to the nearest bars: R 0.010 below 1.18; ρ 0.009 above 1.22.
+- **Score (N107 amendment 1):** R ∈ (1.10, 1.18) and ρ ∈ (1.22, 1.40): **graded** on both; no split.
+- **Path dependence (amendment 5):** corrected L within 1e−5 of N107's descriptive −0.13663 and the same binding set;
+  the zero-λ members differ (N107: E1/2|T2; N107b: G3/2|E1/2). By the registered wording ("different active set") this
+  is labelled **path-dependent (degenerate zero-λ members only)**; the level and multipliers agree.
+- **Face (vs N94b):** T2[J3]|E (binding at 0.10) released to 0.0884; E|T2[J1] grew 0.033 → 0.386; a face change, as in
+  N107; R still scored (amendment 3).
+- **Checks:** e49 (`n107b_verify.json`, GAP 0.08, serialised; n42.json restored): checks_ok True, retract_move 6e−14,
+  fit dev −0.1367179, eig vs e38 c3 1.4e−8.
+- **Reading:** J3's − level grows moderately below gap 0.10 (R 1.17), between J2 (1.03) and J0/J1 (1.22–1.26), across a
+  face change. My prediction (grows, R ≥ 1.18) **failed narrowly**.
