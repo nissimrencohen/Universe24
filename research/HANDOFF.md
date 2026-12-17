@@ -126,3 +126,18 @@ Updated 2026-12-14 17:20 UTC. Branch: `research/audit` (push only here; never ma
   - N66 stage 1: `n36_0+_B_c20s1.log`. An auto-launcher starts stage 2 (`n36_0+_B_ballc_c20.log`) when stage 1 ends.
 - **Infrastructure.** The container was reclaimed on 2026-12-15 at about 12:00Z, killing N56, N43 and N60 (recovered
   from logs or rerun). After any restart, check `ps` and the log tails before relaunching.
+
+### Round 10 update (N66–N85; F96 isotropy-vs-c, F98 axial freeze). State as of 2026-12-17
+- **Driver additions (`e48`).**
+  - Objectives `abc` (a_J, b_J, 40(c − C0)) and `devc` (dev − N36_DTARGET, 40(c − C0)); DTARGET defaults to 1/6.
+  - Two-stage pinned runs: stage 1 with N36_C0 and N36_CSTOP, then `e52_retract_stop.py <src> <dst>` (run it from
+    `experiments/`; it retracts to convergence), then stage 2 from the retracted stop.
+  - `e53_gap_adjacency.py <n8 json> <J> <floor>` lists the active gaps and whether J is adjacent to one.
+  - `e49_n42_verify.py` overwrites `n42.json`: back it up and restore it; set E17.GAP and N8.CMIN for floors other than B.
+- **Isotropy floor vs c (F96).** Best max|b| is 0.0725 / 0.079 / ~0.10 / 0.146 / ~0.18 at c 0.072 / 0.113 / 0.20 /
+  0.255 / 0.32. The rise is convex, start-independent (N73, N76) and does not vanish at low c.
+- **Axial freeze at fixed c (F98).** On the + side dev rises only 0.003–0.065 on every cluster: there is no axial null.
+  The − side (DTARGET −0.2) moves 2–12× further (N77, N80, N81), carried by T2. a/b trade on 3 of 4 clusters.
+- **Running at the time of writing.** N83 (J0 −), N84 (+ push from N77's endpoint, hysteresis test), N85 (J3 −) and
+  the N43 rerun. Scoring rules are at the PREREG tail. N82 (gap-adjacency prediction) stands at 1–1 and awaits N83.
+- **Stall rule.** Use the window rule (best-so-far change > 0.002 over the last 40 iterations), not the path-rate rule.
