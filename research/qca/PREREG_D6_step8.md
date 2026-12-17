@@ -3209,3 +3209,15 @@ Review verdict: OK with amendments. All are adopted.
    third) → inconclusive. Then ≥ 0.05 → met. Otherwise graded.
 4. `class`/`maxdev` are meaningless (b₂ + 1/6 ≥ 0.10 fires "refuted").
 5. a₂ and a₂ + b₂ at the best point are reported.
+
+## N62 result (`n36_2+_D_bc.json`, b₂ with c pinned): H62 **refuted**. b₂ is removable at fixed c; the hold-out is a conflict with j = 1
+- b₂: −0.0757 → **0.0000** (solver target met, "bar met", iteration 16, path 1.45). max|c − c₀| 5.6e−5. No tracking
+  failures. min gap at the 0.10 floor (wall (12,13)).
+- **Cost to the others:** their max|b| rose from 0.030 to **0.311**, mostly j = 1 (b +0.001 → +0.311, a −0.163 →
+  −0.477). Final (a_j, b_j): (−0.018, −0.134), (−0.477, +0.311), (−0.178, 0.000), (−0.219, +0.032).
+- At the best point, a₂ = −0.178 and a₂ + b₂ = −0.178: isotropic again, near −1/6.
+- **Amendment 2:** the others' max|b| rises, so the reading "conflict with the other clusters" holds. The control
+  N62c is needed only for the "c trade-off" reading (amendment 1), which is refuted, so N62c is withdrawn (disclosed).
+- **Observation (descriptive, post hoc).** Over N58/N59/N60/N62, Σ_j (a_j + b_j) stays within −0.61 to −0.68 (four
+  axial values near −1/6 each) while the individual b_j move by up to 0.4. This is consistent with F67's axial lock
+  holding cluster by cluster. It is not exact (F63 found no linear sum rule).

@@ -1054,6 +1054,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   does not need small c. a_j + b_j stays in −0.15 to −0.18, and j = 2 holds out (b −0.08).
 - N60: lowering the gap floor to 0.10 (c pinned) improves this only 6% (0.080 → 0.075), so the isotropy stall is
   not mainly gap-set; j = 2 holds out (b −0.075).
+- N62: with c pinned, j = 2's b can be zeroed exactly, but j = 1's b then rises to +0.31. The joint hold-out is a
+  conflict between clusters, not a c trade-off.
   Floor B, one start each.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
