@@ -6081,3 +6081,31 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   and trapezoid. e49 via the wrapper at GAP 0.06. J2 swap against N104's J2 ω (1.4419).
 - **Prediction (mine):** met (Σλ ≈ 0.82–0.83).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0.
+- **Review of N111 (fresh reviewer): go with amendments.** Shas match (start 75850451…00f5; N95 f9694abe…26a8).
+  Reproduced: N104 Σλ 0.758813 (groups 0.043603 / 0.042958 × 3 / 0.146584 × 4), λ_c −0.79192; N95 Σλ 0.713148;
+  aggregate k 0.2781 → Σλ 0.8220, ΔL −0.015770; per-group (k 1.727 / −0.084 / 0.269) → 0.0717 / 0.0419 / 0.1584,
+  Σλ 0.8310, ΔL −0.015834; first order −0.015176. c basis: ∂Σλ/∂c ≈ +9.4 (Maxwell relation); moving N95 to N104's c
+  shifts Σλ(0.06) by 0.7%. **Low information:** the local exponent is already falling (0.54 → 0.28); all no-growth
+  models give 0.76–0.83, so "met" is near certain a priori (stated).
+- **Pre-launch mechanism baseline (`k2/kktJ.py`, JJ 2, NEAR T2[J3], on N104 at 0.08):** J2 group (gaps T1[J2]|E1/2,
+  E1/2|A2, A2|T2[J3]; λ 0.0430 each) has per-group responses diagN +0.7510, crossN −1.7891 (crossN/diagN = −2.38),
+  restT2 +0.8612, T1 +0.3058; the J0 group (λ 0.1470 each) carries 0.586 of Σλ 0.759 with diagN +0.784.
+- **Amendments adopted (before the run).**
+  1. **Binding rule for the 8 known labels:** gap ≤ floor + 1.5e−4, λ ≥ 0.01 at 2e−4, projected gradient ≤ 1e−6, and
+     N110's drop test. The 1e−4 band is reported descriptively only (7 of 8 sit at floor + 1.00e−4 by the pin buffer).
+  2. **Bands:** met (no growth) if Σλ ≤ 0.92 (ρ ≤ 1.21); "falling" if Σλ < 0.70 (still no growth); growth if
+     Σλ ≥ 1.0 (ρ ≥ 1.32); graded between. Σλ = the sum over the 8 labels at 2e−4; weakly active gaps (1e−6 < λ < 0.01)
+     reported separately, not a face change.
+  3. The scored content is binary (growth vs no growth); the aggregate / per-group 1% difference is descriptive.
+  4. **Registered co-primary (mechanism):** J2-group per-gap λ, predicted 0.0419; "**cancellation breaks**" if ≥ 0.055
+     (k ≥ 0.86). "Cancellation persists" also requires crossN/diagN ≤ −1 for the J2 group at 0.06 (baseline −2.38).
+     H111 is renamed "no Σλ growth"; Σλ growth via the J0 group alone (per-gap ≈ 0.20) would be J0-like indirect
+     growth, not a cancellation break.
+  5. **A void is impossible by construction:** the residual norm only decreases from (d − T, 0) = (0.0396, 0), so
+     |c − c₀| < 0.0396/40 = 9.9e−4. DTARGET stays −0.20. Σλ corrected to c₀ with ∂Σλ/∂c ≈ 9.4; "c-sensitive" if it flips
+     a bar. "Bar met" needs ΔL ≤ −0.040: "growth (one-sided, uncertified)".
+  6. ΔL secondary is report-only (the pin buffer cancels in ΔL).
+  7. Face risk low (G3/2|G3/2 0.1398, E5/2|G3/2 0.1513, T2[J1]|E5/2 0.1772 projected at 0.06; release unlikely).
+  8. Outcome order: void → other wall → non-KKT collapse → maxit → bar met → cross-face → H111. e32 and start shas
+     registered (match).
+- **Launched** after these amendments.
