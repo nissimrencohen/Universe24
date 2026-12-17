@@ -6453,3 +6453,23 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; start
   (ctl90) da4b3859e5681cb41bfad306179e9351f3aea8067887e43abfeca77723f809a7; N113 endpoint
   46a5dba67d9c66370f68b2965560c0d83b3ab7f76a8c86614071ae16ecc2b740.
+- **Review of N116 (one fresh reviewer, blind to N115): go with amendments; low information.** Shas match; Δc₀ 4.8785e−4;
+  N113 L at the common c −0.681135. Feasible (largest jump yet, ratio 3; precedents N90, N108/N108r). Void: the
+  2.1·(d − T) plateau model failed on N113 and N108r (peak/balance ratios ≈ 6); peaks are set by cap-radius steps at
+  floor arrival: fit peak ≈ 6.3e−4 + 3.0e−4·(d − T at arrival)·λ_c (sd 0.9e−4) → **≈ 7.5e−4 (6.5–10e−4), void ≈ 15%**;
+  lowering |T| barely helps (N108 → N108r). ctl90 shares only the N83 ancestor with N113's chain (N90 would be on it):
+  keep ctl90. ctl90 already has the same five active labels and four equal multipliers: P(second minimum) ≈ 10%.
+  E1/2|A2 is ≈ 0.10 above the new floor. λ_c ≈ 0.0581 + 0.0772/f → Maxwell coefficient −7.7 at 0.05 (−5.6 is the
+  secant). Tolerances too loose against replication precision ≈ 1e−4.
+- **Amendments adopted (before the run).**
+  1. H116 declared a **low-information robustness check**, not a test across different basins.
+  2. "Bar met" (d ≤ −0.72 + 1e−6) = "not replicated: deeper level, path-dependent, uncertified".
+  3. Bars tightened: L **replicated ≤ 3e−4**, graded 3e−4–1e−3, not replicated > 1e−3; per-gap λ **replicated ≤ 0.5%**,
+     graded to 2%. Raw ΔL also reported.
+  4. Maxwell coefficient −7.7 (bracket −5.6); L corrected by the trapezoid ½(λ_c,116 + λ_c,113); both λ_c reported.
+  5. Void projection replaced by the reviewer's (≈ 7.5e−4, void ≈ 15%).
+  6. The pre-declared −0.70 rerun is **dropped** as ineffective (deterministic run, peak insensitive to T); the
+     standard void rule (transient peak > 1e−3) stays and a void is final (descriptive only).
+  7. Floor-arrival iteration, dev at arrival, trust radius there, and the margin trajectories of E1/2|A2 and
+     T2[J1]|E5/2 reported.
+- **Launched** after these amendments.
