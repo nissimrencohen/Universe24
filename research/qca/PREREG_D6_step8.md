@@ -5464,3 +5464,33 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   1e−4 and the axial value equals its T0 part.
 - **Reading:** this closes the old N43 record. The + climb from the far − endpoint stalls near +0.017 at large c,
   below the N8end-region + plateau. No new claim.
+
+## N104 (own idea): J2 − at gap 0.08. Contrast to N103: no pole where the multiplier sum is flat
+- **Why.** J1's Σλ grows steeply as the floor falls (1.18 → 1.87 → 4.36), fitting a pole near 0.063 (N103 tests it).
+  J2's is nearly flat (C 0.596, B 0.572, D 0.713). If the steep growth is cluster-specific, J2 at 0.08 should follow
+  first order; if lowering the floor below 0.10 opens new faces generically, J2 will also drop far beyond first order.
+  Both outcomes are new; the second would undercut reading N103 as a J1 property.
+- **Start audit (read-only printing copy of e54, GAP 0.10):** N95's endpoint `n8_n36_2+_D_devcm95_14.json`, dev
+  −0.145373, 8 active, projected gradient 5.5e−9, multipliers (0.0297, 0.04377 × 3, 0.13804 × 4), all > 0: a KKT
+  minimum. **Σλ_D = 0.7132**; λ_c −0.604; c 0.1133809.
+- **Run.** `N56_GAP=0.08 N36_OBJ=devc N36_DTARGET=-1.0 N36_START=n8_n36_2+_D_devcm95_14.json N36_SUFFIX=_G08_devcm104
+  N36_MAXIT=300 e56 2 +` → `n36_2+_G08_devcm104.json` (e56 sha 76f4c79a…).
+- **Predictions of L(0.08) from L_D = −0.14537** (all at the run's start c):
+  - first order: L_D − 0.02·0.7132 = **−0.15964**;
+  - two-point (0.10, 0.15) A/(f − f₀) fit: f₀ = −0.103 (no pole at positive gap), L = **−0.16040**;
+  - for contrast, J1's relative growth applied to J2 (Σλ ×2.17 over 0.10 → 0.08, N103's pole): about −0.1678.
+- **H104 (no blow-up on J2):** met if L ∈ [−0.1650, −0.1550]; "growth like J1" if L < −0.1650 (graded to −0.170,
+  refuted below −0.170); "less than first order" if L > −0.1550 (reported; a KKT minimum cannot rise above L_D).
+  Co-primary: Σλ(0.08) at 2e−4, predicted 0.75–0.85 (first order to the f₀ fit's 0.79); J1-like growth would give
+  ≥ 1.5.
+- **Rules (as N103 with its amendments).** Void reference c₀ = 0.1133809; c-corrected L with λ_c from the printing
+  copy; "graded (c-sensitive)" if a bar falls between raw and corrected. Outcome order: void → other wall (collapse
+  with min gap > 0.0802, or last rejects mostly clusters/retraction/cone) → non-KKT collapse (uncertified) → settled,
+  no collapse → maxit still falling (best-so-far > 1e−4 over the last 40) with best > −0.170: inconclusive (budget)
+  → H104. Branch: N95's 8 active gaps stay active or release into (0.0802, 0.10); new active gaps reported. J2 swap by
+  matched labels (reference 1.4567, comparator J0) and against N95's endpoint J2 ω. e49 at GAP 0.08 (serialised);
+  e53. Signed min only; e48's `class` ignored.
+- **Prediction (mine):** H104 met (J2 follows first order), Σλ(0.08) ≈ 0.8.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81;
+  `e56_floor_custom.py` = 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
