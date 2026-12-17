@@ -4473,3 +4473,15 @@ Review verdict: OK with amendments. All are adopted.
   6. e49 calls run one at a time, restoring n42.json.
   7. Report the c-corrected gain, the active gap sets at start and end, and the last rejects for both runs.
 - **Launch order:** the control now; the main run when the next core frees (4-job cap).
+
+## KKT audit of earlier endpoints (descriptive, `kkt.py`, GAP 0.15, active threshold 2e−4)
+- **Sign convention:** ∇dev = Σ λ_i ∇gap_i on the c-pinned kernel. A − (minimising) endpoint needs every λ ≥ 0; a +
+  (maximising) endpoint needs every λ ≤ 0.
+
+| Endpoint | Active gaps | Projected gradient | Free gradient | λ | Verdict |
+|---|---|---|---|---|---|
+| N74 (J0 +, ceiling 0.0825) | 10 | 7.9e−9 | 0.0125 | all ≤ 0 | KKT maximum: a valid reference for N87 |
+| N77 (J1 −, −0.17248) | 9 | 4.8e−9 | 0.107 | all > 0 | KKT minimum |
+| N84 (J1 +, 0.05711) | 7 | 8.6e−9 | 0.0145 | ≤ 0 (two ~1e−10) | KKT maximum |
+| N88 (J1 −, −0.16557) | 9 | 1.3e−8 | — | all > 0 | KKT minimum (above) |
+| N83 (J0 −, −0.16061) | — | 0.118 | — | — | **not KKT** (see N90): only a lower bound on the J0 − reach |
