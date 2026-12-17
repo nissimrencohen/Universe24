@@ -3585,3 +3585,16 @@ Review verdict: OK with amendments. All are adopted.
 - **Descriptive reading (not a test outcome).** 0.146 is above both chords (0.113 low, 0.143 high) and above the
   refutation bar (0.134). The c series 0.079 / 0.099 / 0.146 / 0.185 at c 0.113 / 0.200 / 0.255 / 0.319 looks convex
   rather than start-inflated at 0.319. Only the N66 point has a registered test outcome.
+
+## N72 (own idea): does the F98 axial freeze hold at another c? (c = 0.1995, cluster 1)
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_START=stop_c20s1.json N36_SUFFIX=_devc_c20 N36_MAXIT=200 e48 n36 1 +` →
+  `n36_1+_B_devc_c20.json`. This starts from the N66 stage-1 stop, with c pinned at 0.1995 and gap floor 0.15.
+- **H72 (freeze holds at c 0.20):** dev gain ≤ 0.06.
+  - Refuted if best dev ≥ 0.15 (significant: adversarial review and independent checks).
+  - Graded in between.
+  - **Stall rule (new, per the N70 method note):** "still rising" means dev rose by > 0.002 over the last 40
+    iterations. Still rising at a budget or floor ending → inconclusive, final.
+- **Trade** replicates if |Δa| and |Δb| ≥ 5·|Δ(a + b)| from the start to the best point.
+- **Also reported:** the start first-order ratio |∇(a + b)|/|∇a| and cos(∇a, ∇b) at fixed c; T1/T2; gaps; void rule
+  max|c − c₀| > 1e−3.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
