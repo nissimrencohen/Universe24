@@ -4843,3 +4843,23 @@ Review verdict: OK with amendments. All are adopted.
 - **Terms:** T2 −0.090 → −0.077; T1 0.126 → 0.126. (a, b): (0.081, −0.209) → (0.018, −0.134).
 - **Accessible fixed-c interval on J1 (c 0.113):** [−0.112, 0.051] at gap 0.20; [−0.172, 0.057] at 0.15;
   [−0.322, 0.060] at 0.10. Nearly all the widening as the floor falls is on the − side.
+
+## N96 (own idea): the J0 + ceiling at gap 0.20 (replicates N93 on a second cluster)
+- **Why.** On J1 the + ceiling barely moves with the gap floor (N93), while the − end moves 1.2–3.0 per unit. J0 has
+  the highest + ceiling at floor B: U_B(J0) = 0.08250, KKT maximum (N74, and N87 from the − side). This tests whether
+  the flat + response holds on a second cluster.
+- **Run.** `N36_OBJ=devc N36_FLOOR=C N36_SUFFIX=_devc96 N36_MAXIT=300 e48 n36 0 +` from N8end (target +1/6) →
+  `n36_0+_C_devc96.json`.
+- **H96 (flat + response):** |U_C(J0) − U_B(J0)| ≤ 0.02, i.e. a slope ≤ 0.4 per unit, against the − side's ≥ 1.2.
+  - "Gap-sensitive +" if U_C < 0.0625.
+  - Nesting: U_C > 0.0845 means "B ceiling was local".
+  - Classification follows N93's rules: KKT maximum by `e54` at GAP 0.20, NNLS if rank-deficient, |λ| ≤ 1e−6 counted
+    as zero. Last rejects mainly retraction or clusters give the label "other wall", with KKT reported descriptively.
+    Collapse / settled / maxit classes as in N89.
+- **Rules.**
+  - J0 swap per N90 amendment 4: reference −2.438 (matched, N8end); the comparator is J2.
+  - Void if max|c − c₀| > 1e−3, on tracking failures among the last rejects, or on preflight or "cone count changed".
+  - e49 at GAP 0.20 via wrapper, serialised; e53; active sets; last rejects; c-corrected U_C.
+- **Prediction (mine):** flat, U_C ∈ [0.068, 0.083].
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
