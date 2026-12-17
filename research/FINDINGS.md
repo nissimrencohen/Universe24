@@ -1053,3 +1053,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - N59 (c pinned at 0.113): max|b| reaches 0.079, better than N58, and stalls at the 0.15 gap floor. So the reduction
   does not need small c. a_j + b_j stays in −0.15 to −0.18, and j = 2 holds out (b −0.08).
   Floor B, one start each.
+
+## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
+- N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
+  dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
+- N43 (partial, interrupted): starting from dev −0.176, the + direction climbs back only to +0.017 and stalls.
+- N51: the U1-only cone plateau is 0.0677 / 0.0613 / 0.0573 at gap floors 0.25 / 0.15 / 0.10 (ℓ₈). That is linear in
+  the gap and extrapolates to about 0.05 at gap 0.

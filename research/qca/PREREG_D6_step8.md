@@ -3086,3 +3086,44 @@ Review verdict: OK with amendments. All are adopted.
      that the D run beat the B control by ≥ 0.02.
 2. **Inconclusive:** any floor or budget ending while still falling.
 3. **Reported:** wall pairs (is j = 2 the held cluster?), and the restart cost (about 1.2 path units).
+
+## Infrastructure interruption (not an implementation error), disclosed
+- The cloud container was reclaimed at about 12:00Z on 2026-12-15 during the weekly usage-limit stop; all processes
+  died. Logs and finished outputs on disk survived. Three runs were cut off without a summary JSON or an endpoint:
+  - N56: all 100 iterations done; it died in the final post-processing;
+  - N43: at iteration 84 of 120;
+  - N60: at iteration 55 of 60.
+- The e48 log line per iteration holds norm_rt = |dev − SGN·0.2| for the single-residual objectives, plus c,
+  n_pinned and path. So for N56 and N43, dev = 0.2 − norm_rt along the accepted path is recoverable exactly. For N60
+  (5-row residual) only the ℓ₂ norm is in the log, not max|b|. Results below marked "(from log)" use only these
+  fields; no endpoint p exists for them.
+
+## N56 result (from log; `n36_1+_E_x.log`, j = 1, +, gap 0.10, CMIN 0.10, from the 1+_B endpoint): H56 **met**
+- max dev **0.0726** (start 0.0638) < 0.10. Final c = **0.33333331** (≥ 0.33), within 2e−8 of the c ≤ 1/3 bound.
+- Rate per unit path: mid (iterations 33–66) +5.0e−4, late (66–99) +8.6e−5, below half: stalled. n_pinned 4–5. All
+  100 iterations ran (path 5.57).
+- dev by tens: 0.064, 0.067, 0.071, 0.072, 0.0725, then 0.0725–0.0726. The floor-B comparator from the same start
+  reached 0.0707 at c 0.3333.
+- **Reading.** F94 replicates on a second cluster. With the falling-c route closed, the + side runs c onto the exact
+  bound 1/3 and stops at dev 0.073, less than half of the +1/6 needed. Lowering the gap from 0.15 to 0.10 adds only
+  0.002. (No endpoint to verify independently, because the run died in post-processing.)
+
+## N43 result (partial, from log; `n36_3+_B_x.log`, + descent from the 3−_B endpoint, floor B): interrupted at iteration 84 of 120
+- dev: −0.176 → −0.096 (it 10) → −0.024 (it 20) → 0.000 (it 30) → +0.013 (it 40) → +0.015 (it 50) → +0.017
+  (it 60–83). Final accepted +0.0172, with c 0.322.
+- Primary (max signed dev ≥ +0.10): **not reached** by iteration 84. Secondary (crossing +0.076): not reached.
+- Rate per unit path: mid +0.0057, late +0.0020 (path 8.29). It is slowing well below the bar's needs: 0.083 more
+  would need about 40 path units at the late rate.
+- **Reading (partial).** Starting far down the − side, the + direction climbs back by 0.19 and then stalls near
+  +0.017. The + ceiling here is even lower than near N8end (0.07). The + saturation is not local to the N8end region.
+  Formally incomplete (36 iterations short).
+
+## N51 result (`n16_0_n51.json`, ℓ₈, U1 only, gap 0.10): H51 **met** (final 0.0573 ≥ 0.054)
+- max|c₃|/c: 0.0613 (N46 endpoint) → 0.0595 (it 0) → 0.0576 (it 20) → 0.0572 (from it 50) → **0.0573** (final;
+  120 iterations, all accepted).
+- **At the end:** 7 gaps at the 0.10 floor; 4 of 24 within 5% of the max; c − 0.06 = 0.026 (not c-limited); max|t₂|
+  0.041.
+- **ℓ₈-only dose (N54 amendment 1):** 0.0677 (gap 0.25), 0.0613 (0.15), 0.0573 (0.10). That matches linear in the
+  gap (prediction 0.058), not 1/g (0.053). Linear extrapolation to gap 0 gives about 0.050.
+- **Reading.** The U1-only cone plateau falls only linearly with the gap floor and would stay near 0.05 even at zero
+  gap. Third-order flatness (≤ 0.01) is not available in the U1-only coin space near this path.
