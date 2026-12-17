@@ -5420,3 +5420,35 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   retract_move 1e−14, fit dev −0.0522877, eig vs e38 c3 1.7e−8. e53: J adjacent (base rate 0.50, not informative).
 - **Track status:** the J3 certification track is closed (resolved). All four clusters now have a certified − level at
   floor B: J1 −0.1725, J0 −0.1617, J2 −0.1133, J3 −0.0519.
+- **Review of N103 (fresh reviewer): go with amendments.** All three shas matched. The wrapper takes effect everywhere:
+  GAP and CMIN are only read live as module attributes (trial, accept_ok, walls, smooth_residuals' gap penalty used by
+  retract and preflight); no module-level copies; the summary records 0.08 / 0.06. Reproduced: pole A 0.1619,
+  f₀ 0.06293, L(0.08) −0.4479, Σλ 9.48; power law −0.4278 with Σλ(0.08) **6.52** (not 6.3); first order −0.4097.
+  e54: N77 Σλ 1.8649, λ_c 0.231, 9 active; N92 Σλ 1.1776, λ_c 0.531, 9 active; N89 Σλ 4.3642, **λ_c 1.149**, 8 active.
+  The c drift model −(d+1)·λ_c/1600 reproduces N89's drift (−4.86e−4) exactly; N89 corrected to N77's c is −0.32183
+  (+5.6e−4; N89's recorded "≈1e−4" was 5× too small). **Branch:** N92 has exactly N77's 9 labelled gaps and multiplier
+  pattern, so it is on N77's face; the face change is between 0.15 and 0.10 (N89 drops T2[J3]|E). A two-point fit
+  (0.10, 0.15) gives A 0.1628, f₀ 0.0627, L −0.4474 and predicts Σλ(0.20) = 1.186 against 1.178: the prediction does
+  not hinge on N92. Per-gap groups do not share a pole; a per-group fit gives L(0.08) −0.471, Σλ 15.4.
+- **Amendments adopted (before the run).**
+  1. e56 now asserts that the n36 and n8 output files do not exist (re-frozen: sha256 `e56_floor_custom.py` = 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131).
+  2. **All levels and predictions at one common c (N77's 0.1130428).** Predictions shift by +5.6e−4: pole **−0.4473**,
+     power law **−0.4272**, first order **−0.4091**, per-group pole −0.4704.
+  3. **Bars (replacing H103's):** met (pole) if L ∈ [−0.4573, −0.4373]; "power law favoured" (counts as refuted) if
+     L ∈ (−0.4373, −0.4182); "first order favoured" if L ≥ −0.4182; "beyond the pole model" if L < −0.4573 (the
+     per-group variant predicts this). Pole and power law are only about 2σ apart (pole scaled by its 8.5% mis-fit of
+     the 0.10 → 0.15 rise gives −0.4585), stated in advance.
+  4. **Co-primary: Σλ(0.08) at 2e−4:** pole 9.5, power law 6.5, per-group 15.4; report which is nearest on a log scale.
+  5. **c rules:** void reference is the run's own start, c₀ = 0.1125524; report drift against N77's c too. Predicted
+     drift −0.55·λ_c/1600 reaches 1e−3 if λ_c(0.08) ≥ 2.9. If a bar falls between raw and corrected L: "graded
+     (c-sensitive)".
+  6. **Restated:** the pole is an aggregate fit across a face change, not evidence of a branch end at 0.063 (the
+     strategic review's "branch end" line is withdrawn). The "N92 may be another branch" caveat is withdrawn. Branch
+     rule: N89's 8 gaps stay active or release into (0.0802, 0.10); newly active gaps reported (candidates
+     T2[J3]|E 0.121, G|G 0.162, E|T2[J1] 0.162).
+  7. **Outcomes, in order:** void → "other wall" (collapse with min gap > 0.0802, or last rejects mostly
+     clusters/retraction/cone; not a refutation) → "non-KKT collapse" (uncertified) → "settled, no collapse" (not
+     scored) → maxit while still falling with best > −0.4573: "inconclusive (budget)", best as an upper bound → H103.
+     Signed min only; e48's `class` ignored.
+  8. Maxit 300 kept (~1.5–1.9 h). J1 swap checked against N89's endpoint J1 ω as well as the −0.437 reference.
+- **Launched** after these amendments.
