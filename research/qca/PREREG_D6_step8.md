@@ -3358,3 +3358,23 @@ Review verdict: OK with amendments. All are adopted.
 - **Reported:** the (a₁, b₁) path, the other clusters' (a_j, b_j) at the best point, max|c − c₀|, min gap, walls and
   tracking failures.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 735fadbb208dfdcd0e8ba93a50cc7b4ce68117f8dbdf8c84bc5622e9d5e15289.
+- **Review of N67 (fresh reviewer): not ready as written.** The code is correct and only extends the objective
+  list; [111] residual of a + b/3 ≤ 1.4e−15; retraction move 1.6e−12.
+  - **Start Jacobian (3×29):** singular values [2.087, 0.342, 0.0092], with **cos(∇a, ∇b) = −0.999**. At fixed c,
+    |∇(a + b)| = 0.0135 and the min-norm step to (0, 0) is 9.7. A trust-region step of 1 only balances a against b.
+  - Since max(|a|, |b|) ≥ |a + b|/2 and a + b is the axial lock, the original bar (≤ 0.03) was out of reach while
+    "graded" was reachable at first order.
+  - **Observation (logged, not a test):** at fixed c the axial value a + b is nearly stationary to first order on the
+    family, while a and b separately move freely in opposition. This is the "frozen near −1/6" behaviour of F67.
+- **Amendment adopted (before the run): N67 is restated as axial nulling at fixed c.**
+  - **Objective.** `N36_OBJ=devc` (new) gives the residual (dev − 1/6, 40·(c − c₀)). dev = c₃/c + 1/6, so dev = 1/6
+    is c₃ = 0 along z. Check at N8end, J = 1: residual (−0.1278, 0). The 'abc' objective is kept in the code but unused.
+  - **Run.** `N36_OBJ=devc N36_FLOOR=B N36_SUFFIX=_devc N36_MAXIT=80 e48 n36 1 +` from N8end → `n36_1+_B_devc.json`.
+    Start dev 0.039.
+  - **H67′ (axial lock at fixed c):** best dev ≤ 0.10 means met.
+  - **Refuted if dev ≥ 0.15.** That would be a near axial null at c 0.113. It is significant, so it needs an
+    adversarial review, an independent c₃ recompute and the [111] check.
+  - **Graded in between.** Same ending order as above.
+  - **Reported per row:** a + b, a, b, ℓ₂ and dev. Also a post-hoc ω swap/continuity check on all four clusters, and
+    [111] at the best point.
+- **Frozen.** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69 (adds 'devc').
