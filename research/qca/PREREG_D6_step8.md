@@ -4622,3 +4622,25 @@ Review verdict: OK with amendments. All are adopted.
 - **Checks:** e49 via a wrapper at GAP 0.20 and CMIN 0.06, one job at a time, restoring n42.json.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N93 (fresh reviewer): go with amendments.** Both shas match; no collision. The KKT sign convention for a
+  maximum (λ ≤ 0; the c multiplier is free) is correct.
+- **Amendments adopted (before the run).**
+  1. **Multipliers.** Count |λ| ≤ 1e−6 as zero. Report the rank and singular values of A = [c row; active rows]. If A is
+     rank-deficient, the sign test is by NNLS (whether a λ ≤ 0 exists with residual < 1e−6), not by the lstsq signs.
+  2. **Reference U_B = 0.05711** (N84, KKT maximum), not 0.0566 (N67, maxit, not audited).
+     - Pre-run audit of N68's endpoint (`e54`, GAP 0.10): 4 active gaps, projected gradient 1.7e−8, multipliers
+       (−5e−9, −0.0277, −0.0277, −0.0021), all ≤ 0. So U_D = 0.05971 is a KKT maximum.
+     - At the 1e−4 threshold there are 0 active gaps (min gap 0.1001).
+     - The slope over 0.10 / 0.15 / 0.20 is descriptive and path-dependent: U_D is two-stage, U_B was reached from the −
+       side.
+  3. **Nesting.** The gap ≥ 0.20 set lies inside the gap ≥ 0.15 set, so a true maximum gives U_C ≤ U_B. If
+     U_C > 0.05711 + 0.002, it is recorded as "B ceiling was local (multiple maxima)", not as a dose effect.
+  4. **Prediction re-anchored.** On N67's path, the last row with min gap ≥ 0.20 had dev 0.0405 (gap 0.214), a known
+     lower bound on U_C. The prediction becomes U_C ∈ [0.0405, 0.056]. U_C < 0.045 means a gap-sensitive + ceiling at C.
+  5. **Rules.**
+     - The J1 reference is ω = 2.2913 (N8end, T_omega index 1); a swap is judged per N90 amendment 4.
+     - e53 adjacency is run.
+     - Report c-corrected U_C, active sets at start and end, and last rejects.
+     - Shape dead band: "flat" if |U_C − U_B| ≤ 0.003.
+  6. **Headline.** N92 alone largely decides whether the interval narrows. N93's own questions are the + slope and the
+     nesting check.
