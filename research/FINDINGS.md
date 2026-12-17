@@ -1119,6 +1119,13 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **N84: the + ceiling is a level, not a point.** Pushed upward from N77's − endpoint (dev −0.172), cluster 1 returns
   to dev 0.0571, against N67's ceiling of 0.0566 approached from the other side (recovery fraction 1.000). It arrives
   at a different point: |Δp| = 3.9, with different (a, b). Floor B.
+- N85 (cluster 3): Δ− 0.052, graded, against Δ+ 0.0135 (ratio 3.8). Δ−/Δ+ ≥ 2 on all four clusters (c 0.113,
+  floor B).
+- **N86: the − side is gap-limited.** From N77's endpoint, lowering the floor to 0.10 takes cluster 1 to the −0.3
+  target in 21 iterations (gain ≥ 0.128, e49-verified).
+  - The floor-B control from the same start, aiming at −0.3, moves 4e−6 (ctl88). So N77's −0.172 is a level for any
+    target, and the gain is all gap release.
+  - The + side gains only 0.003–0.005 for the same release (N68, N78). The asymmetry widens as the floor falls.
 - **N82 (gap adjacency predicts the side) is refuted.** 2 of 3 − endpoints are adjacent to an active gap.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
