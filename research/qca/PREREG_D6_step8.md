@@ -3140,3 +3140,18 @@ Review verdict: OK with amendments. All are adopted.
   - Graded in between.
   - Floor or budget ending while still falling: inconclusive. Comparator: N59's 0.079 at c 0.113.
 - **Reported:** start (a_j, b_j) and max|b|, trajectory, max|c − c₀|, best (a_j, b_j, a_j + b_j), min gap, swap flag.
+
+### Review of N61 (one fresh reviewer): ready with amendments; adopted
+- **Checks (reviewer).** sha matches, and no output exists. The start has c₀ 0.3194 and (a, b, a+b) per cluster of
+  (0.103, −0.275, −0.172), (−0.188, +0.030, −0.157), (0.071, −0.408, −0.336), (−0.045, −0.298, −0.343). Start max|b|
+  is 0.408 (N59: 0.235). The start sits at the gap floor (min gap 0.1500, 10 gaps below 0.16). Preflight move
+  1.6e−14.
+1. **MAXIT 100**, as in N59. The required fall of about 0.35 is larger than N59's 0.156 in 52 iterations.
+2. **Bar raised:** "not easier" iff min max|b| ≥ 0.075 (near N59's 0.079). ≤ 0.04: easier (H61 refuted). Graded in
+   between. Inconclusive if still falling at a floor or budget ending.
+3. The fractional drop and the per-path rate are reported next to N59's.
+4. **Pin bound** ‖r₀‖/40 = 0.0144 (> 0.01); the upward drift is also capped by c ≤ 1/3 (N53).
+5. **Confound stated:** large c here comes with this start's deep − history (a + b ≈ −0.34 for two clusters) and a
+   gap-bound start.
+6. Tracking failures are reported. The swap flag is judged against this run's step sizes; max|b| and the residual
+   do not depend on cluster order.
