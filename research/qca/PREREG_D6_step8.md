@@ -3710,3 +3710,12 @@ Review verdict: OK with amendments. All are adopted.
   came from ballc transit, so trade comparisons are descriptive.
 - **Prediction:** gain about 0.02 (met).
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
+- **Review of N75 (fresh reviewer): ready with amendments; "met" close to certain.**
+  - Start J = 1: (a, b) = (−0.091, −0.024), dev 0.0516, c 0.25505. Gaps 0.157, 0.170, 0.186.
+  - With ∇c projected out: ratio 0.097, cos −0.998, |∇dev| 0.0157. Refutation needs a 0.098 gain.
+  - Same cluster: ω 5.847 → 5.872 → 5.907, with the order kept.
+- **Amendments adopted (before the run).**
+  1. Void rule max|c − c₀| > 1e−3. Trade criterion |Δa|, |Δb| ≥ 5·|Δ(a + b)|, start to best (descriptive).
+  2. Start values logged above.
+  3. The 0.15 floor will bind early (start min gap 0.157). Report the floor-stall iteration, and label a "met" as
+     floor-limited.
