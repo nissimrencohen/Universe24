@@ -6524,3 +6524,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   N112's J3 ω (2.7678).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; dec.py
   ca3134a6…e311; kktJ.py c22ad6a3…1993; start ed75618001c28838ca3f41030a912163da747676f3e9135ab6cb725d42acf951.
+
+## Adversarial review of the mechanism claim (after N112; fresh reviewer, blind to N114–N116): **partly supported**
+- **Prospective:** yes (review commit 19:35:49; N112 log from 19:35:51; numbers from N94b/N107b only). It beat my trend
+  extrapolation (group per-gap 0.596 vs measured 0.831) but **not a naive "k = 2 like J0" model** (k = 2 on every λ
+  from 0.08: ρ₆ 1.757; the prereg's k = 2 line 1.78); the mechanism band [1.55, 1.80] nearly equals the registered
+  "steepens" band. The aggregate hit relied on **compensating errors**: the group came in 7.6% below the mechanism's
+  0.90 (local k 1.87 vs ≈ 2.03), and the unmodelled E|T2[J1] grew 0.386 → 0.710 (k 2.12); with the group at 0.90 ρ₆
+  would be 1.83 (outside); with E|T2[J1] flat 1.546 (below). The T1|E release mattered ≈ −1.2% only.
+- **Tautology:** Δ_N = n·f is forced by the binding face (Δ = sum of the binding spacer gaps; dec.py dw −0.600 /
+  −0.400 / −0.320 / −0.280 / −0.200 for J0, 0.180 for J3); the "2q·3·|κ′| = 2.89 vs 2.95" check tests q only (−1.9%).
+  Non-trivial content: which cluster carries the denominator (spinor/A1 decoupling), w ∝ Δ (slow q → exponent 2 not 3),
+  and face persistence.
+- **Factor F = λ/(q·|κ′(Δ)|)** (κ = ½cot(Δ/2) confirmed): J0 1.66 / 1.52 / 1.45 / 1.42 / 1.33 (0.15 → 0.05; q rises 34%,
+  F falls 20%; with q held at its 0.10 value: 1.46 / 1.52 / 1.54 / 1.55 / 1.57); J3 2.35 (other face) / 1.75 / 1.72.
+  Amplitudes are fitted, cluster-specific, not derived.
+- **Hits vs misses:** hits N112 (prospective, vs trend), N110 (consistency), N111 (low information). Misses N113 (3.97
+  lost to a + b/f²; q projection −0.125 vs −0.118), N111 group (18% off; exponent +0.48 vs −0.084), J1 Δ_N premise (N114
+  correction), N109 steepening. Direction and rough exponent right; amplitudes and q drift off by 5–20%.
+- **Corrected wording adopted (FINDINGS):** see the F98 entry "Mechanism (adversarially reviewed)". Weakest point: no a
+  priori amplitude or q-drift prediction; where made quantitative it missed by 5–20%.
+- **Bearing on N117 (registered, review pending):** H117b's J3 factor is a two-point empirical invariant, not a
+  derived one; J0's analogous factor drifts 20% over a similar range. Noted before launch.

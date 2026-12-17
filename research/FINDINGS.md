@@ -1227,10 +1227,16 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **N113 (J0 − at gap 0.05):** the four-equal face persists; per-gap λ 3.952 (local exponent 2.029, falling slowly
   from 2.055); of three registered forms a + b/f² is nearest (3.943; k = 2.04 3.97 failed, my prediction); |q_T2| grew
   less than projected (−0.118). L −0.68114 (c-corrected).
-- **N112 (J3 − at gap 0.06): a prospective hit for the mechanism.** Σλ grew ×1.72 (R₆ 1.31): "steepens", as the
-  reviewer-registered mechanism predicted (T1[J2] at exactly Δ = 3f, the analogue of J0's T2 at 4f; predicted ρ₆
-  1.55–1.80); my trend extrapolation ("continues", ×1.30) failed. The fixed-q diagonal term 2q·3·|κ′(3f)| = 2.89 matched
-  the registered 2.95 ± 5%. T1|E released (face change); the earlier exponent 0.92 was a face-change artefact.
+- **N112 (J3 − at gap 0.06):** Σλ grew ×1.72 (R₆ 1.31): "steepens", as the reviewer-registered T1[J2] (Δ = 3f)
+  prediction said (ρ₆ 1.55–1.80); my trend extrapolation (×1.30) failed. Adversarial review: prospective and a hit
+  against the trend, **not** against a naive "k = 2 like J0" model (1.76); the band was met partly by compensating
+  errors (group 7.6% low; the unmodelled E|T2[J1] rose ×1.84).
+- **Mechanism (adversarially reviewed; partly supported).** On faces where one D-coupled tensor cluster's spacer gaps
+  bind, its separation from J is n·f by construction (n = 4 for J0, 3 for J3). Its coupling weight w shrinks roughly
+  ∝ Δ because c2 = 0 keeps q = κw slowly varying (1% on J3; +34% from 0.15 to 0.05 on J0), so the diagonal term scales
+  as |κ′(Δ)| ~ f^−2 and the per-gap λ follows |κ′(n·f)| times a fitted, cluster-specific factor (J0 ≈ 1.5 with q held
+  fixed; J3 ≈ 1.73), giving local exponents near 2. J1 (lever, corrected post hoc) and J2 (cancellation, group 18% off)
+  are post-hoc variants. No a priori amplitude or q-drift prediction: quantitative uses missed by 5–20%.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
