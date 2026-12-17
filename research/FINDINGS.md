@@ -1146,6 +1146,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   the registered label "other wall" (retraction rejects).
   - The + ceiling barely moves (+0.05 to +0.12 per unit of floor), while the − end moves 1.2–3.0 per unit.
   - The obstruction to an axial null (+1/6) is not relieved by any gap floor tested.
+  - **N96 (cluster 0) qualifies "barely moves".** J0's + ceiling is 0.036 at gap 0.20 against 0.0825 at 0.15 (KKT,
+    e49-verified). That is more gap-sensitive than J1, probably on a different KKT branch, and the envelope trapezoid
+    under-predicts the drop 4.6×. My prediction failed. Still far below +1/6.
 - **N90 replicates this on cluster 0.** The KKT − level is −0.1617 at gap 0.15 (ctl90) and −0.2892 at gap 0.10
   (e49-verified), a slope of −2.55. Both endpoints show 5 active gaps with 4 equal multipliers.
 - **N95 (cluster 2):** the KKT − level moves −0.1133 → −0.1454 from gap 0.15 to 0.10, a slope of 0.64 per unit. That
