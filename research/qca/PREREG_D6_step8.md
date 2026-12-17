@@ -5622,3 +5622,21 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
 - **Reading:** on a fixed face with non-singular A, the J2 − level follows the envelope to the new floor within 3% of
   the first-order rise, with Σλ growing by 6% (0.713 → 0.759). This is the expected envelope behaviour, measured
   prospectively at a floor no run had used.
+
+## N105 result (`n36_0+_G08_devc105.json`): U(0.08) = **0.087919** (c-corrected). H105 **refuted**; my prediction **failed**; the reviewer's per-gap model (0.08791) **hit within 1e−5**
+- **Run:** 0.087242 → **0.087921** (best = end, iteration 148); trust-region collapse at iteration 150 (path 0.116;
+  last rejects "no decrease" ×2); best-so-far moved 5e−9 over the last 40 iterations; no tracking failures; max|c − c₀|
+  9.3e−6.
+- **KKT (labelled read-only copy of e54, GAP 0.08):** at 2e−4, 1 active, **T1|E at 0.0801, λ −0.03342**; projected
+  gradient 1.6e−8: a KKT maximum, **not interior** (at 1e−4: 0 active, projected gradient 0.0127, failing amendment
+  3's interior test). Σλ −0.0334; λ_c −0.183. The two zero-λ gaps of N78 sit at 0.10011 and 0.10019 (left behind).
+- **c-corrected:** U = 0.087921 + (−0.183)(9.0e−6) = **0.087919**. ≥ 0.08780: **refuted** (first order 0.08793,
+  per-gap model 0.08791). Same face (T1|E binding throughout; no cross-face gap).
+- **Mechanism:** T1|E's multiplier moved only −0.0343 → −0.0334 from 0.10 to 0.08, so J0's + maximum stays
+  gap-limited by one gap with an almost constant multiplier; no saturation. The release-floor reading gives "T1|E still
+  binds below 0.0837".
+- **Checks:** e49 (`n105_verify.json`, GAP 0.08, serialised; n42.json restored): checks_ok True, retract_move 0, fit
+  dev 0.0879212, eig vs e38 c3 2.2e−8.
+- **Reading:** the "+ ceiling approaches an intrinsic one" idea is withdrawn for J0 (as the review anticipated). J2
+  (N102) remains the only cluster with an interior fixed-c + maximum. Per-gap multiplier continuation is the better
+  predictor on both N104 (fixed face) and N105.

@@ -1169,6 +1169,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
     3.4e−4 one binding gap reopened and the other stopped binding, and the maximum became interior at fixed c (no
     binding gap, projected gradient 1e−8). By its registered rule the run is cross-branch and unscored; descriptively
     ρ = 0.26. J2's + ceiling at fixed c (0.0115) is intrinsic, not gap-set.
+  - **New floor 0.08 (custom, via the e56 wrapper), two prospective tests:** J2 − (N104) follows the envelope on a fixed
+    face, L = −0.16006 against −0.1596 to −0.1604 predicted (R 1.03, Σλ 0.713 → 0.759). J0 + (N105) refuted my
+    saturation guess: U = 0.087919, matching the per-gap continuation (0.08791), with one gap (T1|E) still binding at
+    an almost unchanged multiplier. Only J2's + maximum is interior (N102).
   - **N101 (J3 −, floor B, soft c-pin from N8end):** a certified KKT minimum at −0.05195 (c-corrected; Σλ 0.613,
     e49-verified). It has the value N85/N94a stalled at, with N94a's wrong-signed gap released. All four clusters now
     have certified floor-B − levels (J1 −0.1725, J0 −0.1617, J2 −0.1133, J3 −0.0519), and H94 (J3 gap-limited, 0.048
