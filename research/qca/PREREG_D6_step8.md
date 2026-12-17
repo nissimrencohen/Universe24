@@ -4132,3 +4132,15 @@ Review verdict: OK with amendments. All are adopted.
   −0.113276 against closed form −0.113276.
 - **H82 case 2 (frozen e53):** 10 active gaps, J **adjacent** (base rate 0.78). With case 1 not adjacent, H82 now
   stands at 1 adjacent of 2; N83 decides it (refuted if ≥ 2 are adjacent).
+
+## N85 (replication of N77 on cluster 3, completing the − side across all four clusters)
+- **Run.** `N36_OBJ=devc N36_DTARGET=-0.2 N36_FLOOR=B N36_SUFFIX=_devcm N36_MAXIT=200 e48 n36 3 +` from N8end →
+  `n36_3+_B_devcm.json`. Start dev about 0.0000.
+  - The + comparator is N69 + N69b combined: gain 0.018 over 200 iterations. Δ+ is 0.0136 at iteration 80 (path
+    12.61) and 0.0183 at the combined path 19.15.
+- **H85:** Δ ≥ 0.06 met; ≤ 0.03 "not replicated at N77's scale"; graded between.
+  - One-sided label: Δ−/Δ+ ≥ 2 at matched path 12.61 (N69's own end); 1–2 "intermediate".
+  - Stall rule on best-so-far (> 0.002 over the last 40 iterations → inconclusive). Void if max|c − c₀| > 1e−3.
+  - e49 check if met. Not scored under H82, whose three cases are fixed as N80, N81, N83.
+- **Prediction:** first order is symmetric (about 0.02). Precedent (N77, N80, N81) suggests met.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
