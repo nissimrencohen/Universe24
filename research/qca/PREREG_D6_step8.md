@@ -3985,3 +3985,17 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** Both cluster 0 (N78) and cluster 1 (N68) gain ≤ 0.005 on the + side when the gap floor drops
   0.15 → 0.10. The + ceiling at fixed c is not set by the gap-floor value, while the − side moves freely at the wall
   (N77).
+
+## N81 (replication of N77 at another start and c: N72's start, c 0.1995, cluster 1)
+- **Run.** `N36_OBJ=devc N36_DTARGET=-0.2 N36_FLOOR=B N36_START=stop_c20s1.json N36_SUFFIX=_devcm_c20 N36_MAXIT=200 e48 n36 1 +`
+  → `n36_1+_B_devcm_c20.json`.
+  - Start dev 0.0453, c pinned at 0.1995, min gap 0.1615.
+  - The + comparator is N72 (gain 0.019; path 8.20; first floor stall at about iteration 20).
+- **H81 (one-sided at a second start):** Δ = dev_start − min dev ≥ 0.06 is met.
+  - "Not replicated at N77's scale" if Δ ≤ 0.03. Graded between.
+  - Stall rule on best-so-far (fell > 0.002 over the last 40 iterations → inconclusive, final).
+  - Void if max|c − c₀| > 1e−3.
+- **Reported:** Δ at iteration 80 and at N72's total path 8.20 (best-so-far at the first row with path ≥ 8.20), with
+  Δ−/Δ+. Also the iteration and path at which the floor is first reached in each run, T1/T2, tracking, and e49
+  verification if met.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
