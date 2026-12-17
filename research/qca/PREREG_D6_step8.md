@@ -4378,3 +4378,29 @@ Review verdict: OK with amendments. All are adopted.
   explicitly.
 - **Prediction (mine):** finite level, L_D ∈ [−0.45, −0.32].
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N89 (fresh reviewer): go with amendments.**
+  - The sha matches. The start has status "bar met", dev −0.30000, c 0.1130388, min gap 0.100151.
+  - No collision.
+  - DTARGET −1.0 is fine: the c bias is about 2e−5, and the trust region is capped either way.
+  - The other walls are slack (cone slopes equal c; CMIN is far away). The competing stops are clusters, J-tracking
+    and retraction rejects, and FD "cone count changed".
+- **Amendments adopted (before the run).**
+  1. **Pinned gradient, defined exactly.**
+     - K = kernel_nogap(p), and g_dev is the central FD of dev_j along K with t = 1e−4.
+     - g_c = K[48,:]·2p₄₈.
+     - The active gaps are those < GAP + 2e−4; their rows are jac_dirs(gaps, p, I₄₉, 1e−6)·K.
+     - Report ‖g_dev‖ projected on null([G_act; g_c]), with bar < 1e−6. Also report it at the 1e−4 threshold, with the
+       kernel dimension and the active count.
+     - Multiplier signs: every pinned gap must block descent, else "not KKT".
+  2. **Remaining outcomes.**
+     - A collapse at the floor with projected gradient ≥ 1e−6, or with a wrong sign, is "inconclusive (non-KKT
+       collapse)".
+     - Maxit with the best-so-far moving < 2e−4 over the last 40 iterations is "settled, no collapse"; it does not
+       score as a level.
+     - FD "cone count changed" is void.
+     - Last rejects that are mainly `acc:clusters` or retraction count as "other wall", whatever the gap.
+  3. **J identity:** report J's ω at the end against N86's endpoint, plus e53 adjacency.
+  4. **c reporting:** max|c − c₀| against N86's endpoint c and against N77's 0.1130428, and a c-corrected L_D (wall slope
+     about 0.23).
+  5. **Scoring:** from the signed min of dev_path only (e48's `class` is ignored). Report the overshoot. Budget is about
+     2.6 h with 4 jobs running.
