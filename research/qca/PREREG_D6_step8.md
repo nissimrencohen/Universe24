@@ -3160,3 +3160,9 @@ Review verdict: OK with amendments. All are adopted.
 - From the N59 endpoint at floor B: min max|b| 0.07998 (start 0.07999); path 0.0007; trust region collapsed at
   iteration 46 with {no decrease: 2}. The restart confound (N60 amendment 1) is therefore absent: any N60 gain at
   floor D below 0.080 is attributable to the lower gap floor, subject to N60's min-gap condition.
+
+## N56r (reproduction, no new hypothesis): rerun N56 to recover its endpoint
+- The same registered settings (`N36_FLOOR=E N36_MAXIT=100 N36_START=n8_n36_1+_B_14_r.json N36_SUFFIX=_x`) on the
+  current e48 (f3bd901f…). Its 'dev' path is unchanged by the later OBJ additions. Log `n36_1+_E_x_run2.log`.
+- **Check:** the accepted dev and c sequences must match the N56 log to ≤ 1e−9 (deterministic). Then the endpoint
+  gets the e49-style independent eigenphase check of c and of the + band slope at c ≈ 1/3.
