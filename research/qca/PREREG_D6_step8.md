@@ -5929,3 +5929,26 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   9. **MAXIT 400.** Outcome order: void → other wall → non-KKT collapse → maxit (inconclusive) → bar met → cross-face →
      H109.
 - **Launched** after these amendments.
+
+## N99 result (`n36_0+_C_devcm99.json`): a KKT minimum at **dev +0.00579** on a different face. **Cross-branch: not an envelope test** (amendment 5); H99, H99b and the N106 out-of-sample check **not scored**
+- **Run:** 0.017714 → **0.005785** (min = end, iteration 298); status maxit 300 (path 5.37; last rejects empty); the
+  best-so-far moved 1.8e−8 over the last 40 iterations (settled from about iteration 50: 0.00582 → 0.00578). No
+  tracking failures; max|c − c₀| 2.5e−4 (valid).
+- **KKT (labelled read-only copy of e54, GAP 0.20):** at 2e−4, 8 active, projected gradient 7.3e−7 (< 1e−6); binding
+  T1|E 0.02686, E|T2[J1] 0.02387, T2|G3/2 and G3/2|T1 0.0023 each; four zero-λ gaps (E5/2|G3/2, G3/2|G3/2, G3/2|T1[J2],
+  A1|G3/2). A **KKT minimum** (certified at maxit, scored per the later "any certified endpoint" convention). Σλ_C =
+  **0.0553**; rank 9, σ_min 0.049; λ_c +0.069. At 1e−4: 5 active, projected gradient 7.6e−4.
+- **c-corrected (to N8end's c):** +0.00579 (shift 3e−6).
+- **Branch (amendment 5):** ctl90's binding four (T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2) are not binding here (only
+  A1|G3/2 is active, at λ 0); the 4-equal pattern is absent. So **cross-branch: not an envelope test**. H99's number
+  would read "refuted" (L ≥ −0.060), but under the registered branch rule it is not an envelope result.
+- **N106 out-of-sample check:** not on J0's four-gap face, so **not scored** (as the N106 review expected).
+- **Registered follow-up (C → B release of this endpoint):** deferred, and disclosed as such; the strategic review
+  killed release-to-known-level runs.
+- **Identity:** matched ω (−2.4557, −0.2732, 0.8877, 2.7093); J0 is 0.018 from −2.438; comparator J2 far: no swap.
+- **Checks:** e49 (`n99_verify.json`, GAP 0.20, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 2.5e−10, fit dev 0.0057847, eig vs e38 c3 1.3e−9.
+- **Reading (descriptive):** from N8end at gap 0.20, J0's − descent stops almost at once (Δ −0.012) in a KKT minimum
+  with tiny multipliers (Σλ 0.055), far above the B-branch level (−0.162). The − side's level is strongly
+  path-dependent at gap 0.20; N97 (J2) and N92 (J1) found the deep branch from N8end, J0 does not.
+- **Prediction (mine, H99 met):** not scorable.
