@@ -5828,3 +5828,29 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
      over the drift model are reported.
   7. Shas registered: `e32_n8_family.py` = 47f02d674fd668a9d0c5371b4df940401800480606430e851a7924538f942bd0; start file = c32dca0289ba5893e422d3fd38da270bb028eee2c6859a8a30067a8748e18f4b.
 - **Launched** after these amendments.
+
+## N106 result (`n36_0+_G08_devcm106.json`): L(0.08) = **−0.38610** (c-corrected; raw −0.38650), Σλ = **6.088**. **"Power law favoured" on both co-primaries** (predicted −0.38626 and 6.10); H106 (pole) **refuted**; my prediction ("power law favoured") **correct**
+- **Run:** −0.289177 → −0.386503 at the end (iteration 61; trust-region collapse, path 6.79, last rejects "no decrease"
+  ×4); best −0.386545 at iteration 44 (|best − end| 4.2e−5, the soft c-pin trading c against dev). No tracking
+  failures. max|c − c₀| 8.6e−4 at iteration 11 (valid).
+- **KKT (labelled read-only copy of e54, GAP 0.08):** at 2e−4, 5 active, projected gradient 3.1e−7; the four labels
+  T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 at **1.52195 each**, G3/2|G3/2 zero: a **KKT minimum**. Σλ **6.0878**; rank 6,
+  σ_min 0.0393 (flat: 0.0414 → 0.0401 → 0.0393); λ_c +1.020. At 1e−4 the same (projected gradient 3.1e−7; no pin
+  buffer: gaps at 0.0800000).
+- **Face (amendment 1):** fixed. The four binding labels and G3/2|G3/2 (λ 0) as at ctl90 and N90; no other gap with
+  λ > 1e−6. E5/2|G3/2 arrived at 0.08038, just above the 2e−4 band (as the review anticipated), inactive.
+- **c-corrected:** L = −0.386503 + 1.020·(0.1126596 − 0.1122686) = **−0.38610**. Raw and corrected both in
+  (−0.3922, −0.3763): **"power law favoured"**, not c-sensitive; L_fc = L (no buffer). Distance to the power-law
+  prediction −0.38626: 1.6e−4 (corrected), 2.4e−4 (raw). Pole −0.39814 is 0.012 away; first order −0.36635 is 0.020.
+- **Σλ co-primary:** 6.088 against power 6.10 (0.2% off) and pole 8.04; log midpoint 7.00: **power law**. Both
+  co-primaries agree (no split).
+- **Per-gap growth on the fixed face:** 0.41927 (0.15) → 0.96467 (0.10) → 1.52195 (0.08); power-law prediction from the
+  first two: 0.96467·(0.8)^−2.055 = 1.5259 (0.3% off).
+- **Identity:** matched ω (−2.761, 0.8042, 1.6405, 2.1835); J0 0.0018 from N90's −2.7628; 0.32 from −2.438 and 0.25
+  from −2.507; comparator J2 far: no swap.
+- **Checks:** e49 (`n106_verify.json`, GAP 0.08, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 4e−11, fit dev −0.3865031, eig vs e38 c3 1.6e−9, min gap 0.08000000.
+- **Reading:** second prospective hit for the two-point power law (after N103 on J1, which I had not favoured): on a
+  fixed face the gap multipliers follow Σλ ∝ f^−k with k fitted from two floors, and the integrated envelope predicts
+  the level at a new floor to ≤ 2.4e−4. Per the protocol this is a significance claim: an adversarial review and an
+  independent check follow before it enters FINDINGS as more than "two prospective hits".
