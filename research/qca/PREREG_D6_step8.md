@@ -4404,3 +4404,29 @@ Review verdict: OK with amendments. All are adopted.
      about 0.23).
   5. **Scoring:** from the signed min of dev_path only (e48's `class` is ignored). Report the overshoot. Budget is about
      2.6 h with 4 jobs running.
+
+## N88 result (`n36_1+_B_devcm_again.json`): H88 **met (loose)**. The − limit is reached again to 0.007, at another KKT point
+- **dev:** +0.05711 → **−0.16557** (best, iteration 121). The trust region collapsed at iteration 124 (path 11.29;
+  last rejects "no decrease" ×2). The best-so-far moved 2e−5 over the last 40 iterations.
+- **Classification:** best −0.16557 ∈ [−0.1855, −0.1555], so met.
+  - |best − L| = 0.0069 > 0.002, so the sub-label is "loose", not "exact level".
+  - c-corrected: c is 2.2e−5 below N77's pin, worth about 5e−6 at slope 0.23. Negligible; the label stays loose.
+  - Not target-reached: −0.3 is 0.134 away.
+- **Level evidence.**
+  - The endpoint is a KKT point of dev on the wall set, by N89's amendment-1 definition (scratch script `kkt.py`).
+  - With the 9 gaps within 2e−4 of 0.15 pinned (N77 also had 9), the projected gradient is 1.3e−8, against a free
+    gradient of 0.042.
+  - All 9 multipliers are positive (every pinned gap blocks descent). They fall in degenerate groups: 3 × 0.1824,
+    4 × 0.1285, 0.264, 0.302.
+  - At the 1e−4 threshold only 4 gaps count as active, and the projected gradient is 0.036. The binding set includes
+    gaps 1e−4 to 2e−4 above the floor.
+- **A different point.** |p − p_N77| = 6.29. (a, b): (−0.143, −0.189) against N77's (−0.106, …). T2 −0.082 → −0.332
+  carries the move.
+  - T_omega shifted by ≤ 0.2 throughout (index 1: 1.890 against N77's 1.909; index 0: 0.412 against 0.237). No swap
+    signature: no tracking failures, last rejects clean.
+  - J1 is not adjacent to an active gap.
+- **Checks:** max|c − c₀| 3.2e−4 (valid). e49 (`n88_verify.json`, GAP 0.15, CMIN 0.06): checks_ok True; eigenphase dev
+  −0.1655667 against closed form −0.1655666.
+- **Reading.** The + ceiling came back exact (N84, 5e−4). The − limit comes back only to 0.007. At floor B, the
+  wall set has several KKT minima of dev near −0.17 with different active-gap geometry, not a single level. The
+  fixed-c accessible interval is roughly [−0.17 ± 0.007, +0.057], set by the gap wall.
