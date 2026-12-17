@@ -3489,3 +3489,19 @@ Review verdict: OK with amendments. All are adopted.
      N61, because convexity could set in above 0.26.
   3. Report the stage-1 stop max|b|, the stage-2 end value and the min gap.
   4. If the gap floor stalls stage 1 below c 0.255, the result is inconclusive; report the highest c reached.
+
+## N69 result (`n36_3+_B_devc.json`): **inconclusive** (budget ending, still rising slowly). The trade claim does not replicate
+- **dev path:** 0.0000 → 0.0018 (it 10) → 0.0059 (30) → 0.0095 (50) → 0.0122 (70) → **0.0136** (it 79; best = last).
+  - Path-rate 0.00085 (mid) and 0.00077 (late), a ratio of 0.9 ≥ ½, so "still rising" at the maxit-80 ending (path 12.6).
+  - The gain so far (0.014) is far below both the met bar (≤ 0.06 gain) and refutation (≥ 0.15). At this rate, reaching
+    the met bar would take a further path of about 60.
+- **Mechanism differs from J = 1.** The gain comes through T1 (0.134 → 0.152); T2 falls slightly (−0.136 → −0.140).
+  - (a, b) wanders: (−0.026, −0.140) → (−0.004, −0.150). |Δa| 0.023, |Δb| 0.009 and |Δ(a + b)| 0.014, so not
+    |Δa|, |Δb| ≫ |Δ(a + b)|. F98's trade does not replicate on this path (amendment 2).
+- **Bookkeeping:** c held (max|c − c₀| 1.8e−4); gap at the 0.15 floor from iteration about 30; no tracking failures
+  for J.
+  - The logged T_omega list shows per-step jumps up to 5.2. These are consistent with ±π wrap/ordering of that list,
+    not with J's tracking, which re-anchors on ω_J with TOL 0.12.
+- **End (a_j, b_j):** (−0.212, +0.102), (−0.001, −0.116), (−0.075, −0.080), (−0.004, −0.150).
+- **Reading.** On cluster 3 at fixed c the axial value moves slowly but steadily (0.0008 per unit path) and has not
+  stalled. F98's first-order freeze and a/b trade are cluster-1-specific so far.
