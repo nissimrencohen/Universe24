@@ -4352,3 +4352,11 @@ Review verdict: OK with amendments. All are adopted.
 - **Gap attribution (amendment 5)** is pending the floor-B control `_devcm_ctl88` (same start, DTARGET −0.3, MAXIT 40).
   The control was not triggered by N86's own rule, since the result is far from both bars; it is run under N88's
   amendment 3.
+
+## N88 control (`n36_1+_B_devcm_ctl88.json`): **L stands for any target**; N86's gain is all gap release
+- **Run.** Floor B, DTARGET −0.3, from N77's endpoint. The trust region collapsed at iteration 5 (path 5e−4, last
+  rejects "no decrease" ×3). dev −0.172485 → −0.172489, a change of 4e−6.
+- **N88 amendment 3:** the run does not move below L − 0.002, so L = −0.17248 stands as N88's reference. N77's stop
+  was not target-limited.
+- **N86 attribution (amendment 5):** gain_D − gain_B ≥ 0.1275 − 0.0000 = **0.1275**. The whole − move at gap 0.10 is
+  released by lowering the floor.
