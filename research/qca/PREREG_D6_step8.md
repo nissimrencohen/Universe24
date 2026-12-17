@@ -6615,3 +6615,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   non-KKT collapse uncertified; maxit still rising inconclusive. c-correction U + λ_c(c₀ − c). e49 via the wrapper at
   GAP 0.04, serialised, n42.json restored. J0 swap against N105's J0 ω.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; start f311f1fd95185ca8ca14e12cb0cd7dafe52ae33f0396f091efc4c75b39f21790.
+- **Review of N118 (one fresh reviewer): go with amendments; prior on "persists" ≳ 95%.** Shas match; `devc` with the
+  default DTARGET 1/6 maximizes (residual [d − 1/6, 40(c − C0)]); "bar met" is impossible (needs +0.078), e48's own
+  class labels are not H118. C0 = N105's end c 0.11302161; expected c offset ≈ 9e−6 (N105 9.3e−6); void risk very low.
+  N105 endpoint face: only T1|E active (λ −0.03342, pg 1.6e−8, λ_c −0.1826); next gaps 0.10011, 0.10019, 0.1105, 0.1368;
+  none projects near 0.04. Release implausible (|λ| → 0 only near f ≈ −0.7); T1|E (cluster 16) is not adjacent to
+  T1[J0] (cluster 10), so it lacks the w²/Δ coupling behind the − side's f^−2.
+- **Amendments adopted (before the run).**
+  1. **Release test:** λ_T1E ≥ −1e−6 at 2e−4 with projected gradient < 1e−6 at 1e−4, or gap > floor + 2e−4 (active
+     gaps sit at floor + 1e−4 by the e32 buffer).
+  2. **Correction:** the − side fell by **0.493** from 0.08 to 0.04 (N106 → N115), not 0.42 (that was 0.07 → 0.04);
+     N115 is uncertified, so the contrast rests on a descriptive value. Expected ratio ≈ 0.0013 : 0.49.
+  3. **Co-primary λ_T1E(0.04)** (raw, at 2e−4), bins: ≤ 0.0312 (steeper decay; slope 0.068 → 0.0307, U 0.08920) /
+     **0.0312–0.0330** (linear 0.0316, U 0.08922; quadratic 0.0325, weak) / ≥ 0.0330 (constant 0.0334, U 0.08926).
+     U models spread 6e−5 vs noise ≈ 5e−6. **My prediction: middle bin (0.0316).**
+  4. Outcomes in order (as N105 amendment 2): void → non-KKT/marginal → release (interior) → other face → persists
+     (in band) / **persists, off-band** (T1|E only binding but U or λ outside the H118 bands).
+  5. **Marginal certificate** (projected gradient 1e−6–1e−5): descriptive, no rerun.
+  6. Reference: N105's raw 0.0879210 at the new C0; prediction 0.08922.
+  7. Claim narrowed: "J0's + maximum is limited by a gap not adjacent to J0", not a general one-sided law.
+  8. J0 swap reference: N105's J0 ω −2.30408 (nearest other 0.603).
+- **Launched** after these amendments.
