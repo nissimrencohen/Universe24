@@ -6546,3 +6546,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   priori amplitude or q-drift prediction; where made quantitative it missed by 5–20%.
 - **Bearing on N117 (registered, review pending):** H117b's J3 factor is a two-point empirical invariant, not a
   derived one; J0's analogous factor drifts 20% over a similar range. Noted before launch.
+- **Review of N117 (one fresh reviewer, blind to N114–N116): go with amendments; low-to-moderate information.** Shas
+  match (tools under `experiments/k2/`). dec.py uses κ = ½cot(Δ/2); F reproduced 2.3454 / 1.7510 / 1.7249 (0.10 on
+  another face). Since the diagonal term is exactly −2κq, F/2 is the share of the group multiplier carried by the
+  fixed-q κ′ term (0.875 / 0.862). Face: E1/2|T2 and G3/2|E1/2 projected ≈ f + 2e−4 at 0.05 (G3/2→T2 span − 2f: 0 /
+  0.0051 / 0.0020); whenever at the floor their λ was ≈ 0; P(bind λ ≥ 0.01) ≈ 15–20%, touch ≈ 35%, clear ≈ 45%: my
+  "binds" is the less likely outcome. F calibration: the group's q-response term flipped sign (+0.053 → −0.074), crossN
+  stays ≈ −0.16 while κ′ grows: nuisance ±0.05–0.09 in F, wider than the band; "invariant" is not separable from a
+  k ≈ 2 law (¼csc² ≈ 1/Δ² + 1/12). Void ≈ 4e−4 (P ≈ 5%; the J0/J1 cap fit over-predicts J3). **Reviewer's prediction:
+  per-gap 1.21 ± 0.03, F 1.74 ± 0.05** (fixed-q term 4.16, crossN −0.16, restT2 −0.22, q-response −0.1 ± 0.1);
+  P(F ∈ [1.68, 1.76]) ≈ 55%.
+- **Amendments adopted (before the run).**
+  1. H117b scored only if the J2 group stays intact (three binding, λ equal to 1e−3 relative, no new binding gap
+     adjacent to J3); otherwise F̄ = Σ_group λ/(3q|κ′|) reported as "cross-face", unscored.
+  2. Band widened: **"invariant" F̄ ∈ [1.64, 1.84]** (G = F/2 ∈ [0.82, 0.92]); "drifts" outside; the narrow
+     [1.68, 1.76] reported as secondary. Declared not separable from a k ≈ 2 law.
+  3. kktJ group decomposition reported (fixed-q, q-response, crossN, restT2); reviewer's predictions crossN −0.16 ± 0.03,
+     restT2 −0.22 ± 0.05 registered.
+  4. Δ_N = 3f within 3e−4 (pin buffer); Δ_N − 3f reported.
+  5. H117a three-way: **binds** (λ ≥ 0.01) / **touches** (at the floor, λ < 0.01) / **clear**; plus "other face
+     change" (T1|E, A1|G3/2 or T2[J3]|E binding). G3/2→T2 span − 2f reported. Declared low-information. My registered
+     "binds" stands; the reviewer's is "touches or clear".
+  6. Void estimate ≈ 4e−4 (P ≈ 5%).
+  7. H117c unscored (mechanism 1.18–1.22 vs trend 1.169).
+  8. Invocations: `JJ=3 experiments/k2/dec.py`-style percluster on the endpoint; `JJ=3 NEAR='T1[J2]' experiments/k2/kktJ.py
+     <file> 0.05`.
+- **Launched** after these amendments.
