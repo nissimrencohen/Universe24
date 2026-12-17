@@ -1052,6 +1052,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   (0.113 → 0.152); only the tail coincides with falling c. Joint isotropy is not reached (j = 2 holds out at b −0.10).
 - N59 (c pinned at 0.113): max|b| reaches 0.079, better than N58, and stalls at the 0.15 gap floor. So the reduction
   does not need small c. a_j + b_j stays in −0.15 to −0.18, and j = 2 holds out (b −0.08).
+- N60: lowering the gap floor to 0.10 (c pinned) improves this only 6% (0.080 → 0.075), so the isotropy stall is
+  not mainly gap-set; j = 2 holds out (b −0.075).
   Floor B, one start each.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects

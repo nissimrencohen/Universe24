@@ -3166,3 +3166,16 @@ Review verdict: OK with amendments. All are adopted.
   current e48 (f3bd901f…). Its 'dev' path is unchanged by the later OBJ additions. Log `n36_1+_E_x_run2.log`.
 - **Check:** the accepted dev and c sequences must match the N56 log to ≤ 1e−9 (deterministic). Then the endpoint
   gets the e49-style independent eigenphase check of c and of the + band slope at c ≈ 1/3.
+
+## N60 result (`n36_0+_D_ballc_x.json`, rerun after the interruption; c pinned, gap 0.10): H60 **graded**, at the refuted edge (min max|b| 0.0748)
+- max_j |b_j|: 0.0799 → **0.0748** (it 8) → 0.0755–0.0771 after that (final 0.0757; maxit 60; path 2.39). The ℓ₂
+  objective fell 0.0871 → 0.0816 while the max rose slightly after iteration 8 (ℓ₂ vs max, N58 amendment 4).
+- The drop is 6.4% (met needed ≤ 0.050; refuted ≥ 0.075, missed by 0.0002), so it is graded.
+- The pin held: max|c − c₀| 7e−5. No tracking failures; largest |Δb_j| step 0.005.
+- **Gap floor.** The 0.10 floor binds (min gap 0.1001; endpoint wall (12,13); at the best point min gap 0.1015).
+  The floor-B control (N60c) gained nothing, so the small gain is the floor's.
+- **Best point (a_j, b_j, a_j + b_j):** (−0.118, −0.034, −0.152), (−0.151, −0.003, −0.154), (−0.103, −0.075, −0.178),
+  (−0.197, +0.010, −0.186). j = 2 holds out again.
+- **Reading.** Lowering the gap floor from 0.15 to 0.10 improves joint isotropy by only about 6%, against 56% for
+  the − drift (F93). The isotropy stall is not mainly gap-set. The j = 2 hold-out (b ≈ −0.075) persists, with
+  a_j + b_j in −0.15 to −0.19.
