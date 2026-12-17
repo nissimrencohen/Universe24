@@ -1072,7 +1072,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   j = 0 (−0.17), so the hold-out is not a strict pair conflict (inconclusive by its budget rule).
 - Across N58–N66, Σ_j(a_j + b_j) stays within −0.61 to −0.68.
 
-## F98 — N67/N69/N71: at fixed c the axial value barely moves while a and b trade against each other (3 clusters)
+## F98 — N67/N69/N71/N74: at fixed c the axial value moves little (no null on any cluster); a/b trade on 3 of 4
 - At N8end (cluster 1, c 0.113) the start Jacobian has cos(∇a, ∇b) = −0.999 along the family. |∇(a + b)| is 0.0135,
   against a leading singular value of 2.09.
 - Descending toward an axial null at fixed c (dev → +1/6) raises dev only 0.039 → 0.057 over path 3.5, all through
@@ -1093,6 +1093,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   c. The a/b trade is small here (|Δa| 0.030, |Δb| 0.011), so the trade appears when |b| starts large.
 - N75 (cluster 1 at c 0.255): gain 0.010 (floor-limited). The freeze holds at three c values for cluster 1: gains
   0.018 / 0.019 / 0.010 at c 0.113 / 0.200 / 0.255, against about 0.11–0.12 needed for a null.
+- N74 (cluster 0): gain 0.065, graded, just above the 0.06 met bar, over the longest path (19.9). No a/b trade, and
+  large displacement into j = 3 (b +0.74). So across all four clusters at c 0.113 the fixed-c gains are
+  0.065 / 0.018 / 0.010 / 0.018 against 0.15–0.17 needed for a null. The hard freeze holds on three clusters; one
+  moves 44% of the way.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
   across the clusters at this start.

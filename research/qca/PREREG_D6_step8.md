@@ -3809,3 +3809,32 @@ Review verdict: OK with amendments. All are adopted.
      or walls can make it one-sided.
   3. Also report Δ at iteration 80 and at path 3.47, matching the N67 + run.
   4. The "+" in the command and filename is inert under 'devc'.
+
+## N74 result (J = 0, `n36_0+_B_devc.json`): H74 **graded** (gain 0.065, just above the 0.06 met bar). No trade
+- **dev:** 0.0177 → 0.041 (it 20) → 0.053 (40) → 0.071 (60) → 0.074 (100) → 0.080 (120) → **0.08250** (best,
+  it 183).
+  - Trust region collapsed at iteration 186 (path 19.9, the longest of the F98 runs), with the gap at the 0.15 floor
+    from iteration about 35.
+  - Best-so-far rise over the last 40 iterations is 3.5e−6, so not rising.
+  - Gain 0.0648: above the met bar (0.06), well below refutation (dev ≥ 0.15), so **graded**. The prediction (about
+    0.02) was too low.
+  - The axial c₃/c went from −0.149 to −0.084, 44% of the way to a null.
+- **Trade (start → best):** |Δa| 0.037, |Δb| 0.102, |Δ(a + b)| 0.065, so not replicated (needs ≥ 5×). Both terms
+  contributed: T1 0.145 → 0.192, T2 −0.130 → −0.111.
+- **Other clusters at the best point** (a_j, b_j): (+0.229, −0.366), (+0.268, −0.427), (**−0.891, +0.739**). Large
+  displacement into j = 3.
+- **Bookkeeping:** max|c − c₀| 2.4e−4 (valid); no tracking failures for J. The T ω list drifts up to about 1.2 rad
+  (one entry 5.1, consistent with ±π wrap).
+- **Per-cluster summary at N8end, c 0.113, gap 0.15** (amendment 3):
+
+  | Cluster | Gain | First-order ratio | Trade (≥ 5×) | Verdict |
+  |---|---|---|---|---|
+  | J0 | 0.065 | 0.063 | no | graded |
+  | J1 (N67) | 0.018 | 0.05 | yes | met |
+  | J2 (N71) | 0.010 | 0.086 | yes | met |
+  | J3 (N69 + N69b) | 0.018 | 0.26 | yes | met |
+
+  The first-order ratio does not predict the gain: J3 (0.26) froze while J0 (0.063) moved most.
+- **Reading.** No cluster approaches an axial null at fixed c (gains 0.010–0.065 against 0.15–0.17 needed). The hard
+  freeze and the a/b trade hold on three clusters. Cluster 0 moves further over a long path, displacing anisotropy
+  into j = 3.
