@@ -6660,3 +6660,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   decomposition (Δ_N ≈ 2.2f + 0.04, lever 0.445, ratio 0.134) predicted all its components to ≤ 2%: a quantitative
   prospective hit for the corrected (lever) mechanism, made by the reviewer, not by me. The J2-coupled group, flat
   from 0.08 to 0.06, now falls: unpredicted.
+
+## N119 (own idea; from N114's unpredicted fall): does J1's J2-coupled group keep falling toward release? J1 − at gap 0.04
+- **Why.** J1's J2-coupled group (T1[J2]|E1/2, E1/2|A2, A2|T2[J3]) went 0.44662 / 0.53421 / 0.52929 / **0.42032** at
+  0.10 / 0.08 / 0.06 / 0.05: up, flat, then a sharp fall, while the J0 group (k ≈ 2.4) and T1|E grow. If the fall
+  accelerates the group heads for release (λ → 0, a face change) not far below 0.04; if it was a one-step dip it slows.
+- **Run.** `N56_GAP=0.04 N36_OBJ=devc N36_DTARGET=-0.98 N36_START=n8_n36_1+_G05_devcm114_14.json
+  N36_SUFFIX=_G04_devcm119 N36_MAXIT=400 e56 1 +` → `n36_1+_G04_devcm119.json`. c₀ = N114's end c (0.11176961).
+  Expected L ≈ −0.915 (start d − T ≈ 0.25).
+- **Models for the J2-group per-gap λ at 0.04:** linear (0.06, 0.05) 0.311 (release at 0.011); quadratic through
+  0.08 / 0.06 / 0.05 **0.240** (release at 0.030); quadratic least squares on four points 0.319 (release 0.021); cubic
+  0.202.
+- **H119 (primary, mean J2-group λ at 2e−4, raw):** "slows / rebounds" if ≥ 0.36; "linear" if ∈ [0.28, 0.34];
+  **"accelerating"** if ∈ [0.17, 0.26]; "near release" if < 0.12; graded between; **"released"** (face change) if any
+  of the three has λ < 0.01 or gap > floor + 2e−4. **My prediction: accelerating (≈ 0.24).**
+- **Secondary:** T1|E (exponent trend 1.62 / 1.28 / 1.10 → ≈ 0.95: 3.14); J0 group (k 2.4: 4.75); Σλ; the kktJ group
+  decomposition of the J2 group (JJ 1, NEAR T1: diagN, crossN, restT2; at 0.05 crossN +1.198 dominates) and of T1|E
+  (Δ_N, lever, λ/|dκ/dg|); E|T2[J1] (≈ 0.093 projected).
+- **Rules (as N114).** Face: N109's 8 labels; gap ≤ floor + 1.5e−4 and λ ≥ 0.01 at 2e−4 = binding; another binding gap
+  → "cross-face" (H119 still reported). Void if max|c − c₀| > 1e−3 (final). KKT certificate pg < 1e−6 (marginal
+  1e−6–1e−5: descriptive, no rerun); non-KKT collapse uncertified; maxit still falling inconclusive; "bar met"
+  (d ≤ −0.98) one-sided. e49 via the wrapper at GAP 0.04, serialised, n42.json restored. J1 swap against N114's J1 ω
+  (0.0867).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; kktJ.py
+  c22ad6a3…1993; dec.py ca3134a6…e311; start 129235d09d47c1236b81c1bd5ea00709d029a0cc882789a6e67d287aaec8b68d.
