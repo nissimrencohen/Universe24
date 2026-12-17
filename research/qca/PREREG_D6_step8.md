@@ -6598,3 +6598,20 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Reading:** J0's four-equal face continues to gap 0.04 with per-gap λ ∝ f^−2.02 (L −0.879 at c₀, down from the
   1/6-locked value by 0.88). Formally uncertified (marginal projected gradient); no rerun was pre-declared for this
   case, so none is made and the result stays descriptive.
+
+## N118 (own idea; asymmetry): does J0's + level stay pinned while its − level falls? J0 + at gap 0.04
+- **Why.** Between gaps 0.08 and 0.04 J0's − level fell by ≈ 0.42 (N106 → N115, descriptive). J0's + maximum at 0.08
+  (N105, U 0.087919) is limited by one gap, T1|E, with an almost constant multiplier (−0.0343 → −0.0334 from 0.10 to
+  0.08). If that persists, the + side moves only ≈ 0.0013 over the same range: the floor dependence is one-sided.
+- **Run.** `N56_GAP=0.04 N36_OBJ=devc N36_START=n8_n36_0+_G08_devc105_14.json N36_SUFFIX=_G04_devc118 N36_MAXIT=300
+  e56 0 +` → `n36_0+_G04_devc118.json` (DTARGET default +1/6, as N105). c₀ = N105's end c.
+- **Predictions:** linear-λ continuation (λ_T1E −0.0316 at 0.04): U(0.04) = 0.087919 + 0.04·0.0325 = **0.08922**;
+  constant λ: 0.08926; first order from N105: same.
+- **H118 (primary):** "one-gap + limit persists" if a KKT maximum with T1|E the only binding gap, |λ_T1E| ∈
+  [0.025, 0.040], and c-corrected U ∈ [0.0890, 0.0895]. "Release (interior maximum)" if T1|E unbinds (λ → 0 or gap
+  > floor + 1e−5) with a KKT interior maximum; "other face" if another gap binds. **Prediction: persists (U 0.0892).**
+  Declared low-information on the level; the contrast with the − side is the point.
+- **Rules (as N105).** Void if max|c − c₀| > 1e−3. KKT certificate (projected gradient < 1e−6, λ ≤ 0 for a maximum);
+  non-KKT collapse uncertified; maxit still rising inconclusive. c-correction U + λ_c(c₀ − c). e49 via the wrapper at
+  GAP 0.04, serialised, n42.json restored. J0 swap against N105's J0 ω.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; start f311f1fd95185ca8ca14e12cb0cd7dafe52ae33f0396f091efc4c75b39f21790.
