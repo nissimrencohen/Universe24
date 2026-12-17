@@ -3541,3 +3541,14 @@ Review verdict: OK with amendments. All are adopted.
 - **Correction to the N69-only reading.** "The trade does not replicate" held only for the first 80 iterations. Over
   the combined run, cluster 3 shows the same pattern as cluster 1: large a/b motion, an axial value moving by ≤ 0.02,
   and a stall at the gap floor.
+
+## N71 (own idea): F98 on a third cluster (j = 0), with the full budget up front
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_SUFFIX=_devc N36_MAXIT=200 e48 n36 0 +` from N8end → `n36_0+_B_devc.json`.
+  Cluster 0 starts at (a, b) = (+0.086, −0.235), with a + b = −0.149 (dev ≈ 0.018). c is pinned at 0.113, with gap
+  floor 0.15.
+- **H71 (freeze replicates):** dev gain ≤ 0.06.
+  - Refuted if best dev ≥ 0.15 (significant; adversarial review and independent checks).
+  - Graded in between. Still rising at the ending (late/mid path-rate ≥ ½) → inconclusive, final (no extension).
+- **Trade replicates** if |Δa| and |Δb| ≥ 5·|Δ(a + b)| over the run.
+- **Reported:** as N69, plus the start first-order ratio |∇(a + b)|/|∇a| at fixed c.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
