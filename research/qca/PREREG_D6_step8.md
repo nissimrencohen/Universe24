@@ -3762,3 +3762,12 @@ Review verdict: OK with amendments. All are adopted.
   - ω at the stage-2 start (−2.453, −0.329, 1.590, 2.252) against N61's endpoint (−2.231, −0.148, 1.343, 2.649):
     same order, but differing by 0.18–0.40 rad, so a different family point.
   - Stage 2 was launched automatically at 07:39Z (`n36_0+_B_ballc_c32.log`).
+- **N76 stage 2, first launch: preflight (a) failed (disclosed; no stage-2 iteration ran).**
+  - The retraction move at the stop point was 3.0e−10 against e32's 1e−10 tolerance. Earlier stage-2 starts had
+    7e−12 to 9e−11.
+  - Repeated retraction converges only linearly here (factor about 0.62 per call: 3.0e−10, 1.8e−10, 1.1e−10, …). This
+    is consistent with the ill-conditioning seen near the c ≤ 1/3 bound (N56r).
+  - **Fix**, following the established `_r` precedent (N40b amendment) and made before any stage-2 result: the stop
+    point is retracted to convergence (9 calls; total move 7.7e−10; Δc 2e−12; next move 4e−12) and saved as
+    `stop_c32s1_r.json`. e32 is not loosened.
+  - Stage 2 is relaunched from that file with the same settings. The failed outputs are kept as `*_preflightfail*`.
