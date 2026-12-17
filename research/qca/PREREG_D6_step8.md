@@ -5883,3 +5883,25 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   excluded (errors 5e−3 to 1.2e−2). On J1 a cross-face three-floor log fit hit to 1.4e−3 (inside its 1.9e−3
   c-correction); the two-floor fit missed by 3.5e−3, no better than exp or 1/f. The exponent is cluster-specific
   (J2 ≈ 0.55)."
+
+## N109 (decisive test designed by the adversarial review): J1 − at gap 0.06 on the 8-gap face
+- **Why.** The 8-gap J1 face has two measured floors (0.10, 0.08) and a projected margin of ≈ +0.05 at 0.06
+  (E|T2[J1] 0.136; T2[J3]|E 0.138 and rising). At 0.06 the smooth models finally separate (at 0.07 power and exp
+  differ by only 1.3e−3).
+- **Run.** `N56_GAP=0.06 N36_OBJ=devc N36_DTARGET=-0.62 N36_START=n8_n36_1+_G08_devcm103_14.json N36_SUFFIX=_G06_devcm109
+  N36_MAXIT=300 e56 1 +` → `n36_1+_G06_devcm109.json`. c₀ = N103's end c (0.1119482). DTARGET near the expected level
+  to keep the c transient small (λ_c ≈ 2.5 expected).
+- **Predictions** (ΔL = L(0.06) − L(0.08) at common c; Σλ(0.06)): aggregate power (k 1.835) −0.1710 / 11.14;
+  three-point k 1.90 −0.1714 / 11.28; a + b/f² −0.1723 / 11.34; per-group power −0.1736 / 11.55 (per-gap λ: J2 group
+  0.672, J0 group 1.809, T1|E 2.292); k = 2 −0.1753 / 11.68; a + b/f −0.1647 / 10.25; exp −0.1624 / 9.90; pole
+  (f₀ 0.0405) −0.1832 / 13.30; first order −0.1314 / 6.57.
+- **H109 (primary on Σλ at 2e−4):** aggregate power law if Σλ ∈ [10.9, 11.4]; "steepening" (per-group / 1/f²) if
+  [11.45, 12.2]; power law refuted (exp / 1/f) if ≤ 10.6; pole if ≥ 12.5; graded in the gaps between. **Secondary:**
+  per-group λ within 3% of the per-group power prediction; ΔL against the table (c-corrected, pin-buffer corrected).
+- **Rules (as N103 with amendments).** Fixed face = N103's 8 labels with λ > 0 and no other gap with λ > 1e−6; a new
+  binding gap scores "cross-face" (reported, not scored). Void if max|c − c₀| > 1e−3 over accepted iterates. Any
+  KKT-certified endpoint scored whatever its status; non-KKT collapse uncertified; maxit still falling inconclusive.
+  "Bar met" (d ≤ T + 1e−6) → L ≤ −0.62, one-sided. c-correction linear and trapezoid; "c-sensitive" if either flips
+  a label. e49 at GAP 0.06 (CMIN 0.06, serialised, n42.json restored). J1 swap against N103's J1 ω (0.1029) and −0.437.
+- **Prediction (mine):** "steepening" (per-group power), because J1's Σλ mixes groups with different exponents.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
