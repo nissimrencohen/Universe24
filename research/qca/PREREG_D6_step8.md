@@ -4118,3 +4118,17 @@ Review verdict: OK with amendments. All are adopted.
   4. **Path-dependent (refuted):** best ≥ 0.10. 0.07–0.10 is graded.
   5. Maxit while still rising → inconclusive. MAXIT is raised to **300**, since the climb is about 0.23.
   6. Recovery fraction = (best − d0)/(0.057 − d0) is reported.
+
+## N80 result (J = 2, `n36_2+_B_devcm.json`): H80 **met**. One-sided on cluster 2 (ratio 2.3 at matched path, 5.8 at iteration 80)
+- **dev:** 0.0008 → −0.011 (it 20) → −0.022 (40) → −0.061 (80) → −0.102 (120) → **−0.11328** (best, it 168).
+  - Maxit 200, path 24.0. Best-so-far fall over the last 40 iterations is 6e−10, so stalled (δ 1.5e−6 at the floor).
+  - **Δ = 0.114: met.**
+- **Matched comparisons with N71 (+):**
+  - Path 6.88: Δ− 0.023 against Δ+ 0.0104 (ratio 2.3).
+  - Iteration 80: Δ− 0.060 against Δ+ 0.0104 (ratio 5.8).
+  - The + run collapsed at path 6.88, while the − run kept sliding along the 0.15 floor to path 24.
+- **Terms:** T2 −0.165 → −0.336 carries it; T1 0.164 → 0.220.
+- **Checks:** max|c − c₀| 3e−4 (valid); no tracking failures. e49 (`n80_verify.json`): checks_ok True, fit dev
+  −0.113276 against closed form −0.113276.
+- **H82 case 2 (frozen e53):** 10 active gaps, J **adjacent** (base rate 0.78). With case 1 not adjacent, H82 now
+  stands at 1 adjacent of 2; N83 decides it (refuted if ≥ 2 are adjacent).

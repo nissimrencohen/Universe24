@@ -1109,6 +1109,11 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
     wall is reached: the − run slides along it, the + run stalls.
   - So the fixed-c obstruction to an axial null is an upper bound tied to the wall-constrained family geometry, not
     a stationarity. Replication: N80.
+- **Replications of the one-sided freeze** (e49-verified endpoints):
+  - N81 (cluster 1, c 0.20, a second start): Δ− 0.163 against Δ+ 0.013–0.019 (ratio 8–12).
+  - N80 (cluster 2, c 0.113): Δ− 0.114 against Δ+ 0.010 (ratio 2.3 at matched path, 5.8 at iteration 80). The − run
+    slides along the gap floor to path 24, where the + run stops at 6.9.
+  - In every case T2 carries the − move.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
   across the clusters at this start.
