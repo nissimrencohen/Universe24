@@ -3955,3 +3955,22 @@ Review verdict: OK with amendments. All are adopted.
   2. Report Δ−/Δ+ at iteration 80 and at path 6.88, against N71's +0.0104.
   3. First order predicts Δ− ≈ 0.01. A "refuted" result (Δ ≤ 0.03) is worded "not replicated at N77's scale", not
      "symmetric".
+- **Adversarial review of N77 (second reviewer): "stands, with caveats". The claim could not be broken.**
+  1. **Cluster identity:** matched() was recomputed from the stored p. J1 is the same T cluster at start and end.
+     Its ω moves −0.437 → 0.237 continuously (the wrap in the listing is only a listing artefact). The minimum T–T ω
+     separation is 0.43, and the per-step Δ(a, b) is ≤ 0.09, so no swap occurred.
+  2. **Endpoint:** H1 along z gives (−c, 0, +c) with c = 0.11304. The reviewer's own eigenphase fit of U(k z) gives
+     c₂ 1.6e−9, c₃ −0.038338, dev −0.17249. The same method reproduces the start (0.03885) and the N67 + endpoint
+     (0.05662).
+  3. **Main caveat: the asymmetry is nonlinear and appears at the gap wall.**
+     - Before the wall the two sides move about equally: at path 0.5, +0.0053 against −0.0061; at path 0.86, +0.009
+       against −0.011.
+     - The split opens at path 1.5–2, as both runs reach the 0.15 floor (− at path 2.0, + at 3.4). There the − run
+       slides along the floor while the + run stalls.
+     - N68 (+ side still frozen at floor 0.10) argues against a pure floor artefact.
+  4. **Pin:** max|c − c₀| 7.9e−4 shifts dev by about 0.002 at most; c at the endpoint is exact.
+  5. **Not cluster-specific within the run:** all four axial values fall (J0 −0.149 → −0.281, J2 −0.166 → −0.232,
+     J3 −0.166 → −0.235).
+- **N77 final classification: H77 met.** At fixed c, on the gap-floor (0.15) manifold, the axial third order moves
+  freely downward but not upward. The asymmetry is a property of the wall-constrained geometry, absent at first order
+  in the interior. One start; replication is N80.

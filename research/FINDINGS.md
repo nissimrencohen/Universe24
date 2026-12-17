@@ -1100,6 +1100,13 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   large displacement into j = 3 (b +0.74). So across all four clusters at c 0.113 the fixed-c gains are
   0.065 / 0.018 / 0.010 / 0.018 against 0.15–0.17 needed for a null. The hard freeze holds on three clusters; one
   moves 44% of the way.
+- **N77 (adversarially reviewed): the freeze is one-sided.** At fixed c (0.113), the same start and cluster that gain
+  only +0.018 upward (N67) fall by 0.211 downward (dev 0.039 → −0.172; c₃/c −0.128 → −0.339), through T2.
+  - Independently verified: e49 eigenphase fit, and a reviewer's own fit giving c₃ −0.038338.
+  - In the interior both directions move alike (first order is symmetric). The asymmetry appears once the 0.15 gap
+    wall is reached: the − run slides along it, the + run stalls.
+  - So the fixed-c obstruction to an axial null is an upper bound tied to the wall-constrained family geometry, not
+    a stationarity. Replication: N80.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
   across the clusters at this start.
