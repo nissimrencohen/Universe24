@@ -3155,3 +3155,8 @@ Review verdict: OK with amendments. All are adopted.
    gap-bound start.
 6. Tracking failures are reported. The swap flag is judged against this run's step sizes; max|b| and the residual
    do not depend on cluster order.
+
+## N60c result (floor-B control for N60; `n36_0+_B_ballc_x.json`): a restart gives nothing at floor B
+- From the N59 endpoint at floor B: min max|b| 0.07998 (start 0.07999); path 0.0007; trust region collapsed at
+  iteration 46 with {no decrease: 2}. The restart confound (N60 amendment 1) is therefore absent: any N60 gain at
+  floor D below 0.080 is attributable to the lower gap floor, subject to N60's min-gap condition.
