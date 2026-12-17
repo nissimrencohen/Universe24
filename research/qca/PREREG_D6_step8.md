@@ -5006,3 +5006,28 @@ Review verdict: OK with amendments. All are adopted.
   - Or the floor-C maximum is local. These cannot be told apart here.
 - **Correction to the "+ barely moves" summary.** It holds for J1 (0.051 / 0.057 / 0.060) but not for J0 (0.036 at
   0.20 against 0.0825 at 0.15). On both clusters the + ceiling stays far below +1/6.
+
+## N98 (own idea): is N96's floor-C maximum on the same branch as N74's floor-B ceiling? (J0 +, release from C to B)
+- **Why.** The envelope trapezoid under-predicts the J0 + drop from B to C 4.6× (N96). Either the two maxima lie on
+  different KKT branches, or the envelope fails. Releasing N96's endpoint from floor C to floor B tells these apart.
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_START=n8_n36_0+_C_devc96_14.json N36_SUFFIX=_devc98 N36_MAXIT=300 e48 n36 0 +`
+  → `n36_0+_B_devc98.json`. Target +1/6, c pinned at N96's endpoint c.
+- **Predictions.**
+  - **Branch continuation (envelope):** the first-order rise from N96's own multipliers is 0.05 × 0.258 = 0.0129.
+  - **H98a ("same-branch level"):** the certified KKT maximum U ∈ [0.040, 0.060], i.e. within about 2× of the
+    first-order 0.0486.
+  - **H98b ("joins N74's level"):** |U − 0.0825| ≤ 0.002, i.e. the floor-C maximum continues to N74's ceiling (the
+    envelope fails along a single branch, or the branch merges).
+  - Other: U ∈ (0.060, 0.0805) is "intermediate". U > 0.0845 is "B ceiling local", per N96 amendment 8.
+- **Certification and rules.**
+  - KKT maximum by `e54` at GAP 0.15, both thresholds, NNLS rule per N96 amendment 5.
+  - Score from the signed max only.
+  - Collapse / settled / maxit classes as in N89. At maxit, if the best-so-far rose > 2e−4 over the last 40 iterations,
+    U is a lower bound (only H98b or "intermediate" can then be scored one-sided).
+  - J0 swap by matched labels against −2.438, comparator J2.
+  - Void if max|c − c₀| > 1e−3, on tracking failures among the last rejects, or on preflight or "cone count changed".
+  - e49 at GAP 0.15, serialised; e53. Report |p − p_N74|, the T quasi-energy shifts and the axial sums of all clusters
+    against N74's.
+- **Prediction (mine):** H98a, U ≈ 0.045–0.055.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
