@@ -1058,6 +1058,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   not mainly gap-set; j = 2 holds out (b −0.075).
 - N62: with c pinned, j = 2's b can be zeroed exactly, but j = 1's b then rises to +0.31. The joint hold-out is a
   conflict between clusters, not a c trade-off.
+- N61 (c pinned at 0.319, from the deep-− j = 3 endpoint, maxit 100): the best max|b| is 0.185, a 55% drop that then
+  stalls. This is worse than at c 0.113, but the result is confounded with the start; N66 (c = 0.20 via a two-stage pin)
+  is running to separate the two.
   Floor B, one start each.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects

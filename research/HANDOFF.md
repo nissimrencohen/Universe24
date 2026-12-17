@@ -104,3 +104,25 @@ Updated 2026-12-14 17:20 UTC. Branch: `research/audit` (push only here; never ma
   gives R_in ≡ 0 along the axes. Pre-registered; under review.
 - N34 (which term carries the lock) and N35 (Weyl with y_meas + closed form) are pre-registered.
 - N16 Pareto: max|c₃|/c ≥ 0.165 whenever max|t₂| ≤ 6e−4. The λ = 0.01 and 0.001 resumes are running.
+
+### Round 9 update (N36–N66; F86–F97). State as of 2026-12-17 04:10Z
+- **Driver.** `e48_n36_37.py` drives the N8 trust region (`e32`) on one objective. The objective is set by
+  N36_OBJ = dev | b | ball | ballc | bc.
+  - Other env: N36_FLOOR A–F (gap, CMIN), N36_START, N36_SUFFIX, N36_MAXIT, N36_JSET, N36_C0 (pin target) and N36_CSTOP
+    (stage-1 stop that writes `stop<SUF>.json`).
+  - Output: `runs/E26_tnodes/n36_<j><sgn>[_FL]<SUF>.json`.
+- **Results.**
+  - Axial dev drift: − grows superlinearly as the gap floor falls (F91, F93).
+  - The + side stalls at an exact bound, c ≤ 1/3 (F94 lemma, `e50`). F97: N56 replicates it, and N43 climbs only to +0.017.
+  - The third-order cone is exactly a + b·Σk̂⁴ on the tensor-null family (F95, `e51`); b is not an isotropy measure
+    off the family.
+  - Removing b turns the anisotropy into an isotropic a ≈ −1/6 (F96). The joint isotropy hold-out is a conflict
+    between clusters (N62). Best max|b|: 0.075–0.079 at c ≈ 0.11, and 0.185 at c 0.319 (N61, start-confounded).
+  - The U1-only plateau is about 0.05 at gap 0 (F97, N51).
+- **Running at the time of writing (see the PREREG tail for each one's registered criteria).**
+  - N43 rerun: `n36_3+_B_x_run2.log`.
+  - N56 rerun: `n36_1+_E_x_run2.log`. Replication check to ≤1e−9, then an eigenphase check at c ≈ 1/3.
+  - N65: `n36_1+_D_pair12.log`.
+  - N66 stage 1: `n36_0+_B_c20s1.log`. An auto-launcher starts stage 2 (`n36_0+_B_ballc_c20.log`) when stage 1 ends.
+- **Infrastructure.** The container was reclaimed on 2026-12-15 at about 12:00Z, killing N56, N43 and N60 (recovered
+  from logs or rerun). After any restart, check `ps` and the log tails before relaunching.
