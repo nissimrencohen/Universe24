@@ -4268,3 +4268,41 @@ Review verdict: OK with amendments. All are adopted.
   6. c at the best point is reported against N74's C0 0.1130395, along with the other clusters' (a, b) at the best
      point, including N74's j = 3 displacement (−0.891, +0.739).
   7. e49 on the endpoint, with E17.GAP = 0.15 and N8.CMIN = 0.06 set explicitly.
+
+## N85 result (`n36_3+_B_devcm.json`): H85 **graded** (Δ 0.052, between 0.03 and 0.06). Still about 4× the + side
+- **dev:** 0.00004 → −0.0513 (it 80) → **−0.05152** (best, end).
+  - The trust region collapsed at iteration 156 (path 7.68; last rejects "no decrease" ×2), with the gap on the 0.15
+    floor (9 active gaps).
+  - The best-so-far moved 1.7e−6 over the last 40 iterations: settled.
+- **Δ = 0.0516: graded.** Not "not replicated" (> 0.03), but short of N77's scale (≥ 0.06).
+- **Matched comparisons with N69 + N69b (+):**
+  - Iteration 80: Δ− 0.0513 against Δ+ 0.0135, ratio **3.8**.
+  - The run ended at path 7.68, before both matched paths (flagged, per amendment 2). End Δ− 0.0516 against
+    0.0135 at path 12.61 (ratio 3.8) and against 0.01825 at path 19.15 (ratio 2.8).
+  - Label: one-sided (ratio ≥ 2). The − move is smaller in absolute size than on J0–J2.
+- **Terms:** T2 −0.136 → −0.179 carries the move; T1 0.134 → 0.126.
+  - (a, b): (−0.026, −0.140) → (−0.231, +0.013), so a/b trade as on the + side (N69).
+- **Checks:** max|c − c₀| 3.0e−4 (valid); no tracking failures. e49 was not run: registered only if met.
+- Descriptive (not scored under H82): J3 adjacent to an active gap (base rate 0.67).
+- **Summary across the four clusters** (− side at c 0.113, floor B): Δ− 0.211 / 0.178 / 0.114 / 0.052 for J1 / J0 /
+  J2 / J3, against Δ+ 0.018 / 0.065 / 0.010 / 0.018. The ratio is ≥ 2 on every cluster.
+
+## N88 (own idea): is the fixed-c − floor also a level? (− push from N84's + endpoint)
+- **Why.** N84 found the + ceiling is a level: reached again from the − side, at a different point. If the − limit is
+  also a level, the accessible dev at fixed c is an interval [d−, d+] fixed by the wall-constrained set, independent
+  of the path. Cheap, same tooling.
+- **Run.** `N36_OBJ=devc N36_DTARGET=-0.2 N36_FLOOR=B N36_START=n8_n36_1+_B_devc_back_14.json N36_SUFFIX=_devcm_again
+  N36_MAXIT=300 e48 n36 1 +` → `n36_1+_B_devcm_again.json`. Start dev +0.05711, c pinned at 0.11304. DTARGET −0.2
+  matches N77.
+- **H88 (level):** best (signed min) ∈ [L − 0.013, L + 0.017] = [−0.1855, −0.1555], with L = N77's −0.17248.
+  - Within that: "exact level" if |best − L| ≤ 0.002, "loose" otherwise.
+  - Shallower than −0.1555: trapped. Deeper than −0.1855: path-dependent (refuted).
+  - "Met" or "trapped" can be scored only at a trust-region collapse. At maxit the run counts as settled only if the
+    best-so-far moved < 2e−4 over the last 40 iterations; otherwise inconclusive.
+  - Void if max|c − c₀| > 1e−3, or if tracking failures appear among the last rejects before collapse.
+- **Also reported:** |Δp| to N77's endpoint; (a, b); T1/T2; ω of J1 against N77's; e53 adjacency. e49 is run at the
+  endpoint, with E17.GAP 0.15 and N8.CMIN 0.06 set explicitly.
+- **Caveat:** the target −0.2 is only 0.028 below L. A level and a target-limited stop cannot be told apart if the
+  best is within 0.002 of −0.2. Report this if it occurs.
+- **Prediction (mine):** exact level.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
