@@ -6017,3 +6017,19 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   8. A fixed-face pass at the 2e−3 band would only show consistency; it does not separate the power law from
      a + b/f² or k = 2.
 - **Launched** after these amendments.
+
+## N108 result (`n36_1+_G08_devcm108.json`): **void** (max|c − c₀| 1.039e−3 > 1e−3 at iteration 18). Descriptive: the same face and level as N103 (ΔL 3e−6 after c-correction)
+- **Void:** c − c₀ (c₀ = 0.1130388) peaked at 1.039e−3 at iteration 18, 3.9e−5 over the bar. Per amendment 2, one
+  rerun is allowed and replaces the primary (N108r below).
+- **Descriptive (not scored):** −0.172485 → −0.429204 (iteration 232, collapse, path 3.81); best-so-far moved 9e−7 over
+  the last 40 iterations; no tracking failures. KKT (labelled copy, GAP 0.08): 8 active, projected gradient 2.1e−7;
+  groups 0.52923 × 3, 0.88231 × 4, T1|E 1.42806 (within 1% of N103's 0.534 / 0.883 / 1.438); Σλ 6.545 (0.4% from
+  6.572); λ_c 1.695; σ_min 0.0468. Same 8 labels, all at 0.0800–0.0801; next gaps E|T2[J1] 0.136, T2[J3]|E 0.139.
+  c-corrected to N8end's c: −0.429204 + 1.6948·(0.1130428 − 0.1127520) = −0.428711, against N103's −0.428708.
+
+## N108r (the one registered rerun of N108; replaces it): DTARGET −0.46
+- **Run.** As N108 but `N36_DTARGET=-0.46 N36_SUFFIX=_G08_devcm108r`. The acceptance bound scales as √(d − T): from
+  T −0.7 (d − T ≈ 0.53 at the transient) to −0.46 (≈ 0.29) it shrinks by ≈ 0.74, so the expected peak ≈ 7.7e−4.
+  "Bar met" (d ≤ −0.46 + 1e−6) would mean L below N103 by > 0.03: reported one-sided.
+- All N108 bars and rules unchanged (replicated if |ΔL| ≤ 5e−4 at common c, same face with groups within 5%). The
+  descriptive N108 values are known to me; this is a replication, not a prediction. A void here is final.
