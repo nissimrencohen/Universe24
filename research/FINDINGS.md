@@ -1215,6 +1215,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   groups diverge: the J0-coupled group grows as f^−2.45 (predicted 2.50), T1|E slows (1.28), the J2 group is flat
   (−0.03). The aggregate exponent drifts down (1.83 → 1.73), as the mechanism analysis expected post hoc; no single
   power law describes J1.
+- **N111 (J2 − at gap 0.06):** no growth, as predicted (Σλ 0.76 → 0.83, local exponent 0.33); ΔL −0.01576 against
+  the predicted −0.01577. The mechanism's cancellation for J2 (T2[J3] diagonal vs cross term, ratio −2.35 vs −2.38 at
+  0.08) persists; the J2-group per-gap λ (0.0493) is 18% above the mechanism's extrapolation. Low information
+  (pre-declared).
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at

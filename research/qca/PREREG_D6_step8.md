@@ -6263,3 +6263,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   6. kktterms.py frozen at 899d3b5c…a1fe if used (its .npy output stays under runs/); λ_c at 0.05 reported (≈ 1.5
      expected).
 - **Launched** after these amendments.
+
+## N111 result (`n36_2+_G06_devcm111.json`): valid, KKT minimum on N104's 8-label face. Σλ(0.06) = **0.833**: **H111 met (no growth)**, as predicted; the cancellation **persists** (crossN/diagN −2.35), but the J2-group per-gap λ (0.0493) is 18% above the mechanism's 0.0419
+- **Run:** −0.160390 → −0.176164 (iteration 116, trust region collapsed, path 1.18, last rejects "no decrease" ×1);
+  min −0.1761644 at iteration 98 (1.1e−6 moved over the last 40). All gaps at the floor by iteration 29. max|c − c₀|
+  1.14e−4 at iteration 7 (void impossible by construction). No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.06):** at 2e−4, 8 active, projected gradient 1.8e−8: T1|E **0.06577**;
+  T1[J2]|E1/2, E1/2|A2, A2|T2[J3] **0.049343** each; T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 **0.154927** each. Σλ
+  **0.83351**; λ_c −1.032; σ_min 0.0191; rank 9. All 8 gaps ≤ 0.0601 (≤ floor + 1.5e−4), all λ ≥ 0.01: same face (next
+  gap G3/2|G3/2 0.141, as projected 0.1398). The drop test was not run separately (all λ ≫ 1e−6 with pg 1.8e−8). The
+  1e−4 band (descriptive only, amendment 1): 4 active, pg 0.034 (pin buffer, as in N104).
+- **H111:** Σλ corrected to c₀ (∂Σλ/∂c ≈ 9.4; c₀ − c = −1.54e−5) = **0.8334**, ρ = 1.098: in [0.70, 0.92]: **met (no
+  growth)**; not c-sensitive. Predictions: aggregate 0.822, per-group 0.831.
+- **Co-primary (amendment 4):** J2-group per-gap **0.04934** (predicted 0.0419; break bar 0.055): below the bar; and
+  crossN/diagN = −1.9333/0.8230 = **−2.35** (baseline −2.38; ≤ −1): **cancellation persists**. But the J2 group's local
+  exponent is **+0.48** (0.04296 → 0.04934), not the registered −0.084; T1|E 0.0658 (predicted 0.0717), J0 group 0.1549
+  (0.1584). Contrast with N109: in J1 the J2-coupled group went flat (−0.03); in J2 it grows slowly.
+- **ΔL (report-only):** L at c₀ = −0.176164 + (−1.032)(c₀ − c) = −0.176148; ΔL = **−0.015758** against −0.01577
+  (aggregate) / −0.01583 (per-group): 1.2e−5 from the aggregate prediction.
+- **Checks:** e49 (`n111_verify.json`, GAP 0.06, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 1.6e−14, min_gap 0.0600017, fit dev −0.1761644, eig vs e38 c3 2.3e−9. Identity: J2 ω 1.4443 (0.0024
+  from N104's 1.4419); nearest other, J3, at 1.6246 (0.18 away): no swap.
+- **Reading:** J2's − level stays nearly flat to gap 0.06 (Σλ 0.76 → 0.83, local exponent 0.33) and its level change
+  was predicted to 1.2e−5. The T2[J3] cancellation identified by the mechanism analysis holds at the same ratio. A
+  pre-declared low-information test (stated by the review): it confirms, it does not discriminate.
