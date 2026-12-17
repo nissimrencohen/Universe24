@@ -4728,3 +4728,36 @@ Review verdict: OK with amendments. All are adopted.
     - J1 drifts 0.67 from N8end to N77's end within the per-step tolerance, with J3 ≥ 1.9 away throughout the
       endpoints listed.
   - N90's J0 values (−2.781 → −2.763) were matched() J0 and stand.
+
+## N92 result (`n36_1+_C_devcm92.json`): H92 **met (finite KKT level), L_C = −0.1117**. My prediction [−0.08, 0] **failed**
+- **dev:** 0.0389 → **−0.11168** (best and end, iteration 111). The trust region collapsed at iteration 113 (path
+  10.9; last rejects "no decrease" ×2). The best-so-far moved 2.1e−4 over the last 40 iterations.
+- **KKT (`e54`, GAP 0.20):**
+  - 9 active gaps at 2e−4; projected gradient 1.5e−9; multipliers all > 0.
+  - The multipliers form degenerate groups 3 × 0.1005, 0.0636, 4 × 0.1534, 0.199: the same 3 + 1 + 4 + 1 pattern as
+    N77's 9-gap minimum.
+  - At 1e−4: 4 active, projected gradient 0.055 (the binding set again includes gaps 1e−4 to 2e−4 above the floor).
+  - Min gap 0.2000000278.
+- **Checks.**
+  - max|c − c₀| 9.0e−4 (< 1e−3: valid, but close to the bar). c ends at 0.11275.
+  - No tracking failures.
+  - J1 (matched) ω −0.437 → 0.4641, at a distance of 0.90 from the reference; J3 (the comparator) at 2.350, a distance
+    of 2.79. No swap.
+  - J1 is not adjacent to an active gap.
+- **e49 (`n92_verify.json`, GAP 0.20, CMIN 0.06):** checks_ok True; eigenphase dev −0.1116750 against closed form
+  −0.1116752.
+- **Terms:** T2 −0.090 → −0.277 carries the move; T1 0.126 → 0.163. (a, b): (0.081, −0.209) → (−0.079, −0.199), so a
+  carries it.
+- **Shape.**
+  - The − level is −0.1117 at gap 0.20, −0.1725 at 0.15 (N77) and −0.3224 at 0.10 (N89).
+  - Slope from 0.20 to 0.15: −1.2 per unit; from 0.15 to 0.10: −3.0 per unit. The slope magnitude grows as the floor
+    falls.
+  - Linear dead band: |L_C + 0.0225| = 0.089 > 0.01, so **not linear**.
+  - **Pre-registration error (mine):** N92 defined convexity in words as "slope magnitude growing as the floor falls"
+    but attached the inequality "L_C > −0.02". The two contradict: growing magnitude toward low floors implies L_C
+    below the linear extrapolation, not above it.
+  - Scored by the verbal definition, the shape is convex (accelerating as the floor falls). Scored by the stated
+    inequality, it is not. I report both and claim neither as a confirmed prediction.
+  - Descriptive, path-dependent (L_D came in three stages).
+- **Reading.** Even at gap 0.20 the − level sits 0.15 below its N8end start and 0.17 below the + ceiling (U_B 0.057).
+  The fixed-c − freedom shrinks as the floor rises but does not vanish over the floors tested.
