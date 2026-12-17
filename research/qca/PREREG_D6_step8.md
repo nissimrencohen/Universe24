@@ -3734,3 +3734,16 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** At c 0.20 the joint floor does not depend on the start. Together with N70's descriptive 0.146 at c
   0.255, this favours a genuine convex c effect over start inflation for N61's 0.185 at c 0.319. N61 itself is not
   re-tested.
+
+## N76 (own idea): start-dependence at c 0.319 (N8end brought up to N61's c)
+- **Run (two-stage, as N66).**
+  - Stage 1: `N36_OBJ=ballc N36_FLOOR=B N36_C0=0.3193 N36_CSTOP=0.005 N36_SUFFIX=_c32s1 N36_MAXIT=200 e48 n36 0 +`
+    from N8end.
+  - Stage 2: `N36_OBJ=ballc N36_FLOOR=B N36_START=stop_c32s1.json N36_SUFFIX=_ballc_c32 N36_MAXIT=100 e48 n36 0 +`.
+- **H76 (start-independent at high c):** best stage-2 max|b| (|c − 0.319| ≤ 0.01) is within 0.015 of N61's 0.185.
+  - Refuted (start-dependent) if it differs by ≥ 0.03. Graded between.
+  - Stall rule on best-so-far max|b| (fell > 0.002 over the last 40 iterations → inconclusive; whole run if < 40).
+  - Inconclusive if stage 1 misses the window.
+- **Reported:** as N73 (stage-1 stop max|b|, ω at the stage-2 start against N61's endpoint, best (a_j, b_j), Σ,
+  gaps, max|c − c₀|).
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
