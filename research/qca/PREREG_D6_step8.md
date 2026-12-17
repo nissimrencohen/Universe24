@@ -3747,3 +3747,12 @@ Review verdict: OK with amendments. All are adopted.
 - **Reported:** as N73 (stage-1 stop max|b|, ω at the stage-2 start against N61's endpoint, best (a_j, b_j), Σ,
   gaps, max|c − c₀|).
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
+- **Review of N76 (fresh reviewer): approve with amendments.** The window is reachable: N70's steps shrank to about
+  0.006 per row near the target, and the F94 bound is 0.009 above the window. The 0.015 bar is 2–3× noise.
+- **Amendments adopted (before the run).**
+  1. `N36_CSTOP=0.002`, so stage 2 pins within 0.002 of 0.3193. c₀ is reported.
+  2. Direction is registered.
+     - A result ≥ 0.03 **below** N61 reads "N61 start-inflated or unconverged" (N61 had 100 iterations from a
+       gap-floor start).
+     - A result ≥ 0.03 **above** N61 reads "start-dependent, N8end path worse".
+  3. If stage 1 stalls, report the highest c; missing the window is inconclusive.
