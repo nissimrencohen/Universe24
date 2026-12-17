@@ -5854,3 +5854,32 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   fixed face the gap multipliers follow Σλ ∝ f^−k with k fitted from two floors, and the integrated envelope predicts
   the level at a new floor to ≤ 2.4e−4. Per the protocol this is a significance claim: an adversarial review and an
   independent check follow before it enters FINDINGS as more than "two prospective hits".
+
+## Adversarial review of the power-law claim (N103 + N106): **not supported as stated; weakly supported on J0 only**
+- **Alternatives (two-point fits integrated from L_D, against the c-corrected observations).** J0: power law −1.6e−4,
+  a + b/f² +1.2e−4, fixed k = 2 +4.6e−4 all hit; a + b/f (+4.6e−3), exp (+5.3e−3), linear (+1.1e−2) and pole
+  (−1.2e−2) miss. J0 excludes exp, 1/f, linear and pole forms but cannot separate a power law from ~1/f² + const. J1:
+  with the natural two-point fit (0.15/0.10) the power law misses by −3.5e−3, the worst of five near models; only the
+  registered three-point log fit (k 1.90, which includes the cross-face 0.20 point) hit (−1.4e−3). J1's local
+  exponents wander (1.60, 2.10, 1.83). J2: all models within 9e−4.
+- **Bars and forking.** The registered "power law favoured" bands were ±~0.008 wide; on N103 and N106, 5 of 9 smooth
+  interpolants land inside them, so the registered category only rejected the pole. "≤ 2.4e−4" is J0's raw error,
+  a post-hoc number; J1's error was 1.4e−3. My N106 prediction followed sight of N103's log (disclosed).
+- **Faces.** The J1 fit crossed a face change (9 gaps at 0.20/0.15, 8 at 0.10/0.08).
+- **Systematics.** J0's c-correction (4.0e−4) exceeds its 1.6e−4 hit; J1's (1.86e−3) exceeds its 1.4e−3 miss, and its
+  pin buffer (≈ −3.2e−4) widens the miss.
+- **Independence.** J0's four binding labels are a subset of J1's (and J2's) 8-gap face; the same group has local
+  exponent 2.04 under the J0 objective, 2.49 under J1 and 0.27 under J2, so k belongs to the objective, not the face.
+  J1's Σλ mixes groups with k 0.80, 1.62, 2.49, so an aggregate power law must drift. k is not universal (J2 ≈ 0.55).
+- **Analytic reading.** f²Σλ is nearly constant (J0 0.0377 / 0.0386 / 0.0390; J1 0.047 / 0.042 / 0.044 / 0.042), i.e.
+  L ≈ C − A/f, the envelope of an objective with a gap denominator: dev's T2 term contains K = ½cot(Δ/2) ≈ 1/Δ
+  (`e46_n33_axial.py` lines 49–53). Power-law growth is structurally expected; a finite pole never was. The naive
+  exponent would be 3 (T2 quadratic in K), so k ≈ 2 is not derived.
+- **J0's face is about to end:** E5/2|G3/2 at 0.08038 and falling 1.58 per unit floor, G3/2|G3/2 at 0.08014 with λ 0;
+  no fixed-face J0 test below ≈ 0.079.
+- **Corrected wording (adopted):** "On J0's fixed four-gap − face, Σλ at f = 0.15, 0.10, 0.08 fits A·f^−k with k ≈ 2.05
+  (local 2.055, 2.043), consistent with L ≈ C − A/f; a two-floor fit predicted L(0.08) within 1.6e−4 against a
+  c-correction of 4e−4, but A/f² + const or fixed k = 2 do equally well, and exp, 1/f, linear and pole forms are
+  excluded (errors 5e−3 to 1.2e−2). On J1 a cross-face three-floor log fit hit to 1.4e−3 (inside its 1.9e−3
+  c-correction); the two-floor fit missed by 3.5e−3, no better than exp or 1/f. The exponent is cluster-specific
+  (J2 ≈ 0.55)."

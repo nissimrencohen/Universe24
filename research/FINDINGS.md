@@ -1169,6 +1169,14 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
     3.4e−4 one binding gap reopened and the other stopped binding, and the maximum became interior at fixed c (no
     binding gap, projected gradient 1e−8). By its registered rule the run is cross-branch and unscored; descriptively
     ρ = 0.26. J2's + ceiling at fixed c (0.0115) is intrinsic, not gap-set.
+  - **N106 (J0 −, gap 0.08, prospective) and the adversarial review of the "power law".** N106 stays on J0's fixed
+    four-gap face: L = −0.38610 (c-corrected) and Σλ 6.088, against the two-floor power-law prediction −0.38626 / 6.10.
+    After adversarial review the claim is narrowed: on J0's fixed face Σλ ∝ f^−2.05 (f = 0.15, 0.10, 0.08), i.e.
+    L ≈ C − A/f, which is the structurally expected envelope of an objective with a 1/gap term (T2's K ≈ 1/Δ); A/f² +
+    const or fixed k = 2 fit equally well, while exp, 1/f, linear and pole forms are excluded (errors 5e−3 to 1.2e−2).
+    On J1 the registered fit crossed a face change and hit only to 1.4e−3 (inside its c-correction); the two-floor fit
+    missed by 3.5e−3. The exponent is cluster-specific (J2 ≈ 0.55). The registered bands were wide (±0.008), so the
+    registered verdicts only rejected the pole.
   - **N103 (J1 −, gap 0.08, prospective):** a KKT minimum on the same 8-gap face as gap 0.10, L = −0.4287 (at N77's c)
     and Σλ 6.57. The power law fitted to Σλ over 0.10–0.20 (Σλ ∝ f^−1.9) predicted −0.4272 and Σλ 6.52; my pole model
     (−0.447, a branch end near 0.063) is refuted.
