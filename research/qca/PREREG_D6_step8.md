@@ -4644,3 +4644,28 @@ Review verdict: OK with amendments. All are adopted.
      - Shape dead band: "flat" if |U_C − U_B| ≤ 0.003.
   6. **Headline.** N92 alone largely decides whether the interval narrows. N93's own questions are the + slope and the
      nesting check.
+
+## N90 result (`n36_0+_D_devcm90.json`): H90 **met (gap-limited)**; H90b **finite level, L_D(J0) = −0.2892 (KKT)**
+- **dev:** −0.16061 → −0.2766 (it 40) → **−0.28946** (best, iteration 56) → −0.28918 (end).
+  - The trust region collapsed at iteration 83 (path 9.86; last rejects "no decrease" ×2).
+  - After the best row, dev rose by 2.8e−4 while the c term relaxed. The window rule's 0.0115 over the last 40
+    iterations is not a stall signal here: the run ended in a collapse.
+- **H90.**
+  - gain_D = 0.1289 (signed min). gain_D − gain_B = 0.1289 − 0.0011 = **0.128 ≥ 0.03: gap-limited.**
+  - Iteration-matched: gain_D 0.116 at iteration 40 and 0.129 at iteration 69, against gain_B 0.0011 (settled).
+- **H90b (N89 rules).** The endpoint (dev −0.28918) is a KKT minimum.
+  - 5 active gaps (at 2e−4 and 1e−4); projected gradient 9.5e−9; multipliers 4 × 0.9647 and one −1.8e−9 (zero).
+  - Same structure as the ctl90 endpoint: 4 equal multipliers plus a zero one.
+  - Min gap 0.1000000003. L_D(J0) = −0.2892 is the certified KKT value; the best row −0.28946 was not certified.
+- **Checks.**
+  - max|c − c₀| 7.7e−4 (< 1e−3, valid; c ends at 0.11266). No tracking failures.
+  - J0 swap rule: J0's ω −2.781 → −2.763, at a distance of 0.26 from the reference −2.507. The other T1 is at
+    1.459 → 1.591, a distance of 2.19. Margin ≥ 1.9 along the path: no swap.
+  - J0 is adjacent to an active gap (base rate 0.39).
+- **e49 (`n90_verify.json`, GAP 0.10, CMIN 0.06):** checks_ok True; eigenphase dev −0.2891768 against closed form
+  −0.2891770.
+- **Terms:** T2 −0.294 → −0.424 carries the move; T1 0.131 → 0.132. (a, b): (−0.120, −0.207) → (−0.138, −0.318).
+- **Cross-cluster comparison (descriptive, path-dependent).**
+  - L_D(J0) −0.2892 against L_D(J1) −0.3224, a difference of 0.033: my "within 0.05" prediction holds.
+  - − dose slopes: J0 (−0.2892 + 0.1617)/0.05 = −2.55; J1 −3.0.
+  - In both clusters the − limit is set by the gap wall. The + side gains 0.003–0.005 for the same release.
