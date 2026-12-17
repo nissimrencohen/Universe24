@@ -5031,3 +5031,26 @@ Review verdict: OK with amendments. All are adopted.
 - **Prediction (mine):** H98a, U ≈ 0.045–0.055.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N98 (fresh reviewer): go with amendments.** Shas match. Start dev 0.0357490, c 0.1130501 (Δc 1.1e−5 from
+  N74's C0), min gap 0.2000000034. No collision.
+- **Amendments adopted (before the run).**
+  1. **H98b reworded.** Along one branch the rise is ∫Σλ ≲ 0.013. Reaching 0.0825 means a switch of branch or basin (a
+     fold or a jump), not that the envelope fails along a single branch.
+  2. **Prior stated openly.** N74 (from N8end), N87 (from 9.4 away) and N84 (J1) all reached their B ceilings from far
+     starts. That favours H98b. I keep H98a as my prediction against that prior.
+  3. **Branch identity is not scored on U alone.**
+     - (i) Overlap of the active gap indices at 0.15 with N96's 9, and whether the multiplier-sign pattern persists.
+     - (ii) N74's axial signature as a classifier: all four a_j + b_j within 1e−4 of (−0.08417, −0.13707, −0.15908,
+       −0.15261), plus a uniform T shift.
+     - Note: N91 retracted the "symmetry image" reading of N87. The signature is used only as an empirical marker of
+       N74's maximum.
+  4. **Rise ratio.** ρ = (U − 0.03575)/0.0129, with 0.0129 the same-branch upper estimate. The trapezoid estimate
+     0.05 × 0.203 = 0.010 (U ≈ 0.046) is also logged. Report Σλ at 1e−4 too (N96 there: 6 active, projected gradient
+     0.008), plus rank(A) and the "ambiguous" flag.
+  5. **New class:** U < 0.040 at collapse (rise < 0.0043) is "below envelope / other wall"; report last rejects and e53.
+  6. "Intermediate" is scored only at a collapse or a settled maxit. A rising maxit within (0.060, 0.0805) is
+     inconclusive, given N74's 0.071–0.074 plateau.
+  7. **c-corrected U** for the N74 comparison: U + λ_c(c_N74 − c).
+  8. **Swap check.** e48 re-anchors REF to the start's J0 ω (−2.572). The check uses matched labels with comparator J2,
+     and the minimum J0 margin is logged.
+  9. Report |p − p_N96| and |p − p_N74| at the endpoint. maxit stays 300.
