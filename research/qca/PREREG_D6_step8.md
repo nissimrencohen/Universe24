@@ -4485,3 +4485,27 @@ Review verdict: OK with amendments. All are adopted.
 | N84 (J1 +, 0.05711) | 7 | 8.6e−9 | 0.0145 | ≤ 0 (two ~1e−10) | KKT maximum |
 | N88 (J1 −, −0.16557) | 9 | 1.3e−8 | — | all > 0 | KKT minimum (above) |
 | N83 (J0 −, −0.16061) | — | 0.118 | — | — | **not KKT** (see N90): only a lower bound on the J0 − reach |
+
+## N89 result (`n36_1+_D_devcm89.json`): H89 **met. A finite − level at gap 0.10: L_D = −0.3224** (a KKT minimum)
+- **dev:** −0.30000 → **−0.32239** (best, iteration 152). The trust region collapsed at iteration 157 (path 0.85;
+  last rejects "no decrease" ×2). Best − target = 0.678, far short of −0.95. The best-so-far moved 4e−7 over the last
+  40 iterations. Overshoot below the final dev: 9e−11.
+- **KKT (amendment 1, `kkt.py`, GAP 0.10):**
+  - At the 2e−4 threshold: 8 active gaps, projected gradient 6.7e−8 (< 1e−6), free gradient 0.340, kernel dimension 29.
+  - All multipliers are positive, in degenerate groups (3 × 0.447, 4 × 0.506, 1.002).
+  - At the 1e−4 threshold: 6 active, projected gradient 0.276. As in N88, the binding set includes gaps 1e−4 to 2e−4
+    above the floor.
+  - Min gap 0.10000000000001. This is a gap-wall level, not another wall.
+- **Checks.**
+  - max|c − c₀| is 6.6e−4 against N86's endpoint and 6.7e−4 against N77's 0.1130428: valid. c ends at 0.11255.
+  - c-corrected L_D, at a wall slope of about 0.23: about −0.3223, so the shift is about 1e−4.
+  - No tracking failures. T_omega drifts ≤ 0.08 (index 0: 0.158 → 0.124; index 1: 2.059 → 2.137). No swap
+    signature. J1 is not adjacent to an active gap.
+- **e49 (`n89_verify.json`, GAP 0.10, CMIN 0.06):** checks_ok True; eigenphase dev −0.3223902 against closed form
+  −0.3223904. c₃/c = −0.489.
+- **Terms:** T2 −0.458 → −0.476; T1 0.156 → 0.152. (a, b): (−0.054, −0.413) → (−0.066, −0.423).
+- **The − dose curve (cluster 1, c 0.113):**
+  - L_B = −0.1725 (KKT; the second minimum at −0.1656, N88) and L_D = −0.3224 (KKT).
+  - Slope (L_D − L_B)/0.05 ≈ **−3.0 per unit of gap floor**.
+  - The + ceiling's slope over the same release is +0.06 to +0.10 (N68, N78), a ratio of about 30–50.
+- **Prediction:** L_D ∈ [−0.45, −0.32]. It was met, at the edge.
