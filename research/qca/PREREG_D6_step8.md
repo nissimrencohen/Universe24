@@ -3999,3 +3999,12 @@ Review verdict: OK with amendments. All are adopted.
   Δ−/Δ+. Also the iteration and path at which the floor is first reached in each run, T1/T2, tracking, and e49
   verification if met.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N81 (fresh reviewer): sound, go with amendments.** The sha matches. Start residual (0.24527, 0),
+  c 0.19951, gap 0.1615.
+- **Amendments adopted (before the run).**
+  1. Correction: N72 first reached the 0.15 floor at iteration 7 (path 0.26), had its first rejection at iteration 18
+     (path 2.31) and plateaued at iterations 40–84 (path 3.2–3.3).
+  2. The matched path is exactly 8.198. If the − run ends before it, report Δ at its end, flagged.
+  3. Comparator Δ+: 0.013 at iteration 80 and 0.019 at path 8.20.
+  4. Predictions logged: first order about 0.02 (not replicated). N77's wall mechanism would instead give met.
+  5. Start (ballc-shrunk, |b| 0.057) and c change together, so the result is descriptive about which one matters.
