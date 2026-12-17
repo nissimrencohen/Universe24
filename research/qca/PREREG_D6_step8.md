@@ -6183,3 +6183,32 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. R₆ bands kept as registered (≤ 1.05 / [1.08, 1.19] / ≥ 1.25); the ≈ 0.01 asymmetry to the exact mapping noted.
   6. Reported: Σλ corrected to c₀ (if c moves), the c peak with its iteration, and the trust-region size there if stored.
 - **Launched** after these amendments.
+
+## N109 result (`n36_1+_G06_devcm109.json`): valid, KKT minimum on the same 8-gap face. Σλ(0.06) = **10.82**: **graded** between "power law refuted" (≤ 10.6) and "k ≈ 1.8–1.9" ([10.9, 11.4]). My prediction ("steepening") **failed**; per-group co-primary: **per-group power nearest**, but the J2 group is flat
+- **Run:** −0.430567 → −0.599185 (iteration 284, trust region collapsed, path 0.81, last rejects empty); min = end
+  (2.7e−7 moved over the last 40 iterations). Floor reached at iteration 7. max|c − c₀| **2.33e−4** at iteration 11
+  (valid). No tracking failures. Not "bar met" (ΔL far above −0.1894).
+- **KKT (unrounded labelled copy, GAP 0.06):** at 2e−4, 8 active, projected gradient 3.1e−7, all λ > 0: T1[J2]|E1/2,
+  E1/2|A2, A2|T2[J3] **0.52929** each; T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 **1.78847** each; T1|E **2.07585**.
+  Σλ **10.8176**; λ_c 2.555; σ_min 0.0466; rank 9. At 1e−4 the fit fails (6 active, projected gradient 0.75; pin
+  buffer, as for N103). A **KKT minimum**.
+- **Face (amendment 6):** the same 8 labels, all at 0.0600–0.0601 (< 0.0602), all λ > 1e−6; next gap E|T2[J1]
+  0.1134 (J1's neighbour; projected ≥ 0.110). **Same face.**
+- **H109 (Σλ):** 10.818 raw; at c₀ (∂Σλ/∂c ≈ −27, Δc −3.3e−5) 10.817; pin-buffer corrected (+0.3%) 10.85. All in the
+  gap (10.6, 10.9): **graded**, not c/buffer-sensitive. Against the c-adjusted aggregate prediction 11.10: 2.5% low.
+  Local aggregate exponent 0.08 → 0.06: ln(10.818/6.572)/ln(4/3) = **1.73** (registered aggregate 1.835).
+- **Co-primary (per-group λ, amendment 5):** measured 0.5293 / 1.7885 / 2.0758 against per-group power
+  0.673 / 1.811 / 2.292 (summed squared log error 0.068) and aggregate scaling 0.906 / 1.497 / 2.438 (0.347):
+  **per-group power nearest**. Local exponents 0.08 → 0.06: J2 group **−0.03** (registered 0.80), J0 group **2.45**
+  (2.50), T1|E **1.28** (1.62). The J0 group follows its power law to 1%; the J2 group stopped growing; T1|E slowed.
+- **ΔL (secondary):** at N103's c (0.1119482): L = −0.599185 + 2.555·3.33e−5 = **−0.59910** (trapezoid −0.59911);
+  ΔL = **−0.16853**, between a + b/f (−0.1647) and the aggregate power law (−0.1710); exp −0.1624, k = 2 −0.1753,
+  pole −0.1832. Consistent with the Σλ grade.
+- **Checks:** e49 (`n109_verify.json`, GAP 0.06, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 0, min_gap 0.0600000, fit dev −0.5991845, eig vs e38 c3 4.0e−9. Identity: J1 ω 0.0900 (0.013 from N103's
+  0.1029); comparator J3 at 2.438: no swap.
+- **Reading:** the J1 − face persists to gap 0.06. Its multiplier sum grows more slowly than any single power law
+  fitted above 0.08 (local exponent 1.83 → 1.73), because the groups diverge: the J0-coupled group keeps k ≈ 2.5 while
+  the J2 group goes flat and T1|E slows. **Post hoc (not scored):** this is qualitatively what the k = 2 mechanism
+  analysis expected for J1 (T1|E's denominator Δ_N = f + 0.136 is not ∝ f, so its exponent falls as f falls; the
+  aggregate "must drift"). The registered smooth-model test did not decide: graded.
