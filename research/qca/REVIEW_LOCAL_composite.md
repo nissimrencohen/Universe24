@@ -139,3 +139,17 @@ phase sign), p0 direct = slope formula, HF = FD at n = 2, p0_est within 0.013 at
 - SHOULD-FIX 8 (degenerate roots, swap parity, flat control): accepted. hgap < 1e-8 excluded and counted; contact swap
   parity reported; flat-coin control at 4 K.
 - SHOULD-FIX 9 (references): added, marked not checked.
+
+
+## P1b3 pre-run review (fresh reviewer, 2026-12-17) and what I changed
+Verdict: RUN WITH FIXES; "the FAIL is mostly predictable, so treat the run as a map". Verified by the reviewer:
+dc/dE = 1/(2 sin²) (dH vs finite differences 7.8e-10); p0 = 1/(2 sin²(φ/2) h′) holds for φ ∈ (π, 2π) too; no E → −E
+symmetry, so φ > π is not a duplicate. p0 → 1 anchor (contracted walk M(K), coin 46, 1 K): |μ| > 0.6 states rms 0.02.
+- MUST-FIX 1 (best of 22 correlated tries): accepted; fresh-K replication (seed 2, 8 K) before any claim.
+- MUST-FIX 2 (p0 knife edge): accepted; PASS must also hold at p0 ≥ 0.6.
+- MUST-FIX 3 (classifier tested only at φ = π/2): accepted; n = 3 refine-all comparison at π/6 and 3π/2 before the run,
+  and an audit of skipped roots with p0_cls in [0.3, 0.4) after it.
+- SHOULD-FIX 4 (re-evaluating H at E0): accepted (cached). Runtime estimate added.
+- SHOULD-FIX 5 (atomic save, duplicate assert): accepted.
+- SHOULD-FIX 6 (flat control, speed vs p0, excluded counts, swap parity, coin 17 has 4 K): accepted.
+- Not done: M(K) anchor in the code (the reviewer's value is recorded above as descriptive).
