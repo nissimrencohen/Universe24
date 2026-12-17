@@ -4248,3 +4248,23 @@ Review verdict: OK with amendments. All are adopted.
   inconclusive.
 - **Classification:** only from the signed max of dev_path; e48's `class` field is ignored.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N87 (fresh reviewer): go with amendments.**
+  - The sha matches. Start: dev0 −0.160608, (a, b) = (−0.120, −0.207), c 0.113027, 3 active gaps, J0 ω −2.781 (−2.307
+    at N74's endpoint).
+  - The start is 9.36 from N74's endpoint in p, against 5.04 for N84.
+  - No output collision. The empty `n36_0+_B_devc_back.log` was created by my monitor's `touch`; nothing was launched
+    before this review.
+  - Caveat: L is soft. N74 sat at 0.071–0.074 from iteration 60 to 100, with a smallest 40-iteration rise of 0.00275,
+    before reaching 0.0825.
+- **Amendments adopted (before the run).**
+  1. MAXIT raised to 300.
+  2. Only a trust-region collapse scores "met" or "trapped". At maxit, the run counts as settled only if the
+     best-so-far moved < 2e−4 over the last 40 iterations; otherwise it is inconclusive.
+  3. Sub-labels within met: "exact level" if |best − L| ≤ 0.002, "loose" otherwise. |best − L| is reported.
+  4. A best > L + 0.002 may also mean N74's collapse was early, not only that the result depends on the path; this is
+     stated if it occurs.
+  5. Tracking failures are reported. The run is void or inconclusive only if they appear in the last rejects before
+     collapse. J0's ω at the best point is reported against −2.307.
+  6. c at the best point is reported against N74's C0 0.1130395, along with the other clusters' (a, b) at the best
+     point, including N74's j = 3 displacement (−0.891, +0.739).
+  7. e49 on the endpoint, with E17.GAP = 0.15 and N8.CMIN = 0.06 set explicitly.
