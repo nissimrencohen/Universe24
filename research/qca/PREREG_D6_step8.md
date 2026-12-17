@@ -6336,3 +6336,19 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. Raw λ primary; c/buffer bound = 5·|Δc| + 44·(gap − 0.05); "c/buffer-sensitive" if either flips a band.
   5. Band asymmetry stated (declining spans Δk 0.27, constant 0.19); bands not changed.
 - **Launched** after these amendments.
+
+## N108r result (`n36_1+_G08_devcm108r.json`): valid. **N103 replicated** by an independent path (N77 → 0.08 directly): |ΔL| = 9e−5 at common c, same 8-gap face, groups within 1.2%
+- **Run:** −0.172485 → −0.428861 (iteration 252, trust region collapsed, path 3.82); min at iteration 232 (2.9e−7
+  moved over the last 40). max|c − c₀| **8.30e−4** at iteration 18 (valid; the registered estimate was 7.7e−4). No
+  tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.08):** at 2e−4, 8 active, projected gradient 2.2e−7; T1[J2]|E1/2, E1/2|A2,
+  A2|T2[J3] 0.527827 each; T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 0.882549 each; T1|E 1.425452; Σλ 6.5391; λ_c 1.694;
+  σ_min 0.0468; rank 9. A **KKT minimum** on N103's 8 labels (all at 0.0800–0.0801; next E|T2[J1] 0.1364). At 1e−4 the
+  fit fails (pin buffer, as N103).
+- **Score:** L at the common c 0.1130428 = −0.428861 + 1.694·(0.1130428 − 0.1130059) = **−0.428799** against N103's
+  −0.42871: |ΔL| = **8.9e−5 ≤ 5e−4**; groups 0.5278 / 0.8825 / 1.4255 against 0.534 / 0.883 / 1.438 (−1.2% / −0.05% /
+  −0.9%, within 5%): **replicated**.
+- **Checks:** e49 (`n108r_verify.json`, GAP 0.08, serialised; n42.json restored): checks_ok True, retract_move 2e−14,
+  min_gap 0.0800000, fit dev −0.4288615, eig vs e38 c3 3.5e−8. J1 ω 0.1019 (N103 0.1029): no swap.
+- **Reading:** the J1 − minimum at gap 0.08 does not depend on the path through gap 0.10; N103 and N109 (built on it)
+  stand. A replication, not a prediction (the void N108's descriptive values were known).
