@@ -3666,3 +3666,13 @@ Review verdict: OK with amendments. All are adopted.
   replicates. (a, b) went (−0.075, −0.091) → (−0.175, +0.020).
   - T1 0.164 → 0.196 and T2 −0.165 → −0.187 also trade.
 - **Bookkeeping:** max|c − c₀| 1.2e−4; no tracking failures.
+
+## N74 (own idea): F98 on the fourth cluster (j = 0), completing the set
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_SUFFIX=_devc N36_MAXIT=200 e48 n36 0 +` from N8end → `n36_0+_B_devc.json`.
+  Start (a, b) = (+0.086, −0.235), dev 0.0177; first-order ratio 0.063, cos −0.998 (N71 review).
+- **H74:** gain ≤ 0.06 is met; best dev ≥ 0.15 is refuted (significant); graded between.
+  - Stall rule on best-so-far dev: still rising if it rose > 0.002 over the last 40 iterations → inconclusive, final.
+  - Ending order: refuted → still rising → met → graded.
+- **Trade:** replicates if |Δa| and |Δb| ≥ 5·|Δ(a + b)| from start to best. Void rule max|c − c₀| > 1e−3.
+- **Prediction:** gain about 0.02 (met), trade holds. Refutation is unreachable at first order.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
