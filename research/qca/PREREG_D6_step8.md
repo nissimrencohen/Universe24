@@ -3756,3 +3756,9 @@ Review verdict: OK with amendments. All are adopted.
        gap-floor start).
      - A result ≥ 0.03 **above** N61 reads "start-dependent, N8end path worse".
   3. If stage 1 stalls, report the highest c; missing the window is inconclusive.
+- **N76 stage 1 (log; not a result).** CSTOP at c = 0.31806 after 41 rows; c₀ for stage 2 is 0.31806, 0.0013 below
+  0.3193.
+  - Stop b = (−0.066, −0.028, −0.227, −0.233), so max|b| 0.233.
+  - ω at the stage-2 start (−2.453, −0.329, 1.590, 2.252) against N61's endpoint (−2.231, −0.148, 1.343, 2.649):
+    same order, but differing by 0.18–0.40 rad, so a different family point.
+  - Stage 2 was launched automatically at 07:39Z (`n36_0+_B_ballc_c32.log`).
