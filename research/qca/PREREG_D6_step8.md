@@ -6500,3 +6500,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   was a face-change artefact. A clean prospective hit for the mechanism, a failure for my trend extrapolation. The
   mechanism now accounts for J0 (T2 at 4f) and J3 (T1[J2] at 3f); J1's T1|E (lever) and J2 (cancellation) are
   cluster-specific variants.
+
+## N117 (own idea; mechanism follow-up): J3 − at gap 0.05. Is the factor λ/(q·|κ′(3f)|) invariant, and do the near-floor J0-group gaps bind?
+- **Why.** N112 met the T1[J2] (Δ = 3f) mechanism prediction. With κ′(Δ) = ¼csc²(Δ/2), the J2-group factor
+  F = λ/(q_N·|κ′(3f)|) is 2.345 / **1.751 / 1.725** at 0.10 / 0.08 / 0.06 (0.10 on another face). If the mechanism is
+  structural, F stays ≈ 1.71–1.73 at 0.05 on the same face. At 0.06 two J0-group gaps (E1/2|T2 0.06097, G3/2|E1/2
+  0.06103) and E|E5/2 (weakly active at the floor) sit at the edge: a face change at 0.05 is a real possibility, and the
+  factor may shift if it happens.
+- **Run.** `N56_GAP=0.05 N36_OBJ=devc N36_DTARGET=-0.26 N36_START=n8_n36_3+_G06_devcm112_14.json
+  N36_SUFFIX=_G05_devcm117 N36_MAXIT=400 e56 3 +` → `n36_3+_G05_devcm117.json`. c₀ = N112's end c (0.11405808).
+  Expected L ≈ −0.224.
+- **H117a (face):** "J0-group gap binds" if E1/2|T2 or G3/2|E1/2 binds (N110 amendment 2 definition, at 2e−4; 1e−4
+  reported, pin-buffer caveat); "J2 face holds" if the binding set is N112's (J2 group + E|T2[J1], E|E5/2 weakly
+  active or binding) only. **My prediction: a J0-group gap binds.**
+- **H117b (mechanism invariant, primary):** F(0.05) = λ_J2-group/(q_N·|κ′(Δ_N)|), with q_N and Δ_N measured by
+  `k2/dec.py` (row T1[J2]) at the endpoint: "invariant" if F ∈ [1.68, 1.76] and Δ_N = 3f to 1e−4; "drifts" otherwise
+  (value reported). **Prediction: invariant (F ≈ 1.71).**
+- **H117c (level of the J2-group λ, declared low-discrimination):** mechanism with q 0.0154–0.0156: λ ≈ 1.17–1.19;
+  constant k 1.87 trend: 1.169. Reported, not scored.
+- **Rules (as N112).** Void if max|c − c₀| > 1e−3 (final; descriptive only). KKT-certified endpoint scored at 2e−4;
+  non-KKT collapse uncertified; maxit still falling inconclusive; "bar met" (d ≤ −0.26 + 1e−6) one-sided. ρ, R and
+  Σλ reported (Maxwell c-correction). e49 via the wrapper at GAP 0.05, serialised, n42.json restored. J3 swap against
+  N112's J3 ω (2.7678).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; dec.py
+  ca3134a6…e311; kktJ.py c22ad6a3…1993; start ed75618001c28838ca3f41030a912163da747676f3e9135ab6cb725d42acf951.
