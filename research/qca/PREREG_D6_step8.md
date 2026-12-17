@@ -5576,3 +5576,27 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
 - **Blindness note:** while scoring N102 I saw N103's log line at iteration 32 (dev about −0.43). N105 is on J0 +, so
   this does not inform it.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
+- **Review of N105 (fresh reviewer): go with amendments.** Shas match (labelled copy b03280a4…14fd). Reproduced: N78
+  3 active, projected gradient 2.11e−7, T1|E λ −0.03431, two zero-λ gaps at 0.10011, Σλ −0.034313, λ_c −0.179; N74
+  10 active, Σλ −0.148231 (T1|E −0.03773; others −0.01997 × 4, −0.01083, −0.00495 × 4); N68 Σλ −0.057408. With exact
+  sums **f* = 0.0849** (not 0.0851); U(f*) 0.08750 and first order 0.08793 as registered. Noise ≲ 1e−5 (N78 converged:
+  +1.7e−7 over its last 40 iterations; c-correction ≈ 1.6e−6; pin buffer ≈ 3.4e−6).
+- **Correction to the descriptive audit above:** the fall of |Σλ_+| from B to D is face-count shrinkage (J0: 10 → 3
+  active gaps), not decay of the binding multipliers. J0's one binding gap T1|E went only 0.0377 → 0.0343 (−9%), and
+  on J1 the binding pair appears to have risen (−0.0225 → −0.0277; B side not label-verified). The "approaching an
+  intrinsic ceiling" reading is therefore not supported by multiplier decay.
+- **Amendments adopted (before the run).**
+  1. **Competing per-gap model, favoured a priori by the reviewer:** continue T1|E's own multiplier linearly (slope
+     0.068 per unit, zero near f ≈ −0.40): **U(0.08) = 0.08791**, which would score "refuted". My linear-Σλ model
+     (0.08750) stays as the registered H105. Report the release floor f_r = 0.10 − (U − U_D)/0.0343 (met band ⇔
+     release between 0.088 and 0.097; refuted ⇔ T1|E still binds below 0.0837).
+  2. **Any KKT-certified endpoint is scored, whatever its status** (maxit, settled or collapse): projected gradient
+     < 1e−6 at 2e−4 with correct signs. The "settled, not scored" and budget clauses apply only to uncertified ends.
+  3. **"Interior" defined numerically:** projected gradient < 1e−6 at the 1e−4 threshold and all λ ≥ −1e−6 at 2e−4
+     (zero-λ gaps at floor + 1e−4 allowed). N78 fails this (0.0129); N102 passes (1.4e−8).
+  4. **Branch rule by label:** "met (mechanism)" requires T1|E > 0.0802 at the end. If another gap binds: "cross-face"
+     (candidates T2[J3]|E at 0.10447, λ −0.0108 at B, and the two zero-λ gaps). U > 0.0880 with a new binding gap:
+     "beyond first order".
+  5. **Logic:** met ⇒ J0 is the second cluster (after J2) with an intrinsic fixed-c + maximum. Refuted ⇒ J0's + side
+     is still gap-limited at λ ≈ 0.034 below 0.10. Level and interior/binding test are co-primary.
+- **Launched** after these amendments.
