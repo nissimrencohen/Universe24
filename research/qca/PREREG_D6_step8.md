@@ -3423,3 +3423,14 @@ Review verdict: OK with amendments. All are adopted.
   start-confounded).
   - The N66 point lies below the chord, so either the c effect is convex or part of N61's excess comes from its start.
     This cannot be separated with these runs (amendment 3).
+
+## N69 (own idea): replicate F98 / N67 on a second cluster (j = 3)
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_SUFFIX=_devc N36_MAXIT=80 e48 n36 3 +` from N8end → `n36_3+_B_devc.json`.
+  Cluster 3 starts at (a, b) = (−0.026, −0.140), so dev ≈ 0.000. c is pinned at 0.113, with gap floor 0.15.
+- **H69 (axial freeze replicates):** dev gain ≤ 0.06.
+  - Refuted if best dev ≥ 0.15. That would be a near axial null, which is significant and needs an adversarial
+    review plus independent c₃ and [111] checks.
+  - Graded in between. Same ending order as N67.
+- **Also reported:** the start Jacobian of (a, b) along the family at fixed c (cos(∇a, ∇b) and |∇(a + b)|), the (a, b)
+  path, the terms T1/T2, gaps, ω continuity and [111] at the endpoint.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
