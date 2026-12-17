@@ -3314,3 +3314,6 @@ Review verdict: OK with amendments. All are adopted.
      - A result below 0.09 would not show that N61's 0.185 came from its start.
      - Tracking failures will be reported.
 - **Frozen.** sha256 `e48_n36_37.py` = c8c19a3affa6220977dca6ea8f253b2667dd72dbe95a4b21b0f7f7d58bfd9f43 (adds N36_CSTOP; default unset, so earlier runs are unchanged).
+- **N66 stage 1 (log; not a result).** CSTOP at c = 0.19951 after 16 rows.
+  - Stage-1 max|b| at the stop is 0.158: b = (−0.129, −0.057, −0.132, −0.158), from 0.356 at the start. So the transit also reduced b.
+  - Stage 2 was launched automatically at 04:06Z: `n36_0+_B_ballc_c20.log`.
