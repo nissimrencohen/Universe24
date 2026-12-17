@@ -5710,3 +5710,38 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   Σλ ∝ f^−1.9 (fitted on 0.10–0.20) to within 1%, predicting the level to 1.5e−3. The pole near 0.063 is not
   supported; no branch end is seen at 0.08. This is a successful prospective prediction for the power law, which I
   had registered as a competitor, not as my hypothesis.
+- **Review of N106 and N107 (one fresh reviewer, blind to N99's files): both go with amendments.** Shas match;
+  neither output exists. Reproduced: ctl90 Σλ 1.67709 (four binding at 0.41927, G3/2|G3/2 zero), λ_c 0.577, σ_min
+  0.0414; N90 Σλ 3.85867 (same five labels, 4 × 0.96467), λ_c 0.827, σ_min 0.0401; N94b binding T1[J2]|E1/2, E1/2|A2,
+  A2|T2[J3] 0.41322 each, T2[J3]|E 0.20489, T1|E 0.03813, E|T2[J1] 0.03303 (zero: E|E5/2, A1|G3/2, G3/2|E1/2, E1/2|T2),
+  Σλ 1.51571, λ_c −1.506. All prediction arithmetic reproduced (out-of-sample log midpoint 0.9975; N107 R 1.15 ⇔
+  −0.13604, R 1.30 ⇔ −0.14058; drift 8.19e−4).
+- **Disclosures before launch.** N103 finished and was scored ("power law favoured") after this review was requested
+  and before N106/N107 launch; the reviewer had not seen it. Of N99 I have seen only progress lines (norm_rt 1.0058 at
+  iteration 54, 1.005 at iteration 83, i.e. dev near 0), not its endpoint, Σλ or KKT state. Earlier I saw N103's log at
+  iteration 32 (about −0.43).
+- **N106 amendments adopted.**
+  1. **Fixed face** = the four labels with λ > 0 at 2e−4, G3/2|G3/2 λ ≥ 0, and no other gap with λ > 1e−6. Otherwise
+     "cross-face": L reported, H106 not scored (a new constraint biases L upward, against the pole). Candidates:
+     E5/2|G3/2 (0.1120 at D, moving ~0.85 per unit floor drop), T2[J1]|E5/2 0.1229, E1/2|A2 0.1334.
+  2. The "5.0" Σλ alternative is dropped; Σλ co-primary compares power 6.10 and pole 8.04 (log midpoint 7.00). Both
+     co-primaries mostly measure ρ = Σλ(0.08)/Σλ_D. If L and Σλ disagree: "split", reported, not met.
+  3. A pole hit picks the functional form only; σ_min is flat (0.0414 → 0.0401), so it would not show a branch end.
+     σ_min at 0.08 reported.
+  4. Also report the pin-buffer-corrected L_fc = L − Σλᵢ(gᵢ − 0.08) (up to ≈ 8e−4, one-sided toward "power"); either
+     correction flipping a bar gives "graded (c- or buffer-sensitive)".
+  5. L > −0.3660: "short of first order (under-converged)".
+  6. **N99 out-of-sample: probably not scorable**, stated now: six inactive gaps at ctl90 lie in 0.1535–0.1838 (< 0.20)
+     and N99 starts from N8end. "Same face" means exactly the four binding and no other λ > 1e−6. Add "neither" if
+     Σλ_C ∉ [0.865, 1.150]. The pole's 1.071 nearly equals N99's own forecast 1.06, so a hit is not independent support.
+  7. J0 swap reported against −2.438 and N90 amendment 4's −2.507; e49 with CMIN 0.06 explicitly.
+- **N107 amendments adopted.**
+  1. **Bars realigned** (R ≈ ρ ln ρ/(ρ − 1); J2 check ρ 1.064 → R 1.031, measured 1.03): **flat** if R ≤ 1.10
+     (ρ ≤ 1.22); **power-like growth** if R ∈ [1.18, 1.33]; **pole-like** if R ≥ 1.33; graded otherwise. Σλ bars on the
+     same ρ values; disagreement → "split". My prediction "grows" now means R ≥ 1.18.
+  2. **DTARGET −0.4** (environment only) to keep c drift −(d − T)·λ_c/1600 under the bar up to λ_c ≈ 6 (≈ 2.4e−4 at
+     λ_c 1.5); KKT certification does not depend on T. c-correction (≈ 0.04 in R) reported; c-sensitive label applies.
+  3. Face rule by the six binding labels above; a zero-λ gap turning positive or a new gap is "face change", reported,
+     with R still scored. Pin buffer ≈ 9e−5 (0.003 in R).
+  4. "Like J0/J1" refers only to the numeric bars.
+- **Launched** after these amendments.
