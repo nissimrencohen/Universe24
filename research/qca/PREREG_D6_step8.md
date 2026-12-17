@@ -5054,3 +5054,25 @@ Review verdict: OK with amendments. All are adopted.
   8. **Swap check.** e48 re-anchors REF to the start's J0 ω (−2.572). The check uses matched labels with comparator J2,
      and the minimum J0 margin is logged.
   9. Report |p − p_N96| and |p − p_N74| at the endpoint. maxit stays 300.
+
+## N94(b) result (`n36_3+_D_devcm94.json`): H94 **met, provisional** (gain_D − gain_B = 0.049); H94b **finite KKT level, L_D(J3) = −0.1012**. My prediction (≥ 0.08) **failed**
+- **dev:** −0.05152 → **−0.10117** (best, iteration 169). The trust region collapsed at iteration 171 (path 5.75; last
+  rejects "no decrease"). The best-so-far moved 2.2e−5 over the last 40 iterations.
+- **H94:** gain_D 0.0497 − gain_B 0.0004 = **0.049 ≥ 0.03: gap-limited.** This is provisional (amendment 3): L_B(J3)
+  is uncertified (N94a non-KKT), so gain_B is a lower bound.
+- **H94b (KKT, `e54`, GAP 0.10):**
+  - 10 active gaps at 2e−4; projected gradient 4.9e−9; all multipliers ≥ 0 (3 × 0.413, 0.205, 0.038, 0.033, and four
+    ≤ 5e−9 counted as zero).
+  - Σλ = 1.516. At 1e−4: 4 active, projected gradient 0.097.
+  - Min gap 0.1000000224.
+- **Checks.**
+  - max|c − c₀| (c₀ = 0.113118) is 8.5e−4: valid, but close to the 1e−3 bar. Cumulative drift from N8end 9.2e−4.
+  - No tracking failures.
+  - J3 (matched) ω 2.677, 0.39 from the reference 2.291; J1 (comparator) is at −0.160, 2.45 away. No swap.
+  - J3 is adjacent to an active gap.
+- **e49 (`n94_verify.json`, GAP 0.10):** checks_ok True; eigenphase dev −0.1011748 against closed form.
+- **Terms:** T2 −0.179 → −0.229 carries the move; T1 0.126 → 0.125. (a, b): (−0.231, +0.013) → (−0.241, −0.027).
+- **Envelope (descriptive only; N94b was excluded from scoring).** ½(Σλ_B 0.643 [uncertified point] + Σλ_D 1.516) =
+  1.08 per unit, giving a predicted gain of 0.054 against 0.0497 measured.
+- **− dose slopes over 0.15 → 0.10, all four clusters (descriptive):** J1 3.0, J0 2.55, J3 ≈ 0.99 (provisional),
+  J2 0.64 per unit. Every cluster is gap-limited on the − side, with strengths differing about 5×.
