@@ -4909,3 +4909,47 @@ Review verdict: OK with amendments. All are adopted.
 - **Cross-cluster − dose slopes over 0.15 → 0.10 (descriptive):** J1 3.0, J0 2.55, J2 **0.64** per unit.
   - Gap-limitation holds on all three certified clusters, but its strength varies about 5× between clusters.
   - My band assumed J0/J1-like slopes, which is why it failed.
+
+## Envelope check (descriptive, retrospective): the dose slopes equal the sums of the KKT gap multipliers
+- **Rationale.** By the envelope theorem, the derivative of a constrained optimum's value with respect to the floor of
+  active constraints gap_i ≥ floor equals Σλ_i. So dL/dfloor = Σλ.
+- **Method.** Σλ at each certified endpoint comes from `e54` at the 2e−4 threshold. The trapezoid prediction
+  ½(Σλ_lo + Σλ_hi) is compared with the measured slope ΔL/Δfloor.
+- **Results.**
+
+| Cluster, side | Floors | Σλ at each floor | Trapezoid | Measured | Note |
+|---|---|---|---|---|---|
+| J1 − | 0.15 → 0.10 | 1.865, 4.364 | 3.11 | 3.00 | |
+| J1 − | 0.20 → 0.15 | 1.178, 1.865 | 1.52 | 1.22 | |
+| J0 − | 0.15 → 0.10 | 1.677, 3.859 | 2.77 | 2.55 | |
+| J2 − | 0.15 → 0.10 | 0.572, 0.713 | 0.64 | 0.64 | |
+| J1 + | 0.15 → 0.10 | −0.161, −0.057 | 0.109 | 0.052 | U rises as the floor falls |
+| J1 + | 0.20 → 0.15 | −0.1735, −0.161 | 0.167 | 0.120 | |
+
+  - For reference, J0 + at 0.15 (N74): Σλ = −0.148.
+- **Reading.**
+  - The size of the gap-floor dependence is set by the multiplier sums. On the − side they are 0.6–4.4; on the + side
+    0.06–0.17.
+  - So the one-sided freeze is a statement that the + optimum's active gaps carry 10–30× smaller multipliers.
+  - Agreement is within 0–25% on the − side. On the + side it is within a factor of 2; those slopes are tiny and the
+    endpoints lie on different branches (path-dependent, multiple minima).
+- **N94b and N96 are excluded from any prospective envelope scoring.** I had already looked at their in-progress log
+  values (approximate dev from norm_rt) before this idea, so a prediction for them would not be blind.
+
+## N97 (own idea): prospective envelope test. The J2 − level at gap 0.20
+- **Run.** `N36_OBJ=devc N36_DTARGET=-1.0 N36_FLOOR=C N36_SUFFIX=_devcm97 N36_MAXIT=300 e48 n36 2 +` from N8end →
+  `n36_2+_C_devcm97.json`. This is single-stage from N8end, like N80 at floor B.
+- **Envelope prediction (first order, from N80's multipliers alone):** L_C(J2) ≈ L_B + 0.05·Σλ_B = −0.1133 +
+  0.05 × 0.572 = **−0.0847**.
+- **H97 (envelope holds):** the certified KKT level satisfies |L_C + 0.0847| ≤ 0.015.
+  - The tolerance allows the J1 C → B trapezoid deviation (0.007 at this scale) plus the inter-minimum spread seen in
+    N88 (0.007).
+  - "Refuted" if |L_C + 0.0847| > 0.03; graded between.
+  - Also reported: the trapezoid ½(Σλ_C + Σλ_B) and its own prediction.
+- **Certification and rules:** as in N95. `e54` at GAP 0.20, both thresholds, NNLS rule per N96 amendment 5.
+  - J2 swap: reference 1.4567, comparator J0.
+  - Void if max|c − c₀| > 1e−3, on tracking failures among the last rejects, or on preflight or "cone count changed".
+  - A non-KKT end gives "uncertified": H97 is not scored, only reported.
+  - e49 at GAP 0.20, serialised; e53.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
