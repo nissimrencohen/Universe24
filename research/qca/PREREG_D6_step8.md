@@ -4798,3 +4798,22 @@ Review verdict: OK with amendments. All are adopted.
   J2's smaller B-side move suggests the lower end.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N95 (fresh reviewer): go with amendments.**
+  - Shas match. Start dev_J2 −0.1132762, c 0.1130584, min gap 0.15 + 6e−15, status maxit (not a collapse).
+  - At N8end, matched() ω is [−2.438, −0.437, 1.4567, 2.291]. No collisions.
+- **Amendments adopted (before the run).**
+  1. **Skip rationale replaced.**
+     - At 2e−4: 10 active gaps; A = [c; gaps] has full rank 11 (smallest singular value 0.016); projected gradient
+       8.2e−9. Exhaustive-subset NNLS (c free) gives residual 8.5e−9.
+     - At 1e−4: 7 active, projected gradient 0.0056. Three gaps are held at GAP + 1e−4 by the pin buffer.
+     - gain_B ≡ 0 rests on this certification, not on a run (N80 ended at maxit).
+     - Caveat: two zero-multiplier gaps make the certificate first-order only. Any second-order B-side slide is far
+       below the 0.03 bar.
+  2. d0 = −0.1132762 and c₀ = 0.1130584. Cumulative drift from N8end's 0.1130428 is also reported.
+  3. N94 amendments 2 and 5 apply: certify at 2e−4, report 1e−4, name the pin-buffer gaps. "Settled" is a classification
+     only.
+  4. **Swap rule:** reference 1.4567, comparator J0 (−2.438 at N8end, −2.810 at the start); the minimum margin is
+     reported. J3 (T2), 0.45 from J2, is reported descriptively only.
+  5. Cross-cluster slope comparisons are descriptive (two stages here, three for J1). The prediction is scored on the
+     band 0.08–0.15 only.
+  6. N95 takes the fourth slot; its e49 call is serialised.
