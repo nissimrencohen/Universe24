@@ -4170,3 +4170,62 @@ Review verdict: OK with amendments. All are adopted.
 - **Prediction (mine):** gap-limited, gain about 0.04. N83's endpoint gap sits on the floor to 1e−10, and F93 shows the −
   drift grows superlinearly as the floor falls.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N86 (fresh reviewer): go with amendments.**
+  - The sha matches. Start: dev −0.172485, c 0.113039, min gap 0.150077, 9 gaps below 0.1502.
+  - CMIN is 0.06 at both floors, so the only change is GAP 0.15 → 0.10.
+  - DTARGET −0.3 is needed: at −0.2 the gain is capped at 0.0275.
+- **Amendments adopted (before the run).**
+  1. "Why" corrected. A gap-limited − side means the − reach is set by the floor, so the asymmetry would widen rather
+     than be an artefact. N83's gap is now logged below.
+  2. **First-order prediction, logged** (scratch script, same method as N68):
+     - The free fixed-c gradient is 0.107. With the active gaps pinned it is 5e−9, so the wall blocks descent.
+     - Along the free descent, the first gap reaches 0.10 after a step of 0.268, giving a first-order gain of
+       **0.029**: 0.57 per unit of floor release, against about 0.03 for the + side (N68).
+     - The prediction sits on the 0.03 bar, so a "met" or a "graded" result alone says little. The informative number
+       is the release ratio, about 20× the + side's.
+  3. Classify only from the signed min of dev_path; ignore e48's `class` field and its "target" log line.
+  4. MAXIT raised to 200.
+  5. Report max|c − c₀| and a c-corrected gain. If the result lands in the graded band, or within 0.005 of a bar, run a
+     floor-B control with DTARGET −0.3 from the same start; gap attribution is then gain_D − gain_B.
+  6. Report the last rejects. A stop with min gap > 0.1002 is "limited by another wall". Report the number of gaps
+     below GAP + 2e−4 at the start (0.15) and at the end (0.10).
+  7. Tracking failures > 0 or a J identity swap voids the run.
+  8. e49 at the floor-D settings (gap 0.10, CMIN 0.06).
+
+## N83 result (`n36_0+_B_devcm.json`): H83 **met, one-sided** (Δ− ≈ 3× Δ+ on cluster 0)
+- **dev:** 0.0177 → −0.1547 (it 80) → −0.16061 (end, iteration 200, maxit, path 16.03).
+  - Window stall rule: the best-so-far changed 6e−5 over the last 40 iterations, so the run is settled, not cut short.
+- **Δ = 0.178: met.**
+- **Matched comparisons with N74 (+):**
+  - Iteration 80: Δ− 0.172 against Δ+ 0.0552, ratio **3.1**.
+  - End of run: path 16.03, short of 19.88, flagged per amendment 2. Δ− 0.178 against Δ+ 0.0648, ratio **2.75**.
+  - Both ratios are ≥ 2, so the label is "one-sided". The logged first-order prediction (ratio ≈ 1) fails.
+- **Terms:** T2 −0.130 → −0.294 carries the move; T1 0.145 → 0.131. (a, b): (0.086, −0.235) → (−0.120, −0.207). a
+  carries it: no b trade.
+- **Checks:** max|c − c₀| 2.3e−4 (valid). No tracking failures.
+- **e49 (`n83_verify.json`):** checks_ok True; retraction move 3e−11; eigenphase dev −0.160609 against closed form
+  −0.160608.
+  - **Implementation error (mine):** the first e49 call imported verify() without setting E17.GAP and N8.CMIN. The
+    module defaults (0.25, 0.10) were used, the retraction move came out 2.2, and checks_ok was False. It was rerun
+    with (0.15, 0.06). n42.json was restored both times.
+- **H82 case 3 (frozen e53):** 3 active gaps, J0 **adjacent** (base rate 0.28).
+  - **H82 is refuted:** 2 of 3 − endpoints (N80, N83) are adjacent to an active gap.
+  - Gap adjacency does not separate the − runs from the + runs. The exploratory pattern was chance, as the base-rate
+    check warned.
+
+## N84 result (`n36_1+_B_devc_back.json`): H84 **met. The fixed-c + ceiling is a level**, reached to 5e−4 from the opposite side
+- **dev:** −0.17248 → **+0.05711** (best, iteration 132). The trust region collapsed at iteration 134 (path 13.97,
+  last reject "no decrease").
+  - The best-so-far moved 2e−6 over the last 40 iterations: not rising.
+- **Classification:** level. Best 0.0571 lies in [0.04, 0.07]. N67's ceiling, approached from below at the same c,
+  was 0.05662.
+  - Recovery fraction (best − d0)/(0.057 − d0) = **1.000**.
+- **It is a different point.**
+  - |p_N84 − p_N67| = 3.87, against |p_N67 − p_N77| = 5.04.
+  - (a, b) = (−0.046, −0.063), against N67's (−0.001, −0.109).
+  - So the ceiling is a level of the constrained set (the gap-floor wall), not a single reachable point and not path
+    memory.
+  - T2: −0.082 here against −0.071 at N67.
+- **Checks:** max|c − c₀| 5e−4 (valid). No tracking failures. Min gap 0.150000006, with 7 active gaps. J1 is not
+  adjacent to an active gap (base rate 0.61).
+- **Not tested:** e49 was not registered for N84.
