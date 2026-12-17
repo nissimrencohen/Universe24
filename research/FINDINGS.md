@@ -1206,14 +1206,14 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   across the clusters at this start.
   Floor B, one start each.
 
+- **N110 (J0 − at gap 0.07):** the predicted face change (E5/2|G3/2 binding) **failed**: that gap rose to 0.0816
+  (non-monotone margin). The four-gap face persists, four equal λ 1.997 (per-gap exponent 2.04, as the T2 mechanism
+  predicts); c-corrected L −0.45624 against the fixed-face extrapolation −0.4564 ± 0.0002 (a + b/f² −0.4562):
+  consistent, not discriminating. Σλ 7.99.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
 - N43 (partial, interrupted): starting from dev −0.176, the + direction climbs back only to +0.017 and stalls.
 - N51: the U1-only cone plateau is 0.0677 / 0.0613 / 0.0573 at gap floors 0.25 / 0.15 / 0.10 (ℓ₈). That is linear in
   the gap and extrapolates to about 0.05 at gap 0.
-
-- **N110 (J0 − at gap 0.07):** the predicted face change (E5/2|G3/2 binding) **failed**: that gap rose to 0.0816
-  (non-monotone margin). The four-gap face persists, four equal λ 1.997 (per-gap exponent 2.04, as the T2 mechanism
-  predicts); c-corrected L −0.45624 against the fixed-face extrapolation −0.4564 ± 0.0002 (a + b/f² −0.4562):
-  consistent, not discriminating. Σλ 7.99.
