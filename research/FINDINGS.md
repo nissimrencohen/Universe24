@@ -1148,6 +1148,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - The obstruction to an axial null (+1/6) is not relieved by any gap floor tested.
 - **N90 replicates this on cluster 0.** The KKT − level is −0.1617 at gap 0.15 (ctl90) and −0.2892 at gap 0.10
   (e49-verified), a slope of −2.55. Both endpoints show 5 active gaps with 4 equal multipliers.
+- **N95 (cluster 2):** the KKT − level moves −0.1133 → −0.1454 from gap 0.15 to 0.10, a slope of 0.64 per unit. That
+  is gap-limited, but only just past the bar (0.032 against 0.03), and about 5× weaker than on clusters 0 and 1. My
+  prediction band (0.08–0.15) failed.
 - **N82 (gap adjacency predicts the side) is refuted.** 2 of 3 − endpoints are adjacent to an active gap.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
