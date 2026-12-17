@@ -6352,3 +6352,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   min_gap 0.0800000, fit dev −0.4288615, eig vs e38 c3 3.5e−8. J1 ω 0.1019 (N103 0.1029): no swap.
 - **Reading:** the J1 − minimum at gap 0.08 does not depend on the path through gap 0.10; N103 and N109 (built on it)
   stand. A replication, not a prediction (the void N108's descriptive values were known).
+
+## N115 (own idea; risky extrapolation): is J0's − level unbounded as the gap closes? J0 − at gap 0.04 (blind to N113)
+- **Why.** On J0's fixed face the four equal multipliers grow as f^−2.04 (0.15 → 0.07), so L(f) ≈ L∞ − b/f with no
+  floor: the axial value would be drivable arbitrarily far below 1/6 as the spectral gap closes. A large step (0.07 →
+  0.04, T2 spacing 4f 0.28 → 0.16) tests whether the f^−2 law holds far outside the fitted range or saturates.
+  Registered while N113 (0.05) is running and unseen.
+- **Face margins (labelled e54 copy, J0 − endpoints at 0.15 / 0.10 / 0.08 / 0.07):** E1/2|A2 +0.0035 / +0.0334 /
+  +0.0332 / +0.0392; T2[J1]|E5/2 +0.0159 / +0.0229 / +0.0533 / +0.0493; E5/2|G3/2 +0.0046 / +0.0120 / +0.0004 / +0.0116
+  (spinor|spinor, structurally λ ≈ 0); G3/2|G3/2 on the floor with λ ≈ 0. Tensor-adjacent margins are not shrinking.
+- **Run.** `N56_GAP=0.04 N36_OBJ=devc N36_DTARGET=-0.95 N36_START=n8_n36_0+_G07_devcm110_14.json
+  N36_SUFFIX=_G04_devcm115 N36_MAXIT=400 e56 0 +` → `n36_0+_G04_devcm115.json`. c₀ = 0.11223692. Start d − T ≈ 0.49:
+  c peak projected ≈ 6e−4 (void risk ≈ 20%); **one rerun pre-declared on void** (DTARGET −0.92, suffix
+  `_G04_devcm115r`), its void final.
+- **Predictions (from N110: per-gap 1.99709, Σλ 7.98838, raw L −0.456280 at c₀; ratio 1.75):** per-gap λ(0.04):
+  k = 2 → 6.116; k = 2.02 → 6.185; k = 2.04 → 6.252. L(0.04): k = 2 −0.8756; k = 2.04 −0.8808.
+- **H115a (face, low information, stated):** "persists" if exactly the four bind (N110 amendment 2 definition), equal to
+  1e−4 relative; a tensor-adjacent label binding = "face change". **Prediction: persists.**
+- **H115b (primary, mean per-gap λ at 2e−4, c-corrected if λ's c-slope is estimable, else raw with bound):**
+  "f^−2 continues" if ∈ [5.80, 6.60] (k 1.90–2.10); "slowing / saturating" if ≤ 5.50 (k ≤ 1.81); "steeper" if ≥ 7.00
+  (k ≥ 2.24); graded between. **Prediction: f^−2 continues, 6.20 ± 0.05 (slowly drifting local k ≈ 2.02).**
+- **H115c (sharp, nearest of three):** k = 2 (6.116), k = 2.02 (6.185), k = 2.04 (6.252); midpoints 6.150 / 6.218.
+- **Rules (as N113).** Void if max|c − c₀| > 1e−3. KKT-certified endpoint scored; non-KKT collapse uncertified; maxit
+  still falling inconclusive; "bar met" (d ≤ −0.95 + 1e−6) → "beyond −0.95, one-sided" (H115b then "steeper or
+  unbounded, uncertified"). e49 via the wrapper at GAP 0.04, CMIN 0.06, serialised, n42.json restored. J0 swap against
+  N110's J0 ω (−2.7579). Mechanism diagnostics (dec.py: q_T2, w/Δ, κ_T2) reported.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; dec.py
+  ca3134a6…e311; start 731e0338…95b4.
