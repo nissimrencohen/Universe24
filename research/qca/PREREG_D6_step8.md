@@ -4229,3 +4229,22 @@ Review verdict: OK with amendments. All are adopted.
 - **Checks:** max|c − c₀| 5e−4 (valid). No tracking failures. Min gap 0.150000006, with 7 active gaps. J1 is not
   adjacent to an active gap (base rate 0.61).
 - **Not tested:** e49 was not registered for N84.
+
+## N87 (own idea): replication of N84 on cluster 0 (is the J0 + ceiling also a level?)
+- **Why.** N84 showed the J1 + ceiling is a level, reached to 5e−4 from the − endpoint at a different point. J0 has the
+  largest + move (N74, ceiling 0.08250 after a 19.9 path) and the most nearly one-sided − move (N83). A second cluster
+  tests whether "ceiling = level" generalises.
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_START=n8_n36_0+_B_devcm_14.json N36_SUFFIX=_devc_back N36_MAXIT=200 e48 n36 0 +`
+  → `n36_0+_B_devc_back.json`. Target +1/6, c pinned at 0.11303, start dev −0.16061 (N83's endpoint).
+- **H87 (level).** N84's offsets are applied around N74's ceiling L = 0.08250:
+  - met if best ∈ [L − 0.017, L + 0.013] = [0.0655, 0.0955] and not rising;
+  - trapped (hysteresis) if best < 0.0655 at collapse; report the limiting gaps (e53);
+  - graded if 0.0955–0.1255;
+  - refuted (path-dependent) if ≥ 0.1255;
+  - inconclusive if at maxit the best-so-far max rose > 0.002 over the last 40 iterations.
+  - Void if max|c − c₀| > 1e−3, or if there are tracking failures.
+- **Reported:** recovery fraction (best − d0)/(L − d0); the distance in p to N74's endpoint; (a, b); T1/T2.
+- **Prediction (mine):** met, recovery about 1. N74 itself took 186 iterations, so maxit 200 from further away risks an
+  inconclusive.
+- **Classification:** only from the signed max of dev_path; e48's `class` field is ignored.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
