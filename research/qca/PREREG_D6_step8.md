@@ -5745,3 +5745,21 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
      with R still scored. Pin buffer ≈ 9e−5 (0.003 in R).
   4. "Like J0/J1" refers only to the numeric bars.
 - **Launched** after these amendments.
+
+## N108 (verification of N103 by an independent path): J1 − at gap 0.08 started from N77's floor-B minimum
+- **Why.** N103 is a prospective hit for the power-law Σλ model (L −0.4287 at N77's c, Σλ 6.57). It started from N89,
+  itself reached from N77 via N86. A descent from N77 directly at gap 0.08 (skipping 0.10) tests that the gap-0.08
+  minimum on this face does not depend on the path.
+- **Run.** `N56_GAP=0.08 N36_OBJ=devc N36_DTARGET=-1.0 N36_START=n8_n36_1+_B_devcm_14.json N36_SUFFIX=_G08_devcm108
+  N36_MAXIT=400 e56 1 +` → `n36_1+_G08_devcm108.json`. c₀ = N77's endpoint c (0.1130428), which is also the common c.
+- **H108 (path-independent):** a KKT minimum on N103's 8-gap face (same labels, no other λ > 1e−6) with c-corrected
+  L within **2e−3** of −0.42871 and Σλ within 5% of 6.572: **replicated**. A KKT minimum on another face: "second
+  minimum" (reported; N103 stands but is not unique). |ΔL| > 2e−3 on the same face: "not replicated" (would indicate a
+  c-correction or convergence problem in N103).
+- **Rules (as N103 with its amendments).** Void if max|c − c₀| > 1e−3 (N77 → N89 drift was 4.9e−4; the larger move here
+  may approach the bar: a void is "uncertified (void)", and a rerun with DTARGET −0.6 is pre-registered for that case),
+  tracking failures, preflight or "cone count changed". Non-KKT collapse: uncertified. Maxit while still falling:
+  inconclusive. c-corrected L with λ_c from the labelled printing copy; e49 at GAP 0.08 (CMIN 0.06, serialised,
+  n42.json restored). J1 swap against −0.437 and N103's J1 ω (0.1029).
+- **Prediction (mine):** replicated.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
