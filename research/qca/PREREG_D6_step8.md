@@ -6684,3 +6684,28 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   (0.0867).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; kktJ.py
   c22ad6a3…1993; dec.py ca3134a6…e311; start 129235d09d47c1236b81c1bd5ea00709d029a0cc882789a6e67d287aaec8b68d.
+- **Review of N119 (one fresh reviewer, blind to N116–N118): go with amendments.** Shas match (start 129235d0…b68d);
+  models reproduced (0.3114 / 0.2403 / 0.3193 / 0.2020; cubic release 0.0338; ln f fits 0.175 quadratic, 0.287 linear).
+  **Why the J2 group fell** (kktJ JJ 1 NEAR T1, per 3 gaps at 0.10 / 0.08 / 0.06 / 0.05): group 1.340 / 1.603 / 1.588 /
+  1.261; the fall is diagN −0.290 plus crossN −0.037. diagN ≈ −q·dκ − κ·dq; −κ·dq stays positive (0.12 → 0.32), −q·dκ
+  flips (+0.38 / +0.33 / +0.10 / −0.21) because the J2 group's lever on Δ_N changes sign (+0.130 / +0.077 / +0.014 /
+  −0.023 per gap; zero near f ≈ 0.056), amplified by κ′ (−14.6 → −42.6). A 2π-sum effect: all 8 gaps move Δ_N by ≈ 2
+  while 4·(J0 lever) + (T1|E lever) grows 1.66 → 2.23, so the J2 group gets the negative remainder. Not a cross term
+  with the J0 group (+0.13 → +0.28). **Gauge caveat:** the split uses the pinv (minimum-norm) direction; only total λ is
+  invariant; lever and diag/cross are descriptive. **Reviewer's mechanism prediction at 0.04:** lever −0.060 to −0.064,
+  Δ_N 0.133–0.134, κ′ ≈ −56, diagN −0.41 to −0.49, crossN ≈ 0.96 → per-gap λ **0.18 ± 0.05** (0.14–0.24); P(near release
+  < 0.12) ≈ 15%, released ≈ 5–10% (zero crossing projected 0.030–0.034). Face risk low (E|T2[J1] → 0.093). Void risk
+  ≈ 20–30% (peaks ran 1.16–1.34× the balance model; N116 fit 8.7e−4). The 1e−4 KKT failure is a strict-`<` threshold
+  artefact at gaps sitting at exactly +1.000e−4 (λ bias ≤ 0.003). Error budget ≈ ±0.01 (c, buffer, path).
+- **Amendments adopted (before the run).**
+  1. **Reviewer's mechanism prediction registered** (gauge disclosed): λ 0.18 (0.14–0.24), lever ∈ [−0.075, −0.05],
+     Δ_N ∈ [0.131, 0.136], diagN < 0, crossN ≈ 0.96, E|T2[J1] ≈ 0.093. **Co-primary, nearest wins** among: linear
+     0.311, quadratic-3pt 0.240 (mine), quadratic-4pt 0.319, cubic 0.202, mechanism 0.18 (on log error).
+  2. "Edge-sensitive" label if within 0.01 of a bin edge.
+  3. One threshold: binding / released at gap ≤ / > floor + 2e−4 (face rule changed from 1.5e−4); KKT also run at
+     1.5e−4 (should agree to 1e−3); per-gap offsets reported.
+  4. **One rerun pre-declared on void** with DTARGET −0.93 (d − T ≈ 0.20, as N114), its void final. −0.98 kept as the
+     one-sided "bar met".
+  5. Cubic release point 0.034 and ln f fits (0.175 / 0.287) stated.
+  6. If the group releases: T1|E, J0 group, L and the first released gap reported (the three λ are equal to 1e−6).
+- **Launched** after these amendments.
