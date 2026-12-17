@@ -3639,3 +3639,14 @@ Review verdict: OK with amendments. All are adopted.
   - Inconclusive if stage 1 misses the window.
 - **Reported:** as N66; also whether the J = 0 cluster index is the same physical cluster as in N66 (by ω).
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
+- **Review of N73 (fresh reviewer): approve with amendments.** Bars are fair (0.015 ≈ 3× noise).
+  - Start: c 0.3193, max|b| 0.195 (j = 2), min gap 0.150 with 8 gaps < 0.16.
+  - c can go down: the c gradient is 0.0182 of 0.0188 with the near-floor gaps held, but it is slow (|∇c| 0.019
+    against 0.041–0.052 for N66).
+  - T ω are (−2.231, −0.148, 1.343, 2.649) against N66's start (−2.438, −0.437, 1.457, 2.291): same ascending order,
+    but J = 0 differs by 0.24 > TOL.
+- **Amendments adopted (before the run).**
+  1. Stage-1 MAXIT is 200. Missing the window remains inconclusive.
+  2. If stage 2 ends before 40 iterations, the stall rule applies to the whole run.
+  3. Report all four ω at the stage-2 start against `stop_c20s1.json`. Rank match is not identity.
+  4. Report stage-1 max|b| at the stop.
