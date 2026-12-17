@@ -3273,3 +3273,13 @@ Review verdict: OK with amendments. All are adopted.
 3. **Ending order:** refuted (≤ 0.02) → still falling → floor → met → graded.
 4. **Reported:** the ℓ₂ norm, cluster ω (post hoc at the endpoint) and the swap flag; only j = 1 is tracked. `class`
    is ignored.
+
+## N61 result (`n36_0+_B_ballc_L.json`, c pinned at 0.319): H61 **met**. Isotropy is not easier at large c (best 0.185)
+- max_j |b_j|: 0.408 → 0.289 (it 10) → 0.209 (it 20) → **0.185** (it 32), then 0.195 to the end (maxit 100, path 7.20).
+  Rate per unit path: mid +0.0059, late +0.0007, so it stalled (slightly rising after the best point). Fractional
+  drop 55% (N59: 66%). max|c − c₀| 0.0012; min gap at the 0.15 floor. No tracking failures; largest |Δb_j| step 0.029.
+- **Best point (a_j, b_j, a_j + b_j):** (−0.050, −0.082, −0.132), (−0.146, +0.014, −0.133), (+0.011, −0.185, −0.174),
+  (−0.055, −0.121, −0.176). j = 2 holds out again, now with j = 3.
+- **Reading (confounded, amendment 5).** At c 0.319, from a deep − start (two clusters with a + b ≈ −0.34) that is
+  already gap-bound, the joint anisotropy stalls at 0.185, more than twice N59's 0.079 at c 0.113. The axial values
+  a_j + b_j return toward −1/6 (−0.13 to −0.18) along the way.
