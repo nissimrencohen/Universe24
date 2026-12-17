@@ -3877,3 +3877,16 @@ Review verdict: OK with amendments. All are adopted.
   - The joint isotropy floor is a function of c: 0.079 / 0.099–0.107 / 0.146 / 0.173–0.185 at c 0.113 / 0.20 /
     0.255 / 0.32, rising convexly.
   - N61's value was not start-inflated.
+
+## N79 (own idea): low-c end of the joint isotropy floor (c = 0.07)
+- **Run (two-stage).**
+  - Stage 1: `N36_OBJ=ballc N36_FLOOR=B N36_C0=0.07 N36_CSTOP=0.002 N36_SUFFIX=_c07s1 N36_MAXIT=200 e48 n36 0 +` from
+    N8end.
+  - Stage 2: `N36_OBJ=ballc N36_FLOOR=B N36_START=stop_c07s1[_r].json N36_SUFFIX=_ballc_c07 N36_MAXIT=100 e48 n36 0 +`.
+    The `_r` (retract-to-convergence) step applies if the preflight fails, as in N76.
+- **H79 (the floor keeps falling at low c):** best stage-2 max|b| (|c − 0.07| ≤ 0.01) ≤ 0.065.
+  - Refuted (the floor saturates at low c) if ≥ 0.080, i.e. no better than at c 0.113. Graded between.
+  - Stall rule on best-so-far (fell > 0.002 over the last 40 iterations → inconclusive).
+  - Inconclusive if stage 1 misses the window. CMIN 0.06 is close; report whether c hits CMIN.
+- **Reported:** as N76.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
