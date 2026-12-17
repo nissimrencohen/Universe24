@@ -4889,3 +4889,23 @@ Review verdict: OK with amendments. All are adopted.
      about 0.25.
   8. **Nesting:** U_C ≤ U_B for true maxima. U_C > 0.0845 is reported as "B ceiling local (multiple maxima)", not as a
      dose effect.
+
+## N95 result (`n36_2+_D_devcm95.json`): H95 **met, marginally** (gain 0.0321 against the 0.03 bar); H95b **finite KKT level, L_D(J2) = −0.1454**. My prediction band [0.08, 0.15] **failed**
+- **dev:** −0.11328 → **−0.14537** (best, iteration 125). The trust region collapsed at iteration 131 (path 3.39; last
+  rejects "no decrease"). The best-so-far moved 1.2e−7 over the last 40 iterations.
+- **H95:** gain = 0.0321 ≥ 0.03, so **met**, but within 0.002 of the bar. N95 registered no near-bar control: its
+  floor-B baseline rests on N80's KKT certificate (gain_B ≡ 0).
+- **H95b (KKT, `e54`, GAP 0.10):**
+  - 8 active gaps at 2e−4; projected gradient 5.5e−9; multipliers all > 0 (0.0297, 3 × 0.0438, 4 × 0.1380).
+  - At 1e−4: 3 active, projected gradient 0.024 (the usual pin-buffer pattern).
+  - Min gap 0.1000000024.
+- **Checks.**
+  - max|c − c₀| 5.9e−4 (valid); cumulative drift from N8end 3.4e−4. No tracking failures.
+  - J2 (matched) ω 1.4331, 0.024 from the reference 1.4567; J0 is at −2.704, 2.12 away. No swap.
+  - Descriptive: J3 (T2) is at 1.733, 0.30 from J2. J2 is adjacent to an active gap.
+- **e49 (`n95_verify.json`, GAP 0.10, CMIN 0.06):** checks_ok True; eigenphase dev −0.1453729 against closed form.
+- **Terms:** T2 −0.335 → −0.364; T1 0.220 → 0.217. (a, b): (0.659, −0.939) → (0.889, −1.201). b carries the move; J2
+  has the largest anisotropy of the clusters.
+- **Cross-cluster − dose slopes over 0.15 → 0.10 (descriptive):** J1 3.0, J0 2.55, J2 **0.64** per unit.
+  - Gap-limitation holds on all three certified clusters, but its strength varies about 5× between clusters.
+  - My band assumed J0/J1-like slopes, which is why it failed.
