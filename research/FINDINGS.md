@@ -1151,6 +1151,11 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **N95 (cluster 2):** the KKT − level moves −0.1133 → −0.1454 from gap 0.15 to 0.10, a slope of 0.64 per unit. That
   is gap-limited, but only just past the bar (0.032 against 0.03), and about 5× weaker than on clusters 0 and 1. My
   prediction band (0.08–0.15) failed.
+- **Envelope reading (retrospective, reviewer-reproduced).** Each certified level's slope against the gap floor
+  matches the trapezoid of its KKT gap-multiplier sums, within 0–25% on the − side and a factor of 2 on the + side.
+  - The − side has Σλ 0.6–4.4; the + side |Σλ| 0.06–0.17.
+  - So the one-sided freeze is quantitative: the + optimum's active gaps carry 10–30× smaller multipliers.
+  - Prospective test: N97, registered and running.
 - **N82 (gap adjacency predicts the side) is refuted.** 2 of 3 − endpoints are adjacent to an active gap.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
