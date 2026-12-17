@@ -77,6 +77,10 @@ def tcl_hook(p):
         s110 = float(np.linalg.eigvalsh(H1(tc[J]['B'], XY))[2]) - r['c'] if OBJ != 'dev' else None   # N57 amendment 3
         PATHX.append({'ab_all': [list(ab(C, t)) for t in tc] if OBJ in ('ball', 'ballc', 'bc') else None, 'a': aa, 'b': bb, 's110_minus_c': s110, 'dev': r['dev'], 'c': r['c'], 'T0': r['T0_c2over6'], 'T1': r['T1_P0weight'], 'T2': r['T2_K'],
                       'min_gap': float(N8.gaps(p).min()) if N8.gaps(p) is not None else None})   # N40 amendments 5-6
+        CS = os.environ.get('N36_CSTOP')                               # N66 amendment 1: stage-1 stop once |c-C0| <= CSTOP
+        if CS is not None and abs(r['c'] - C0) <= float(CS):
+            (N8.OUT / ('stop' + os.environ.get('N36_SUFFIX', '') + '.json')).write_text(json.dumps({'p': [float(x) for x in p], 'c': float(r['c']), 'n_rows': len(PATHX), 'ab_all': PATHX[-1]['ab_all']}) + '\n')
+            log('N36 CSTOP', r['c']); raise SystemExit(0)
     return _tcl0(p)
 
 

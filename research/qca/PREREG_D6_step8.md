@@ -3296,3 +3296,21 @@ Review verdict: OK with amendments. All are adopted.
   - If no point reaches |c − 0.20| ≤ 0.01, inconclusive.
 - **Reported:** the c path, max|b| vs c, best (a_j, b_j, a_j + b_j), min gap, and a stall check.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = f60476592d097f3258934f3aba5053f336bec0be805ff5c78fe7a41378828fab.
+- **Review (fresh reviewer, before the run).** Code correct; one-line diff; default unchanged.
+  - At N8end: r0 = (b; −3.478), so ‖r0‖ = 3.50 against ‖b‖ = 0.356. The pin dominates and b is not optimised in transit.
+  - ∇c has cos 0.79 with the b row space; steepest descent raises c.
+  - Linear N59–N61 interpolation gives 0.124 at c = 0.20.
+- **Amendments adopted (before the run).**
+  1. **Two stages.**
+     - Stage 1: the command above with `N36_CSTOP=0.005` and `N36_SUFFIX=_c20s1`. The new hook writes `stop_c20s1.json` (p, c, ab_all) at the first accepted point with |c − 0.20| ≤ 0.005, then exits.
+     - Stage 2: `N36_OBJ=ballc N36_FLOOR=B N36_START=stop_c20s1.json N36_SUFFIX=_ballc_c20 N36_MAXIT=100 e48 n36 0 +`, with the default C0 (its own c). This is the N59/N61 protocol.
+     - If stage 1 never reaches the window (floor, collapse or maxit), N66 is inconclusive.
+  2. **Bars (replacing the H66 bars above).** Use the best stage-2 max|b| among points with |c − 0.20| ≤ 0.01.
+     - Below 0.09 at any point: H66 refuted (no c effect detectable).
+     - Otherwise, if still falling at a budget or floor ending: inconclusive.
+     - Otherwise, above 0.09: H66 met (isotropy degrades with c). Graded against linear 0.124 ± 0.03, with "sub" or "super" outside that band.
+  3. **Confounds stated.**
+     - A different transit or basin cannot be separated from a c effect.
+     - A result below 0.09 would not show that N61's 0.185 came from its start.
+     - Tracking failures will be reported.
+- **Frozen.** sha256 `e48_n36_37.py` = c8c19a3affa6220977dca6ea8f253b2667dd72dbe95a4b21b0f7f7d58bfd9f43 (adds N36_CSTOP; default unset, so earlier runs are unchanged).
