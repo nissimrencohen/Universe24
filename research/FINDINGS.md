@@ -1165,6 +1165,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   matches the trapezoid of its KKT gap-multiplier sums, within 0–25% on the − side and a factor of 2 on the + side.
   - The − side has Σλ 0.6–4.4; the + side |Σλ| 0.06–0.17.
   - So the one-sided freeze is quantitative: the + optimum's active gaps carry 10–30× smaller multipliers.
+  - **N101 (J3 −, floor B, soft c-pin from N8end):** a certified KKT minimum at −0.05195 (c-corrected; Σλ 0.613,
+    e49-verified). It has the value N85/N94a stalled at, with N94a's wrong-signed gap released. All four clusters now
+    have certified floor-B − levels (J1 −0.1725, J0 −0.1617, J2 −0.1133, J3 −0.0519), and H94 (J3 gap-limited, 0.048
+    from 0.15 to 0.10) is no longer provisional, though the two J3 levels lie on different active-set branches.
   - **N100 (J1 +, floor C → B release):** lands exactly on N67's KKT maximum (0.056625; identical axial signature
     and active set, |Δp| 0.057). The C → B trapezoid with N67's multipliers (Σλ −0.0675, corrected) predicted 0.0571 (ρ 0.91). My guess that
     it would join N84, by analogy with J0's N98, failed.

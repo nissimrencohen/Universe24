@@ -5395,3 +5395,28 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   (reference −0.437, comparator J3). e49 at GAP 0.08 (serialised; n42.json restored); e53.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81; `e56_floor_custom.py` = 45a9e39e822368d8aaa9aefe914cc45f880488c4ecfa3f7929dd735f70ee5ac3.
+
+## N101 result (`n36_3+_B_devcm101.json`): **L_B(J3) certified = −0.05195** (c-corrected; KKT minimum). H101a **certified**; H101b **same value** as N94a; H101c **cross-branch** (not scored). H94 is now non-provisional: **met**
+- **Run:** 0.00004 → **−0.052288** (best = end, iteration 174); trust-region collapse at iteration 176 (path 7.97; last
+  rejects "no decrease" ×1); best-so-far moved 2.2e−6 over the last 40 iterations; no tracking failures.
+- **c drift:** max|c − c₀| 4.8e−4 (per 50 iterations: 4.7e−4, 4.8e−4, 4.7e−4, 4.5e−4): valid. c 0.113043 → 0.113493.
+- **KKT (`e54` + read-only printing copy, GAP 0.15):** at 2e−4, 7 active {3,4,5,6,13,14,15}; projected gradient
+  9.9e−9; multipliers (0.16416 × 3, 0.08017, 0.00310 × 2, 0.03409), all > 0: a **KKT minimum**. **Σλ_B = 0.6129**;
+  rank(A) 8 of 8 (σ_min 0.037), not ambiguous; λ_c = −0.760. At 1e−4: 3 active, projected gradient 0.039 (pin buffer).
+- **c-corrected level:** L_B = −0.052288 + (−0.760)(0.113043 − 0.113493) = **−0.05195**.
+- **H101b:** against N94a's c-corrected −0.05146, lower by 0.0005 ≤ 0.002: **same value**. Not the same point: gap 16
+  (N94a's wrong-signed gap) is **released** (now 0.184), and gap 8 left the active set. The descent from N8end with
+  the soft pin reached a nearby certified minimum at the value N85/N94a stalled at.
+- **H101c:** N94b's positive-multiplier gaps {3,4,5,6,15,16} are not all active (16 at 0.184 ≥ 0.15), so
+  **cross-branch**: not scored. Descriptive only: trapezoid ½(0.613 + 1.516)·0.05 = 0.0532 against the rise
+  −0.05195 − (−0.0998) = 0.0479 (11%).
+- **H94 (re-scored with certified, c-corrected levels):** gain_D − gain_B = L_B − L_D = 0.048 ≥ 0.03: **met**, no
+  longer provisional (the caveat: L_B and L_D are on different branches by the gap-16 test). J3's − slope 0.96 per
+  unit.
+- **Prediction (mine):** certified (p ≈ 0.5) and L_B in [−0.069, −0.050]: both correct; H101c met: not scorable.
+- **Identity:** matched ω (2.9419, −0.407, 1.9828, 2.433). J3 is 0.14 from its reference 2.2914; comparator J1 at
+  −0.407 is far: no swap.
+- **Checks:** e49 (`n101_verify.json`, GAP 0.15, CMIN 0.06, serialised, n42.json restored): checks_ok True,
+  retract_move 1e−14, fit dev −0.0522877, eig vs e38 c3 1.7e−8. e53: J adjacent (base rate 0.50, not informative).
+- **Track status:** the J3 certification track is closed (resolved). All four clusters now have a certified − level at
+  floor B: J1 −0.1725, J0 −0.1617, J2 −0.1133, J3 −0.0519.
