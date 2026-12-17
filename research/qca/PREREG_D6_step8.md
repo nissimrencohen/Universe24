@@ -5206,3 +5206,28 @@ Review verdict: OK with amendments. All are adopted.
      against both. Landing on N67 (ρ ≈ 0.91) would be a same-branch envelope success.
   6. **Classes made contiguous.** "Stuck below" is U < 0.0546; "new maximum" is U > 0.0591. Also reported: overlap with
      N93's 9 gaps, multiplier pattern, Σλ at both thresholds, rank, NNLS, c-corrected U.
+
+## N97 result (`n36_2+_C_devcm97.json`): L_C(J2) = **−0.08537**. H97 **met** (|Δ| 0.0007); H97b (Σλ_C < Σλ_B) **failed**; trapezoid consistency **met** (5%)
+- **Run:** trust-region collapse at iteration 176 (path 21.4). Best dev −0.085384 at iteration 130; the best-so-far
+  moved 0.0 over the last 40 iterations. Earlier rejects "no decrease" ×2; no tracking failures.
+- **c drift:** max|c − c₀| 7.8e−4 (valid, < 1e−3); c 0.113069 → 0.113138.
+- **KKT (`e54`, GAP 0.20):** at 2e−4, 12 active gaps {1,2,3,4,5,6,7,11,12,13,14,17}, projected gradient 6.8e−9,
+  all multipliers > 0 (4 × 0.0215, 3 × 0.0391, 4 × 0.0918, 0.0251), so a KKT minimum. Σλ_C = 0.5956, λ_c = −0.1658.
+  rank(A) = 13 of 13 rows (σ_min 0.031), so Σλ is not ambiguous. At 1e−4: 11 active, projected gradient 0.0050
+  (the usual pin-buffer pattern).
+- **c-corrected levels** (amendment 5, c₀ = 0.113069): L_B(N80) = −0.113276 − 0.2873·1.1e−5 = **−0.11328**;
+  L_C = −0.085384 + 0.1658·6.9e−5 = **−0.08537**. Measured rise 0.02791; ρ = 0.976.
+- **H97:** |L_C + 0.0847| = 0.0007 ≤ 0.012, so **met**. As registered, this does not favour the envelope over the
+  D → B secant (−0.0812, 0.0042 away); both lie inside the tolerance.
+- **H97b:** Σλ_C 0.596 > Σλ_B 0.572, so **failed** (predicted ≈ 0.43). The multiplier sum did not fall from B to C on
+  this branch; the linear extrapolation from D → B was wrong.
+- **Trapezoid:** ½(0.572 + 0.596)·0.05 = 0.0292 against the measured 0.0279: error 4.6% ≤ 25%, so **met**.
+- **Branch:** N80's active set {1,2,5,6,7,11,12,13,14,17} ⊂ N97's, so the same branch (a continuation, with 3,4
+  newly active at the higher floor).
+- **Identity:** matched ω J0 −2.8863, J1 0.6517, J2 1.4517, J3 2.0518. J2 is 0.005 from its reference 1.4567; the
+  comparator J0 is far, so no swap. J3's distance from J2 is 0.600. T2 −0.165 → −0.308; (a, b) (−0.075, −0.091) →
+  (0.429, −0.681).
+- **Checks.** e49 (`n97_verify.json`, GAP 0.20, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 3e−15, fit dev −0.085384, eig vs e38 c3 8e−9, min gap 0.2000000001. e53: 12 active, J at position 5,
+  adjacent (base rate 0.83, so not informative).
+- **Reading:** the first prospective envelope prediction from a single floor's multipliers held at ≈ 2% of the rise.
