@@ -3127,3 +3127,16 @@ Review verdict: OK with amendments. All are adopted.
   gap (prediction 0.058), not 1/g (0.053). Linear extrapolation to gap 0 gives about 0.050.
 - **Reading.** The U1-only cone plateau falls only linearly with the gap floor and would stay near 0.05 even at zero
   gap. Third-order flatness (≤ 0.01) is not available in the U1-only coin space near this path.
+- **N43 classification against its registered H43 (added).** H43 ("saturation is global": final dev ≤ −0.076) is
+  **refuted**, since Δdev = +0.193 > 0.10 by iteration 84. The significant outcome named in the prereg (dev ≥ +0.10)
+  was not reached; dev stalls near +0.017. N43 is rerun deterministically under its registered settings (log
+  `n36_3+_B_x_run2.log`) to complete iterations 85–120 and obtain an endpoint.
+
+## N61 (own idea): is isotropy easier at large c? (c pinned at 0.319)
+- **Run.** Frozen e48 (f3bd901f…), `N36_OBJ=ballc N36_FLOOR=B N36_START=n8_n36_3-_B_c_14_r.json N36_SUFFIX=_ballc_L
+  N36_MAXIT=60 e48 n36 0 +` → `n36_0+_B_ballc_L.json`. c₀ = start c (0.319). J = 0 only sets tracking.
+- **H61 (isotropy is not easier at large c):** min max_j |b_j| ≥ 0.06.
+  - Refuted (easier at large c) if ≤ 0.04.
+  - Graded in between.
+  - Floor or budget ending while still falling: inconclusive. Comparator: N59's 0.079 at c 0.113.
+- **Reported:** start (a_j, b_j) and max|b|, trajectory, max|c − c₀|, best (a_j, b_j, a_j + b_j), min gap, swap flag.
