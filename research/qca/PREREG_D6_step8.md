@@ -4152,3 +4152,21 @@ Review verdict: OK with amendments. All are adopted.
   3. Also report the ratio at path 19.152 against Δ+ 0.01825.
   4. The matched path is fair: N69 was budget-cut while still rising at δ 0.2, and the N69b restart added almost no
      path while δ was small.
+
+## N86 (own idea): is the − side gap-limited? (dose step of N77, as N68 and N78 were for the + side)
+- **Why.** N77, N80 and N83 all ended with the minimum gap sitting on the 0.15 floor. On the + side, lowering the floor
+  to 0.10 bought only +0.003 (N68) and +0.005 (N78): the + ceiling is not gap-set. If the − move is gap-limited,
+  the asymmetry is a gap-wall effect (the adversarial reviewer's N77 caveat) and not an intrinsic one-sided bound.
+- **Run.** `N36_OBJ=devc N36_DTARGET=-0.3 N36_FLOOR=D N36_START=n8_n36_1+_B_devcm_14.json N36_SUFFIX=_devcm86
+  N36_MAXIT=120 e48 n36 1 +` → `n36_1+_D_devcm86.json`. It starts at N77's endpoint (dev d0 = −0.17248), c pinned at
+  0.11304, gap floor 0.10.
+  - DTARGET is −0.3, not −0.2. N77's endpoint is only 0.028 from −0.2, so the old target would cap the gain and bias the
+    test toward "not gap-limited". The direction of descent is the same.
+- **H86 (gap-limited):** gain = d0 − best dev ≥ 0.03, i.e. best ≤ −0.2025.
+  - ≤ 0.01: "not gap-set" (as for the + side). Between: graded.
+  - Window stall rule (best-so-far change > 0.002 over the last 40 iterations at maxit → inconclusive, report the
+    value). Void if max|c − c₀| > 1e−3. e49 check if gain ≥ 0.03.
+  - Report the end minimum gap and which term (T1 or T2) moves.
+- **Prediction (mine):** gap-limited, gain about 0.04. N83's endpoint gap sits on the floor to 1e−10, and F93 shows the −
+  drift grows superlinearly as the floor falls.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
