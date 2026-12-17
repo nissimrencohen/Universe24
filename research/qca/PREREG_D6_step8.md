@@ -3653,3 +3653,6 @@ Review verdict: OK with amendments. All are adopted.
 - **N73 stage 1 (log; not a result).** CSTOP at c = 0.20350 after 25 rows (fast, despite the predicted slow descent).
   - Stop b = (−0.196, −0.137, −0.215, **+0.381**), so max|b| 0.381: the transit moved anisotropy into j = 3.
   - Stage 2 was launched automatically at 06:37Z (`n36_0+_B_ballc_c20L.log`). The ω comparison follows below.
+  - **ω at the stage-2 start (amendment 3):** stop_c20L (−2.534, 0.271, 1.210, 2.628) against N66's stop_c20s1
+    (−2.469, −0.412, 1.517, 2.248). Same ascending order, but clusters 1–3 differ by 0.31–0.68 rad. This is a
+    genuinely different point on the family, not a relabelling.
