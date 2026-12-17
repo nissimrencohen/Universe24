@@ -3434,3 +3434,14 @@ Review verdict: OK with amendments. All are adopted.
 - **Also reported:** the start Jacobian of (a, b) along the family at fixed c (cos(∇a, ∇b) and |∇(a + b)|), the (a, b)
   path, the terms T1/T2, gaps, ω continuity and [111] at the endpoint.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
+- **Review of N68 (fresh reviewer): ready with amendments.**
+  - The sha matches. Seven gaps sit at 0.1501 (3, 4, 5, 7, 8, 14, 16); no other gap is below 0.19.
+  - The 2×29 Jacobian has singular values (2.05, 0.0073). The fixed-c dev gradient is 0.0073 free and 1e−7 with the
+    active gaps pinned, so the wall blocks the descent.
+  - First-order estimate: gap 7 closes at 0.24 per unit step, so a 0.05 release allows a step of about 0.2, worth a
+    gain of about 0.0015 (under 0.005).
+- **Amendments adopted (before the run).**
+  1. H68 is renamed "gap-released gain small". Prediction: first-order gain < 0.005.
+  2. "Met" is tightened to best dev ≤ 0.075, a gain at most N67's whole gain. Refuted stays ≥ 0.12, graded between.
+  3. Report the number of gaps below GAP + 2e−4, at the start and at the end.
+  4. If max|c − c₀| > 1e−3, the run is void (or dev is reported corrected for c).
