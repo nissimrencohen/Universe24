@@ -23,11 +23,11 @@ def run(lam, maxit=30, p=None):
     ref2 = E19.roles_full(p)
 
     def parts(q):
-        r3 = c3_res(q); r2 = E19.so_residuals(q, ref2, with_mask=True)
+        r3 = c3_res(q) if OBJ3 == 'c3' else bvec(q); r2 = E19.so_residuals(q, ref2, with_mask=True)
         if r3 is None or r2 is None:
             return None
         r2, mask = r2; c = N8.cval(q)
-        return r3 / c, r2[~mask] / c
+        return (r3 / c if OBJ3 == 'c3' else r3), r2[~mask] / c                                  # N63: b is already a ratio
 
     def R(q):
         pr = parts(q)
@@ -78,6 +78,16 @@ def run(lam, maxit=30, p=None):
 
 
 PN = float(os.environ.get('N16_P', '2'))                                                           # N46; default unchanged
+OBJ3 = os.environ.get('N16_OBJ', 'c3'); assert OBJ3 in ('c3', 'b'), OBJ3                         # N63: 'b' = cubic anisotropies b_j
+
+
+def bvec(q):
+    """N63: (b_0..b_3) of the 4 matched T clusters (c3/s = a + b*S4, exact; e48.ab). None if clusters do not match."""
+    import e48_n36_37 as M
+    C = E17.coin(q[:48]); tc = M.matched(C)
+    return None if tc is None else np.array([M.ab(C, t)[1] for t in tc])
+
+
 GFL, CFL = float(os.environ.get('N16_GAP', '0.25')), float(os.environ.get('N16_CMIN', '0.10'))   # N41: floors; defaults unchanged
 E17.GAP = GFL                                                                                      # retraction hinge uses the same floor
 
@@ -92,4 +102,4 @@ if __name__ == '__main__':
         for lam in [float(x) for x in sys.argv[3].split(',')]:
             p = run(lam, p=p, maxit=int(os.environ.get('N16_MAXIT', '30')))
     else:
-        run(float(sys.argv[1]))
+        run(float(sys.argv[1]), maxit=int(os.environ.get('N16_MAXIT', '30')))                      # N63: maxit env; default unchanged

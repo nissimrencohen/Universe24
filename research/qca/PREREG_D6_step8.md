@@ -3221,3 +3221,19 @@ Review verdict: OK with amendments. All are adopted.
 - **Observation (descriptive, post hoc).** Over N58/N59/N60/N62, Σ_j (a_j + b_j) stays within −0.61 to −0.68 (four
   axial values near −1/6 each) while the individual b_j move by up to 0.4. This is consistent with F67's axial lock
   holding cluster by cluster. It is not exact (F63 found no linear sum rule).
+
+## N63 (own idea): is the isotropy conflict caused by the tensor-null constraint? (U1-only coin space)
+- **Why.** In the tensor-null family the four b_j cannot all vanish: they conflict (N59, N60, N62). e37 works in the
+  larger U1-only space (no tensor second-order constraint).
+- **Code.** e37 env `N16_OBJ=b` (default 'c3', unchanged): the third-order part of the objective becomes the vector
+  (b_0..b_3) via e48.ab (exact, no division by c). Also `N16_MAXIT` now applies to a plain run (default 30,
+  unchanged). In hist/final, 'max_c3_over_c' then means max_j |b_j|; max_c3_over_slope still reports the true cone c₃.
+  Check: bvec at N8end equals N55's b values.
+- **Run.** `N16_OBJ=b N16_GAP=0.15 N16_CMIN=0.06 N16_TAG=_n63 N16_MAXIT=60 e37 0` (λ = 0, U1 only, floor B) from
+  N8end → `n16_0_n63.json`. c is free (comparator N58, tensor-null, c free, floor B: 0.102; N59, c pinned: 0.079).
+- **H63 (the conflict is tensor-null-specific):** min max_j |b_j| ≤ 0.03 in U1-only space.
+  - Refuted if ≥ 0.07 (the conflict persists without the tensor constraint).
+  - Graded in between.
+  - Floor endings (CMIN, gap) are reported; a CMIN ending while still falling is inconclusive.
+- **Reported:** max|b| history, final (a_j, b_j) if computed, c, gaps at the floor, max|t₂| (how far from tensor-null).
+- **Frozen (pending review):** sha256 `e37_n16_pareto.py` = d49adb554ac225b47a5e39368b612cdb9cb29689ac3c9b4bed7e9bc4a49532e2.
