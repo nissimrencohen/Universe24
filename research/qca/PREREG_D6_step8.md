@@ -6239,3 +6239,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0;
   k2/dec.py ca3134a6…e311; start file (N110 endpoint) sha below.
   start 731e03385eb7e08a48dbf785956687a1eb759567c718195d9d5c4b9cae9c95b4
+- **Review of N113 (one fresh reviewer): go with amendments.** Shas match (start c = c₀ 0.1122369217). Arithmetic
+  reproduced (3.9673 / 3.9143 / 3.6596 / 4.1868; L −0.68155 / −0.67995). At 0.07 the four λ are equal to 4e−8 relative.
+  Face: G3/2|G3/2 on the floor with λ ≈ 0 at all four floors; E5/2|G3/2 wanders (+0.0046 / +0.0120 / +0.0004 / +0.0116)
+  and may reach 0.05; both are spinor|spinor gaps with structurally zero λ; every tensor-adjacent gap keeps ≥ +0.039.
+  **H113a "persists" is near certain (low information).** c peak projected ≈ 3.5e−4 (2.7–8e−4; void risk ≈ 10%),
+  end drift ≈ 4e−5 (balance model (d − T)·λ_c/1600 matched N109 and N110). Mechanism numbers (dec.py, f 0.15 / 0.10 /
+  0.08 / 0.07): q_T2 −0.0883 / −0.1001 / −0.1063 / −0.1098; w/Δ 0.0910 / 0.1014 / 0.1072 / 0.1105; κ_T2 −1.616 /
+  −2.467 / −3.098 / −3.548; local k drifting 2.055 → 2.043 → 2.035. Extrapolated per-gap λ(0.05): drifting-q mechanism
+  3.968–3.981; λf² in ln f 3.950–3.968; quadratic log λ 3.945–3.949; a + b/f² 3.943; k = 2 3.914. Mechanism point
+  **3.96 ± 0.02**.
+- **Amendments adopted (before the run).**
+  1. Misprints: k = 2.04 → 3.967; k = 2.2 → 4.187.
+  2. H113a and H113b are declared **low-information** (every model lands ≈ 0.2 inside the "k ≈ 2" band).
+  3. **Sharp co-primary H113c** (nearest of three, on the c-corrected mean per-gap λ): k = 2 exact **3.914**;
+     a + b/f² **3.943**; constant k 2.04 / drifting-q mechanism **3.97**. Midpoints 3.929 and 3.956; a value within
+     2e−3 of a midpoint is "graded". **My prediction: 3.97 (mechanism).**
+  4. "Graded" (not "persists") if a gap outside the four has λ in (1e−6, 0.01) with gap at the floor in a way that
+     changes the rank, or the four are unequal by more than 1e−4 relative. E5/2|G3/2 reaching the floor is reported
+     (weakly active) with the rank.
+  5. Projected c peak ≈ 3.5e−4 and end drift ≈ 4e−5 registered. **One rerun pre-declared on void** (DTARGET −0.70,
+     suffix `_G05_devcm113r`); a void of the rerun is final.
+  6. kktterms.py frozen at 899d3b5c…a1fe if used (its .npy output stays under runs/); λ_c at 0.05 reported (≈ 1.5
+     expected).
+- **Launched** after these amendments.
