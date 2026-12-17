@@ -4062,3 +4062,22 @@ Review verdict: OK with amendments. All are adopted.
     matched path. A ratio ≥ 2 is labelled "one-sided", otherwise "two-sided"; this label is descriptive.
 - **H82 scoring:** whether J0 is adjacent to an active gap at the endpoint, added as a third case.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N83 and N82 (fresh reviewer).** N83 is sound. N82 is weak as written.
+  - Checks: the sha matches; the J0 start residual is (0.21771, 0) with min gap 0.250. N74 reference Δ+ is 0.0552 at
+    iteration 80 and 0.0648 at path 19.88.
+- **N83 amendments adopted (before the run).**
+  1. One-sided only if Δ−/Δ+ ≥ 2 at the matched path; 1–2 is "intermediate". "Met" alone does not imply one-sidedness.
+  2. If the − run ends before path 19.88, report Δ at its end, flagged.
+  3. First-order prediction: ratio ≈ 1.
+- **N82 amendments adopted (before either scored endpoint exists; both N80 and N81 n8 files are still absent).**
+  1. Gaps are cyclic, J is matched by ω, and the saved final p is used.
+  2. An endpoint with zero active gaps is not a case.
+  3. Report the base rate (share of the 18 clusters bounding an active gap).
+  4. Score over three cases (N80, N81, N83): met if none is adjacent, refuted if ≥ 2 are, mixed otherwise. Descriptive
+     only.
+  5. Method frozen as `experiments/e53_gap_adjacency.py`, sha256
+     f03747b0262c086e2f74f2ebfaa7d288e19c8f216b5df1f7e54eb3ccfcb3e7e0.
+- **Calibration with the frozen script** on two exploratory cases: N67 (+) adjacent (base rate 0.61); N77 (−) not
+  adjacent (base rate 0.67).
+  - With base rates near 0.6–0.7, the exploratory "4 of 5 + runs adjacent" is close to chance (expected about 3.2 of 5).
+    The exploratory mechanism reading is downgraded accordingly.
