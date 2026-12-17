@@ -4982,3 +4982,27 @@ Review verdict: OK with amendments. All are adopted.
      - L_C < L_B is labelled "B minimum not global", not a dose effect.
      - The active-set pattern is reported but not used to excuse a miss.
      - J3's distance from J2 is reported.
+
+## N96 result (`n36_0+_C_devc96.json`): U_C(J0) = **0.03575**, R = **0.28**. H96 **not replicated** ("more gap-sensitive than J1"); my prediction [0.5, 0.85] **failed**
+- **dev:** 0.0177 → **0.035749** (best, iteration 74). The trust region collapsed at iteration 77 (path 4.08; last
+  rejects "no decrease" ×2). The best-so-far moved 5.5e−5 over the last 40 iterations.
+- **KKT (`e54`, GAP 0.20):** 9 active gaps; projected gradient 1.1e−8; all multipliers ≤ 0 (3 × −0.0111, 2 × −0.0770,
+  4 × −0.0177), so a KKT maximum. Σλ = −0.258.
+  - At 1e−4: 6 active, projected gradient 0.008 (the usual pin-buffer pattern).
+  - Min gap 0.2000000034.
+- **R = (0.03575 − 0.0177)/(0.0825 − 0.0177) = 0.28 < 0.52**, so more gap-sensitive than J1 (0.67). Nesting holds
+  (U_C < U_B).
+- **Checks.**
+  - max|c − c₀| 8.6e−5. No tracking failures.
+  - J0 (matched) ω −2.572, 0.13 from the reference; J2 is at 1.704, 2.0 away. No swap.
+  - J0 is adjacent to an active gap.
+- **e49 (`n96_verify.json`, GAP 0.20):** checks_ok True; eigenphase dev 0.0357489 against closed form.
+- **Terms:** T2 −0.130 → −0.105; T1 0.145 → 0.139.
+- **Envelope (descriptive only; N96 was excluded from envelope scoring).**
+  - The trapezoid ½(0.148 + 0.258) = 0.203 predicts U_C ≈ 0.0825 − 0.010 = 0.072. The measured drop, 0.047, is
+    4.6× larger (slope 0.94).
+  - Most likely the two endpoints lie on different KKT branches: N74 climbed along 19.9 units of path at the 0.15 wall,
+    while N96 collapsed after 4.1. The envelope relation holds only along one branch.
+  - Or the floor-C maximum is local. These cannot be told apart here.
+- **Correction to the "+ barely moves" summary.** It holds for J1 (0.051 / 0.057 / 0.060) but not for J0 (0.036 at
+  0.20 against 0.0825 at 0.15). On both clusters the + ceiling stays far below +1/6.
