@@ -3598,3 +3598,13 @@ Review verdict: OK with amendments. All are adopted.
 - **Also reported:** the start first-order ratio |∇(a + b)|/|∇a| and cos(∇a, ∇b) at fixed c; T1/T2; gaps; void rule
   max|c − c₀| > 1e−3.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
+- **Review of N72 (fresh reviewer): ready with amendments; "met" close to certain.**
+  - Start J = 1: (a, b) = (−0.064, −0.057), dev 0.0453, c 0.19951, min gap 0.1615.
+  - With ∇c projected out: |∇a| 0.166, |∇b| 0.155, |∇(a + b)| 0.0147, ratio 0.089, cos −0.998.
+  - Same physical cluster (ω 5.847 → 5.872; the order of all four is kept). Refutation needs a 0.105 gain, which is
+    unreachable at first order.
+- **Amendments adopted (before the run).**
+  1. Ending order: refuted → still rising → inconclusive → met → graded.
+  2. The stall rule is measured on best-so-far dev, at the ending against 40 iterations earlier.
+  3. Prediction logged: gain about 0.02, met.
+  4. The start was produced by ballc (shrunken max|b_j|), so it is not generic. Comparison with N67 is descriptive only.
