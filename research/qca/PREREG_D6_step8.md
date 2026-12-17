@@ -6430,3 +6430,26 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Reading:** J0's four-equal face holds to 0.05; the per-gap multiplier grows with a slowly falling local exponent
   (2.055 → 2.043 → 2.035 → 2.029), best matched by a + b/f² among the three registered forms. N115 (0.04, registered
   blind to this) is running.
+
+## N116 (own idea; path test at small gap): is J0's gap-0.05 minimum path-independent? J0 − from ctl90 (gap 0.15) directly to 0.05
+- **Why.** J0's deep − level at 0.05 (N113) was reached through a chain 0.15 → 0.10 → 0.08 → 0.07 → 0.05. At gap 0.20,
+  J0's − descent was strongly path-dependent (N99 stopped at +0.006 on another face). J1 at 0.08 was path-independent
+  (N108r). If J0's small-gap level depends on the chain, the "f^−2 growth" statements are branch-specific.
+- **Run.** `N56_GAP=0.05 N36_OBJ=devc N36_DTARGET=-0.72 N36_START=n8_n36_0+_B_devcm_ctl90_14.json
+  N36_SUFFIX=_G05_devcm116 N36_MAXIT=400 e56 0 +` → `n36_0+_G05_devcm116.json`. c₀ = ctl90's c (0.11272477), 4.9e−4
+  above N113's c₀ (0.11223692). Start dev −0.16174 (d − T 0.56): c peak projected ≈ 6–9e−4 (void risk ≈ 30%); **one
+  rerun pre-declared on void** (DTARGET −0.70, suffix `_G05_devcm116r`), its void final.
+- **Comparison basis:** N113 endpoint L −0.6811973 at c 0.11219801, λ_c 1.6044, per-gap 3.952152. Common c = N113's
+  c₀ 0.11223692 (N116's L corrected with its own λ_c; N113's −0.68114).
+- **H116 (path-independent):** a KKT minimum with the same four binding labels (N110 amendment 2 definition), L at the
+  common c within **1e−3** of −0.68114, and per-gap λ within **2%** of 3.952 (after the Maxwell c-correction, ≈ −5.6 per
+  unit c): **replicated**. A KKT minimum on another face: **"second minimum" (path-dependent)**, with level and face
+  reported. Same face but |ΔL| > 1e−3: "not replicated" (a c-correction or convergence issue, investigated).
+- **Prediction (mine):** replicated (J0's four-gap face is the only face seen below 0.15 on this branch; N108r's
+  precedent).
+- **Rules (as N113).** Void if max|c − c₀| > 1e−3. Any KKT-certified endpoint scored; non-KKT collapse uncertified;
+  maxit still falling inconclusive; "bar met" (d ≤ −0.72 + 1e−6) one-sided. e49 via the wrapper at GAP 0.05, CMIN
+  0.06, serialised, n42.json restored. J0 swap against N113's J0 ω (−2.7563).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; start
+  (ctl90) da4b3859e5681cb41bfad306179e9351f3aea8067887e43abfeca77723f809a7; N113 endpoint
+  46a5dba67d9c66370f68b2965560c0d83b3ab7f76a8c86614071ae16ecc2b740.
