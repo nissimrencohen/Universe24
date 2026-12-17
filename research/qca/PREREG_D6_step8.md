@@ -4306,3 +4306,29 @@ Review verdict: OK with amendments. All are adopted.
   best is within 0.002 of −0.2. Report this if it occurs.
 - **Prediction (mine):** exact level.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
+- **Review of N88 (fresh reviewer): go with amendments.**
+  - The sha matches. The start file has status collapsed, dev +0.057106, c 0.1130383; c agrees with N77's pin to 1e−7.
+  - No output collision.
+- **Amendments adopted (before the run).**
+  1. **DTARGET −0.3.** A collapse short of the target is a stationary point of dev on the wall set (projected gradient
+     4.8e−9 at L, per the N84 review), so L does not depend on the target. With −0.2 the run could not go more than
+     0.0275 below L. The start residual is 0.357, against 0.239 in N77.
+  2. **Bands.**
+     - Met: [−0.1855, −0.1555].
+     - Graded: (−0.2155, −0.1855).
+     - Refuted: ≤ −0.2155.
+     - Trapped: shallower than −0.1555 at collapse; the limiting gaps (e53) are reported.
+  3. **Control** (`_devcm_ctl88`): floor B, DTARGET −0.3, MAXIT 40, from N77's endpoint (`n8_n36_1+_B_devcm_14.json`).
+     If it moves below L − 0.002, L was target- or path-capped, and H88 is rescored against the new L. Otherwise L
+     stands for any target.
+  4. **Stop rules.**
+     - A best within 0.002 of DTARGET is "target-reached", not a level.
+     - A stop that is neither a collapse nor maxit is inconclusive or void.
+     - Score only from the signed min of dev_path.
+  5. **c correction.** Report max|c − c₀| and a c-corrected |best − L| alongside the "exact level" label. The c-pin
+     shift is about 0.002 per 7.9e−4 of drift (N77 adversarial review).
+  6. **Level evidence.**
+     - The active gap set at the end, against N77's 9.
+     - The gradient with the active gaps pinned (≈ 0 at a KKT point).
+     - |Δp| to N77's endpoint.
+     - J1's ω against N77's 0.237. An identity swap voids the run.
