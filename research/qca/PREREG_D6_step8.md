@@ -4509,3 +4509,31 @@ Review verdict: OK with amendments. All are adopted.
   - Slope (L_D − L_B)/0.05 ≈ **−3.0 per unit of gap floor**.
   - The + ceiling's slope over the same release is +0.06 to +0.10 (N68, N78), a ratio of about 30–50.
 - **Prediction:** L_D ∈ [−0.45, −0.32]. It was met, at the edge.
+
+## N87 result (`n36_0+_B_devc_back.json`): H87 **met, "exact level"** (|best − L| = 2.5e−6). It looks like the same KKT point as N74 up to a symmetry
+- **dev:** −0.16061 → **+0.0825013** (best, iteration 162). The trust region collapsed at iteration 164 (path 15.0;
+  last rejects "no decrease" ×2).
+  - The best-so-far moved 1.6e−5 over the last 40 iterations.
+  - Recovery fraction 1.00001. Against L = 0.0824988 (N74), |best − L| = 2.5e−6.
+- **KKT (`kkt.py`, GAP 0.15):**
+  - 10 active gaps; projected gradient 6.8e−10; all multipliers ≤ 0, so a maximum.
+  - The multipliers match N74's to about 3e−5: −0.01996 × 4, −0.01084, −0.00493 × 4, −0.0377.
+- **Checks.**
+  - max|c − c₀| 2.5e−4 (valid). c at the best point 0.1130238, against N74's C0 0.1130395 (Δ −1.6e−5).
+  - No tracking failures; last rejects clean.
+  - J0's ω −2.2924 against N74's −2.3071. J0 is adjacent to an active gap (base rate 0.78).
+- **e49 (`n87_verify.json`, GAP 0.15, CMIN 0.06):** checks_ok True; eigenphase dev 0.0825013 against closed form.
+- **Structure (descriptive, not registered).** |p − p_N74| = 8.18, yet:
+  - All six T quasi-energies are shifted by the same 0.0147 ± 0.0002.
+  - The axial values a_j + b_j of all four clusters agree to 1e−5: −0.08417, −0.13707, −0.15908, −0.15261.
+  - The (a, b) splits differ. J0: (−0.374, +0.290) here, against N74's (0.048, −0.133). j = 3: (−0.062, −0.091) against
+    N74's (−0.891, +0.739).
+  - Reading: N87 has very probably returned to N74's KKT point modulo a symmetry that shifts all quasi-energies
+    uniformly and leaves every axial value fixed, while moving the a/b split (the [111] values).
+  - So "exact level" here is more likely a return to the same point modulo symmetry than evidence of a level manifold.
+- **Contrast with J1 (N84 against N67).** The T quasi-energies shift non-uniformly (−0.15 to +0.52). The other
+  clusters' axial values differ by up to 0.007. These are genuinely different KKT points with nearly equal J1 values
+  (5e−4).
+- **To test next:** identify the symmetry. Is it a global quasi-energy phase combined with a map that is not a lattice
+  symmetry, or a continuous degenerate direction? Check at N74 whether a one-parameter family exists that shifts all ω
+  uniformly at fixed axial values while changing b.
