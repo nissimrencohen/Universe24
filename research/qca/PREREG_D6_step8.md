@@ -3505,3 +3505,11 @@ Review verdict: OK with amendments. All are adopted.
 - **End (a_j, b_j):** (−0.212, +0.102), (−0.001, −0.116), (−0.075, −0.080), (−0.004, −0.150).
 - **Reading.** On cluster 3 at fixed c the axial value moves slowly but steadily (0.0008 per unit path) and has not
   stalled. F98's first-order freeze and a/b trade are cluster-1-specific so far.
+
+## N69b (continuation of N69 under its frozen bars)
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_START=n8_n36_3+_B_devc_14.json N36_SUFFIX=_devc_b N36_MAXIT=120 e48 n36 3 +`
+  → `n36_3+_B_devc_b.json`. C0 is the N69 end c, 0.11298, against N69's c₀ 0.11304 (a 6e−5 shift).
+- **Bars:** H69's, measured as total gain from N69's start (dev 0.0000): met ≤ 0.06; refuted ≥ 0.15; graded between.
+  Still rising at the ending (late rate ≥ ½ mid) → inconclusive again.
+- **Prediction:** at 0.0008 per unit path and about 0.16 path per iteration, dev ≈ 0.03 at the end.
+- **Frozen (pending review):** sha256 as N69 (a39b0ea9…f69).
