@@ -3317,3 +3317,23 @@ Review verdict: OK with amendments. All are adopted.
 - **N66 stage 1 (log; not a result).** CSTOP at c = 0.19951 after 16 rows.
   - Stage-1 max|b| at the stop is 0.158: b = (−0.129, −0.057, −0.132, −0.158), from 0.356 at the start. So the transit also reduced b.
   - Stage 2 was launched automatically at 04:06Z: `n36_0+_B_ballc_c20.log`.
+
+## N65 result (`n36_1+_D_pair12.json`): **inconclusive** (budget ending, still creeping down). The (1, 2) pair is "stuck, not a conflict"
+- max(|b₁|, |b₂|): 0.0756 → 0.058 (it 10) → 0.036 (it 20) → 0.0328 (30) → 0.0324 (40) → **0.0322** (it 59, best = last).
+- Ending: maxit 60, path 4.48, one final 'no decrease' reject. That is not the 'no decrease' ending that amendment 1
+  requires for "met".
+- Rate per unit path: mid −0.0048, late −0.0036, last 10 −0.0005. Still falling slowly, so ending rule 2 gives
+  inconclusive. The value lies in the graded zone (0.02–0.05).
+- **Amendment 2 check:** at the stall b₁ = −0.0017 and b₂ = −0.0322, so |b₁| < 0.5·|b₂| and the run is "stuck, not a
+  conflict". The j = 1/2 trade-off never engaged; b₁ stayed near 0 throughout.
+- **Best point (a_j, b_j):** (+0.010, −0.166), (−0.147, −0.002), (−0.137, −0.032), (−0.460, +0.286). b₀ went from
+  −0.030 to −0.166, and b₃ from +0.007 to +0.286.
+  - Axial values a_j + b_j: −0.156, −0.149, −0.170, −0.174. Σ_j(a_j + b_j) = −0.648, again within the −0.61 to −0.68
+    band of N58–N62.
+- **Bookkeeping:** ℓ₂ 0.0322; max|c − c₀| 1.0e−4; min gap 0.1000 (floor D); no tracking failures (swap flag 0).
+  Endpoint T ω = (1.082, 2.469, −3.111, −0.911, −0.711, −0.255).
+- **Reading.**
+  - Relaxing j = 0 and j = 3 lets b₂ fall from 0.076 to 0.032 with b₁ held near 0, so the j = 1/2 conflict is not
+    strictly pairwise (H65 not supported, but not refuted by the bar).
+  - The anisotropy is displaced into the unconstrained clusters (b₃ +0.29, b₀ −0.17), as in N62. Each cluster's
+    axial value stays near −1/6.
