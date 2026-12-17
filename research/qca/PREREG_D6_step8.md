@@ -4430,3 +4430,23 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** The + ceiling came back exact (N84, 5e−4). The − limit comes back only to 0.007. At floor B, the
   wall set has several KKT minima of dev near −0.17 with different active-gap geometry, not a single level. The
   fixed-c accessible interval is roughly [−0.17 ± 0.007, +0.057], set by the gap wall.
+
+## N90 (own idea): is the − side gap-limited on cluster 0 too? (replication of N86 + N89 on J0)
+- **Why.** N86 (J1) showed the − limit is all gap release (ctl88). J0 has the most nearly one-sided + side (N74
+  ceiling 0.0825) and N83's − endpoint. This replicates the gap-limited − side on a second cluster.
+- **Runs.**
+  - **(a) Control:** `N36_OBJ=devc N36_DTARGET=-1.0 N36_FLOOR=B N36_START=n8_n36_0+_B_devcm_14.json
+    N36_SUFFIX=_devcm_ctl90 N36_MAXIT=40 e48 n36 0 +`. It measures gain_B from N83's endpoint (dev −0.16061, which
+    ended at maxit, not at a collapse).
+  - **(b) Main:** `N36_OBJ=devc N36_DTARGET=-1.0 N36_FLOOR=D N36_START=n8_n36_0+_B_devcm_14.json N36_SUFFIX=_devcm90
+    N36_MAXIT=300 e48 n36 0 +` → `n36_0+_D_devcm90.json`.
+- **H90 (gap-limited):** gain_D − gain_B ≥ 0.03. "Not gap-set" if ≤ 0.01; graded between. gain = d0 − signed min of
+  dev_path, with d0 = −0.16061.
+- **H90b (finite level at gap 0.10), descriptive:** scored by N89's rules and amendments (collapse, KKT pinned gradient
+  < 1e−6 at the 2e−4 threshold, multiplier signs, other-wall and void rules). L_D(J0) is reported against N89's
+  L_D(J1).
+- **Void** if max|c − c₀| > 1e−3, if tracking failures appear among the last rejects, or on a J identity swap.
+  Classification uses the signed min only; e48's `class` field is ignored.
+- **Checks:** e49 on (b) at GAP 0.10, CMIN 0.06, set explicitly. e53 adjacency.
+- **Prediction (mine):** gap-limited, gain ≥ 0.10; a finite L_D(J0) within 0.05 of L_D(J1).
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
