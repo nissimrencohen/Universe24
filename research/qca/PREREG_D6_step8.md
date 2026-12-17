@@ -6109,3 +6109,28 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   8. Outcome order: void → other wall → non-KKT collapse → maxit → bar met → cross-face → H111. e32 and start shas
      registered (match).
 - **Launched** after these amendments.
+
+## N110 result (`n36_0+_G07_devcm110.json`): valid. **H110 refuted**: the four-gap face did not end before 0.07 (E5/2|G3/2 at 0.0816, not binding). Fixed-face level L(0.07) = **−0.45624** (c-corrected), within the power-law band (consistency only)
+- **Run:** −0.386503 → −0.456280 (iteration 80, trust region collapsed, path 2.97, last rejects "no decrease" ×4); min
+  −0.456283 at iteration 44; best-so-far moved 8.8e−4 over the last 40 iterations. Floor reached at iteration 12 (min
+  gap 0.0702 at 10, 0.0700 from 12). The trust-region radius is not stored in the output (not reported). max|c − c₀|
+  **1.73e−4** at iteration 10: valid. No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.07):** 5 active at 2e−4 and at 1e−4 (bands agree), projected gradient 2.3e−7;
+  T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 at λ **1.99709** each (equal, as the k = 2 analysis requires); G3/2|G3/2 at
+  0.0700915 with λ −3.5e−9 (weakly active, not binding); Σλ **7.98838**; λ_c 1.15795; σ_min 0.0390; rank 6. A **KKT
+  minimum** on the same four-gap face. Next gaps: **E5/2|G3/2 0.0815822**, E1/2|A2 0.1092, T2[J1]|E5/2 0.1193.
+- **Score (amendment 3):** E5/2|G3/2 does not bind and no other label binds or releases: **H110 refuted**. The
+  reviewer's projection (crossing at f ≈ 0.079, margin −0.005 to −0.009 at 0.07) failed: the margin went from 0.00038
+  at 0.08 to **+0.0116** at 0.07, i.e. E5/2|G3/2 moved away from the floor. Its margin is non-monotone
+  (0.00456 / 0.01195 / 0.00038 / 0.01158 at 0.15 / 0.10 / 0.08 / 0.07), so the linear projection was not justified.
+- **Third test (fixed-face level, amendment 1):** c-corrected to N106's c: L = −0.456280 + 1.15795·(0.1122686 −
+  0.1122369) = **−0.45624** (trapezoid with N106's λ_c 1.020: −0.45625). Against −0.4564 ± 0.0002: error +1.6e−4,
+  inside ±2e−3: **"power law holds"**. Σλ 7.988 against 8.00 ± 0.03: inside. Secondary sign: |L − L_pred| < 1e−3,
+  **indistinguishable** (amendment 4). Per amendment 8 this is consistency only: a + b/f² predicted −0.4562 (error
+  4e−5, closer than the power law). Per-gap λ 1.52195 → 1.99709, local exponent ln(1.3122)/ln(8/7) = **2.04**,
+  matching the mechanism's ≈ 2.05.
+- **Checks:** e49 (`n110_verify.json`, GAP 0.07, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 2e−11, min_gap 0.0700000, fit dev −0.4562805, eig vs e38 c3 5.6e−9. Identity: matched ω (−2.7579,
+  0.8206, 1.6682, 2.1875); J0 0.0031 from N106's −2.761; no swap.
+- **Reading:** J0's − face persists to 0.07 with four equal multipliers growing as f^−2.04; the level follows the
+  registered fixed-face extrapolation to 1.6e−4. My face-change prediction failed.
