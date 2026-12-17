@@ -3513,3 +3513,12 @@ Review verdict: OK with amendments. All are adopted.
   Still rising at the ending (late rate ≥ ½ mid) → inconclusive again.
 - **Prediction:** at 0.0008 per unit path and about 0.16 path per iteration, dev ≈ 0.03 at the end.
 - **Frozen (pending review):** sha256 as N69 (a39b0ea9…f69).
+- **Review of N69b (fresh reviewer): ready with amendments.** The sha matches, start c is 0.11298, and ω₃ moves
+  2.291 → 2.344 (within TOL). Predicted dev about 0.029.
+- **Amendments adopted (before the run).**
+  1. One classification only, for the combined 200 iterations, under N69's frozen bars. No further extension: if
+     the result is inconclusive again, that is final.
+  2. Pin with `N36_C0=0.11304` (N69's c₀). The void rule max|c − c₀| > 1e−3 applies.
+  3. The trust-radius restart is logged: about 8 iterations and about 1.2 path to return to the cap.
+  4. Stated up front: the prediction (about 0.03, still rising) is itself the inconclusive outcome, and refutation is
+     out of reach. The main reported quantity is the late/mid rate ratio, i.e. whether the axial value stalls.
