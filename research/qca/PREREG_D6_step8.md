@@ -5256,3 +5256,26 @@ Review verdict: OK with amendments. All are adopted.
 - **Prediction (mine):** certified with probability about 0.5. If certified, L_B in [−0.075, −0.050] and H101c met.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N101 (fresh reviewer): go with amendments.** Both shas match. Reproduced with a read-only printing copy
+  of e54: N94b (GAP 0.10, 2e−4) active {3,4,5,6,7,10,11,12,15,16}, multipliers 3/4/5 = 0.4132, 6 = 0.2049,
+  15 = 0.0381, 16 = 0.0330, gaps 7/10/11/12 ≤ 4.4e−9 (zero); Σλ_D 1.5157, rank 11 (full), λ_c = −1.506.
+  N94a (GAP 0.15): active {3,4,5,6,8,13,14,15,16}, wrong-signed gap 16 (−0.0324), Σλ 0.643, λ_c −0.813.
+  Endpoint c: N8end 0.113043, N94a 0.113600, N94b 0.113964. The path differs from N85 only mildly (same start and
+  floor; DTARGET makes the c-pin about 6× softer, not a new first step); N94a already applied DTARGET −1.0 from N85.
+- **Amendments adopted (before the run).**
+  1. **Branch test reversed:** B is the higher floor, so the continuation test is that N94b's positive-multiplier gaps
+     {3,4,5,6,15,16} ⊂ N101's active set at 2e−4. Otherwise "cross-branch", reported only.
+  2. **c-corrected L_D:** L_D = −0.101175 + (−1.506)(0.113043 − 0.113964) = **−0.0998** (first order with large
+     |λ_c|). H101c uses −0.0998 in place of −0.1012.
+  3. **Sign domain:** rise = L_B − L_D must be > 0. If L_B ≤ −0.0998, label "N94b not D-global"; H101c not scored.
+  4. **Prediction corrected:** since Σλ_B ≥ 0, the trapezoid is ≥ 0.0379, so H101c "met" needs L_B ≳ −0.0695. My band
+     is revised to L_B in [−0.069, −0.050] together with H101c met (the earlier [−0.075, −0.050] was inconsistent).
+  5. **H101b comparator c-corrected:** N94a → −0.051913 + (−0.813)(0.113043 − 0.113600) = **−0.05146** (λ_c from
+     lstsq at a non-KKT point; flagged). Report N101's active set against N94a's and whether gap 16 is released.
+     "Same level" against a non-KKT comparator means the same value only.
+  6. **Stall rule:** "still falling at MAXIT" means the best-so-far moved > 1e−4 over the last 40 iterations. An early
+     collapse at a non-KKT point scores "uncertified".
+  7. **c-drift:** report max|c − c₀| per 50 iterations; a void is "uncertified (void)", not a level.
+  8. J3 swap rule is N94 amendment 4. λ_c and active indices are read with a read-only printing copy of e54 (not
+     committed; same code plus prints). Keep N97 amendment 1's rank/ambiguity check for Σλ_B.
+- **Launched** after these amendments.
