@@ -5784,3 +5784,28 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   5. Outcome order as N103 amendment 7. Maxit 400 while still falling: inconclusive if best > −0.4292; if already
      below, "lower than N103 (one-sided)". J1 adjacency to an active gap reported.
 - **Launched** after these amendments.
+
+## N107 result (`n36_3+_G08_devcm107.json`): **void** (max|c − c₀| 1.13e−3 > 1e−3, a transient at iteration 9). Descriptive only: a KKT minimum at −0.1366 (c-corrected), R ≈ 1.17
+- **Void:** c − c₀ peaked at +1.13e−3 at iteration 9 (+8.7e−4 at iteration 10), then settled at +2.8e−4 from
+  iteration 20. The drift model −(d − T)·λ_c/1600 (≈ 2.8e−4) matches the settled value but not the early transient
+  (4× larger). Per the registered rule: **uncertified (void)**; no rerun was registered for −0.4.
+- **Descriptive (not scored):** dev −0.101175 → −0.137091 (best = end, iteration 54); collapse at iteration 56 (path
+  1.22; last rejects empty); best-so-far moved 1.05e−3 over the last 40 iterations (a short run); no tracking failures.
+  KKT (labelled copy, GAP 0.08, 2e−4): 7 active, projected gradient 1.5e−7; T1[J2]|E1/2, E1/2|A2, A2|T2[J3] 0.48583
+  each, E|T2[J1] 0.38713, T1|E 0.02207, E|E5/2 and E1/2|T2 zero: a KKT minimum. Σλ 1.867 (ρ 1.23); λ_c −1.680;
+  σ_min 0.0221. Face change: T2[J3]|E (0.205 at D) released to 0.0887; E|T2[J1] grew 0.033 → 0.387.
+  c-corrected L = −0.137091 + (−1.680)(0.113964 − 0.114240) = −0.13663; R = 1.17 (raw 1.18): between "flat" and
+  "power-like".
+
+## N107b (registered rerun of N107 after its void): the same test with DTARGET −0.25
+- **Why.** N107 voided on an early c transient; its descriptive R (1.17–1.18) sits on the flat/power-like boundary, so
+  a valid run is needed to score it. I have seen N107's void descriptive values above; the bars are unchanged from
+  N107's amendments, so the rerun cannot be tuned to them.
+- **Run.** `N56_GAP=0.08 N36_OBJ=devc N36_DTARGET=-0.25 N36_START=n8_n36_3+_D_devcm94_14.json
+  N36_SUFFIX=_G08_devcm107b N36_MAXIT=300 e56 3 +` → `n36_3+_G08_devcm107b.json`. c₀ = 0.113964.
+- **Bars (N107 amendment 1, unchanged):** flat R ≤ 1.10; power-like R ∈ [1.18, 1.33]; pole-like ≥ 1.33; graded
+  otherwise; Σλ on the same ρ values; disagreement → split. Face rule, c-correction and outcome order as N107.
+- **Drift:** start d − T = 0.149, settled model drift ≈ 1.6e−4; with N107's 4× transient ≈ 6e−4 (under the bar).
+  A second void ends the J3 0.08 test (no further rerun).
+- **Prediction (mine):** the same KKT point as N107 (L within 5e−4 after c-correction), so "graded" (R ≈ 1.17).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
