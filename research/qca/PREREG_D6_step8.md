@@ -6134,3 +6134,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   0.8206, 1.6682, 2.1875); J0 0.0031 from N106's −2.761; no swap.
 - **Reading:** J0's − face persists to 0.07 with four equal multipliers growing as f^−2.04; the level follows the
   registered fixed-face extrapolation to 1.6e−4. My face-change prediction failed.
+
+## N112 (own idea): how fast J3's − multipliers grow below 0.08. J3 − at gap 0.06
+- **Why.** J0 and J1 multiplier sums grow with local exponents ≈ 2 (J0 per-gap 2.04 at 0.07, mechanism: an unmatched
+  T2 at Δ = 4f); J2 is near-flat (cancellation). J3 sits between: ρ = Σλ(0.08)/Σλ(0.10) = 1.229, local exponent
+  k = ln 1.229/ln 1.25 = **0.92**, across a face change. No mechanism exists for J3 yet. This asks whether J3's growth
+  continues at k ≈ 0.9, flattens (J2-like) or steepens toward J0/J1's 2.
+- **Data (N107b, gap 0.08):** L −0.136718 raw at c 0.1140096; Σλ 1.8622; λ_c −1.678; binding T1[J2]|E1/2, E1/2|A2,
+  A2|T2[J3] 0.48475 each, E|T2[J1] 0.38568, T1|E 0.02225.
+- **Run.** `N56_GAP=0.06 N36_OBJ=devc N36_DTARGET=-0.22 N36_START=n8_n36_3+_G08_devcm107b_14.json
+  N36_SUFFIX=_G06_devcm112 N36_MAXIT=400 e56 3 +` → `n36_3+_G06_devcm112.json`. c₀ = 0.1140096 (N107b's end c, the
+  common c). DTARGET near the expected level (d − T at the start 0.083, as N107b's 0.079, where the peak was 3.8e−4).
+- **Predictions (power law Σλ ∝ f^−k from 0.08, step ratio 4/3):** ρ₆ = Σλ(0.06)/1.8622 and
+  R₆ = (L(0.08) − L(0.06))/(0.02·1.8622), both at c 0.1140096.
+  - flat (k = 0): ρ₆ 1.00, Σλ 1.86, L −0.1739, R₆ 1.00.
+  - continues (k = 0.92): ρ₆ 1.30, Σλ 2.43, L **−0.1790**, R₆ 1.14.
+  - steepens (k = 2): ρ₆ 1.78, Σλ 3.31, L −0.1863, R₆ 1.33.
+- **H112 (primary, ρ₆):** "flat" if ρ₆ ≤ 1.12; **"continues"** if ρ₆ ∈ [1.20, 1.42] (k 0.63–1.22); "steepens" if
+  ρ₆ ≥ 1.54 (k ≥ 1.5); graded otherwise. Co-primary R₆ on the bands R₆ ≤ 1.05 / [1.08, 1.19] / ≥ 1.25; disagreement
+  with ρ₆ → "split". **My prediction: continues.**
+- **Rules (as N107b).** Void if max|c − c₀| > 1e−3 over accepted iterates (a void is final; descriptive only).
+  KKT-certified endpoint scored at 2e−4 (λ ≥ 0, projected gradient < 1e−6), 1e−4 reported; non-KKT collapse
+  uncertified; maxit still falling inconclusive; "bar met" (d ≤ T + 1e−6) one-sided. c-correction L + λ_c(c₀ − c),
+  linear and trapezoid. Face by labels against N107b's five binding labels; a face change is reported and ρ₆ still
+  scored (as N107 amendment 3). e49 via the wrapper at GAP 0.06, CMIN 0.06, serialised, n42.json restored. J3 swap by
+  matched labels against N107b's J3 ω.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; start file
+  5c76ec20824d6905abe825b7ce8a2f88c26d3de5a4972e1a547795a486b44cd8.
