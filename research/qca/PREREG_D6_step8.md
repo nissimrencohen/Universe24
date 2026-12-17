@@ -5521,3 +5521,26 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
      the log line (not inspected). e49 for N103 and N104 serialised; n42.json restored. J3's distance from J2 (0.30 at
      start) reported descriptively.
 - **Launched** after these amendments.
+
+## N102 result (`n36_2+_D_devc102.json`): **cross-branch** by amendment 5 (H102 not scored). Descriptive ρ = **0.26**: the J2 + maximum stops being gap-limited after a rise of 3.4e−4
+- **Run:** 0.011145 → **0.011488** (best, iteration 170); trust-region collapse at iteration 174 (path 0.68; last
+  rejects "no decrease" ×3); best-so-far moved 7e−11 over the last 40 iterations; no tracking failures; max|c − c₀|
+  6.8e−5 (valid). |best − end| < 1e−6. U_D ≥ U_B, so no solver-fault void.
+- **KKT (labelled read-only copy of e54, GAP 0.10):** at 2e−4, 1 active gap (E|E5/2, at 0.1001) with multiplier
+  −7e−10 (zero); projected gradient 1.4e−8; at 1e−4, 0 active, projected gradient 1.4e−8. So the endpoint is a
+  **stationary point of dev at fixed c with no binding gap**: an interior c-pinned maximum. Σλ_D = 0; λ_c −0.182.
+- **c-corrected:** U_D = 0.011488 + (−0.182)(0.1130272 − 0.1130096) = 0.011485; rise 3.40e−4 (raw 3.43e−4).
+- **Branch rule (amendment 5, by label):** N71's binding gaps were E|E5/2 and E5/2|T1[J0] (indices 8, 9 at both
+  endpoints). E|E5/2 moved to the new floor (0.1001, now non-binding); **E5/2|T1[J0] reopened to 0.15128 ≥ 0.15**,
+  so the registered rule gives **cross-branch**: H102 is not scored.
+- **Descriptive:** ρ = 3.40e−4 / 1.324e−3 = **0.26** (raw 0.26), below the registered refutation bar (0.33) had it been
+  scored. What happened is a change of active set, not a curvature error: as the floor drops, one binding gap opens,
+  the other stops binding, and the maximum becomes interior after only a quarter of the first-order rise. The
+  first-order envelope is valid only while the active set holds; on J2's + side it holds for a very short distance.
+- **Identity:** matched ω (−2.6747, 0.1883, 0.9128, 2.8138) against N71's (−2.698, 0.1969, 0.8895, 2.8305): J2 moved
+  0.023; no swap. |p − p_N71| = 0.40.
+- **Checks:** e49 (`n102_verify.json`, GAP 0.10, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 4e−14, fit dev 0.0114883, eig vs e38 c3 1.0e−8. e53 skipped (no binding gap).
+- **Prediction (mine, ρ in [0.6, 1.0]):** failed.
+- **Reading:** J2's + side at fixed c has an **intrinsic ceiling** of 0.01149, not set by the gap floor below 0.15.
+  This strengthens the one-sided freeze (small + multipliers) into a case where the + multipliers vanish entirely.

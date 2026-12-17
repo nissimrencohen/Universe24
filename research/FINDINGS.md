@@ -1165,6 +1165,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   matches the trapezoid of its KKT gap-multiplier sums, within 0–25% on the − side and a factor of 2 on the + side.
   - The − side has Σλ 0.6–4.4; the + side |Σλ| 0.06–0.17.
   - So the one-sided freeze is quantitative: the + optimum's active gaps carry 10–30× smaller multipliers.
+  - **N102 (J2 +, gap 0.15 → 0.10, prospective):** the first-order prediction (rise 0.0013) did not apply. After a rise of
+    3.4e−4 one binding gap reopened and the other stopped binding, and the maximum became interior at fixed c (no
+    binding gap, projected gradient 1e−8). By its registered rule the run is cross-branch and unscored; descriptively
+    ρ = 0.26. J2's + ceiling at fixed c (0.0115) is intrinsic, not gap-set.
   - **N101 (J3 −, floor B, soft c-pin from N8end):** a certified KKT minimum at −0.05195 (c-corrected; Σλ 0.613,
     e49-verified). It has the value N85/N94a stalled at, with N94a's wrong-signed gap released. All four clusters now
     have certified floor-B − levels (J1 −0.1725, J0 −0.1617, J2 −0.1133, J3 −0.0519), and H94 (J3 gap-limited, 0.048
