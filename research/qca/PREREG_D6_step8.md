@@ -6161,3 +6161,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   matched labels against N107b's J3 ω.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; start file
   5c76ec20824d6905abe825b7ce8a2f88c26d3de5a4972e1a547795a486b44cd8.
+- **Review of N112 (one fresh reviewer): go with amendments.** Shas match (e32 47f02d67…bd0; N94b file c32dca02…8f4b).
+  Arithmetic reproduced (ρ₆ 1.000 / 1.303 / 1.778; R₆ 1.000 / 1.1376 / 1.3333). Bands separated by ≫ noise; exact ρ→R
+  edges 1.056 / 1.092 / 1.188 / 1.238. Void risk low (siblings at gap 0.06 peaked 2.3e−4 and 1.1e−4); a face change is
+  likely (gaps 15, 16, 12, 10, 6 at 0.0801–0.0884; T1|E λ only 0.022). **Mechanism found by the reviewer:** J3's gap
+  denominator is carried by T1[J2] at Δ = 3f exactly (0.3001 at 0.10, 0.2400 at 0.08), q nearly constant
+  (0.01574 → 0.01587), w/Δ constant 0.0159, as J0's T2 at 4f; the fixed-q diagonal-term derivative of the three-gap
+  group grows 1.056 → 1.661 (local k 2.03), matching 2q·3·κ′(Δ) to 1%. The aggregate 0.92 is a face-change artefact
+  (q-response term 0.474 → 0.053), not a one-face exponent.
+- **Amendments adopted (before the run).**
+  1. "No mechanism exists for J3" is withdrawn. The T1[J2] (Δ = 3f) mechanism is registered as a **second, reviewer-
+     derived prediction**: ρ₆ ∈ [1.55, 1.80], R₆ ≈ 1.29 ("steepens"). **My own registered prediction stays
+     "continues"**; the two now disagree and the run decides between them.
+  2. Secondary tests: per-gap λ of the T1[J2]|E1/2, E1/2|A2, A2|T2[J3] group (mechanism ≈ 0.90; k = 0.92 ≈ 0.63;
+     nearest by log error); and the fixed-q diagonal-term derivative 2q·3·κ′(Δ_N) ≈ 2.95 ± 5% if the three spacers stay
+     at the floor. Tools frozen: k2/kktJ.py c22ad6a3…1993, k2/dec.py ca3134a6…e311, e32 47f02d67…bd0.
+  3. R₆ uses the raw L(0.08) = −0.136718 at c 0.1140096; L predictions on that basis: −0.1740 / −0.1791 / −0.1864.
+  4. "Binding" as N110 amendment 2 (unrounded λ ≥ 0.01, active at 2e−4 and 1e−4; dropping it raises the projected
+     gradient above 1e−6). A release of T1|E or new binding by T2[J3]|E, E|E5/2, G3/2|E1/2 or E1/2|T2 is reported as a
+     face change with per-group λ; ρ₆ still scored.
+  5. R₆ bands kept as registered (≤ 1.05 / [1.08, 1.19] / ≥ 1.25); the ≈ 0.01 asymmetry to the exact mapping noted.
+  6. Reported: Σλ corrected to c₀ (if c moves), the c peak with its iteration, and the trust-region size there if stored.
+- **Launched** after these amendments.
