@@ -3260,3 +3260,16 @@ Review verdict: OK with amendments. All are adopted.
   - Graded in between. Still falling at a floor or budget ending: inconclusive.
 - **Reported:** the (b₁, b₂) path, b₀ and b₃ at the best point, max|c − c₀|, min gap, walls.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 64acb08f9f32fdfc6a0e101e4a3b9833f043b1f3b1c9d99deb21f08eac50d71d.
+
+### Review of N65 (one fresh reviewer): code ready; amendments adopted
+- **Checks (reviewer).** sha matches; the default JSET gives the same residual as before. JSET follows matched()
+  order (as J). Start: c₀ 0.11301, pin bound 0.0019, min gap 0.1001 (wall (12,13)), retraction move 1.3e−12.
+  Jacobian singular values [1.95, 1.04, 0.078], cos(∇b₁, ∇b₂) = 0.46: no first-order pair conflict at the start; the
+  min-norm step to zero is 0.96.
+1. **"Met" needs an engaged run:** a "no decrease" ending after a path ≥ 1 (N62 needed 1.45). A floor, retraction or
+   trust-region ending with max ≥ 0.05 is inconclusive.
+2. **"Met" also needs |b₁| ≥ 0.5·|b₂| at the stall** (the trade-off actually engaged). Otherwise it is reported as
+   "stuck, not a conflict".
+3. **Ending order:** refuted (≤ 0.02) → still falling → floor → met → graded.
+4. **Reported:** the ℓ₂ norm, cluster ω (post hoc at the endpoint) and the swap flag; only j = 1 is tracked. `class`
+   is ignored.
