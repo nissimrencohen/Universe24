@@ -1061,6 +1061,19 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - N61 (c pinned at 0.319, from the deep-− j = 3 endpoint, maxit 100): the best max|b| is 0.185, a 55% drop that then
   stalls. This is worse than at c 0.113, but the result is confounded with the start; N66 (c = 0.20 via a two-stage pin)
   is running to separate the two.
+- N66 (c pinned at 0.200, from the same start as N59 via a two-stage pin): best 0.099. The joint anisotropy floor
+  rises with c (0.079 → 0.099 → 0.185 at c 0.113 / 0.200 / 0.319), with the middle point below the chord.
+- N65: relaxing j = 0 and j = 3 lets b₂ fall to 0.032 with b₁ ≈ 0. The anisotropy moves into j = 3 (+0.29) and
+  j = 0 (−0.17), so the hold-out is not a strict pair conflict (inconclusive by its budget rule).
+- Across N58–N66, Σ_j(a_j + b_j) stays within −0.61 to −0.68.
+
+## F98 — N67: at fixed c the axial value is first-order frozen; a and b trade against each other
+- At N8end (cluster 1, c 0.113) the start Jacobian has cos(∇a, ∇b) = −0.999 along the family. |∇(a + b)| is 0.0135,
+  against a leading singular value of 2.09.
+- Descending toward an axial null at fixed c (dev → +1/6) raises dev only 0.039 → 0.057 over path 3.5, all through
+  T2. In the same run the isotropic part a moves 0.081 → −0.001 and b moves −0.209 → −0.109.
+- The run stalls at the 0.15 gap floor; N68 (gap 0.10) tests whether the lock is floor-set. [111] = a + b/3 to 3e−15.
+  One start and one cluster.
   Floor B, one start each.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects

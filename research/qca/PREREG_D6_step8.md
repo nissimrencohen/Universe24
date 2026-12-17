@@ -3407,3 +3407,19 @@ Review verdict: OK with amendments. All are adopted.
 - **Reported:** as for N67, plus the gap at the end and a [111] check.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69
   (unchanged from N67).
+
+## N66 result (stage 2, `n36_0+_B_ballc_c20.json`): H66 **met**, within the linear band (best 0.099 at c 0.200)
+- **max_j |b_j|:** 0.1585 (stage-2 start) → 0.156 (it 10) → 0.148 (20) → 0.123 (30) → **0.0992** (it 36).
+  - It then drifts to 0.103, ending at 0.1025 (it 99). Steps are accepted on ℓ₂, not max.
+  - Path-rate: mid −0.0090, late −0.0007, last 10 −0.0001. Stalled, not still falling.
+  - Status maxit 100, path 10.2, no rejects in the tail. Min gap 0.151–0.16 (near the 0.15 floor).
+- **Window and bookkeeping:** all 100 rows have |c − 0.20| ≤ 0.01 (max |c − c₀| 1.4e−4). No tracking failures; largest
+  per-step |Δω| 0.075.
+- **Best point (a_j, b_j, a_j + b_j):** (−0.077, −0.061, −0.139), (−0.147, −0.003, −0.151), (−0.083, −0.099, −0.183),
+  (−0.196, +0.002, −0.194). Σ(a_j + b_j) = −0.666. j = 2 holds out again.
+- **Classification:** never below 0.09, and not still falling, so H66 is **met** (isotropy degrades with c). 0.099 lies
+  inside the 0.124 ± 0.03 band ("linear", at its low edge).
+- **Three-point series** (floor B, c pinned): c 0.113 → 0.079 (N59); 0.200 → 0.099 (N66); 0.319 → 0.185 (N61,
+  start-confounded).
+  - The N66 point lies below the chord, so either the c effect is convex or part of N61's excess comes from its start.
+    This cannot be separated with these runs (amendment 3).
