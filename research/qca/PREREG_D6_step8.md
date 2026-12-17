@@ -5544,3 +5544,35 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
 - **Prediction (mine, ρ in [0.6, 1.0]):** failed.
 - **Reading:** J2's + side at fixed c has an **intrinsic ceiling** of 0.01149, not set by the gap floor below 0.15.
   This strengthens the one-sided freeze (small + multipliers) into a case where the + multipliers vanish entirely.
+
+## Descriptive audit (no run): KKT at the floor-D + endpoints (labelled read-only copy of e54, GAP 0.10)
+- **J0, N78** (`n8_n36_0+_D_devc_14.json`, dev 0.087242): 3 active, projected gradient 2.1e−7 (< 1e−6: KKT
+  maximum); one binding gap T1|E (λ −0.03431), the others zero. **Σλ_D = −0.0343** (B, N74: −0.1482).
+- **J1, N68** (`n8_n36_1+_D_devc_14.json`, dev 0.059706): 4 active, projected gradient 1.7e−8; binding E|E5/2 and
+  E5/2|T1[J0] (−0.02767 each), E|T2[J1] (−0.00207). **Σλ_D = −0.0574** (B, N67: −0.0675).
+- So J2's interior + maximum (N102) is not generic at gap 0.10. But on all three clusters |Σλ_+| **falls** as the
+  floor drops (J0 0.148 → 0.034, J1 0.068 → 0.057, J2 0.026 → 0), the opposite of the − side (rising 2–3×): the
+  + optimum approaches an intrinsic (gap-free) ceiling, the − optimum presses ever harder on the gaps.
+
+## N105 (own idea): does J0's + ceiling saturate below gap 0.10? (prediction from the falling + multiplier sum)
+- **Model.** Linear Σλ_+(f) through B (−0.1482, 0.15) and D (−0.0343, 0.10) reaches zero at f* = **0.0851**. Below f*
+  the maximum is interior at fixed c, so U stops rising. Integrated: U(f ≤ f*) = U_D + ½·0.0343·(0.10 − 0.0851) =
+  **0.08750**. First order instead gives U(0.08) = 0.08724 + 0.02·0.0343 = **0.08793**. (B and D are on different
+  faces, 10 against 3 active gaps; the linear model is a registered guess, not derived.)
+- **Run.** `N56_GAP=0.08 N36_OBJ=devc N36_START=n8_n36_0+_D_devc_14.json N36_SUFFIX=_G08_devc105 N36_MAXIT=300
+  e56 0 +` → `n36_0+_G08_devc105.json` (DTARGET default +1/6; c pinned at the start c 0.1130306; e56 sha 76f4c79a…).
+- **H105 (saturation):** U(0.08) ∈ [0.08735, 0.08765] **and** the endpoint has Σλ = 0 at 2e−4 (no binding gap,
+  projected gradient < 1e−6): met. "First order holds" if U ≥ 0.08780 (refuted). Graded between. If U ∈ the met band
+  but a gap still binds: "saturating, not interior" (graded).
+- **Secondary:** Σλ(0.08); the gap values of T1|E and the other N78 active gaps; whether the + optimum stays on N78's
+  face.
+- **Rules (as N102/N103 with amendments).** Void if max|c − c₀| > 1e−3, U < U_D − 1e−6 (solver fault), tracking
+  failures among the last rejects, preflight or "cone count changed". c-corrected U with λ_c from the printing copy.
+  Outcome order: void → other wall → non-KKT collapse (uncertified) → settled → maxit while still rising
+  (best-so-far > 1e−6 over the last 40): inconclusive (budget), best as a lower bound (if ≥ 0.08780: refuted
+  one-sided) → H105. J0 swap by matched labels (reference −2.438, comparator J2) and against N78's endpoint J0 ω
+  (−2.3046). Signed max only. e49 at GAP 0.08 (serialised, n42.json restored).
+- **Prediction (mine):** H105 met at ≈ 0.0875 with an interior maximum.
+- **Blindness note:** while scoring N102 I saw N103's log line at iteration 32 (dev about −0.43). N105 is on J0 +, so
+  this does not inform it.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
