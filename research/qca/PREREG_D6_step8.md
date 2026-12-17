@@ -3566,3 +3566,22 @@ Review verdict: OK with amendments. All are adopted.
      first order); graded between. The code's `class` field is ignored.
   3. Prediction logged: gain about 0.02 (met), trade holds.
   4. Trade is measured from the start to the best point. Void rule max|c − c₀| > 1e−3.
+
+## N70 result (stage 2, `n36_0+_B_ballc_c26.json`): **inconclusive by the registered stall rule**. Descriptively 0.146 at c 0.255, above the line
+- **max_j |b_j|:** 0.193 (stage-1 stop / stage-2 start) → 0.176 (it 10) → 0.159 (20) → 0.147 (30) → 0.146 (50) →
+  **0.14565** (best, it 65) → 0.1457 (end, it 99).
+  - From iteration 50 the min gap sits at the 0.15 floor and δ collapses to 2e−5. The change over iterations 50–99
+    is 3e−4.
+- **Stall rule as registered (path-rate):** mid −0.0024 and late −0.0028 per unit path, a ratio of 1.14 ≥ ½, so
+  "still falling" at a budget ending gives **inconclusive**.
+  - **Method note:** after the trust region collapses, the late path increments are about 1e−4. The path-rate then
+    divides two tiny numbers and no longer measures progress. By iteration window the run is flat.
+  - The verdict stays inconclusive as registered. Future stall rules should use an absolute change over an iteration
+    window.
+- **Bookkeeping:** all rows within |c − 0.26| ≤ 0.01 (c 0.2550, max|c − c₀| 1.6e−4); min gap 0.1500; no tracking
+  failures.
+- **Best point (a_j, b_j, a_j + b_j):** (−0.095, −0.045, −0.140), (−0.153, +0.007, −0.146), (−0.034, −0.146, −0.179),
+  (−0.171, −0.014, −0.185). Σ(a_j + b_j) = −0.650. j = 2 holds out again.
+- **Descriptive reading (not a test outcome).** 0.146 is above both chords (0.113 low, 0.143 high) and above the
+  refutation bar (0.134). The c series 0.079 / 0.099 / 0.146 / 0.185 at c 0.113 / 0.200 / 0.255 / 0.319 looks convex
+  rather than start-inflated at 0.319. Only the N66 point has a registered test outcome.

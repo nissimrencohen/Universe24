@@ -1063,6 +1063,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   is running to separate the two.
 - N66 (c pinned at 0.200, from the same start as N59 via a two-stage pin): best 0.099. The joint anisotropy floor
   rises with c (0.079 → 0.099 → 0.185 at c 0.113 / 0.200 / 0.319), with the middle point below the chord.
+- N70 (c pinned at 0.255, same two-stage protocol): best 0.146, inconclusive by the registered path-rate stall rule
+  (a metric artefact after trust-region collapse; flat by iteration). Descriptively the joint floor is 0.079 / 0.099 /
+  0.146 / 0.185 at c 0.113 / 0.200 / 0.255 / 0.319, rising convexly with c.
 - N65: relaxing j = 0 and j = 3 lets b₂ fall to 0.032 with b₁ ≈ 0. The anisotropy moves into j = 3 (+0.29) and
   j = 0 (−0.17), so the hold-out is not a strict pair conflict (inconclusive by its budget rule).
 - Across N58–N66, Σ_j(a_j + b_j) stays within −0.61 to −0.68.
