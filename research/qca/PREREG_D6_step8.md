@@ -3838,3 +3838,16 @@ Review verdict: OK with amendments. All are adopted.
 - **Reading.** No cluster approaches an axial null at fixed c (gains 0.010–0.065 against 0.15–0.17 needed). The hard
   freeze and the a/b trade hold on three clusters. Cluster 0 moves further over a long path, displacing anisotropy
   into j = 3.
+
+## N78 (own idea): is cluster 0's larger fixed-c move gap-limited? (dose step of N74, as N68 was of N67)
+- **Run.** `N36_OBJ=devc N36_FLOOR=D N36_START=n8_n36_0+_B_devc_14.json N36_SUFFIX=_devc N36_MAXIT=200 e48 n36 0 +`
+  → `n36_0+_D_devc.json`. c is pinned at the N74 end (0.11304). Gap floor 0.10, start dev 0.0825.
+- **H78 (not gap-set):** extra gain ≤ 0.02 (best dev ≤ 0.1025) is met.
+  - Refuted if best dev ≥ 0.15 (axial null within reach at gap 0.10). That is significant: adversarial review plus
+    independent checks.
+  - Graded between.
+  - Stall rule on best-so-far (> 0.002 over the last 40 iterations → inconclusive). Void if max|c − c₀| > 1e−3.
+- **Reported:** gaps at the wall (count below GAP + 2e−4 at start and end), T1/T2, (a, b), other clusters, tracking.
+- **Prediction:** small extra gain (N68 gave +0.003), so met.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255
+  (the N36_DTARGET default leaves 'devc' unchanged).
