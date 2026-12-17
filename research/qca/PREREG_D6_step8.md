@@ -4700,3 +4700,31 @@ Review verdict: OK with amendments. All are adopted.
 - **Prediction (mine):** (a) moves 0.005–0.03 below N85. (b) is gap-limited, with gain_D − gain_B ≥ 0.08.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N94 (fresh reviewer): go with amendments.**
+  - Shas match. Start dev −0.0515210 = N85's collapse value; c 0.113118. No collisions; the `_x` job writes
+    `n36_3+_B_x*`.
+  - **N85 audit confirmed** (reviewer's own 6 s recomputation). A has full rank 10, smallest singular value 0.038. NNLS
+    with c free has residual 4.3e−3, so no λ ≥ 0 exists. Not KKT at either threshold.
+  - 5 gaps sit at GAP + 1.000e−4, held there by `trial()`'s 1e−4 pin buffer.
+- **Amendments adopted (before the run).**
+  1. The audit caveat above is replaced by: A full rank 10 (smallest singular value 0.038); NNLS residual 4.3e−3; not
+     KKT at either threshold.
+  2. Certification is at the 2e−4 threshold, with 1e−4 also reported. Any gap held at GAP + 1e−4 by the pin buffer is
+     named.
+  3. If (a) ends non-KKT, L_B(J3) is "uncertified", gain_B is a lower bound, and H94's "gap-limited" is provisional.
+  4. **J3 swap reference:** ω = 2.2914 (N8end, matched() index 3, T2). The comparator is J1, the other T2: −0.437 at
+     N8end and −0.427 at N85's end.
+  5. "Settled" is a classification only; e48 stops only on a collapse or at MAXIT.
+  6. c₀ = (a)'s start c, 0.113118. Cumulative drift from N8end's 0.113043 is also reported.
+  7. e49 runs at GAP 0.15 for (a) and 0.10 for (b), serialised against N92/N93's calls (shared n42.json).
+- **Correction to earlier entries (found by this review; verified with matched() on the saved endpoints).**
+  - The log's `T_omega` list follows `tcl()` order, not `matched()` order.
+  - At N8end, matched() gives J0 −2.438, J1 −0.437, J2 1.457, J3 2.291.
+  - **N93 amendment 5 is corrected:** J1's reference is −0.437, not 2.2913 (that is J3). The comparator is the other T2,
+    J3.
+  - The N88 and N89 "T_omega index 1" values were not J1. matched() J1 values: N77 end 0.2367, N88 end 0.4116, N86 end
+    0.1586, N89 end 0.1240.
+    - These match the "index 0" values reported there, so the stated numbers stand; only the labels were wrong.
+    - J1 drifts 0.67 from N8end to N77's end within the per-step tolerance, with J3 ≥ 1.9 away throughout the
+      endpoints listed.
+  - N90's J0 values (−2.781 → −2.763) were matched() J0 and stand.
