@@ -5994,3 +5994,26 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   fit dev −0.1367179, eig vs e38 c3 1.4e−8.
 - **Reading:** J3's − level grows moderately below gap 0.10 (R 1.17), between J2 (1.03) and J0/J1 (1.22–1.26), across a
   face change. My prediction (grows, R ≥ 1.18) **failed narrowly**.
+- **Review of N110 (fresh reviewer): go with amendments.** Shas match (start file ca166909…e49). Reproduced ctl90 /
+  N90 / N106: Σλ 1.67709 / 3.85867 / 6.08780; λ_c 0.577 / 0.827 / 1.020; per-gap 0.41927 / 0.96467 / 1.52195;
+  σ_min 0.0414 / 0.0401 / 0.0393. E5/2|G3/2 margins 0.00456 / 0.01195 / 0.00038 (non-monotone): floor crossing at
+  f ≈ 0.0793 (linear) / 0.0795 (quadratic); margin at 0.07 −0.0054 / −0.0085. So H110 is close to certain if the trend
+  holds (**low information, stated**). G3/2|G3/2 is weakly active with λ ≈ 0 at all three floors.
+- **Amendments adopted (before the run).**
+  1. Fixed-face prediction re-registered on N106's c basis (c₀ = 0.1122686): **L = −0.4564 ± 0.0002**, Σλ 8.00 ± 0.03
+     (a + b/f² −0.4562; first order −0.4474). The earlier −0.4560 was on N90's c basis.
+  2. **"Binding"** requires: gap ≤ floor + 1e−5; unrounded λ ≥ 0.01; active at both 2e−4 and 1e−4; and dropping it
+     raises the projected gradient above 1e−6. λ in (1e−6, 0.01): "weakly active", not a face change. λ printed
+     unrounded (scratch copy of the labelled e54 with more digits).
+  3. **Outcomes split:** H110 met only if E5/2|G3/2 binds; "face change, other label" if G3/2|G3/2 or any other gap
+     binds; "face change (release)" if one of the four has λ < 0.01 or gap > 0.0702; "graded" if the 2e−4 and 1e−4
+     bands disagree.
+  4. The secondary's sign is scored only if |L − L_pred| > 1e−3 (c-corrected); otherwise "indistinguishable".
+  5. **DTARGET −0.50** (late-arrival bound ≈ 6e−4). "Bar met" = L ≤ −0.50, one-sided. Floor-arrival iterations and the
+     trust-region size there reported.
+  6. Per-gap λ of the four (equal so far), rank and σ_min reported; degeneracy between E5/2|G3/2 and G3/2|G3/2 watched.
+  7. Shas: e32 47f02d67…bd0; start ca16690967d0cc016467c8611ccca9305aad53b8be2455745500fcdf8bda1e49. e49 via the wrapper
+     at GAP 0.07, CMIN 0.06, serialised, n42.json restored.
+  8. A fixed-face pass at the 2e−3 band would only show consistency; it does not separate the power law from
+     a + b/f² or k = 2.
+- **Launched** after these amendments.
