@@ -3851,3 +3851,14 @@ Review verdict: OK with amendments. All are adopted.
 - **Prediction:** small extra gain (N68 gave +0.003), so met.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255
   (the N36_DTARGET default leaves 'devc' unchanged).
+- **Review of N78 (fresh reviewer): ready with amendments.**
+  - The sha matches, and 'devc' with DTARGET unset behaves as under a39b0ea9.
+  - Start: dev 0.08250, c 0.113039, 10 gaps below 0.1502. The fixed-c dev gradient is 0.0120 free and 8e−9 with the
+    active gaps pinned. All 10 KKT multipliers are positive, so the wall binds.
+  - Nearest T cluster is 1.28 rad away.
+- **Amendments adopted (before the run).**
+  1. Classify from dev_path in the order refuted → still rising → inconclusive → met → graded. The `class` field is
+     ignored.
+  2. First-order prediction logged: extra gain about 0.002–0.007 (0.0016 along the free direction, about 0.0074 from
+     the multipliers).
+  3. Report tracking failures and J0's nearest-neighbour ω separation at the end.
