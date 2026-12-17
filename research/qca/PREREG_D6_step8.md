@@ -3656,3 +3656,13 @@ Review verdict: OK with amendments. All are adopted.
   - **ω at the stage-2 start (amendment 3):** stop_c20L (−2.534, 0.271, 1.210, 2.628) against N66's stop_c20s1
     (−2.469, −0.412, 1.517, 2.248). Same ascending order, but clusters 1–3 differ by 0.31–0.68 rad. This is a
     genuinely different point on the family, not a relabelling.
+
+## N71 result (J = 2, `n36_2+_B_devc.json`): H71 **met**, and the trade replicates. F98 now holds on three clusters
+- **dev:** 0.0008 → 0.0060 (it 20) → 0.0105 (40) → **0.01114** (best, it 100); flat from about iteration 55.
+  - Trust region collapsed at iteration 127 (path 6.88) at the 0.15 gap floor.
+  - The best-so-far rise over the last 40 iterations is 2.6e−7 (not rising). The gain of 0.0104 ≤ 0.06 gives **met**,
+    matching the logged prediction of about 0.02.
+- **Trade (start → best):** |Δa| 0.100 and |Δb| 0.111 against |Δ(a + b)| 0.0104, a ratio of about 10 ≥ 5, so the trade
+  replicates. (a, b) went (−0.075, −0.091) → (−0.175, +0.020).
+  - T1 0.164 → 0.196 and T2 −0.165 → −0.187 also trade.
+- **Bookkeeping:** max|c − c₀| 1.2e−4; no tracking failures.
