@@ -5682,3 +5682,31 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   −(d + 1)·λ_c/1600 ≈ +8e−4 at the start is close to the 1e−3 void bar; void is reported as "uncertified (void)".
 - **Prediction (mine):** grows (R ≥ 1.30); J3's D multipliers (three at 0.41) look like J0's.
 - **Frozen (both, pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79ac5e9d03f158f7626809cec4b085efa9f5eba02a8d6be0b2550824131.
+
+## N103 result (`n36_1+_G08_devcm103.json`): L(0.08) = **−0.42871** at N77's c (raw −0.43057); Σλ = **6.57**. **"Power law favoured"** on both co-primaries: H103 (pole) **refuted**; my prediction **failed**
+- **Run:** −0.322390 → **−0.430567** (best iteration 205; |best − end| 3e−10); trust-region collapse at iteration 214
+  (path 1.04; last rejects empty); best-so-far moved 1.4e−7 over the last 40 iterations; no tracking failures.
+  max|c − c₀| 8.7e−4 against the run's start c 0.1125524 (valid; close to the bar, as the review predicted).
+- **KKT (labelled read-only copy of e54, GAP 0.08):** at 2e−4, 8 active, projected gradient 9.2e−8, all λ > 0:
+  T1[J2]|E1/2, E1/2|A2, A2|T2[J3] 0.53421 each; T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 0.88286 each; T1|E 1.43818.
+  A **KKT minimum**. **Σλ = 6.572**; rank 9, σ_min 0.0468; λ_c +1.698. At 1e−4: 5 active, projected gradient 0.49 (pin
+  buffer).
+- **Face (amendment 6, by label):** exactly N89's 8 gaps, all at 0.0800–0.0801; none released, none new (nearest
+  E|T2[J1] 0.136, T2[J3]|E 0.138). Same face. Per-gap growth 0.10 → 0.08: J2 group 0.447 → 0.534 (×1.20), J0 group
+  0.506 → 0.883 (×1.75), T1|E 1.002 → 1.438 (×1.44).
+- **c-correction to N77's c (0.1130428):** L = −0.430567 + 1.698·(0.1130428 − 0.1119482) = **−0.42871**. Raw and
+  corrected both fall in (−0.4373, −0.4182): **"power law favoured"** (not c-sensitive). The power-law prediction was
+  −0.4272 (1.5e−3 away); pole −0.4473 (0.019 away); first order −0.4091.
+- **Σλ co-primary:** 6.57 against pole 9.5, power law 6.5, per-group 15.4: nearest on a log scale is the **power law**
+  (6.52, 0.8% away).
+- **Measured J1 R** (common c): (−0.32183 + 0.42871)/(0.02·4.364) = **1.22**.
+- **Contrast with N104 (amendment 5):** N103 landed on the power law, so N104 is a second envelope confirmation and the
+  contrast is not scored.
+- **Identity:** matched ω (−2.6389, 0.1029, 2.2037, 2.4437); J1 moved 0.021 from N89's endpoint (0.124); it is 0.54
+  from the −0.437 reference, while the comparator J3 is 2.88 away: no swap.
+- **Checks:** e49 (`n103_verify.json`, GAP 0.08, serialised; n42.json restored): checks_ok True, retract_move 0, fit
+  dev −0.4305674, eig vs e38 c3 1.9e−9, min gap 0.0800000000.
+- **Reading:** the J1 − level keeps a fixed face down to gap 0.08 and its multiplier sum follows a power law
+  Σλ ∝ f^−1.9 (fitted on 0.10–0.20) to within 1%, predicting the level to 1.5e−3. The pole near 0.063 is not
+  supported; no branch end is seen at 0.08. This is a successful prospective prediction for the power law, which I
+  had registered as a competitor, not as my hypothesis.

@@ -1169,6 +1169,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
     3.4e−4 one binding gap reopened and the other stopped binding, and the maximum became interior at fixed c (no
     binding gap, projected gradient 1e−8). By its registered rule the run is cross-branch and unscored; descriptively
     ρ = 0.26. J2's + ceiling at fixed c (0.0115) is intrinsic, not gap-set.
+  - **N103 (J1 −, gap 0.08, prospective):** a KKT minimum on the same 8-gap face as gap 0.10, L = −0.4287 (at N77's c)
+    and Σλ 6.57. The power law fitted to Σλ over 0.10–0.20 (Σλ ∝ f^−1.9) predicted −0.4272 and Σλ 6.52; my pole model
+    (−0.447, a branch end near 0.063) is refuted.
   - **New floor 0.08 (custom, via the e56 wrapper), two prospective tests:** J2 − (N104) follows the envelope on a fixed
     face, L = −0.16006 against −0.1596 to −0.1604 predicted (R 1.03, Σλ 0.713 → 0.759). J0 + (N105) refuted my
     saturation guess: U = 0.087919, matching the per-gap continuation (0.08791), with one gap (T1|E) still binding at
