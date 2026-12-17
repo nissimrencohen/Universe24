@@ -4096,3 +4096,13 @@ Review verdict: OK with amendments. All are adopted.
 - **Checks:** max|c − c₀| 6e−4 (valid); no tracking failures. e49 eigenphase verification (`n81_verify.json`):
   checks_ok True, dev −0.118107 (fit) against −0.118107 (closed form), c₃ against e38 2e−8.
 - **H82 case 1 (frozen e53):** 8 active gaps, J **not** adjacent (base rate 0.61).
+
+## N84 (own idea): is the fixed-c + ceiling a level? (+ push from the N77 − endpoint)
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_START=n8_n36_1+_B_devcm_14.json N36_SUFFIX=_devc_back N36_MAXIT=200 e48 n36 1 +`
+  → `n36_1+_B_devc_back.json`. Target +1/6 (DTARGET unset). c is pinned at 0.11304. Start dev −0.1725.
+- **H84 (ceiling is a level):** best dev ≤ 0.07, i.e. no higher than about N67's + ceiling of 0.057 plus noise.
+  - Refuted (path-dependent: the + side can exceed the N67 level from here) if best dev ≥ 0.10. Graded between.
+  - Stall rule on best-so-far max (rose > 0.002 over the last 40 iterations → inconclusive). Void if max|c − c₀| > 1e−3.
+- **Also reported:** whether dev returns to about 0.04–0.06 at all (recovery fraction), T1/T2, and whether J is
+  adjacent to an active gap at the end (frozen e53).
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
