@@ -1066,6 +1066,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - N70 (c pinned at 0.255, same two-stage protocol): best 0.146, inconclusive by the registered path-rate stall rule
   (a metric artefact after trust-region collapse; flat by iteration). Descriptively the joint floor is 0.079 / 0.099 /
   0.146 / 0.185 at c 0.113 / 0.200 / 0.255 / 0.319, rising convexly with c.
+- N73: starting from N61's endpoint and bringing c down to 0.20 gives a joint floor of 0.107, against N66's 0.099
+  from N8end (H73 met, start-independent within 0.015). This favours a genuine convex c effect.
 - N65: relaxing j = 0 and j = 3 lets b₂ fall to 0.032 with b₁ ≈ 0. The anisotropy moves into j = 3 (+0.29) and
   j = 0 (−0.17), so the hold-out is not a strict pair conflict (inconclusive by its budget rule).
 - Across N58–N66, Σ_j(a_j + b_j) stays within −0.61 to −0.68.

@@ -3719,3 +3719,18 @@ Review verdict: OK with amendments. All are adopted.
   2. Start values logged above.
   3. The 0.15 floor will bind early (start min gap 0.157). Report the floor-stall iteration, and label a "met" as
      floor-limited.
+
+## N73 result (stage 2, `n36_0+_B_ballc_c20L.json`): H73 **met**. The joint isotropy floor at c 0.20 is start-independent (0.107 vs 0.099)
+- **max_j |b_j|:** 0.381 (stage-2 start) → 0.221 (it 10) → 0.163 (20) → **0.1067** (best, it 26) → 0.115 (it 30
+  onward, flat).
+  - Trust region collapsed at iteration 97 (path 7.02) at the 0.15 gap floor. The best-so-far fall over the last 40
+    iterations is 0, so not falling.
+- **Comparison:** |0.1067 − 0.099| = 0.008 ≤ 0.015, so **met**. Two genuinely different family points (ω differ by
+  0.3–0.7 rad) reach the same joint floor at c ≈ 0.20, within the noise.
+- **Bookkeeping:** all rows within |c − 0.20| ≤ 0.01 (c 0.2035; max|c − c₀| 1.5e−3; N73 has no void rule). No
+  tracking failures. Stage-1 stop max|b| 0.381 (amendment 4).
+- **Best point (a_j, b_j, a_j + b_j):** (−0.046, −0.103, −0.149), (−0.194, +0.042, −0.152), (−0.070, −0.107, −0.177),
+  (−0.164, −0.013, −0.177). Σ(a_j + b_j) = −0.655.
+- **Reading.** At c 0.20 the joint floor does not depend on the start. Together with N70's descriptive 0.146 at c
+  0.255, this favours a genuine convex c effect over start inflation for N61's 0.185 at c 0.319. N61 itself is not
+  re-tested.
