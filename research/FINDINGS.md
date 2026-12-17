@@ -1141,6 +1141,11 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **N92: the − dose curve is nonlinear.** Cluster 1's KKT − level is −0.1117 / −0.1725 / −0.3224 at gap floors
   0.20 / 0.15 / 0.10 (e49-verified). The slope steepens from −1.2 to −3.0 per unit as the floor falls. My
   pre-registered band [−0.08, 0] for gap 0.20 failed.
+- **N93: the accessible fixed-c interval (cluster 1, c 0.113)** is [−0.112, 0.051] at gap floor 0.20, [−0.172,
+  0.057] at 0.15 and [−0.322, 0.060] at 0.10. All endpoints are first-order KKT points; the gap-0.20 + end carries
+  the registered label "other wall" (retraction rejects).
+  - The + ceiling barely moves (+0.05 to +0.12 per unit of floor), while the − end moves 1.2–3.0 per unit.
+  - The obstruction to an axial null (+1/6) is not relieved by any gap floor tested.
 - **N90 replicates this on cluster 0.** The KKT − level is −0.1617 at gap 0.15 (ctl90) and −0.2892 at gap 0.10
   (e49-verified), a slope of −2.55. Both endpoints show 5 active gaps with 4 equal multipliers.
 - **N82 (gap adjacency predicts the side) is refuted.** 2 of 3 − endpoints are adjacent to an active gap.
