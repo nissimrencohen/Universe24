@@ -3194,3 +3194,18 @@ Review verdict: OK with amendments. All are adopted.
 - **Reported:** b₂ path, the other clusters' b_j at the best point (the cost to them), max|c − c₀|, min gap, walls.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = 40faafdcb28554a74d0c8b847e6ed87643cc1cd9c14bb4011fce599ed724c161.
   Running jobs loaded earlier versions (their objectives are unchanged).
+
+### Review of N62 (one fresh reviewer): ready with amendments; adopted
+- **Checks (reviewer).** sha matches; the diff touches only 'bc'. d − 1/6 − b₂ = 0; the residual equals N60's last
+  ab_all. J = 2 tracking: other clusters ≥ 0.65 rad away. Preflight move 1.3e−12; pin bound 0.0019. Start min gap
+  0.1001, wall (12,13). Jacobian singular values [1.93, 0.087]; the linear step at δ = 1 reaches b₂ −0.038. In N57,
+  b₂ and c fell together (b₂ −0.026 at c 0.071), so the outcome is not settled in advance.
+1. **Control N62c** (next free core): same start, `N36_OBJ=b`, floor D, c free, `N36_SUFFIX=_bfree`, maxit 60. The
+   "c trade-off" reading needs N62 at ≥ 0.05 and N62c at ≤ 0.02 while c falls. Otherwise ≥ 0.05 means only "not
+   removable at fixed c from this gap-bound start".
+2. **Refuted reading.** "Conflict with the other clusters" is claimed only if their max|b| rises; that value is
+   reported.
+3. **Ending order:** ≤ 0.02 (a sign crossing counts) → refuted. Then still falling (stall rule on |b₂|, middle vs last
+   third) → inconclusive. Then ≥ 0.05 → met. Otherwise graded.
+4. `class`/`maxdev` are meaningless (b₂ + 1/6 ≥ 0.10 fires "refuted").
+5. a₂ and a₂ + b₂ at the best point are reported.
