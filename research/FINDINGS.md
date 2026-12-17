@@ -1240,6 +1240,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **N115 (J0 − at gap 0.04; formally uncertified, projected gradient 1.03e−6 vs the 1e−6 bar):** descriptively the
   same four-equal face, per-gap λ 6.207 (k = 2.02 bin, as I predicted), local exponents 2.029 (0.07 → 0.05) and 2.023
   (0.05 → 0.04); L −0.879 at c₀. Not scored.
+- **N114 (J1 − at gap 0.05):** face persists; T1|E's exponent keeps falling (1.62 → 1.28 → 1.10), "declining" as
+  predicted (low news). The reviewer-registered lever decomposition hit all components prospectively: Δ_N 0.1534
+  (band 0.150–0.157), lever 0.445 (0.44–0.45), λ/|dκ_N/dg| 0.134 (≈ 0.132). Unpredicted: the J2-coupled group now falls
+  (0.529 → 0.420, local exponent −1.26). J0 group k 2.41. L −0.7255.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at

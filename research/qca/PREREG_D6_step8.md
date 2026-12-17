@@ -6636,3 +6636,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   7. Claim narrowed: "J0's + maximum is limited by a gap not adjacent to J0", not a general one-sided law.
   8. J0 swap reference: N105's J0 ω −2.30408 (nearest other 0.603).
 - **Launched** after these amendments.
+
+## N114 result (`n36_1+_G05_devcm114.json`): valid, KKT minimum on N109's 8-gap face. T1|E λ = **2.539**: **"declining"** (as predicted; declared low-news). All registered mechanism quantities (Δ_N, lever, ratio, E|T2[J1]) **within**; the J2-coupled group **fell** (0.529 → 0.420), outside its flat band
+- **Run:** −0.599185 → −0.725981 (iteration 298, trust region collapsed, path 0.58); min at iteration 292 (8e−7 over
+  the last 40). Floor at iteration 7. max|c − c₀| **4.27e−4** at iteration 7 (valid). No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.05):** at 2e−4, 8 active, projected gradient 2.4e−7: J2 group 3 × **0.420319**;
+  J0 group 4 × **2.777474**; T1|E **2.538677**. Σλ 14.9095; λ_c 3.1415; σ_min 0.0466; rank 9. A KKT minimum. At 1e−4
+  the fit fails (pin buffer, as N103/N109). Face: the same 8 labels at 0.0500–0.0501; next E|T2[J1] **0.1033**
+  (registered ≈ 0.102), G3/2|G3/2 0.148.
+- **H114 (trend test):** T1|E 2.53868 raw; c/buffer bound 5·|Δc| (|c₀ − c| 1.45e−4) + 44·1e−4 ≤ 0.005 → 2.534–2.544:
+  in [2.44, 2.56], **"declining"**, not c/buffer-sensitive. Local exponent 0.06 → 0.05 **1.10** (1.62 → 1.28 → 1.10).
+  My prediction met; it was declared low-news (plain 3-point fits also land here: 2.47–2.49).
+- **Mechanism checks (amendment 3, `kktJ.py` JJ 1 NEAR T1 and dec.py):** Δ_N = **0.15344** (registered [0.150, 0.157]:
+  **within**); |dκ_N/dg| for the T1|E group 18.94 and κ′(Δ_N) = −42.58 → lever **0.445** (registered 0.44–0.45:
+  **within**); λ/|dκ_N/dg| **0.134** (registered ≈ 0.132: within 2%); q_N 0.0718 (0.0694 at 0.06); κ_N 6.504; diag/cross
+  split of the T1|E group 1.246 / 1.332 (as at 0.06: half and half).
+- **Secondary:** J0 group 2.7775 (predicted 2.795, −0.6%; local exponent **2.41**); J2 group **0.4203** against
+  0.53 ± 0.03: **outside** (local exponent **−1.26**: the J2-coupled multipliers now fall); Σλ 14.91 (≈ 15.3 predicted).
+- **ΔL:** L at c₀ = −0.725981 + 3.1415·1.45e−4 = **−0.72552** (trapezoid −0.72557); ΔL from N109 −0.1263.
+- **Checks:** e49 (`n114_verify.json`, GAP 0.05, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 5e−14, min_gap 0.0500000, fit dev −0.7259814, eig vs e38 c3 9.6e−9. J1 ω 0.0867 (N109 0.0900): no swap.
+- **Reading:** J1's face persists to 0.05. The T1|E multiplier's exponent keeps falling, and the reviewer's lever
+  decomposition (Δ_N ≈ 2.2f + 0.04, lever 0.445, ratio 0.134) predicted all its components to ≤ 2%: a quantitative
+  prospective hit for the corrected (lever) mechanism, made by the reviewer, not by me. The J2-coupled group, flat
+  from 0.08 to 0.06, now falls: unpredicted.
