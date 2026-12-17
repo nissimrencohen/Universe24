@@ -1113,7 +1113,13 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - N81 (cluster 1, c 0.20, a second start): Δ− 0.163 against Δ+ 0.013–0.019 (ratio 8–12).
   - N80 (cluster 2, c 0.113): Δ− 0.114 against Δ+ 0.010 (ratio 2.3 at matched path, 5.8 at iteration 80). The − run
     slides along the gap floor to path 24, where the + run stops at 6.9.
+  - N83 (cluster 0, c 0.113): Δ− 0.178 against Δ+ 0.055–0.065 (ratio 3.1 at iteration 80, 2.75 at the end).
+    The first-order prediction was a ratio of about 1.
   - In every case T2 carries the − move.
+- **N84: the + ceiling is a level, not a point.** Pushed upward from N77's − endpoint (dev −0.172), cluster 1 returns
+  to dev 0.0571, against N67's ceiling of 0.0566 approached from the other side (recovery fraction 1.000). It arrives
+  at a different point: |Δp| = 3.9, with different (a, b). Floor B.
+- **N82 (gap adjacency predicts the side) is refuted.** 2 of 3 − endpoints are adjacent to an active gap.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
   across the clusters at this start.
