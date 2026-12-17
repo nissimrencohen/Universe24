@@ -1177,6 +1177,12 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
     On J1 the registered fit crossed a face change and hit only to 1.4e−3 (inside its c-correction); the two-floor fit
     missed by 3.5e−3. The exponent is cluster-specific (J2 ≈ 0.55). The registered bands were wide (±0.008), so the
     registered verdicts only rejected the pole.
+  - **Why the exponent is 2 on J0 (analysis, `experiments/k2/`).** Only the unmatched T2 cluster carries the gap
+    denominator (Δ = 4f; the four binding gaps are its spacers, hence four equal multipliers). The family constraint
+    c2 = Σ κ_c w_c = 0 fixes q_T2 = κw at O(0.1) from distant clusters, so the coupling weight shrinks with the gap
+    (w ≈ |q|Δ), the T2 diagonal goes as −|q|/Δ, and λ ≈ |q|/Δ²: Σλ ≈ |q|/(4f²). Fixed-w scaling would give 3. The same
+    mechanism predicts cluster-specific exponents (J1 ≈ 1.7 for its T1|E group; J2 near-flat by cancellation), so no
+    universal power law is expected.
   - **N103 (J1 −, gap 0.08, prospective):** a KKT minimum on the same 8-gap face as gap 0.10, L = −0.4287 (at N77's c)
     and Σλ 6.57. The power law fitted to Σλ over 0.10–0.20 (Σλ ∝ f^−1.9) predicted −0.4272 and Σλ 6.52; my pole model
     (−0.447, a branch end near 0.063) is refuted.

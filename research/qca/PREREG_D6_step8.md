@@ -6033,3 +6033,30 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
   "Bar met" (d ≤ −0.46 + 1e−6) would mean L below N103 by > 0.03: reported one-sided.
 - All N108 bars and rules unchanged (replicated if |ΔL| ≤ 5e−4 at common c, same face with groups within 5%). The
   descriptive N108 values are known to me; this is a replication, not a prediction. A void here is final.
+
+## Analysis (no run; one subagent, read-only): why the J0 multipliers grow as f^−2, not f^−3
+Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, checks c2 and T2 against e46),
+`experiments/k2/kktterms.py` (per-term KKT attribution for J0) and `experiments/k2/kktJ.py` (J1/J2 group attribution).
+- **Only one cluster carries the gap denominator on J0's face:** the unmatched T2 at Δ = 4f (the four binding gaps are
+  T2's spacers through A1, G3/2, E1/2). A1 has w = ‖P_A1 D_z b‖² = 0 for the + band by selection rule; G3/2 and E1/2 are
+  spinor and do not couple to J0 through D. Hence the four λ are exactly equal: raising any one gap moves T2 away from J0
+  by the same amount.
+- **Mechanism.** T2's diagonal piece is −κ²w = −κq with q = κw. The family enforces c2 = ⟨u|K|u⟩ = Σ_c κ_c w_c = 0
+  (checked: c2 = 0 at all three endpoints), so q_T2 = −Σ_others κ_c w_c = O(0.1), set by distant clusters (mainly
+  T2[J3]). So w_T2 = q/κ ≈ |q|·Δ (measured w/Δ 0.091, 0.101, 0.107): the coupling weight shrinks with the gap, diag ≈
+  −|q|/Δ (not 1/Δ²), λ ≈ |q|·|κ′| ≈ |q|/Δ², and Σλ ≈ 4|q|/(4f)² = |q|/(4f²): **exponent 2**. With w fixed the exponent
+  would be 3 (and λ at 0.15 would be 2.02, not 1.68).
+- **Numbers (f = 0.15 / 0.10 / 0.08):** T2 total −0.295 / −0.424 / −0.521; T2-cluster diag −0.143 / −0.247 / −0.329;
+  q_T2 −0.088 / −0.100 / −0.106; κ_T2 −1.62 / −2.47 / −3.10; T1 ≈ 0.132 flat. KKT attribution of Σλ (1.677 / 3.859 /
+  6.088): diag 76% / 81% / 83%, cross 0.42 / 0.77 / 1.06. The slow growth of |q| (∝ Δ^−0.3) lifts diag's local
+  exponent to 2.2; the cross term (∝ κ√w, local exponent 1.45) dilutes; together 2.05.
+- **Elsewhere the mechanism predicts no universal 2:** k ≈ 2·(d ln Δ_N/d ln f) + q drift − cross dilution, for the
+  nearest D-coupled tensor cluster N. **J1:** N is the unmatched T1 at Δ_N = f + 0.136 (not ∝ f), predicting k ≈ 1.7
+  for the T1|E group (measured 1.62; aggregate 1.83); the J0- and J2-group exponents (2.49, 0.80) are lever-arm effects
+  of the face geometry (the gaps sum to 2π), so an aggregate power law must drift. **J2:** T2[J3] at Δ = 3f, but its
+  diag (+0.75) is cancelled by the cross term with T2[J1] (−1.79); Σλ is carried by the J0-group gaps acting indirectly,
+  giving the near-flat k ≈ 0.3–0.55.
+- **Caveat:** for J1 and J2 the binding sets exist only at the 2e−4 threshold (pin buffer); at 1e−4 the KKT fit fails.
+- **Bearing on N109 (registered, running; nothing changed):** the mechanism expects J1's aggregate exponent to drift
+  rather than follow one power law, consistent with my registered "steepening (per-group)" prediction, but it was
+  derived after N109's registration and is not used for scoring.
