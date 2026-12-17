@@ -6212,3 +6212,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   the J2 group goes flat and T1|E slows. **Post hoc (not scored):** this is qualitatively what the k = 2 mechanism
   analysis expected for J1 (T1|E's denominator Δ_N = f + 0.136 is not ∝ f, so its exponent falls as f falls; the
   aggregate "must drift"). The registered smooth-model test did not decide: graded.
+
+## N113 (own idea): does J0's four-equal face survive to gap 0.05, and do its multipliers keep k ≈ 2?
+- **Why.** J0's − face (T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 with four exactly equal λ; G3/2|G3/2 weakly active at
+  λ ≈ 0) held from 0.15 to 0.07 (N110 refuted the projected face change). The mechanism (unmatched T2 at Δ = 4f, w ∝ Δ,
+  q ≈ const) predicts four equal λ ∝ f^−2 with a slight q-drift steepening (local 2.04–2.05). N109 showed that J1's
+  groups diverge below 0.08; J0 is the cluster where the mechanism is cleanest, so a departure here would be
+  informative. The weakly active G3/2|G3/2 (0.0700915 at 0.07) is the most likely face breaker.
+- **Run.** `N56_GAP=0.05 N36_OBJ=devc N36_DTARGET=-0.72 N36_START=n8_n36_0+_G07_devcm110_14.json
+  N36_SUFFIX=_G05_devcm113 N36_MAXIT=400 e56 0 +` → `n36_0+_G05_devcm113.json`. c₀ = N110's end c (0.11223692).
+- **Predictions (from N110: per-gap 1.99709, Σλ 7.98838, raw L −0.456280 at c₀; step 0.07 → 0.05, ratio 1.4):**
+  per-gap λ: k = 2.04 → **3.966**; k = 2 → 3.914; k = 1.8 → 3.659; k = 2.2 → 4.188. L(0.05) at c₀: k = 2.04 −0.68155;
+  k = 2 −0.67994 (L secondary; models separate by < 2e−3).
+- **H113a (face):** "persists" if exactly the four labels bind (N110 amendment 2 definition: unrounded λ ≥ 0.01, active
+  at 2e−4 and 1e−4, dropping raises the projected gradient above 1e−6) with λ equal to 1e−4 relative; "face change"
+  if any other label binds (named: G3/2|G3/2, E5/2|G3/2, other) or one of the four releases. **My prediction:
+  persists.**
+- **H113b (primary, if the face persists):** mean per-gap λ: "k ≈ 2" if ∈ [3.75, 4.15] (k 1.87–2.17); "slowing" if
+  ≤ 3.66 (k ≤ 1.80); "steepening" if ≥ 4.30 (k ≥ 2.28); graded between. **My prediction: k ≈ 2.** If the face
+  changes, per-group λ is reported and H113b is not scored.
+- **Rules (as N110).** Void if max|c − c₀| > 1e−3 (final). KKT-certified endpoint scored; non-KKT collapse
+  uncertified; maxit still falling inconclusive; "bar met" (d ≤ −0.72 + 1e−6) one-sided. c-correction linear and
+  trapezoid; c peak and iteration reported; floor-arrival iteration reported. e49 via the wrapper at GAP 0.05,
+  CMIN 0.06, serialised, n42.json restored. J0 swap against N110's J0 ω (−2.7579). Mechanism diagnostics (dec.py
+  q_T2, w/Δ, κ_T2) reported descriptively.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0;
+  k2/dec.py ca3134a6…e311; start file (N110 endpoint) sha below.
+  start 731e03385eb7e08a48dbf785956687a1eb759567c718195d9d5c4b9cae9c95b4
