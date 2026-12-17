@@ -5105,3 +5105,33 @@ Review verdict: OK with amendments. All are adopted.
   disclosed.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N99 (fresh reviewer): go with amendments.** Shas match; no collision. The reviewer reproduced the
+  arithmetic.
+- **Amendments adopted (before the run).**
+  1. **Weak separation, stated openly.**
+     - The met window is [−0.1053, −0.0813]. First order from B (−0.0779) is only 0.0034 outside it.
+     - Further logged alternatives:
+       - J1's measured slope/Σλ_B (0.652) applied to J0: −0.1071.
+       - J1's slope ratio (1.216/3.0) applied to J0's 2.55: −0.1101.
+       - J0's own geometric Σλ extrapolation (1.677²/3.859): −0.1016, inside the window.
+     - "Favours over first order" is dropped. A met rules out only the secant and the no-effect null.
+  2. **Known bias.** J1's trapezoid over C → B was off by 0.015 (20%), and trapezoids overshot in 4 of 6 retrospective
+     rows, never undershooting. A result in [−0.111, −0.105] is pre-labelled "graded, J1-empirical", not a trapezoid
+     miss.
+  3. **The test is split.**
+     - **Primary envelope score:** the trapezoid from the measured Σλ_C, L_B + 0.05·½(Σλ_B + Σλ_C,meas), against L_C,
+       with the ≤ 0.25 / > 0.5 bars.
+     - H99 stays as the calibrated forecast.
+  4. **Assumption stated:** the J1 calibration assumes similar Σλ ratios (D/B: J0 2.30, J1 2.34). J1 keeps its 9-gap set
+     at B and C; J0 at B has 5 gaps.
+  5. **Branch rule.**
+     - Report how C's active gaps overlap ctl90's 5, and whether the 4-equal pattern persists. Without that
+       containment, or a near-continuation, H99/H99b are labelled "cross-branch: not an envelope test".
+     - **Follow-up registered now:** an N98-style release of N99's endpoint from C to B. Same branch if it returns to
+       −0.16174 ± 0.002 (c-corrected).
+     - Path note: stage 1 (N83) ran with DTARGET −0.2, stage 2 (ctl90) with −1.0.
+  6. **c reference.** Pre-launch, `e54` on ctl90 (scratch copy that also prints lam[0], not committed) gives λ_c =
+     0.577. Correcting L_B to N8end's c 0.1130428 from ctl90's 0.1127248: shift +1.8e−4 < 1e−3, so the prediction
+     stands. Both levels are compared at N8end's c.
+  7. **Minor rules.** L ≤ −0.1517 and L < L_B can both apply. e48's `class` is ignored. H99b is not scored if Σλ is
+     ambiguous or A is rank-deficient. Classes as in N89. N97's in-progress result does not adjust N99.
