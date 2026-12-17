@@ -4008,3 +4008,21 @@ Review verdict: OK with amendments. All are adopted.
   3. Comparator Δ+: 0.013 at iteration 80 and 0.019 at path 8.20.
   4. Predictions logged: first order about 0.02 (not replicated). N77's wall mechanism would instead give met.
   5. Start (ballc-shrunk, |b| 0.057) and c change together, so the result is descriptive about which one matters.
+
+## N79 result (stage 2, `n36_0+_B_ballc_c07.json`): **inconclusive by the registered stall rule**. Descriptively 0.0725 at c 0.072 (graded band, as predicted)
+- **max_j |b_j|:** 0.334 (start) → 0.282 (it 10) → 0.149 (20) → 0.113 (40) → 0.086 (50) → 0.076 (60) → 0.0732 (70)
+  → **0.07254** (best = last, it 99).
+  - Maxit 100, path 12.09. The 0.15 gap floor binds from iteration 17 (60 rows at the floor), so the result is
+    floor-limited.
+- **Stall rule (window):** best-so-far fell 0.0035 over the last 40 iterations (> 0.002), so "still falling" at a
+  budget ending gives **inconclusive**.
+  - Descriptively the run had flattened: −1e−4 over iterations 80–99, with δ down to 8e−4. The window still spans
+    the iteration-60s descent.
+- **Bookkeeping:** all rows have |c − 0.07| ≤ 0.01 (c 0.0716–0.0719, CMIN not hit; max|c − c₀| 1.4e−3); no tracking
+  failures.
+- **Best point (a_j, b_j, a_j + b_j):** (−0.128, −0.033, −0.160), (−0.146, −0.001, −0.147), (−0.098, −0.073, −0.171),
+  (−0.182, +0.009, −0.174). Σ = −0.651. j = 2 holds out again.
+- **Descriptive c series** (floor B, c pinned): 0.0725 / 0.079 / ~0.10 / 0.146 / ~0.18 at c 0.072 / 0.113 / 0.20 /
+  0.255 / 0.32.
+  - The floor keeps falling at low c, but slowly (−0.007 from c 0.113 to 0.072). It is consistent with a nonzero
+    limit as c → 0, not with the floor vanishing.
