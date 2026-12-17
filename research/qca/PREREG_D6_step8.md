@@ -4051,3 +4051,14 @@ Review verdict: OK with amendments. All are adopted.
   writing.
 - **Reviewer:** no separate reviewer. This is a scoring rule on existing runs with no new code or run; noted as a
   protocol exception.
+
+## N83 (replication of N77 on cluster 0; also scored under H82)
+- **Run.** `N36_OBJ=devc N36_DTARGET=-0.2 N36_FLOOR=B N36_SUFFIX=_devcm N36_MAXIT=200 e48 n36 0 +` from N8end →
+  `n36_0+_B_devcm.json`. Start dev 0.0177; the + comparator is N74 (gain 0.065, total path 19.88).
+- **H83:** the same bars, stall and void rules as N80. Δ ≥ 0.06 met; ≤ 0.03 "not replicated at N77's scale"; graded
+  between.
+  - Matched comparisons: Δ at iteration 80 and at path 19.88, against N74's Δ+.
+  - Because N74's + gain (0.065) already exceeds the met bar, one-sidedness here is judged by the ratio Δ−/Δ+ at the
+    matched path. A ratio ≥ 2 is labelled "one-sided", otherwise "two-sided"; this label is descriptive.
+- **H82 scoring:** whether J0 is adjacent to an active gap at the endpoint, added as a third case.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
