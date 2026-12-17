@@ -3901,3 +3901,5 @@ Review verdict: OK with amendments. All are adopted.
   3. Fixed rule: stage 2 always starts from `stop_c07s1_r.json`, the stop point retracted to convergence (next move
      < 1e−11) at floor B, whatever the preflight would say.
   4. N58's c-free values near c 0.07 (0.102–0.107) are not comparable and are not used.
+- **Tooling:** the retract-to-convergence step is `experiments/e52_retract_stop.py`, committed as run. The launcher
+  invoked an identical scratch copy.
