@@ -6379,3 +6379,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   N110's J0 ω (−2.7579). Mechanism diagnostics (dec.py: q_T2, w/Δ, κ_T2) reported.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; dec.py
   ca3134a6…e311; start 731e0338…95b4.
+- **Review of N115 (one fresh reviewer, blind to N113): go with amendments.** Shas match (start c = c₀). Arithmetic:
+  6.1161 / 6.1849 / **6.2545** (registered 6.252 is a misprint; upper midpoint 6.220); L −0.87567 / −0.88084. Driver: no
+  hard-coded floor ≥ 0.05 on the e56 → e48 → e32 path; thresholds absolute; preflight passes; finite-difference error at
+  Δ = 0.16 ≈ 1e−6. c dip is a plateau: peak ≈ 2.1·(d − T at floor arrival)·λ_c/1600 (fits N106 and N110) → ≈ 5–6e−4
+  (4–8e−4; void ≈ 15–20%); keep DTARGET −0.95 ("bar met" needs k ≳ 2.5). Face: tensor-adjacent margins at 0.04
+  projected ≥ +0.034 (E1/2|A2) and ≥ +0.037 (T2[J1]|E5/2); T2 stays at exactly 4f; "persists" near certain. Mechanism
+  (dec.py rerun): q_T2 → −0.125, w/Δ → 0.125, κ_T2 −6.24; λf²/|q| 0.1068 / 0.0964 / 0.0916 / 0.0891 → per-gap 6.07–6.28;
+  direct fits 6.157–6.25. **Reviewer's point: 6.18 ± 0.05 (k = 2.02 bin; ≈ 25 / 50 / 25 %).** Errors: c-correction
+  (Maxwell ∂λ_gap/∂c = ¼·∂λ_c/∂f ≈ −12) ≈ 1e−3; KKT 1e−5; pin buffer: one face gap 2e−4 high shifts λ by ≈ 0.016.
+  Side note: the n8 history rows store `delta` (trust-region radius), so N110's "not stored" was wrong (correction).
+- **Amendments adopted (before the run).**
+  1. Misprints fixed: k = 2.04 → 6.254, midpoint 6.220. H115b band [5.80, 6.60] relabelled k 1.906–2.136.
+  2. H115a and H115b declared low-information. A single point cannot test "unbounded": the claim is restricted to the
+     local exponent over 0.07 → 0.04.
+  3. H115c: "graded" within 2e−3 of a midpoint (6.150, 6.220). The middle bin means "smooth continuation" (a + b/f²,
+     quadratic-log and drifting k all land there); those models reported descriptively.
+  4. Scored only if the four face gaps are within 1e−6 of 0.04; otherwise λ rescaled by ((Σ face gaps)/0.16)² and the
+     correction reported.
+  5. λ c-corrected by the Maxwell relation (∂λ_gap/∂c ≈ ¼·∂λ_c/∂f, from λ_c at 0.07 and 0.04); raw vs corrected
+     reported (expected to agree within 2e−3).
+  6. c peak 4–8e−4 registered; DTARGET −0.95; the −0.92 rerun on void.
+  7. After N113 is unblinded, local exponents over 0.07 → 0.05 → 0.04 reported descriptively without rescoring; a face
+     difference between N113 and N115 flagged as path dependence.
+- **Launched** after these amendments.
