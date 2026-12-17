@@ -164,7 +164,7 @@ Reviewer findings (summarized) and my responses:
    **Recorded** in A1.
 3. SHOULD-FIX: back the coin-17 assumption with data. **Done:** P1b2 at π: 0.041 (17) vs 0.043 (46); I checked
    runs/P1b2_composite/analysis.json myself.
-4. NOTE: keys and resume correct (47 + 53 = 83 kept jobs + ... matches). No action.
+4. NOTE: keys and resume correct (83 kept jobs = 8 × 6 + 4 × 6 + 11; 30 of them already done, 53 left). No action.
 5. NOTE: flat control may test little (in P1b2 every flat root failed the gap test). **Recorded** in A1; the new
    analysis reports per-φ flat counts (roots, refined, good, tight).
 6. NOTE: run started 1 min before the A1 commit; frontier pooled dropped φ. **Recorded**; frontier now kept φ only.
