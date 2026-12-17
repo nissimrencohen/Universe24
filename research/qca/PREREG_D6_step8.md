@@ -4360,3 +4360,21 @@ Review verdict: OK with amendments. All are adopted.
   was not target-limited.
 - **N86 attribution (amendment 5):** gain_D − gain_B ≥ 0.1275 − 0.0000 = **0.1275**. The whole − move at gap 0.10 is
   released by lowering the floor.
+
+## N89 (own idea): where is the − level at gap 0.10? (the − dose curve, second point)
+- **Why.** At floor B the − level is L_B = −0.17248, stable for any target (ctl88). At floor D, N86 reached its −0.3
+  target with the gap still 1.5e−4 above the new floor, so L_D is unknown. Two points give the slope of the − level
+  against the floor, and a test of whether a finite level exists at all at gap 0.10.
+- **Run.** `N36_OBJ=devc N36_DTARGET=-1.0 N36_FLOOR=D N36_START=n8_n36_1+_D_devcm86_14.json N36_SUFFIX=_devcm89
+  N36_MAXIT=300 e48 n36 1 +` → `n36_1+_D_devcm89.json`. It starts at N86's endpoint (dev −0.30000, c 0.11304, gap 0.10).
+- **H89 (finite level):** the trust region collapses with best > −0.95 (more than 0.05 short of the target),
+  min gap within 2e−4 of 0.10, and the gradient with the active gaps pinned < 1e−6 at the endpoint. L_D = best.
+  - "No level within budget": the best reaches −0.95, or at maxit the best-so-far fell > 2e−4 over the last
+    40 iterations.
+  - "Other wall": a collapse with min gap > 0.1002. Report the last rejects (cone slopes, clusters, CMIN).
+  - Void if max|c − c₀| > 1e−3, if tracking failures appear among the last rejects, or on a J identity swap.
+  - Score only from the signed min of dev_path.
+- **Also reported:** the slope (L_D − L_B)/0.05; T1/T2 and (a, b); the active gap set; e49 at GAP 0.10, CMIN 0.06 set
+  explicitly.
+- **Prediction (mine):** finite level, L_D ∈ [−0.45, −0.32].
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255.
