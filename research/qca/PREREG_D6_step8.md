@@ -3686,3 +3686,16 @@ Review verdict: OK with amendments. All are adopted.
   3. The F98 4-cluster summary gets a per-cluster table: gain, trade ratio, first-order ratio and the other clusters'
      (a, b) at the best point. It must state that J3's 0.26 ratio still froze, so the first-order ratio does not
      predict gain size.
+
+## N72 result (J = 1 at c 0.1995, `n36_1+_B_devc_c20.json`): H72 **met** (gain 0.019); the trade does **not** replicate from this start
+- **dev:** 0.0453 → 0.0575 (it 20) → 0.0581 (it 80, a first floor stall) → 0.0645 (it 120, after a second wall
+  release) → **0.06466** (best, it 199).
+  - The best-so-far rise over the last 40 iterations is 7e−6, so not rising. Maxit 200, path 8.20; δ fell to 2e−5 at
+    the 0.15 gap floor. Gain 0.019 ≤ 0.06, so met, as predicted (about 0.02).
+- **Trade (start → best):** |Δa| 0.030 and |Δb| 0.011 against |Δ(a + b)| 0.019. The ratio is below 5, so **not
+  replicated**.
+  - Per amendment 4 the start was ballc-shrunk (|b| 0.057), so this is descriptive only. The freeze held, but a and b
+    did not swing widely here.
+- **Terms:** T1 0.126 → 0.150, T2 −0.087 → −0.092. max|c − c₀| 8e−5; no tracking failures.
+- **Reading.** The axial freeze at fixed c also holds at c 0.20 (gain 0.019 against 0.12 needed for a null). The large
+  a/b trade is start-dependent; it appears when |b| starts large (N67, N69b, N71).

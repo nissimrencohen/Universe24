@@ -1087,6 +1087,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   |∇(a + b)|/|∇a| still differs (0.26 against 0.05).
 - N71 (cluster 2, fixed c): dev gain 0.010 with (a, b) (−0.075, −0.091) → (−0.175, +0.020). Freeze and trade on a
   third cluster.
+- N72 (cluster 1 at c 0.20, from the ballc-shrunk N66 stage-1 point): gain 0.019, so the freeze holds at a second
+  c. The a/b trade is small here (|Δa| 0.030, |Δb| 0.011), so the trade appears when |b| starts large.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
   across the clusters at this start.
