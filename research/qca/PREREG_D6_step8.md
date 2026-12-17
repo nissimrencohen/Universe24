@@ -3650,3 +3650,6 @@ Review verdict: OK with amendments. All are adopted.
   2. If stage 2 ends before 40 iterations, the stall rule applies to the whole run.
   3. Report all four ω at the stage-2 start against `stop_c20s1.json`. Rank match is not identity.
   4. Report stage-1 max|b| at the stop.
+- **N73 stage 1 (log; not a result).** CSTOP at c = 0.20350 after 25 rows (fast, despite the predicted slow descent).
+  - Stop b = (−0.196, −0.137, −0.215, **+0.381**), so max|b| 0.381: the transit moved anisotropy into j = 3.
+  - Stage 2 was launched automatically at 06:37Z (`n36_0+_B_ballc_c20L.log`). The ω comparison follows below.
