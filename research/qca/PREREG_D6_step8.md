@@ -5326,3 +5326,33 @@ Review verdict: OK with amendments. All are adopted.
   graded low.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
   `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
+- **Review of N102 (fresh reviewer): go with amendments.** Shas match. Reproduced: N71 endpoint dev 0.0111449, 4
+  active at 2e−4, projected gradient 1.04e−8, λ (−1.9e−9, −4.5e−9, −0.0132403 × 2), **Σλ_B = −0.026481**, a KKT
+  maximum; at 1e−4, 1 active, projected gradient 0.00265. Direction confirmed: ΔU = Σλ·Δfloor = +0.001324. A rise is
+  guaranteed (two strictly negative multipliers), so "met" tests the size, not the sign.
+- **Amendments adopted (before the run).**
+  1. Envelope written with signed e54 multipliers: dU/dfloor = Σλ (N97 amendment 1's "−Σλ" holds only with |λ|).
+  2. **Retrospective ρ corrected:** J1 N68 rose 0.056625 → 0.059706 (+0.003081): ρ = 0.92 with Σλ 0.0667, 0.91 with
+     0.0675. **Correction to the N100 result:** the listed multipliers (−0.00706 × 3, −0.02254 × 2, ≈0, −0.00122) sum
+     to **−0.0675**, not −0.0667; with it the N100 trapezoid is ½(0.1735 + 0.0675)·0.05 = 0.00603, so ρ(N100) =
+     **0.91** (not 0.92). The envelope table's J1 + row (Σλ −0.161) mixes N84's maximum with N68's start, so it is
+     cross-branch; on N67's branch the D slope 0.0616 matches a trapezoid of 0.0619. J0 N78: ρ = 0.64 (graded under
+     N102's bars; it hit maxit).
+  3. **c-correction:** c₀ = 0.1130272 (N71 endpoint). λ_c is taken at the floor-D endpoint with the read-only printing
+     copy of e54 (scratchpad, sha256 6cf9a7801ec2664e7d8bf6343b2375a4809a44c815ecf1b43089cd11e32283eb). ρ reported raw
+     and corrected; if a bar falls between them, "graded (c-sensitive)". Void if |λ_c·Δc| > 1.3e−4 (0.1 of the rise).
+  4. ρ bars kept (pin buffer ≲ 0.002 in ρ, convergence ≈ 0.001, c drift ≈ 2%).
+  5. **Branch rule.** At the N71 endpoint the active gaps (2e−4) are {2, 3, 8, 9} with values (0.15, 0.1501, 0.1501,
+     0.1501); in e54's active order the binding gaps (λ = −0.01324) are **8 and 9**, the zero-multiplier ones 2 and 3.
+     - Same branch: gaps 8 and 9 both active at floor D (2e−4) with λ ≤ +1e−6.
+     - Released continuously: a binding gap no longer active counts as same-branch only if its D value is in
+       (0.1002, 0.15).
+     - Cross-branch: gap 8 or 9 ≥ 0.15 at D. Gaps 2, 3 unrestricted. |Δp| is not a criterion. Matched-label J2 swap
+       check as registered.
+  6. **Order of verdicts:** void (U_D < U_B − 1e−6 = solver fault; c rules; tracking) → uncertified (collapse at a
+     non-KKT point; certified = projected gradient < 1e−6 and λ ≤ +1e−6 at 2e−4) / "inconclusive (budget)" (maxit,
+     still rising, lower-bound ρ ≤ 3) → cross-branch → H102. Score from the endpoint dev with |best − end| ≤ 1e−6.
+     rank(A) and the ambiguity check reported at both floors. Trapezoid check: met ≤ 25%, refuted > 50%.
+  7. Reworded: J2 + has never been run below floor B **with the devc objective**; N62 ran J2 + at floor D with the bc
+     objective (`n36_2+_D_bc.json`).
+- **Launched** after these amendments.
