@@ -3624,3 +3624,18 @@ Review verdict: OK with amendments. All are adopted.
   unchanged.
 - **Reading.** F94's c ≤ 1/3 ceiling on the + side (N56) is independently confirmed: the endpoint sits on the bound
   with dev 0.0726, and T0 is at its 1/54 cap.
+
+## N73 (own idea): start-dependence of the joint isotropy floor at fixed c (c = 0.20 from the N61 endpoint)
+- **Why.** The c series (N59/N66/N70/N61) mixes c with start. N61 started from a deep − endpoint. Bringing N61's
+  endpoint down to c 0.20 and repeating N66's stage 2 compares two different starts at the same c.
+- **Run (two-stage, as N66).**
+  - Stage 1: `N36_OBJ=ballc N36_FLOOR=B N36_START=n8_n36_0+_B_ballc_L_14.json N36_C0=0.20 N36_CSTOP=0.005
+    N36_SUFFIX=_c20L N36_MAXIT=100 e48 n36 0 +`. Stage 1 starts at c 0.319.
+  - Stage 2: `N36_OBJ=ballc N36_FLOOR=B N36_START=stop_c20L.json N36_SUFFIX=_ballc_c20L N36_MAXIT=100 e48 n36 0 +`.
+- **H73 (start-independent floor):** best stage-2 max|b| (|c − 0.20| ≤ 0.01) is within 0.015 of N66's 0.099.
+  - Refuted (start-dependent) if it differs by ≥ 0.03. Graded between.
+  - Stall rule (window): still falling if best-so-far max|b| fell by > 0.002 over the last 40 iterations →
+    inconclusive.
+  - Inconclusive if stage 1 misses the window.
+- **Reported:** as N66; also whether the J = 0 cluster index is the same physical cluster as in N66 (by ω).
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
