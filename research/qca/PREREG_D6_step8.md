@@ -3394,3 +3394,16 @@ Review verdict: OK with amendments. All are adopted.
   - Other clusters (a, b): (−0.209, +0.057), (−0.050, −0.125), (−0.020, −0.157).
 - **Reading.** H67′ is met: the axial value is nearly locked at fixed c (gain 0.018 against 0.128 needed for a null).
   The stall coincides with the 0.15 gap floor, so whether the lock is gap-set at fixed c is open (N68).
+
+## N68 (own idea): is the fixed-c axial lock gap-set? (dose step of N67)
+- **Run.** `N36_OBJ=devc N36_FLOOR=D N36_START=n8_n36_1+_B_devc_14.json N36_SUFFIX=_devc N36_MAXIT=80 e48 n36 1 +`
+  → `n36_1+_D_devc.json`. This keeps c pinned at its start value (0.11304) and lowers the gap floor from 0.15 to 0.10.
+  Start dev 0.0566.
+- **H68 (not gap-set):** best dev ≤ 0.087, i.e. a gain ≤ 0.03 for a gap floor 0.05 lower.
+  - Refuted if best dev ≥ 0.12.
+  - Graded in between.
+  - Same ending order as N67, with "still falling" meaning late rate ≥ ½ mid rate.
+  - A refutation is not significant (it would mean only that the lock is floor-set), so a single review suffices.
+- **Reported:** as for N67, plus the gap at the end and a [111] check.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69
+  (unchanged from N67).
