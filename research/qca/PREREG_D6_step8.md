@@ -4081,3 +4081,18 @@ Review verdict: OK with amendments. All are adopted.
   adjacent (base rate 0.67).
   - With base rates near 0.6–0.7, the exploratory "4 of 5 + runs adjacent" is close to chance (expected about 3.2 of 5).
     The exploratory mechanism reading is downgraded accordingly.
+
+## N81 result (`n36_1+_B_devcm_c20.json`): H81 **met**. One-sidedness replicates at c 0.20 from a second start
+- **dev:** 0.0453 → −0.032 (it 20) → −0.088 (40) → −0.117 (80) → **−0.1181** (best, it 164).
+  - Trust region collapsed at iteration 165 (path 10.46). Best-so-far fall over the last 40 iterations is 1.8e−5, so
+    not falling.
+  - **Δ = 0.163: met.** The first-order prediction (about 0.02, "not replicated") was wrong again.
+- **Matched comparisons:**
+  - Iteration 80: Δ− 0.162 against Δ+ 0.013 (ratio 12).
+  - Path 8.198: Δ− 0.154 against Δ+ 0.019 (ratio 8).
+  - First floor contact: − at iteration 25 (path 3.56); + (N72) at iteration 7 (path 0.26).
+- **Terms:** T2 −0.087 → −0.275 carries the move; T1 0.126 → 0.150. (a, b) transits (−0.62, +0.36) and ends at
+  (−0.384, +0.100).
+- **Checks:** max|c − c₀| 6e−4 (valid); no tracking failures. e49 eigenphase verification (`n81_verify.json`):
+  checks_ok True, dev −0.118107 (fit) against −0.118107 (closed form), c₃ against e38 2e−8.
+- **H82 case 1 (frozen e53):** 8 active gaps, J **not** adjacent (base rate 0.61).
