@@ -1132,6 +1132,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   - The floor-B control from the same start, aiming at −0.3, moves 4e−6 (ctl88). So N77's −0.172 is a level for any
     target, and the gain is all gap release.
   - The + side gains only 0.003–0.005 for the same release (N68, N78). The asymmetry widens as the floor falls.
+- **N87:** pushed up from N83's endpoint, cluster 0 returns to N74's ceiling to 2.5e−6 (KKT, e49-verified), at a
+  different point. |Δp| = 8.2, and the non-T quasi-energies differ by up to 0.66 (exploratory N91). There are now two
+  clusters whose + ceiling is reached again from the − side.
 - **N89: the − level at gap 0.10 is finite.** L_D = −0.3224 (KKT: 8 active gaps, projected gradient 7e−8;
   e49-verified, c₃/c = −0.489), against L_B = −0.1725. The − limit falls about 3.0 per unit of gap floor. The +
   ceiling moves 0.06–0.10 per unit, so the wall acts about 30–50× more strongly on the − side.
