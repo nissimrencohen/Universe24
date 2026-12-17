@@ -1227,6 +1227,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - **N113 (J0 − at gap 0.05):** the four-equal face persists; per-gap λ 3.952 (local exponent 2.029, falling slowly
   from 2.055); of three registered forms a + b/f² is nearest (3.943; k = 2.04 3.97 failed, my prediction); |q_T2| grew
   less than projected (−0.118). L −0.68114 (c-corrected).
+- **N112 (J3 − at gap 0.06): a prospective hit for the mechanism.** Σλ grew ×1.72 (R₆ 1.31): "steepens", as the
+  reviewer-registered mechanism predicted (T1[J2] at exactly Δ = 3f, the analogue of J0's T2 at 4f; predicted ρ₆
+  1.55–1.80); my trend extrapolation ("continues", ×1.30) failed. The fixed-q diagonal term 2q·3·|κ′(3f)| = 2.89 matched
+  the registered 2.95 ± 5%. T1|E released (face change); the earlier exponent 0.92 was a face-change artefact.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at

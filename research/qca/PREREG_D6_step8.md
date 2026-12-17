@@ -6473,3 +6473,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   7. Floor-arrival iteration, dev at arrival, trust radius there, and the margin trajectories of E1/2|A2 and
      T2[J1]|E5/2 reported.
 - **Launched** after these amendments.
+
+## N112 result (`n36_3+_G06_devcm112.json`): valid. ρ₆ = **1.720**, R₆ = **1.307**: **"steepens"** on both co-primaries. My prediction ("continues") **failed**; the reviewer's registered T1[J2] (Δ = 3f) mechanism prediction (ρ₆ ∈ [1.55, 1.80], R₆ ≈ 1.29) **met**
+- **Run:** −0.136718 → −0.185508 (iteration 233, trust region collapsed, path 0.90, last rejects "no decrease" ×2);
+  min at iteration 208 (8e−8 moved over the last 40). Floor reached at iteration 10. max|c − c₀| **4.44e−4** at
+  iteration 7 (trust radius 0.128 there); valid. No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.06):** at 2e−4, 5 active, projected gradient 6.0e−7: T1[J2]|E1/2, E1/2|A2,
+  A2|T2[J3] **0.831158** each; E|T2[J1] **0.710203**; E|E5/2 at the floor with λ 8e−10 (weakly active). Σλ **3.20368**;
+  λ_c −2.251; σ_min 0.0241; rank 6. A **KKT minimum**. At 1e−4: 4 active, projected gradient 0.024 (pin buffer: E|T2[J1]
+  sits at floor + 1e−4).
+- **Face (amendment 4):** **face change by release**: T1|E (λ 0.022 at 0.08) released to 0.0765; E1/2|T2 and
+  G3/2|E1/2 sit at 0.0610 (inactive). ρ₆ still scored (registered); per group: J2 group 3 × 0.83116, E|T2[J1] 0.7102.
+- **ρ₆:** 3.20368/1.8622 = **1.720**; Maxwell c-correction (∂Σλ/∂c = ∂λ_c/∂f ≈ (−1.678 + 2.251)/0.02 = 28.6; c₀ − c =
+  −4.85e−5) −1.4e−3 → 1.720. ≥ 1.54: **steepens**.
+- **R₆ (amendment 3, raw L(0.08) −0.136718):** L(0.06) at c₀ = −0.185508 + (−2.251)(−4.85e−5) = **−0.185399**
+  (trapezoid −0.185413); R₆ = 0.048681/0.037244 = **1.307** (trapezoid 1.308). ≥ 1.25: **steepens**. No split.
+- **Secondary (amendment 2):** J2-group per-gap 0.83116 vs mechanism ≈ 0.90 and k 0.92 ≈ 0.63 (log errors 0.080 /
+  0.277): **mechanism nearest**; group local exponent 0.08 → 0.06 = **1.87**. Fixed-q diagonal-term check: Δ_N(T1[J2])
+  = **0.18000 = 3f** exactly; q_N 0.01557; κ′ = −¼csc²(0.09) = −30.95; 2q·3·|κ′| = **2.891** against 2.95 ± 5% (−2.0%):
+  **within**; kktJ's group diagN response +2.817.
+- **Checks:** e49 (`n112_verify.json`, GAP 0.06, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 7e−12, min_gap 0.0600000, fit dev −0.1855079, eig vs e38 c3 2.1e−8. Identity: J3 ω 2.7678 (N107b
+  2.7351, 0.033); J2 at 2.588 (0.18 away): no swap.
+- **Reading:** J3's − multipliers steepen below 0.08 (aggregate local exponent 1.89), as predicted by the reviewer's
+  mechanism (T1[J2] at exactly 3f: the same q·κ′(Δ) structure as J0's T2 at 4f); the earlier aggregate exponent 0.92
+  was a face-change artefact. A clean prospective hit for the mechanism, a failure for my trend extrapolation. The
+  mechanism now accounts for J0 (T2 at 4f) and J3 (T1[J2] at 3f); J1's T1|E (lever) and J2 (cancellation) are
+  cluster-specific variants.
