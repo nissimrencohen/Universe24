@@ -5452,3 +5452,15 @@ runs. It is not the user's instruction; I adopt the review on my own judgment be
      Signed min only; e48's `class` ignored.
   8. Maxit 300 kept (~1.5–1.9 h). J1 swap checked against N89's endpoint J1 ω as well as the −0.437 reference.
 - **Launched** after these amendments.
+
+## N43 result (complete; deterministic rerun `n36_3+_B_x_run2.log` → `n36_3+_B_x.json`): primary **not reached**; **inconclusive (budget)** under amendment 3
+- **Reproducibility:** the rerun's dev at iteration 84 is +0.01717, matching the interrupted run's +0.0172.
+- **dev:** −0.17595 → **+0.017481** (max signed dev_path = final, iteration 119); status maxit 120, path 8.50; last
+  rejects {acc:U1/tensor: 1}; no tracking failures. Best-so-far still rose 3.8e−4 over the last 40 iterations.
+- **Primary (max signed dev ≥ +0.10):** not reached. **Secondary (crossing +0.076):** not reached. Crossed 0 at
+  iteration 30. Per amendment 3, a budget-limited run ending below +0.10 is **inconclusive**; H43 as originally
+  written (final dev ≤ −0.076) is refuted (Δdev +0.193), which the review had already judged non-discriminating.
+- **End state:** c 0.3242; T0 0.01752, T1 0.12501, T2 −0.12505, so dev − T0 = −4e−5: the T1 and T2 terms cancel to
+  1e−4 and the axial value equals its T0 part.
+- **Reading:** this closes the old N43 record. The + climb from the far − endpoint stalls near +0.017 at large c,
+  below the N8end-region + plateau. No new claim.
