@@ -1091,6 +1091,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   third cluster.
 - N72 (cluster 1 at c 0.20, from the ballc-shrunk N66 stage-1 point): gain 0.019, so the freeze holds at a second
   c. The a/b trade is small here (|Δa| 0.030, |Δb| 0.011), so the trade appears when |b| starts large.
+- N75 (cluster 1 at c 0.255): gain 0.010 (floor-limited). The freeze holds at three c values for cluster 1: gains
+  0.018 / 0.019 / 0.010 at c 0.113 / 0.200 / 0.255, against about 0.11–0.12 needed for a null.
 - First-order survey at N8end (fixed c, all four T clusters): cos(∇a, ∇b) between −0.965 and −0.999, and
   |∇(a + b)|/|∇a| = 0.063, 0.05, 0.086, 0.26 for j = 0–3. The near-cancellation of the axial gradient is generic
   across the clusters at this start.

@@ -3771,3 +3771,14 @@ Review verdict: OK with amendments. All are adopted.
     point is retracted to convergence (9 calls; total move 7.7e−10; Δc 2e−12; next move 4e−12) and saved as
     `stop_c32s1_r.json`. e32 is not loosened.
   - Stage 2 is relaunched from that file with the same settings. The failed outputs are kept as `*_preflightfail*`.
+
+## N75 result (J = 1 at c 0.2551, `n36_1+_B_devc_c26.json`): H75 **met (floor-limited)**. The freeze holds at a third c
+- **dev:** 0.0516 → 0.0597 (it 10) → 0.0615 (it 20) → **0.06170** (best, it 131).
+  - The 0.15 gap floor binds from iteration 8. Trust region collapsed at iteration 138 (path 2.30).
+  - Best-so-far rise over the last 40 iterations is 1.1e−6, so not rising. Gain 0.010 ≤ 0.06, **met** (floor-limited,
+    amendment 3), against a predicted ~0.02.
+- **Trade (start → best):** |Δa| 0.042, |Δb| 0.032, |Δ(a + b)| 0.010; ratio about 3–4 < 5. Descriptive: partial trade
+  from a ballc-transit start.
+- **Terms:** T1 0.126 → 0.130, T2 −0.085 → −0.079. max|c − c₀| 7e−5 (valid); no tracking failures; T ω drift ≤ 0.22.
+- **Freeze c-series (cluster 1, fixed c, gap 0.15):** gain 0.018 at c 0.113 (N67), 0.019 at c 0.200 (N72), 0.010 at
+  c 0.255 (N75). The gains needed for an axial null were 0.11–0.12.
