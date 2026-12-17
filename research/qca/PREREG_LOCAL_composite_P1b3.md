@@ -78,5 +78,15 @@ Only a code test (same K as P1b2's prefilter check) was run. Engine unchanged.
 - **Effect on the verdict.** A cut can only remove chances to PASS, so it cannot make a false PASS. Dropped cells are
   reported as "stopped for futility", not as measured FAILs. Even at the best kept φ the interim gap is large
   (0.11–0.12 vs 0.199), so a PASS is very unlikely; the remaining value is the replication on coin 17 and the flat control.
-- **Not verified.** Coin 17 has no P1b3 data yet; I assume it behaves like coin 46 at the dropped φ (true in P1b2 at
-  φ = π/2 and π). The interim numbers use incomplete K sets.
+- **Not verified.** Coin 17 has no P1b3 data yet; I assume it behaves like coin 46 at the dropped φ. Data behind this:
+  in P1b2 at φ = π the mean per-K rms was 0.041 (coin 17) vs 0.043 (coin 46); at π/2, 0.105 vs 0.098. The interim
+  numbers use incomplete K sets.
+- **A1 review (fresh reviewer, 2026-12-17; full text in REVIEW_LOCAL_composite.md).** The cut is sound: the reviewer
+  recomputed the table (only change: 11π/6 rms 0.111, not 0.112) and found that the fastest single tight root at any
+  dropped φ is 0.089, below the bar 0.199, so the unfinished K could not reach a PASS. MUST-FIX: `p1b3.analyze` would
+  show dropped cells as measured (n_K 0, rms 0). Fixed: the verdict now comes from `experiments/p1b3r_analyze.py`
+  (completeness asserts on the 12 kept cells and 11 flat jobs; dropped cells labelled "stopped for futility"; the
+  speed-vs-p0 frontier uses kept φ only; output analysis_A1.json). The chain's `p1b3r.py analyze` output
+  (analysis.json) is superseded. Timing: the reduced run started 16:24:30, the A1 commit is 16:25:38 (no result can
+  arrive in that minute). The flat control may test little: in P1b2 every flat root failed the gap test.
+

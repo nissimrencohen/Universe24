@@ -153,3 +153,28 @@ symmetry, so φ > π is not a duplicate. p0 → 1 anchor (contracted walk M(K), 
 - SHOULD-FIX 5 (atomic save, duplicate assert): accepted.
 - SHOULD-FIX 6 (flat control, speed vs p0, excluded counts, swap parity, coin 17 has 4 K): accepted.
 - Not done: M(K) anchor in the code (the reviewer's value is recorded above as descriptive).
+
+## P1b3 Amendment A1 and P1b4 pre-run review (fresh reviewer, 2026-12-17 ~16:35)
+Reviewer findings (summarized) and my responses:
+1. MUST-FIX: `p1b3r.py analyze` calls `p1b3.analyze`, which shows dropped cells as measured (n_K 0, rms 0) under a plain
+   "FAIL". **Done:** new `experiments/p1b3r_analyze.py` (kept cells must be complete, 11 flat jobs present, audit read;
+   dropped cells labelled "stopped for futility"; frontier on kept φ only; verdict INCOMPLETE / VOID / FAIL / bars met).
+   A separate file, because p1b3r.py is the main module of the running pool (spawn re-imports it per task).
+2. NOTE: cut is sound; table recomputed (11π/6: 0.111, not 0.112); fastest tight root at any dropped φ is 0.089 < 0.199.
+   **Recorded** in A1.
+3. SHOULD-FIX: back the coin-17 assumption with data. **Done:** P1b2 at π: 0.041 (17) vs 0.043 (46); I checked
+   runs/P1b2_composite/analysis.json myself.
+4. NOTE: keys and resume correct (47 + 53 = 83 kept jobs + ... matches). No action.
+5. NOTE: flat control may test little (in P1b2 every flat root failed the gap test). **Recorded** in A1; the new
+   analysis reports per-φ flat counts (roots, refined, good, tight).
+6. NOTE: run started 1 min before the A1 commit; frontier pooled dropped φ. **Recorded**; frontier now kept φ only.
+7. SHOULD-FIX: six certified families, not five; 46/49 Δy 0.082. **Done** in the P1b4 prereg.
+8. SHOULD-FIX: audit only on coin 26 and 8 jobs. **Done:** 1 K × 4 φ × 3 coins (12 jobs); classifier error per coin.
+9. SHOULD-FIX: analyze has no completeness or audit check. **Done:** INCOMPLETE / VOID verdicts.
+10. SHOULD-FIX: `windows()` rewrites the shared windows.json non-atomically while P1b3 jobs read it, and adds a pool.
+   **Already safe:** the P1b4 chain starts the windows step only after the P1b3 run, audit and analysis end. I did not
+   edit p1b2.py (workers re-import it). Stated in the prereg.
+11–13. NOTEs (φ choice fine, about 6 independent tries; memory as P1b3; "0.35–0.45×" only at kept φ). **Recorded**.
+14. NOTE: no smoke test on a new coin. **Done:** `p1b4.py smoke` (n = 3, 2 K, 2 φ, each new coin, classifier vs
+   refine-all), run before the main run; the chain stops if it fails.
+Not verified by me: `p1b4.py analyze` and `p1b3r_analyze.py` have only been syntax-checked; they run on real data at the end.
