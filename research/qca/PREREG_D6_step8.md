@@ -6709,3 +6709,37 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. Cubic release point 0.034 and ln f fits (0.175 / 0.287) stated.
   6. If the group releases: T1|E, J0 group, L and the first released gap reported (the three λ are equal to 1e−6).
 - **Launched** after these amendments.
+
+## N116 result (`n36_0+_G05_devcm116.json`): valid but **uncertified**: the endpoint holds a fifth active gap, T2[J3]|E, with a **wrong-sign multiplier** (λ −0.313). Descriptively the J0 four-group multipliers match N113 (−0.3%) but the level is **0.0096 higher**
+- **Run:** −0.161735 → −0.670842 (iteration 103, trust region collapsed, last rejects "no decrease" ×1, path 5.98);
+  min = end. Floor reached at iteration 14 (dev −0.5212, trust radius 0.2). max|c − c₀| **6.55e−4** at iteration 28
+  (reviewer's projection ≈ 7.5e−4): valid. No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.05):** at 2e−4, 5 active, projected gradient 2.9e−8: T1[J0]|A1, A1|G3/2,
+  G3/2|E1/2, E1/2|T2 **3.938594** each; **T2[J3]|E at 0.0500, λ −0.31315**; λ_c 1.592; σ_min 0.0337; rank 6. A negative
+  multiplier at a minimum fails the certificate (dev decreases if T2[J3]|E is raised). At 1e−4 (E1/2|T2 at 0.0501
+  drops out) the fit fails (pg 0.47; λ T2[J3]|E +5.01, the four ≈ 0): the active set is ill-identified.
+  G3/2|G3/2 is **not** on the floor here (0.0967; it sat on the floor with λ ≈ 0 along N113's chain); T2[J1]|E5/2
+  0.0796.
+- **Outcome (registered order):** non-KKT collapse → **uncertified**; H116 not scored.
+- **Descriptive comparison at the common c 0.11223692:** L = −0.670842 + ½(1.592 + 1.604)·(0.11223692 − 0.11267586)
+  = **−0.67154** against N113's −0.68114: **ΔL = +0.0096** (shallower). Per-gap λ 3.93859 vs 3.95215 (Maxwell
+  correction ≈ −7.7·(−4.39e−4) = +3.4e−3 → 3.942; −0.26%).
+- **Checks:** e49 (`n116_verify.json`, GAP 0.05, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 1.6e−13, min_gap 0.0500000, fit dev −0.6708417, eig vs e38 c3 8.3e−9. J0 ω −2.7205 (N113 −2.7563, 0.036
+  away); nearest other 0.836: no swap.
+- **Reading (descriptive):** the direct 0.15 → 0.05 path ends on a non-KKT point with T2[J3]|E stuck at the floor
+  (wrong-sign multiplier) and a level 0.0096 above N113's. The e32 trial step re-forms its active set each iteration
+  (it pins only gaps the linear step would push below floor + 1e−4), so a pure "cannot release" artefact is not
+  obvious; a nonsmooth point (a label crossing at T2[J3]|E) is possible. Whether this is a stall or a separate
+  point is not decided: N120 tests it.
+
+## N120 (own idea; follow-up to N116's stall): restart from N116's endpoint, same floor
+- **Run.** `N56_GAP=0.05 N36_OBJ=devc N36_DTARGET=-0.72 N36_START=n8_n36_0+_G05_devcm116_14.json
+  N36_SUFFIX=_G05_devcm120 N36_MAXIT=400 e56 0 +` → `n36_0+_G05_devcm120.json`. A restart resets the trust radius
+  (1e−3) and the c pin to N116's end c (0.11267586).
+- **H120:** "**stall escaped**" if the run moves T2[J3]|E off the floor (gap > floor + 2e−4) and ends at a certified
+  KKT minimum on N113's four-gap face with L at the common c within **3e−4** of N113's −0.68114; "**stuck**" if it ends
+  where N116 did (ΔL < 1e−4 from −0.670842 raw, same wrong-sign multiplier); "**other**" otherwise (reported). **My
+  prediction: stall escaped** (the four-group multipliers already match N113, so N116 looks like a stall).
+- **Rules (as N116).** Void if max|c − c₀| > 1e−3 (c₀ 0.11267586; final). KKT certificate pg < 1e−6 with correct signs.
+  e49 at GAP 0.05. Frozen: e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; start cc2783ca0abba41ef628aefe89b914c60954fc1b377df0472f95771d1e2e5ed4.
