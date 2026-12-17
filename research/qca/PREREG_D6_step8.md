@@ -3676,3 +3676,13 @@ Review verdict: OK with amendments. All are adopted.
 - **Trade:** replicates if |Δa| and |Δb| ≥ 5·|Δ(a + b)| from start to best. Void rule max|c − c₀| > 1e−3.
 - **Prediction:** gain about 0.02 (met), trade holds. Refutation is unreachable at first order.
 - **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
+- **Review of N74 (fresh reviewer): ready with amendments (confirmatory replication).**
+  - The sha matches. J0's nearest other T cluster is 1.55 rad away (the 0.25 neighbour is non-T and excluded by
+    label), so tracking is safe.
+- **Amendments adopted (before the run).**
+  1. Ending order refuted → still rising → inconclusive → met → graded. The code's `class` field is ignored.
+  2. Report T1/T2, gaps, the start first-order ratio and cos, tracking failures and ω drift. Also report whether the
+     stall is set by the gap floor or by trust-region collapse.
+  3. The F98 4-cluster summary gets a per-cluster table: gain, trade ratio, first-order ratio and the other clusters'
+     (a, b) at the best point. It must state that J3's 0.26 ratio still froze, so the first-order ratio does not
+     predict gain size.
