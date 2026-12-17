@@ -5231,3 +5231,28 @@ Review verdict: OK with amendments. All are adopted.
   retract_move 3e−15, fit dev −0.085384, eig vs e38 c3 8e−9, min gap 0.2000000001. e53: 12 active, J at position 5,
   adjacent (base rate 0.83, so not informative).
 - **Reading:** the first prospective envelope prediction from a single floor's multipliers held at ≈ 2% of the rise.
+
+## N101 (own idea): certify the J3 − level at floor B by a second path (soft c-pin, N97 design)
+- **Why.** L_B(J3) is the only uncertified − level of the four clusters at floor B. N85 (DTARGET −0.2) stalled at
+  −0.05152 and N94a (from N85, DTARGET −1.0) at −0.051913, both with one wrong-signed gap multiplier (−0.0324), so
+  H94 stayed provisional. The weak release direction (|Pg| 4.3e−3) did not survive acceptance from that point. A
+  fresh path from N8end with the soft c-pin (DTARGET −1.0, as N97) changes the trajectory from the start and may reach
+  a different active set.
+- **Run.** `N36_OBJ=devc N36_DTARGET=-1.0 N36_FLOOR=B N36_SUFFIX=_devcm101 N36_MAXIT=300 e48 n36 3 +` from N8end →
+  `n36_3+_B_devcm101.json`.
+- **H101a (certification, primary):** the endpoint is a KKT minimum under the N97 rules (`e54` at GAP 0.15, 2e−4
+  threshold, projected gradient < 1e−6, λ ≥ 0 with |λ| ≤ 1e−6 counted as zero; NNLS if A is rank-deficient).
+  Outcomes: "certified", or "uncertified" (H94 stays provisional).
+- **H101b (if certified):** compared with N94a's −0.051913, the level is lower by > 0.002 ("N85/N94a understated the
+  J3 − reach"), within 0.002 ("same level"), or higher ("a different, shallower local minimum").
+- **H101c (if certified; backward envelope check against N94b):** trapezoid consistency
+  |½(Σλ_B + 1.516)·0.05 − (L_B − (−0.1012))| / (L_B + 0.1012) ≤ 0.25 met, > 0.5 refuted, graded between. Scored only
+  if the branch test passes (N101's active set at floor B ⊂ N94b's active set at floor D, the N97 continuation
+  pattern); otherwise "cross-branch", reported only.
+- **Rules (as N97).** c-corrected levels L = dev + λ_c(c₀ − c) at N8end's c. Void if max|c − c₀| > 1e−3, on tracking
+  failures among the last rejects, or on preflight or "cone count changed". J3 swap per N90 amendment 4 (reference
+  2.2914, comparator J1). Maxit while still falling gives an upper bound on the level and "no level within budget".
+  e49 at GAP 0.15 (CMIN 0.06, serialised, n42.json backed up and restored); e53.
+- **Prediction (mine):** certified with probability about 0.5. If certified, L_B in [−0.075, −0.050] and H101c met.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
