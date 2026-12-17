@@ -5076,3 +5076,32 @@ Review verdict: OK with amendments. All are adopted.
   1.08 per unit, giving a predicted gain of 0.054 against 0.0497 measured.
 - **− dose slopes over 0.15 → 0.10, all four clusters (descriptive):** J1 3.0, J0 2.55, J3 ≈ 0.99 (provisional),
   J2 0.64 per unit. Every cluster is gap-limited on the − side, with strengths differing about 5×.
+
+## N99 (own idea): second prospective envelope test. The J0 − level at gap 0.20
+- **Run.** `N36_OBJ=devc N36_DTARGET=-1.0 N36_FLOOR=C N36_SUFFIX=_devcm99 N36_MAXIT=300 e48 n36 0 +` from N8end →
+  `n36_0+_C_devcm99.json`.
+- **Prediction (envelope, J1-calibrated trapezoid).**
+  - L_B(J0) = −0.16174 with Σλ_B = 1.677 (ctl90, KKT).
+  - J1's ratio Σλ_C/Σλ_B = 1.178/1.865 = 0.632 gives Σλ_C(J0) ≈ 1.06, so the trapezoid is 1.37 per unit.
+  - **L_C(J0) ≈ −0.16174 + 0.05 × 1.37 = −0.0933.**
+  - Logged alternatives: first order from B only, −0.0779; the secant from the J0 D → B slope (2.55), −0.0342; no
+    floor effect, −0.1617.
+- **H99 (calibrated envelope):** |L_C + 0.0933| ≤ 0.012. Refuted if L_C ≤ −0.1517 (rise < 0.01) or L_C ≥ −0.060.
+  Graded otherwise.
+  - A "met" favours the calibrated envelope over the D → B secant (0.059 away) and over first order from B (0.015 away;
+    just outside the tolerance).
+- **H99b:** Σλ_C(J0) < Σλ_B(J0) = 1.677. Trapezoid consistency: met if |trap − measured|/measured ≤ 0.25, refuted if
+  > 0.5.
+- **Rules (as N97).**
+  - Certification by `e54` at GAP 0.20, both thresholds, NNLS per N96 amendment 5, rank(A) and the ambiguity flag.
+  - c-corrected L via λ_c.
+  - An uncertified or maxit end gives the best-so-far as an upper bound. If that is already ≤ −0.1517, H99 is scored
+    one-sided as refuted.
+  - L_C < L_B is labelled "B minimum not global".
+  - J0 swap by matched labels, comparator J2.
+  - Void if max|c − c₀| > 1e−3, on tracking failures among the last rejects, or on preflight or "cone count changed".
+  - e49 at GAP 0.20, serialised; e53.
+- **Note.** L_B(J0) came in three stages (N8end → N83 → ctl90), while L_C comes in one. This path difference is
+  disclosed.
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = b38ab0f67ec1be410ea69e2c235f74519a069572b6dd026af7d862bbf7b84255;
+  `e54_kkt_pinned.py` = b160011ea5df3dbf94c5ab50df399b392c2abf558d7a8d6b70873a76da0a6e81.
