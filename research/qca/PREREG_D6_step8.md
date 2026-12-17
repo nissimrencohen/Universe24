@@ -3911,3 +3911,29 @@ Review verdict: OK with amendments. All are adopted.
     1.8e−11, Δc −4e−13).
   - Stage 2 was launched at about 08:33Z with preflight a_ok True (move 4e−14). About 2 minutes of core time were lost;
     no result is affected.
+
+## N77 result (`n36_1+_B_devcm.json`): H77 **met (provisional, pending adversarial review)**. The fixed-c freeze is one-sided
+- **dev:** 0.0388 → 0.027 (it 10) → −0.026 (20) → −0.077 (30) → −0.102 (40) → −0.166 (60) → **−0.17248** (best,
+  it 123).
+  - Trust region collapsed at iteration 125 (path 10.5) at the 0.15 gap floor. Best-so-far fall over the last 40
+    iterations is 2.2e−5, so not falling.
+  - **Δ = 0.211 ≥ 0.06: met.** The logged first-order prediction (symmetric, refuted) was wrong.
+- **Matched comparisons with the + run (N67, same start and cluster):**
+  - Δ at iteration 80: − side 0.211 against + side 0.018.
+  - Δ at path 3.47: − side 0.091 against + side 0.018.
+- **Mechanism:** T2 carries the move (−0.090 → −0.332), while T1 rises (0.126 → 0.157) and T0 is fixed (c pinned).
+  (a, b) swings wildly in transit ((−0.75, +0.50) at it 30–40), then settles at (−0.133, −0.207). c₃/c goes from −0.128
+  to −0.339.
+- **Bookkeeping:** max|c − c₀| 7.9e−4 (< 1e−3, valid). No tracking failures for J. The T ω list shows per-step jumps
+  up to 4.6 (wrap/ordering in the listing; J itself is re-anchored with TOL 0.12).
+- **Independent check** (e49 eigenphase fit at the endpoint, floor B; `n77_verify.json`): checks_ok **True**.
+  - Retraction move 0, U1 1.6e−15, t2 8e−16, min gap 0.1501, c 0.113039.
+  - Direct fit dev −0.172485 (k ≤ 0.01) and −0.172485 (k ≤ 0.005) against the closed form −0.172485. c₃ agrees with
+    e38 to 3.6e−8. Band and tracking OK.
+- **Other clusters at the best point (a_j, b_j):** (−0.108, −0.173), (−0.069, −0.163), (−0.660, +0.425).
+- **Reading (provisional).** At fixed c and the same gap floor, the axial third order of this cluster can be pushed
+  down by 0.21 (T2 grows more negative) but up by only 0.02. The freeze is an upper bound, not a stationarity of the
+  axial value.
+  - This reframes F98: the + side's resistance is directional (nonlinear or wall-mediated), since first order is
+    symmetric.
+  - One cluster, one start. An adversarial review follows.
