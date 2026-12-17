@@ -141,3 +141,16 @@ Updated 2026-12-14 17:20 UTC. Branch: `research/audit` (push only here; never ma
 - **Running at the time of writing.** N83 (J0 −), N84 (+ push from N77's endpoint, hysteresis test), N85 (J3 −) and
   the N43 rerun. Scoring rules are at the PREREG tail. N82 (gap-adjacency prediction) stands at 1–1 and awaits N83.
 - **Stall rule.** Use the window rule (best-so-far change > 0.002 over the last 40 iterations), not the path-rate rule.
+- **Update (later on 2026-12-17).**
+  - **New tool.** `e54_kkt_pinned.py <n8 json> <J> <GAP>` is the pinned-gradient KKT certificate. A level claim needs a
+    projected gradient < 1e−6 at the 2e−4 active threshold and correct multiplier signs (≥ 0 for −, ≤ 0 for +). A
+    stall or collapse alone does not certify a level: N83 and N85 failed the test.
+  - **Results N83–N93.**
+    - The − side is gap-limited on J1 and J0: KKT levels at 0.20 / 0.15 / 0.10 of −0.112 / −0.172 / −0.322 (J1) and
+      −0.162 / −0.289 at 0.15 / 0.10 (J0).
+    - The + ceiling barely moves: 0.051 / 0.057 / 0.060 (J1). It is reached again from the − side (N84, N87).
+    - H82 refuted. N91 retracted the "symmetry image" reading of N87.
+  - **Running.** N94b (J3 −, gap 0.10; provisional, since L_B(J3) is uncertified), N95 (J2 −, gap 0.10), N96 (J0 +,
+    gap 0.20) and the N43 rerun.
+  - **Labels.** The log's `T_omega` list is in tcl() order. Use `matched()` for J identities. At N8end: J0 −2.438,
+    J1 −0.437, J2 1.457, J3 2.291.
