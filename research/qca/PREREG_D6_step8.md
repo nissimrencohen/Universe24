@@ -3699,3 +3699,14 @@ Review verdict: OK with amendments. All are adopted.
 - **Terms:** T1 0.126 → 0.150, T2 −0.087 → −0.092. max|c − c₀| 8e−5; no tracking failures.
 - **Reading.** The axial freeze at fixed c also holds at c 0.20 (gain 0.019 against 0.12 needed for a null). The large
   a/b trade is start-dependent; it appears when |b| starts large (N67, N69b, N71).
+
+## N75 (own idea): the F98 freeze at a third c (c = 0.255, cluster 1)
+- **Run.** `N36_OBJ=devc N36_FLOOR=B N36_START=stop_c26s1.json N36_SUFFIX=_devc_c26 N36_MAXIT=200 e48 n36 1 +` →
+  `n36_1+_B_devc_c26.json`. This starts from the N70 stage-1 stop, with c pinned at 0.2550.
+- **H75:** gain ≤ 0.06 is met; best dev ≥ 0.15 is refuted (significant); graded between.
+  - Stall rule on best-so-far dev (> 0.002 over the last 40 iterations → still rising → inconclusive, final).
+  - Ending order: refuted → still rising → inconclusive → met → graded. `class` is ignored.
+- **Reported:** as N72 (T1/T2, gaps, start first-order ratio and cos, ω drift, stall cause, trade ratio). The start
+  came from ballc transit, so trade comparisons are descriptive.
+- **Prediction:** gain about 0.02 (met).
+- **Frozen (pending review):** sha256 `e48_n36_37.py` = a39b0ea9d7455270524824987294b47c2dec35e77032cadaf69f51a58b910f69.
