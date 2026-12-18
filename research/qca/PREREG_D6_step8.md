@@ -7755,3 +7755,19 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - J2's J2-coupled group multiplier rose ×1.64. Its local exponent falls by a near-constant ≈ 0.25 per step, sitting between the a + b/f² (f^−2 approach) and quadratic-in-1/f extrapolations.
   - The net cancellation term now dominates the identity (N_net ≈ 1.07 of 3λ = 1.96).
   - The J0 group on this face is falling faster each step.
+- **Review of N134 (fresh reviewer, read-only): go with amendments.**
+  - **Checks:** the N133 endpoint, all references, edges, start sha, guard and file shas reproduce. Simpson expected L ≈ −0.2381. "Target reached" would need mean Σλ ≈ 5: impossible. The pin offset shifts the model values by ≤ 1.2e−3.
+  - **Factual error:** the "1.0% high" at 0.025 belongs to quadratic in **1/f** (0.6600). Quadratic in 1/f² was 0.6711, **+2.7%**.
+    - Backtest fractions from a + b/f² toward quadratic-1/f²: 0.46 / 0.42 / 0.41 (always the a + b/f² side).
+    - As registered, H134c was ≈ 80% decided in advance. The "2/3" came from the 1/f pair (0.79 / 0.70 / 0.66).
+  - **Face:** no risk at 0.02. The J0 group's drops roughly double each step, projecting 0.096–0.112. T1|E ≈ 0.161. The J2 span = ω₄ − ω₃ = 3g + 2e−4, shrinking smoothly.
+  - **Reviewer's prediction:** λ **1.131 ± 0.010** (k ≈ 2.46). Keeps falling 96%. On the 1/f pair ≈ 50/50.
+- **Amendments adopted (all seven, before launch).**
+  1. Backtest sentence corrected as above.
+  2. **H134c is replaced (the reviewer's preferred option):** nearest of a + b/f² **1.1218** vs quadratic in **1/f** **1.1440**. Midpoint **1.1329**; graded within ±3e−3. Quadratic in 1/f² (1.1610) is a reference only.
+  3. **My prediction, recomputed:** the 1/f-pair fraction falls 0.79 → 0.70 → 0.66, projecting ≈ 0.62, so λ ≈ **1.136 ± 0.012**, quadratic-1/f side (k ≈ 2.48). The original 1.145 stays on record above, built on the mislabelled backtest.
+  4. **Polishing (if 1e−6 < pg ≤ 1e−4):** `N56_GAP=0.02 N36_OBJ=devc N36_DTARGET=-0.247 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G02_devcm134_14.json N36_SUFFIX=_G02_devcm134p N36_MAXIT=400 python e57_floor_release.py 2 +`.
+  5. **Frozen:** kktJ.py c22ad6a3221af73ffca1525e3ed33c2ff49f92b6a7c6e895b55c94468b591993; dec.py ca3134a6f72adbb3b8b17738330664b4ab0e2ce89d2aba6afcff902c4314e311.
+  6. J0 projection 0.096–0.112; expected L ≈ −0.2381.
+  7. Gauge `.npy` outputs moved to the ignored `runs/E26_tnodes/gauge/`.
+- Launched.
