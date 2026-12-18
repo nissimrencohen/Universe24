@@ -7353,3 +7353,31 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - J2's J2-coupled group keeps growing steeply (k 2.61 → 3.29). It now carries the largest per-gap multiplier on J2's face, while the J0 group has gone flat and T1|E slowed.
   - The growth is now increasingly from the weakening diag/cross cancellation (ratio −2.13 → −1.63), on top of T1.
   - The lever is fixed at +3 on this face, so no J1-type crash is possible; the group can only keep growing or level off.
+
+## N129 (own idea; prospective): does J2's J2-coupled group keep steepening, and does its diag/cross cancellation break, at gap 0.035? J2 − 0.04 → 0.035, with e57
+- **Why.**
+  - J2-group per-gap λ: 0.04934 / 0.07948 / 0.16561 at 0.06 / 0.05 / 0.04 (local k 0.48 → 2.61 → 3.29).
+  - crossN/diagN for the group (kktJ, gauge-dependent split): −2.38 / −2.35 / −2.13 / −1.63 at 0.08 / 0.06 / 0.05 / 0.04. The cancellation is weakening at an accelerating rate.
+  - The lever is fixed at +3 on this face (Δ_N = 3f), so no J1-type crash can occur.
+  - Questions: does the steepening continue, and does the ratio cross −1 (N111 amendment 4's "cancellation breaks" criterion)?
+  - No J2 run below 0.04 exists.
+- **Run.** `N56_GAP=0.035 N36_OBJ=devc N36_DTARGET=-0.21 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G04_devcm126_14.json N36_SUFFIX=_G035_devcm129 N36_MAXIT=400 python e57_floor_release.py 2 +`.
+  - Start sha efdf0206fd49edefe35eebbb0b3b8bbdc3e4b732ff4c58e5eec07ee44577f4fb. Start c 0.11382003 (8.2e−6 above the pin).
+  - Expected L(0.035) ≈ −0.2025. The start residual is (0.0143, 3.3e−4), so |c − c₀| < 3.6e−4: a void is impossible by construction.
+  - Target reached would need Σλ̄ ≥ 2.9 over the step (one-sided, uncertified).
+- **Predictions (J2-group per-gap λ at 0.035, ratio 8/7):** f^−2 **0.2163**; constant k 3.29 **0.2570**; k linear in ln f_mid (→ 3.88) **0.2782**. crossN/diagN linear in f: **−1.37**.
+- **H129 (primary), mean J2-group λ (raw, 2e−4), scored on N111's 8-label face with three equal λ (1e−4 relative):**
+  - "**reverses**" < 0.1656.
+  - "**slows**" [0.1656, 0.2358).
+  - "**constant k**" [0.2358, 0.2674).
+  - "**still steepening**" ≥ 0.2674.
+  - Edges are geometric midpoints of the three models (the lowest edge is the 0.04 value). "Edge-sensitive" within 3e−4.
+  - Other classes as N126 (released, touches, cross-face, symmetry-broken, weakly active new gap reported).
+- **H129b (co-primary, gauge-dependent, declared):** crossN/diagN of the J2 group at the endpoint (kktJ JJ 2 NEAR T2[J3]):
+  - "**cancellation breaks**" > −1.0.
+  - "**weakening continues**" [−1.5, −1.0].
+  - "**stabilizes**" < −1.5.
+- **Secondary:** T1, diagN, crossN, restT2 terms; T1|E and J0 group (J0 flat at 0.157; T1|E k 0.89 → 0.1105); Σλ; L at c₀; dκ_N/dg (= 1/(3f²)·(…); 1/(3·0.035²) = 272).
+- **My predictions:** H129 **still steepening**; H129b **weakening continues** (≈ −1.3).
+- **Rules (as N126).** KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck". Outcome order as N126. e49 at GAP 0.035, serialised, n42.json backup.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
