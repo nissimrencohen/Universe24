@@ -1288,6 +1288,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N139 (J0 − at gap 0.0225, e57; scored restart after a first-run void): the λf²-linear trend predicts J0's exponent to 1e−4.** Per-gap λ 19.7930 (certified, pg 4.4e−7), local k 2.01216 against the trend's 2.01226. Both my prediction and the reviewer's were met. Equivalently, (k − 2)/f ≈ 0.51 is constant, so the local exponent approaches 2 linearly in f. The first run voided at 1.034e−3; the endpoint restart (bounded drift) was valid.
 
+- **N137p (J0, gap 0.02, polishing):** no step accepted; pg 2.68e−6 unchanged, so N137 stays uncertified and **unscored**. Descriptive k 2.01145 (nearest trend). The marginal pg survives polishing, as with J3 at N130.
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

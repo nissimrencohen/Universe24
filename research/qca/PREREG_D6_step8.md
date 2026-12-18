@@ -8138,3 +8138,33 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. **Chain** `k2/n140_chain_frozen.sh` (sha 406c284cde1e618ae5540d437945ec522ddc6571a7fcaf9e810af079c65e8465): logs the restart's ‖r₀‖ (the guarantee applies only if it is < 0.04), and aborts with a logged error on an empty maxdc. No stale checkpoint exists.
   6. First-run void risk ≈ 75%.
 - **My prediction (revised for 0.019, before launch):** trend nearest; k **2.0105 ± 0.0006** ((k − 2)/f_mid ≈ 0.51 at f_mid 0.0207); face persists ≈ 85%. Launched.
+
+## N137 polishing result (`n36_0+_G02_devcm137p.json`, e57 via `ckpt_run.py`): no step accepted; **uncertified, not scored**
+- **Run:** started from the valid restart endpoint `_G02_devcm137r`. Trust region collapsed at iteration 1 (rejects "no decrease" ×7); dev change 0; c 0.11217370 (|c − c₀| 6.3e−5).
+- **KKT (`lab3_frozen.py`, GAP 0.02, thresholds 2e−4 / 1.5e−4 / 1e−4 agree):** pg **2.68e−6** (unchanged), λ_c 4.0001, rank 6. Four face gaps at 0.0200000, λ **25.082218** each. G3/2|G3/2 at 0.02006 (λ 9e−10).
+- **Outcome:** the marginal pg survives polishing, as with J3 at N130. Per the N137 rules, the polishing restart is scored only if it certifies, so **H137c is not scored**.
+  - Descriptive only: k(0.025 → 0.02) 2.01145, nearest the trend reference (2.01154).
+  - My registered prediction (trend, k 2.0115) and the reviewer's (2.0112 ± 0.0009) are therefore **unscored**, not met.
+- E1/2|A2 at 0.025886 (margin 0.0059), descriptive.
+
+## N141 (own idea; prospective, can fail): does the E1/2|A2 gap bind on J0's + face at gap 0.0175? J0 − 0.02 → 0.0175, from N137r, with e57 (checkpointing wrapper)
+- **Why.** N140 moved to 0.019 to avoid the face change. The face question itself is open: the E1/2|A2 margin falls 0.0193 / 0.0115 / 0.0059 at 0.025 / 0.0225 / 0.02 (last uncertified).
+  - Linear extrapolation in f from the last two points gives +0.0003 at 0.0175; the shrinking-decrement (quadratic) extrapolation gives +0.0025. Existing data do not decide it.
+  - If the face persists, the three k laws are farther apart at 0.0175 than at 0.019.
+- **Setup.** J0 + face, GAP 0.0175, pin c₀ 0.11223692, `N36_OBJ=devc`.
+  - L at c₀ by the trend law from the certified 0.0225 point (method reproduces N140's L to 2e−5): −1.655668 − 4·∫λ dg = **−2.165316**. The bias rule (1.285 f) gives DTARGET **−2.1878**.
+  - Start: N137r's valid endpoint (0.02, c 0.1121737). The start is uncertified, but only the endpoint is scored.
+  - Chain `k2/n141_chain_frozen.sh` (as N140's with gap, target, start and names changed). On a void (max|c − c₀| > 1e−3), one scored restart from the voided endpoint, suffix `_G0175_devcm141r`.
+  - Expected cost: 30–90 min per run.
+- **H141a (primary: face).** At the certified endpoint, classify E1/2|A2:
+  - **binds:** its gap within 1e−6 of 0.0175 with λ ≥ 0.01 relative to the face λ → **face change**; report all λ; H141c not scored.
+  - **graded:** bound with relative λ in (1e−6, 0.01).
+  - **near-touch:** margin ≤ 2e−4 → the N140 near-touch rule (certify with KKT thresholds below the margin, report its λ, then classify as above).
+  - **persists:** margin > 2e−4.
+- **H141c (sharp, only if the face persists or is graded; nearest of three in k over 0.0225 → 0.0175).** References frozen on the three certified points (0.03 / 0.025 / 0.0225), even if N140 certifies during the run:
+  - a + b/f² **2.00857** (λ 32.7895); trend **2.01023** (32.8032); constant 2.01216 (32.8191).
+  - Midpoints **2.00940 / 2.01119**. Graded within 3e−4 in k.
+  - Face gaps within 1e−7 of 0.0175, else λ corrected by (1 + kε/f). Maxwell-corrected k reported.
+- **Rules.** As N140: certificate pg < 1e−6, λ ≥ −1e−6. Polishing restart `_G0175_devcm141p` if 1e−6 < pg ≤ 1e−4, scored only if it certifies. e49 serialised with the n42 backup (GAP 0.0175, CMIN 0.06); J0 ω swap check; scoring by label.
+- **My prediction (before review):** the face **persists**, margin ≈ +0.0015 ± 0.0010 (P(bind or near-touch) ≈ 25%). If so, the trend law is nearest, k **2.0101 ± 0.0006**.
+- **Frozen:** `k2/lab3_frozen.py` 1f6ecf42…aa3; e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `ckpt_run.py` dce2a7b7…d32d.
