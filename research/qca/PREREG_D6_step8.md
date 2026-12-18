@@ -8570,3 +8570,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   3. **H147c on E|T2[J1]'s own gap:** k_E = ln(λ_E/3.8998772)/ln(g_E(0.025)/g_E(0.02)), with g_E the measured E|T2[J1] gap (0.0251 at 0.025). Edges **1.5664 / 1.6997**: accelerating decline < 1.5664; steady/slowing [1.5664, 1.6997); turns up ≥ 1.6997. Band ±0.005.
   4. Nominal and uniform-buffer k, the buffers and the c offset are reported. DTARGET −0.5723 is stated as 0.016 below the power-law L.
 - **My prediction (updated to the new bins; the value is unchanged):** k_eff **1.956 ± 0.006**: linear-or-slower fall 0.60, accelerating 0.25, rebound 0.15. H147c accelerating 0.55. Launched.
+
+## N147 result (`n36_3+_G02_devcm147.json` + mandatory polishing `…147p`, e57 via `ckpt_run.py`): valid, **marginal-certified** (pg 1.45e−6, δk 3.9e−5); face intact. J2-group λ **6.987714**, **k_eff(0.025 → 0.02) 1.93624: "accelerating fall"** (1.14e−2 below the 1.9476 edge; not graded). **H147c: E|T2[J1] own-gap k 1.54605: "accelerating decline"** (2.0e−2 below 1.5664; not graded).
+- **Predictions:**
+  - **H147b:** mine (k_eff 1.956 ± 0.006, linear-or-slower 0.60) **failed** (−3.3σ; the wrong bin). The reviewer's (1.950 ± 0.010, accelerating 0.45) value is −1.4σ off and their bin was right.
+  - **H147c:** mine (accelerating 0.55) and the reviewer's (accelerating 0.6, k_E 1.54 ± 0.04) **met**.
+- **Runs:**
+  - First run: 100 iterations, trust region collapsed. dev −0.44830 → −0.55601825. max|c − c₀| **4.99e−4** (valid). "E57 releases 31 [12, 13, 14]" (free gaps).
+  - Polishing `…147p`: no step accepted. The endpoint and pg are unchanged.
+- **KKT (lab3, GAP 0.02; 2e−4 and 1.5e−4 agree):** 6 active, pg **1.45e−6**, λ_c −6.51712, σ_min 0.02428, rank 7.
+  - J2 group **6.987714** each (equal to 3e−9). Gaps 0.0201 / 0.0201 / 0.020092, so Δ_N = **0.060292**.
+  - E|T2[J1] **5.498070** (gap 0.0201).
+- **H147a (structural):** holds.
+  - G3/2|E1/2 (0.0201055) and E1/2|T2 (0.0201333) touch with λ −2.8e−8 / −2.5e−8 (relative 4e−9).
+  - T2[J1]|E5/2 is **clear** at 0.0301764 (margin 0.0102; reviewer ≈ 0.009).
+  - E|E5/2 0.0287, A1|G3/2 0.0221, T1|E 0.0842, T2[J3]|E 0.0798: clear. No class.
+- **Abscissae:** k_eff 1.93624; nominal 1.92439; uniform-buffer 1.93302. All three fall, and fall faster.
+- **Descriptive:**
+  - **k_eff series** 1.9055 / 1.9444 / 1.9669 / 1.9741 / 1.9649 / **1.9362**: second differences −0.016 / −0.016 / **−0.020**, i.e. a smooth, slightly accelerating curvature.
+  - **E|T2[J1] own-gap k** 1.9406 / 1.8329 / 1.6997 / **1.5461**.
+  - Σλ 26.4612. **L at c₀** = −0.5560183 + 6.51712 × 6.63e−5 = **−0.555586** (power-law expectation −0.5561).
+  - c offset 6.6e−5 at the endpoint.
+- **Checks:** e49 (GAP 0.02) running, serialised; appended when done.
+- **Reading:**
+  - Below 0.03, J3's face is in a smooth crossover, not a scaling regime. The J2-group exponent curves down at a nearly constant rate (second difference ≈ −0.016 to −0.020 per step), while E|T2[J1]'s exponent falls by ≈ 0.11–0.15 per step.
+  - The redistribution mechanism the reviewer identified (cross terms with T2[J1] growing as the E|T2[J1] pin drags T2[J1] upward) is consistent with both trends. It is not proved.
+  - Twice in a row I underestimated the downturn. Linear-in-f_mid extrapolation of k_eff is biased upward here; a constant second difference (quadratic) did better.

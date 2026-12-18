@@ -1302,6 +1302,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N145 (J3, gap 0.025; marginal-certified after mandatory polishing): J3's exponent turned down; no registered law fits.** k_eff 1.96494, 9.2e−3 below the nearest (constant) law; series 1.9055 / 1.9444 / 1.9669 / 1.9741 / 1.9649 (peak between 0.035 and 0.025). E|T2[J1]'s exponent falls faster (1.941 → 1.833 → 1.695) while T2[J1]|E5/2 closes (0.067 → 0.049), (not a face rearrangement: E5/2 is a free level, so that gap can only touch; the N147 review traced the sub-2, falling k_eff to cross terms, with J2's diagonal term scaling as pure k = 2). My prediction (1.9765 ± 0.003, trend) failed; the reviewer's nearest-law call (constant) was met but their value (1.9748 ± 0.004) failed.
 
+- **N147 (J3, gap 0.02; marginal-certified): J3's exponent keeps falling, faster.** k_eff 1.93624 (series … 1.9741 / 1.9649 / 1.9362; second differences ≈ −0.016 to −0.020, a smooth crossover rather than scaling). E|T2[J1] own-gap k 1.5461 (1.94 → 1.83 → 1.70 → 1.55). My k_eff prediction (1.956 ± 0.006, linear-or-slower) failed; my and the reviewer's H147c (accelerating decline) met; the reviewer's accelerating-fall bin was right.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
