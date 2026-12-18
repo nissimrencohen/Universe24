@@ -7535,3 +7535,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** T1, diagN, crossN, restT2; dκ_N/dg (1/(3·0.03²) = 370); T1|E (k 0.81 → 0.1240); J0 group (k −0.17 → 0.1498); Σλ; L at c₀.
 - **Rules (as N129, with its amendments).** Outcome order: other wall → non-KKT collapse (polishing restart if eligible) → maxit → target reached → released → touches → cross-face → marginal sign → symmetry-broken → H131. e49 at GAP 0.03, serialised, n42.json backup.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
+- **Review of N130 (fresh reviewer, read-only): go with amendments.**
+  - **Checks:**
+    - Shas match. F̄ fits reproduced (1.6572 linear in f, 1.6343 in 1/f, 1.6506 two-point). Other fits: quadratic 1.642, three-point linear 1.646, log–log 1.647.
+    - q·κ′ = 1.4281 gives per-gap 2.375 / 2.366 / 2.357 / 2.334. "2.342" matched no reference.
+    - L ≈ −0.3208 checks.
+    - c peak: N127's came in pin spikes at about 2× balance, so expect 2–3e−4. Void ≈ 1–2%; target reached ≈ 2–3%.
+  - **Face is structurally decided (flatness test):** moving A1, G3/2, E1/2, E5/2 or A2 alone, at fixed c and other gaps, changes dev by ≤ 9e−9 (dec.py: only T clusters carry weight).
+    - So A1, G3/2 and E1/2 are free interior positions in the T1[J0] → T2 span (0.386 ≫ 4·0.035), and the λ on G3/2|E1/2, E1/2|T2, A1|G3/2 and E|E5/2 are **exactly zero**.
+    - **"Binds" is impossible by construction; my registered prediction fails by construction.** Touches vs clear only reflects where the free levels drift.
+  - **Certificate:** pg 2.29e−6 is step-independent (not FD noise). The likely cause is Gauss–Newton with a nonzero residual near the floor. The pin cycling is roundoff in e57's `pred2 ≥ pred − 1e−15` test for flat gaps.
+    - P(certified) ≈ 45% on the first pass, ≈ 60% with the restart. DTARGET −0.335 kept.
+  - **Grading clause:** at the usual pin buffer (Δ_N − 3f ≈ 2.7e−4), F̄(κ′(Δ_N)) and F̄(κ′(3f)) differ by 0.0086, so the clause would fire ≈ 70% of the time.
+  - **Reviewer's prediction:** F̄ 1.648 ± 0.008 (per-gap 2.34–2.35). H130b: drift continues 0.78, levels off 0.12, graded 0.10. H130a: binds < 1%, touches 0.55, clear 0.42, other 0.03. Certified ≈ 0.6.
+- **Amendments adopted (all seven, before launch).**
+  1. **H130a is rewritten as a structural check:** every gap adjacent only to free levels must show |λ| < 1e−6. "Binds" is possible only if a span between non-free levels closes (T1[J0] → T2 at 4·floor + 4e−4, or E → T1[J0] at 2·floor). Touches/clear is descriptive.
+  2. "Other face change" keeps only T1|E and T2[J3]|E. New classes: "E|T2[J1] releases" and "J2 group breaks".
+  3. **H130b is scored on F̄(κ′(Δ_N))**; the κ′(3f) grading clause is dropped. Graded only within ±0.003 of 1.657. Δ_N − 3f and F̄(κ′(3f)) are reported descriptively.
+  4. Per-gap references corrected (2.375 / 2.366 / 2.357 / 2.334). The 0.04 anchor (N127) is uncertified, as disclosed.
+  5. c peak 2–3e−4.
+  6. The polishing restart is scored only if it certifies; otherwise descriptive. The void check covers both runs. Releases of free gaps are logged separately as cosmetic.
+  7. The G3/2→T2 span − 2f diagnostic is dropped (non-physical). The T1[J0] → T2 span is reported instead.
+- **My predictions:** H130a "binds" stands on record and fails by construction. H130b drift continues (unchanged). Launched.
