@@ -8119,3 +8119,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Polishing restart `_G0175_devcm140p` if 1e−6 < pg ≤ 1e−4.
   - e49 serialised; J0 ω swap check.
 - **Frozen:** as N139; chain to be frozen with its sha before launch.
+- **Review of N140 (fresh reviewer, read-only): go with amendments; the main one moves the target to 0.019.**
+  - **Arithmetic** reproduces (2-point and 4-point trend 2.01018 / 2.01026; midpoint 2.01119).
+  - **Disclosure error:** N137r's value gives (k − 2)/f_mid **0.511**, not 0.519. Over 0.0225 → 0.02 it gives 0.507: the series 0.515 / 0.513 / 0.507 drifts down.
+  - **Face:** E1/2|A2 margins 0.0299 / 0.0253 / 0.0193 / 0.0115 / 0.0059 (last uncertified) at 0.03 → 0.02.
+    - At 0.0175: P(bind) ≈ 50–55%.
+    - At 0.019: margin +0.0029 to +0.0042, P(bind) ≈ 10–15%. The laws are still 1.39e−3 and 1.51e−3 apart in k there, so 0.019 carries more expected scored information.
+  - **Void:** first-run risk ≈ 75%. Restart bound |Δc| ≤ ‖r₀‖/40 ≈ 5.6e−4. The chain template proceeded with an empty $dc on a failed check.
+  - **Reviewer's prediction (face persisting):** k 2.0100 ± 0.0007; trend 78%, a + b/f² 19%, constant 3%; graded ≈ 25%.
+- **Amendments adopted (all six, before launch).**
+  1. **Target gap 0.019** (from N139r):
+     - References: a + b/f² **2.00926** (λ 27.8002); trend **2.01065** (27.8068); constant 2.01216 (27.8139).
+     - Midpoints **2.00995 / 2.01141**.
+     - L at c₀ −1.98409; DTARGET **−2.0085**; suffix `_G019_devcm140`.
+  2. References frozen on the three certified points, even if N137p certifies during the run.
+  3. Disclosure corrected to 0.511 (0.507 over 0.0225 → 0.02). A 4-point trend fit that includes the uncertified 0.02 point gives 2.01016 at 0.0175.
+  4. **Near-touch rule:** if the E1/2|A2 margin is ≤ 2e−4, certify with KKT thresholds below that margin, report its λ, and apply the graded / face-change rules.
+  5. **Chain** `k2/n140_chain_frozen.sh` (sha 406c284cde1e618ae5540d437945ec522ddc6571a7fcaf9e810af079c65e8465): logs the restart's ‖r₀‖ (the guarantee applies only if it is < 0.04), and aborts with a logged error on an empty maxdc. No stale checkpoint exists.
+  6. First-run void risk ≈ 75%.
+- **My prediction (revised for 0.019, before launch):** trend nearest; k **2.0105 ± 0.0006** ((k − 2)/f_mid ≈ 0.51 at f_mid 0.0207); face persists ≈ 85%. Launched.
