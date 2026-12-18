@@ -8830,3 +8830,4 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** J2-group λ; T1|E; Σλ; dev_corr (penalty identity); S − 4g history; release count; e49 at 0.0155 (if certified).
 - **My prediction:** **bound** (P 0.55), λ_J0 0.016 ± 0.004 ("smooth" 0.65 given bound); released 0.25; weak 0.10; other 0.10. Reasoning: the certified 0.016 point brought the smooth zero right down to ≈ 0.0149, so at 0.0155 the face should still hold.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm151*` outputs or checkpoints exist.
+- **N146 checks (completes the N146 result):** e49 (`n146_verify.json`, GAP 0.016, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 9.9e−14; min_gap 0.0160826; dev −0.25659635; eig vs e38 c3 6.9e−9; track_ok and band_ok True. The N146 certificate stands.
