@@ -7968,3 +7968,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Rules (as N134).** Void if max|c − c₀| > 1e−3; on a void, one scored restart from the voided endpoint (same pin and DTARGET, suffix `_G0175_devcm138r`). Certificate pg < 1e−6, λ ≥ −1e−6. "Target reached" → unscored. Scoring by label.
   - Polishing restart `_G0175_devcm138p` if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
 - **Frozen:** as N134; plus `gauge134_idx567.py` sha ed2aa98f…706a (label-matched copy; it will be re-checked against kktJ's group indices before use).
+- **Review of N138 (fresh reviewer, read-only; N136's outputs not read): go with amendments.**
+  - **Checks:** preflight passes (a_move 3.1e−14). Shas and edges reproduce. L −0.2486 to −0.2488. "Target reached" needs mean Σλ ≈ 7.3 (impossible).
+  - **Both registered bins are near-certain in advance.**
+    - J0: 11 models give 0.053–0.071 (best backtests ±0.001). Falling below 0.05 needs the drop ratio to jump from ≈ 2.1 to ≈ 3.9. "Bound, strong" ≈ 96%.
+    - J2: k's decline per ln f_mid is nearly constant (−1.57 / −1.50 / −1.58). Trend models give k 2.08–2.15, a + b/f² 2.25, quadratic in 1/f 2.22. "Keeps falling" ≈ 95%.
+    - The trend model backtests best (+0.018 and −0.002 in k).
+  - **Gauge copy unsafe:** the T1|E pair's midpoint is drifting fast (0.104 / 0.062 / 0.0028). E very likely crosses ω = 0 (≈ 80%), shifting the J2 group to (4, 5, 6).
+  - **Reviewer's predictions:** J0 0.063 ± 0.004 (H138c doubling 65%). J2 k 2.11 ± 0.04 (λ 1.474 ± 0.008; H138d trend side 75%, graded ≈ 15%). Face persists 97%.
+- **Amendments adopted (all six, before launch).**
+  1. **H138c (sharp J0 co-primary):** the effective drop ratio ρ per 0.005 from λ(0.0175) = 0.094926 − 0.034729·ρ/(√ρ + 1).
+     - "Decelerating" ρ < 1.8 (λ > 0.0682); "doubling" 1.8 ≤ ρ < 2.6 (λ ∈ (0.0604, 0.0682]); "accelerating" ρ ≥ 2.6.
+     - Edge-sensitive within 1e−3 in λ.
+  2. **H138d (sharp J2 co-primary, nearest of two):** trend (k linear in ln f_mid; k 2.099, λ 1.4718) vs a + b/f² (k 2.250, λ 1.5018).
+     - Midpoint k 2.175 (λ 1.4869); graded within ±0.01 in k. Backtests registered as above.
+  3. The J2 edge band for H138b is 0.01 in k.
+  4. **Gauge:** `k2/gauge_idx_frozen.py` (sha 37e4d2e56ebf9bce50bb00f73e81dc782c84e73e12e046c5a63f6047b3bd12ec). It is gauge131_frozen with the group taken from env GRP, chosen only from lab3's labelled output (T1[J2]|E1/2, E1/2|A2, A2|T2[J3]). It asserts three group gaps and |min-norm dev − 3λ| < 1e−3. Checked on N134 with GRP 5,6,7.
+  5. T1 and E ω and any ω = 0 crossing are reported.
+  6. H138a and H138b are disclosed as near-certain (≈ 96% and 95%). The co-primaries carry the test.
+- **My predictions:** H138a bound, strong (0.064 ⇒ ρ ≈ 2.2): **H138c doubling**. H138b keeps falling, k ≈ 2.2: **H138d a + b/f² side** (2.2 > 2.175; edge region). Launched.
