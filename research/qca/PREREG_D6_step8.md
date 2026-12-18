@@ -6818,3 +6818,41 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   KKT certificate pg < 1e−6, λ ≤ 0 (maximum); marginal 1e−6–1e−5 descriptive. e49 at GAP 0.05.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e32 47f02d67…bd0; e57 (sha at approval); start
   bc707bbf5b874b99ed362c0e05e16f2f2061acaacc0299419573af43aa94de1f.
+- **Review of N120r and N121 (one fresh reviewer, blind to N117/N119).**
+  - **N120r: go with amendments.** Bars right (N113 at common c −0.681135; c shift ≈ 7.8e−4; trapezoid error ≈ 3e−6);
+    the 0.5% λ bar does not discriminate (N116, a non-minimum, was −0.26%); L is the real test. **Hole:** e57 releases a
+    pin only if the step does not lower that gap, so a binding gap held at floor + 1e−4 stays there, biasing L by
+    λ·1e−4 ≈ 3.95e−4 per gap (> the 3e−4 bar). Void ≈ 20%. "Still stuck" underdefined. A certified landing elsewhere is
+    plausible (face high-dimensional; G3/2|G3/2 degenerate) and would be a finding if identified by identity.
+  - **N121: rework.** 'J1' is T2[J1]; E|T2[J1] is its only active neighbour, but dec.py (J 1) gives **w = 0 for both E
+    clusters**, A1, A2 and all spinors: E|T2[J1] is a spacer to an *uncoupled* cluster; the nearest coupled cluster (T1)
+    sits behind the free gap T1|E with Δ_T1 not shrinking (0.344 → 0.359), so the − side's f^−2 condition fails.
+    **Undisclosed prior data:** N68 (`n8_n36_1+_D_devc_14.json`, gap 0.10, from N67/N100's maximum): E|T2[J1] −0.00207
+    (×1.70 from 0.15, local exponent 1.31); E|E5/2 pair −0.02767 (×1.23); the J2 group already released; G3/2|T1
+    released. "Flat" was essentially excluded. The 1e−4 release test cannot pass (gaps at floor + 1.000e−4).
+    Reviewer's prediction: E|T2[J1] ≈ −0.0042 (−0.0030 to −0.0055; local k 1.0–1.3: "~1/f"); E|E5/2 pair ≈ −0.034
+    (×1.4–1.8); J2 group stays released; Σλ ≈ 0.072; U(0.05) ≈ 0.0629: **growth not specific to the adjacent gap**.
+- **Amendments adopted (before either run).**
+  1. (N120r) Each binding gap's offset reported; **L_corr = L_raw − Σλ_i(g_i − 0.05)** is the scored level.
+  2. (N120r) Sign test λ ≥ −1e−6 (N113's G3/2|G3/2 has λ −1e−8).
+  3. (N120r) "Still stuck": any gap within floor + 2e−4 with λ < −1e−3, robust at 1.5e−4 and 3e−4; plus classes
+     "uncertified" (pg ≥ 1e−6, signs right) and "fix inactive" (zero releases).
+  4. (N120r) "Replicates" also requires identity: |p − p_N113| (and |p − p_N116|) reported, J0 ω vs −2.7563, axial a + b
+     of all four clusters within 1e−4 of N113's.
+  5. (N120r) On void: descriptive; then the original N120 restart from N116's endpoint, run with e57, is pre-declared
+     as the low-void validation of the fix.
+  6. (code) Releases logged per accepted iteration with labels (passed to the e57 code reviewer).
+  7. (N121) N68's data and the dec.py w table disclosed above; the mechanism prediction registered (E uncoupled →
+     growth no faster than 1/f). **My original "adjacency" rationale is withdrawn as mislabelled.**
+  8. (N121) **Restated:** "spacer to a coupled cluster vs leverage". Primary contrast: the growth factor of E|T2[J1]
+     divided by that of the E|E5/2 pair, 0.10 → 0.05 (1.38 for 0.15 → 0.10).
+  9. (N121) **Start changed to N68** (gap 0.10, same branch, halves the jump): `N36_START=n8_n36_1+_D_devc_14.json`
+     (sha c78059d8ab0d02d98f86ab9bac7e41984ab7e13f59f623daec95193b162576ec), c₀ = 0.11303506, U₀ 0.059706. Bins on
+     k = log₂(|λ_E|T2[J1]|/0.00207): **flat k < 0.6; ~1/f 0.6–1.5; ~1/f² ≥ 1.75**; graded between.
+  10. (N121) Co-condition two-sided: each non-adjacent binding multiplier's factor in [1/1.5, 1.5]; released gaps
+      counted separately (neither pass nor fail).
+  11. (N121) Release test: refit at 2e−4 with E|T2[J1] excluded (pg < 1e−6 → released), or a 1.5e−4 band; not 1e−4.
+  12. (N121) |p − p_N68| and the endpoint axial vectors reported.
+  - **My N121 prediction (revised before the run, after seeing N68 via the review):** "~1/f" for E|T2[J1] with the
+    growth-factor ratio ≤ 1.5, i.e. growth not specific to the adjacent gap (agreeing with the reviewer).
+- **Launch** of both waits for the e57 code review.
