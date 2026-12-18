@@ -7005,3 +7005,9 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   7. kktJ.py frozen at c22ad6a3221af73ffca1525e3ed33c2ff49f92b6a7c6e895b55c94468b591993.
   8. N95's 0.10 point sits 4.2e−4 away in c, which moves the linear-k prediction by about ±4e−4 (noted).
 - **My prediction (unchanged):** accelerating (≈ 0.059). Launched with e57 on the free core.
+- **N122 stage A result (descriptive, gap 0.08; `n36_3+_G08_devc122a.json`).**
+  - **Run:** U 0.018292 → **0.021311** (iteration 74, trust region collapsed, path 2.58). max|c − c₀| 1.23e−4 (valid). "E57 releases 1 [3]" (G3/2|G3/2).
+  - **KKT (labelled copy, GAP 0.08, 2e−4):** 4 active, pg 1.2e−8, λ_c −0.1306, σ_min 0.029, rank 5. A KKT maximum. Labels: **T2[J3]|E −0.0048734** (new; J3's own cluster against the uncoupled E); T2|G3/2 and G3/2|T1 −0.0057549 each (pair factor 0.869 from 0.15); T1|E −0.0153189 (×1.19). At 1e−4: 0 active, pg 6e−3 (pin buffer at floor + 1e−4, as noted by the reviewer).
+  - **The four-gap chain has already left** at 0.08: T2[J1]|E5/2 0.1125, E5/2|G3/2 0.1526, G3/2|G3/2 0.1421, G3/2|T1[J2] 0.0805. Span − 4·floor = 0.168 ≫ 4e−4 ("released" by amendment 3's definition). The 1-step stage-A ratios are therefore not defined for the chain.
+  - Σλ −0.0317; U(0.08) c-corrected by λ_c(c₀ − c) = 0.021311 + (−0.1306)(1.19e−5) = 0.021309.
+- **Clarification before stage B (no change of bins).** Amendment 3's order is applied as written: first the span test ("released" if span − 4·floor > 4e−4); the equal-λ condition (1e−3 relative) applies only to the binding classes (flat, ~1/f, f^−2, declining, touches). A released chain with a different active set is scored "released", with the full active set reported. Stage B launched now with the registered command.
