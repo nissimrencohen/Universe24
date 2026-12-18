@@ -8728,3 +8728,5 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Reading:**
   - J3's face exponent falls with steepening curvature: 1.97 at 0.0325 → 1.88 at 0.0175 (f_eff mid), with no sign of leveling.
   - The ln Δ-quadratic (constant curvature in log-scale) is closest. A model with curvature growing in f would fit better, but that is post hoc.
+
+- **N148 checks (completes the N148 result):** e49 (`n148_verify.json`, GAP 0.015, serialised, n42.json backed up and restored byte-identical) checks_ok True; retract_move 0.0; min_gap 0.0150007; dev_closed −0.72794728; eig_vs_e38_c3 3.8e−8; track_ok and band_ok True. The N148 certificate stands.
