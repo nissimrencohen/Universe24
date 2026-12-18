@@ -1272,6 +1272,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N129 (J2 − at gap 0.035): J2's J2-coupled group grows at a near-constant local exponent** (per-gap 0.2533, k 3.18 after 3.29): "constant k" (the reviewer's prediction met; my "still steepening" failed). The gauge-robust net cancellation N_net halved again (−0.66 → −0.33), "weakening continues". All registered term projections hit (T1, restT2, dκ_N/dg). Extrapolated, N_net crosses zero near f ≈ 0.03. The J0 group is slowly falling; T1|E slows. L −0.20240 at c₀.
 
+- **N124 (J0 − staged to gap 0.03, e57): J0's f^−2 multiplier law holds out of sample.** Per-gap λ 11.0906 on the same four-equal face (certified, pg 1.7e−7), local k 2.0177 over 0.04 → 0.03, b = 0.01005. Constant k was the nearest law; the a + b/f² intercept model (my prediction, 11.06) was 0.03 low, and the reviewer's 11.091 was met. L at c₀ −1.21116. max|c − c₀| 9.1e−4 (valid, near the void line).
+
+- **N131 (J2 − at gap 0.03, e57): the J2-group diag/cross cancellation broke.** N_net +0.198 (min-norm), positive in all 400 cond ≤ 9 metrics (p5 0.133); series −0.66 / −0.33 / +0.20. J2-group λ 0.3994 (certified, pg 9.6e−8): "constant k / quadratic". Both my predictions held. The local exponent now falls: 3.29 → 3.18 → 2.95. Face-level path derivatives N129 → N131: P_dev 1.679 (mean Σλ 1.695), P_N_net +0.53.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
