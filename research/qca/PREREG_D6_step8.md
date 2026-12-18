@@ -8515,3 +8515,34 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Σλ 17.5446. **L at c₀** = −0.4482963 + 5.42252 × 4.98e−5 = **−0.448026** (expected ≈ −0.4492 trapezoid / −0.4480 Simpson).
 - **Checks:** e49 (GAP 0.025) running, serialised; appended when done.
 - **Reading:** the "approach to 2 from below" story (N143) does not continue: J3's exponent is non-monotone. Two-point laws extrapolated one step fail by 9e−3 here, even though they held to 1e−4 on J0. The J3 face is not in a scaling regime at these gaps.
+
+## N147 (own idea; prospective, can fail): does J3's face exponent keep falling after its peak? J3 + 0.025 → 0.02, from N145p, with e57 (checkpointing wrapper)
+- **Why.**
+  - J3's k_eff peaked and turned down: 1.9741 → 1.9649.
+  - E|T2[J1]'s effective k falls faster each step: 1.941 / 1.833 / 1.695.
+  - Is the turn a one-step fluctuation (rebound), or the start of a decline? No J3 run below 0.025 exists.
+  - The two candidate explanations disagree. A rearrangement on the T2[J1] side predicts a continued decline. A non-monotone wiggle of a near-scaling multiplier predicts a rebound toward ≈ 1.97.
+- **Run:** chain `k2/n147_chain_frozen.sh` (sha f21c9c68536561c8cef50cda5ff32a2c05e4baf2501d0d17ad460a52c8598819).
+  - Settings: `N56_GAP=0.02 N36_OBJ=devc N36_DTARGET=-0.5723 N36_C0=0.11405808`; start `n8_n36_3+_G025_devcm145p_14.json` (sha 99eb2128…2942); suffix `_G02_devcm147`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - On a void, restart `…147r`. Mandatory automatic polishing `…p` if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.02) ≈ −0.5583:** −0.448026 minus a trapezoid of Σλ 17.545 → ≈ 26.6 over 0.005. DTARGET 0.014 below, as N130/N143/N145.
+  - c peaks have been growing: 2.5e−4 / 3.2e−4 / 3.9e−4.
+- **H147a (structural; as N145 amendments 1–2):**
+  - Free-adjacent |λ|/λ_face < 1e−6.
+  - Face classes: T1|E, T2[J3]|E, **T2[J1]|E5/2** (margin 0.0237 at 0.025) or any other gap binding with λ ≥ 0.01; E|T2[J1] releases; J2 group breaks.
+  - Any class → H147b not scored. A T2[J1]|E5/2 touch (λ ≈ 0) is reported, not a class.
+- **H147b (primary): k_eff(0.025 → 0.02)** = ln(λ/4.548227)/ln(0.0752622/Δ_N), with Δ_N measured.
+  - "**keeps falling**": k_eff < 1.96494 (λ < 7.039 at Δ_N 0.0602622).
+  - "**rebounds**": k_eff ≥ 1.96494.
+  - Graded within ±max(5e−4, δk_end + 2e−4) of the edge.
+- **H147c (co-primary): E|T2[J1] effective local k** = ln(λ_E/3.8998772)/ln(0.0752622/Δ_N).
+  - "**accelerating decline**": < 1.557, i.e. a drop larger than the last 0.138 (1.833 → 1.695).
+  - "**steady/slowing decline**": [1.557, 1.695).
+  - "**turns up**": ≥ 1.695.
+- **Score eligibility:** as N145 (certified; or marginal-certified with δk_end < 3e−4 after polishing). Unscored classes: double void, maxit uncertified, target reached, stuck, polishing skipped.
+- **Secondary:** T2[J1]|E5/2 margin; E|E5/2 and A1|G3/2 margins; Σλ; L at c₀; J3 ω margin; e49 at 0.02.
+- **My prediction:**
+  - H147b: **keeps falling**, k_eff ≈ **1.956 ± 0.006** (linear in f_mid of the last two values) (P 0.65).
+  - H147c: **accelerating decline** (P 0.55).
+  - P(score-eligible) ≈ 0.7.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*147*` outputs or checkpoints exist.
