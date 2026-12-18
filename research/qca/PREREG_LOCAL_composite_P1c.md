@@ -98,3 +98,5 @@ root counts and seconds). Engine unchanged.
   velocity FD rows (worst 1.8e-7, p0_mask 6.2e-12) passed. The last velocity FD rows (perp second φ, *_f masks) were
   still running at launch. If they fail, the main run is stopped and its output discarded.
 - Free memory at launch: 15.3 GB physical.
+- Tests finished after launch (14:3x): ALL PASS. Velocity FD worst 3.5e-7 (limit 1e-5) over all 6 masks;
+  |p0_mask - formula| worst 6.2e-12 (limit 1e-8). The main run continues.
