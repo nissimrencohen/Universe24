@@ -1278,6 +1278,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N133 (J2 − at gap 0.025, e57): J2's J2-coupled group exponent keeps falling at a steady rate.** λ 0.6537 (certified, pg 2.3e−7), local k 2.70 (series 3.29 / 3.18 / 2.95 / 2.70). My prediction (k ≈ 2.7, 0.656 ± 0.015) and the reviewer's (0.648 ± 0.014) were met. The sharp a + b/f² vs quadratic co-primary graded (outcome 2.8e−3 from the midpoint). N_net +1.07 (cond ≤ 9 5–95% [0.99, 1.15]). The J0 group on this face is falling faster (k −0.65).
 
+- **N130 (J3 − at gap 0.035, e57): uncertified, descriptive only.** pg ≈ 2e−6 survives a pre-declared polishing restart, so the marginal certificate on J3's face looks structural. F̄ 1.654 (drift continues: 1.751 / 1.725 / 1.689 / 1.663 / 1.654). J2-group local k 1.96. The structural check holds: free-level gaps have |λ| < 1e−8, so "binds" was impossible, as the review found.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

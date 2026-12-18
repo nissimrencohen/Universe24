@@ -7771,3 +7771,32 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   6. J0 projection 0.096–0.112; expected L ≈ −0.2381.
   7. Gauge `.npy` outputs moved to the ignored `runs/E26_tnodes/gauge/`.
 - Launched.
+
+## N130 result (`n36_3+_G035_devcm130.json` and polishing `…130p`, e57): valid but **uncertified**. pg is 2.26e−6, and 1.77e−6 after the pre-declared polishing restart, both in the marginal band. **Not scored.** Descriptively: F̄ **1.6539** (drift side of 1.657, 3.1e−3 below it); the structural check holds (free-level gaps |λ| < 1e−8). My H130a "binds" fails by construction, as recorded.
+- **Run (relaunched after the container restart):** −0.280541 → −0.320859 (iteration 171, trust region collapsed). max|c − c₀| **2.54e−4** (valid). "E57 releases 50 [7, 8, 12, 13]": cosmetic pin cycling on the free gaps.
+  - Polishing restart `_G035_devcm130p`: 2 iterations, dev change +2e−10, max|c − c₀| 3.5e−5, pg 1.77e−6. No improvement: the endpoint is stationary to the optimizer, so the marginal pg is not a stopping issue.
+- **KKT (unrounded, GAP 0.035; 2e−4 and 1.5e−4 agree):** 6 active, λ_c −3.96281, σ_min 0.0227, rank 7.
+  - J2 group **2.3476970** each (equal to 3e−9). E|T2[J1] **2.1608733**.
+  - G3/2|E1/2 at 0.0351206 with λ 8.8e−9; E1/2|T2 at 0.0351319 with λ 2.8e−9. Σλ 9.20396.
+- **Descriptive (not scored):**
+  - **H130a (structural):** every gap adjacent only to free levels has |λ| < 1e−8: holds. Touches/clear: G3/2|E1/2 and E1/2|T2 sit at the floor + 1–1.3e−4 with zero λ ("touches"). E|E5/2 0.0352, A1|G3/2 0.0363. No other face change.
+  - **H130b:** dec.py T1[J2]: q_N 0.0157250, Δ_N 0.1053000 (Δ_N − 3f = 3.0e−4). F̄(κ′(Δ_N)) = **1.6539** < 1.657: "drift continues" would apply (3.1e−3 below 1.657, just outside the ±3e−3 grading band). F̄(κ′(3f)) 1.6445.
+    - Series 1.751 / 1.725 / 1.689 / 1.663 / **1.654** (the last two uncertified). Mine (drift continues) and the reviewer's (1.648 ± 0.008) point the same way.
+  - Local k 0.04 → 0.035: J2 group 1.958; E|T2[J1] 1.935 (the registered constant-k 2.05 → 2.19 overshoots).
+  - L at c₀: −0.320859 + (−3.96281)(−3.50e−5) = **−0.320720** (expected ≈ −0.3208).
+- **Checks:** e49 (`n130_verify.json`, GAP 0.035, CMIN 0.06, serialised; n42.json restored): checks_ok True; retract_move 4.1e−12; min_gap 0.0351000; dev −0.3208591; eig vs e38 c3 4.9e−9; track_ok and band_ok True. J3 ω 2.8226, J2 2.7173: margin 0.1053 = 3·0.0351 (on-face).
+- **Reading:**
+  - J3's − face holds to 0.035 with a stationary endpoint that does not certify at 1e−6. The marginal pg (≈ 2e−6) recurs at 0.04 and 0.035 and survives polishing, so it looks structural (the reviewer's Gauss–Newton residual explanation), not a stopping artefact.
+  - The mechanism factor keeps drifting slowly down (−0.6% this step, smaller than before). The J3-face exponent sits just below 2.
+
+## N135 (own idea; prospective, hysteresis): is J2's − face minimum path-independent? J2 back up 0.025 → 0.03 from N133's endpoint, with e57
+- **Why.** The J2 series (N126 → N133) is a single continuation path in decreasing gap. If the face has several nearby local minima, returning to 0.03 from 0.025 could land on a different stationary point than N131 (which came from 0.035).
+  - This is a test of uniqueness/path-independence, which the extrapolation series (N133, N134) assumes. It is not a reproduction: the start, the direction and the trajectory differ, and the outcome can fail.
+- **Run:** `N56_GAP=0.03 N36_OBJ=devc N36_DTARGET=-0.22 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G025_devcm133_14.json N36_SUFFIX=_G03_devcm135up N36_MAXIT=400 python e57_floor_release.py 2 +`.
+  - Same settings as N131 except the start (N133's endpoint, feasible at 0.03 since its gaps are ≥ 0.025… **no**: gaps at 0.025 < 0.03 are infeasible for the 0.03 floor).
+  - e57/e48 must first restore feasibility: it raises gaps to the floor via its pin/retraction step. If the preflight rejects the infeasible start, the run is void (implementation-limited), reported as such, and no claim is made.
+- **H135 (primary):** "path-independent" if the endpoint matches N131 within |Δdev| ≤ 1e−6 (c-corrected to c₀), |ΔλJ2| ≤ 1e−5, same 8 active labels. "Different stationary point" if |Δdev| > 1e−5 or the active set differs. Between: "near".
+  - Certified required (pg < 1e−6); polishing restart `_G03_devcm135upp` if 1e−6 < pg ≤ 1e−4.
+- **My prediction:** path-independent (the J2 face is a single smooth branch; N131's KKT is non-degenerate, σ_min 0.0145).
+- **Rules:** void if max|c − c₀| > 1e−3; void (implementation-limited) if the start is rejected as infeasible. "Target reached" → unscored.
+- **Frozen:** as N134.
