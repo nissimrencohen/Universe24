@@ -7898,3 +7898,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Polishing restart `_G02_devcm137p` from the endpoint if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
   - e49 serialised with the n42 backup; J0 ω swap check.
 - **Frozen:** as N132 (`k2/lab3_frozen.py` 1f6ecf42…aa3; e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0).
+
+## N134 result (`n36_2+_G02_devcm134.json`, e57; relaunched after the second restart): valid, certified KKT minimum on the same 8-label face. J2-group λ **1.1120676**, k(0.025 → 0.02) **2.381**: "**keeps falling**". **H134c: a + b/f² side, decisively** (the outcome is 0.0097 *below* a + b/f²). My predictions (1.145, revised 1.136, quadratic side) **failed**; the reviewer's 1.131 ± 0.010 **failed** (−1.9σ); the bin predictions (keeps falling) were met.
+- **Run:** −0.222004 → −0.237869 (iteration 183, trust region collapsed, last rejects "no decrease" ×2). max|c − c₀| **6.5e−5** (valid). "E57 releases 13 [5, 7, 8, 11, 13]" (cosmetic).
+  - The unmatched T1 crossed ω = 0 during the run, which shifts the gap indices by one. Scoring is by label (amendment 7 of N136).
+- **KKT (`lab3_frozen.py`, GAP 0.02; 2e−4 and 1.5e−4 agree):** 8 active, pg **3.1e−7**, λ_c −2.35084, σ_min 0.0110, rank 9. A KKT minimum, all λ > 0.
+  - J2 group T1[J2]|E1/2, E1/2|A2, A2|T2[J3] **1.1120676** each (equal to 1e−9). J0 group **0.0949260** each. T1|E **0.1621591**. Σλ 3.87807.
+  - Pin buffer +1e−4 (G3/2|E1/2 at +3e−7). At 1e−4 the fit fails (pg 0.060): descriptive.
+  - Next gaps: G3/2|G3/2 0.1545, E5/2|G3/2 0.1607.
+- **H134b:** persists. **H134:** k = ln(1.1120676/0.6536863)/ln 1.25 = **2.3812** ∈ [2.2, 2.702): keeps falling, not edge-sensitive.
+- **H134c (amended):** a + b/f² 1.1218 vs quadratic in 1/f 1.1440, midpoint 1.1329. The outcome 1.1121 is 0.0208 below the midpoint: **a + b/f² side**, not graded.
+  - It also lies below every registered smooth reference except k = 2 (1.0214): log–log quadratic 1.1164, constant decline 1.1293.
+  - The exponent's decline accelerated: k 2.954 → 2.702 → **2.381** (the last over ratio 1.25).
+- **Descriptive (min-norm, kktJ JJ 2 NEAR T2[J3], label-matched):**
+  - J2 group: diagN 4.2412, crossN −1.6809, **N_net +2.5603**. T1 1.4108, restT2 −0.6350. Identity 3λ − T1 − restT2 = 2.5604 checks.
+  - **Ensemble:** `gauge131_frozen.py` hardcodes the J2 group as gap indices (6, 7, 8), which is wrong here after the index shift; its output, dev 2.2241 ≠ 3λ, is discarded.
+    - Rerun with a scratch copy changed only to (5, 6, 7) and to save into runs/ (sha ed2aa98f1566f9c45eff9d6e9e946f8bf91b4b418986f75164f10690b048706a; disclosed deviation). Min-norm dev 3.3362 = 3λ (check).
+    - cond ≤ 9: N_net 5–95% [2.486, 2.646], sd 0.049. cond ≤ 100: min 2.237. |P_null ∇N_net| 0.0030.
+  - **P_X, N133 → N134:** dev +3.173 (mean Σλ 3.249, −2.3%); T1 +1.316; diagN +4.018; crossN −1.792; restT2 −0.368; N_net +2.226.
+- **Secondary:** J0 group **0.09493** (the N136 reviewer projected 0.096–0.112; its drop −0.0347, ×2.13 the previous one; local k −1.40). T1|E 0.16216 (k 0.66).
+  - L at c₀: −0.237869 + (−2.35084)(−1.34e−5) = **−0.237837** (expected −0.2381 to −0.2384).
+- **Checks:** e49 (`n134_verify.json`, GAP 0.02, CMIN 0.06, serialised; n42.json restored): checks_ok True; retract_move 3.1e−14; min_gap 0.0200003; dev −0.2378686; eig vs e38 c3 3.4e−9; track_ok and band_ok True.
+- **Reading:**
+  - The J2-group exponent fell faster than every smooth extrapolation predicted. The multiplier rose ×1.70 over a 1.25 ratio (k 2.38), below even the a + b/f² approach to f^−2.
+  - The J0 group on the same face is falling faster each step (its drops doubling), consistent with a release near 0.015, which is N136's question.

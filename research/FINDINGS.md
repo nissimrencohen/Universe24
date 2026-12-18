@@ -1282,6 +1282,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N132 (J0 − staged to gap 0.025, e57): J0's f^−2 law holds to 0.025; λf² rises linearly in f.** Per-gap λ 16.0118 (certified, pg 2.1e−7), local k 2.0142 (series 2.0187 / 2.0169 / 2.0142). The λf²-linear trend model was nearest (the reviewer's 16.012 met; my constant-k side failed). λf² 0.009931 / 0.009956 / 0.009982 / 0.010007 at 0.04 / 0.035 / 0.03 / 0.025. The c peak 9.63e−4 is close to the void line.
 
+- **N134 (J2 − at gap 0.02, e57): the J2-group exponent falls faster than every smooth extrapolation.** λ 1.1121 (certified, pg 3.1e−7), k 2.38 over 0.025 → 0.02 (series 3.18 / 2.95 / 2.70 / 2.38): below a + b/f² (1.1218). My predictions (1.145; revised 1.136) and the reviewer's (1.131 ± 0.010) failed. N_net +2.56 (cond ≤ 9 5–95% [2.49, 2.65]). The J0 group on this face falls faster each step (0.1297 → 0.0949). An index shift (T1 crossing ω = 0) broke the hardcoded gauge script, so a label-matched copy was used and disclosed.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
