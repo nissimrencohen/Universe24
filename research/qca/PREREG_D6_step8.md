@@ -6913,3 +6913,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Rules (as N118/N121).** Void if max|c − c₀| > 1e−3. KKT max certificate (pg < 1e−6, λ ≤ 1e−6); marginal descriptive.
   e49 at GAP 0.05. J3 swap against N69b's J3 ω (2.6645).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e32 47f02d67…bd0; e57 fd63fdbf…c1f; start 717771cd958ac1caa614d118b08917f599f881364ab5cb9c30a5f1ec20993ceb.
+- **Review (fresh reviewer, read-only, before launch).** Verdict: go only with amendments, low information. All five frozen shas match. Arithmetic is correct (Σλ 0.0591178; U 0.024204). Start reproduced: 8 active at 2e−4, pg 1.27e−8, λ_c −0.1103, σ_min 0.033.
+  - **Premise mis-stated.** J3's + band couples only to tensor clusters: T2[J1] (w 0.151), T1[J2] (0.114), T1[J0] (0.120), T2 (0.079), T1 (0.008). Spinors, A1 and E have w = 0. The 4f is the spacing between T2[J1] and T1[J2], which sit 2.12 and 1.52 from J3. No active gap is adjacent to J3. So the mechanism's n·f condition is not met, and the f^−2 bin is a strawman. Where J1 and J2 land, the mechanism expects a factor of about 0.8–1.7 (|κ′| at Δ ≈ 1.1–2.1).
+  - **Other findings.**
+    - 2e−4 is the only workable threshold: two chain gaps sit at 0.15000 and 0.15002, and at 1e−4 the fit fails (pg 4.5e−3).
+    - The outcome space has a hole: a chain that binds with |λ| < 0.0055 falls in no bin.
+    - No + file for J3 exists at 0.10 or 0.08. The direct ×3 jump is the largest + step so far.
+  - **Reviewer's priors:** flat 55%, released or touching 15%, graded up or ~1/f 15%, declining 10%, f^−2 ≤ 3%. Prediction: flat, per-gap 0.0095 ± 0.002, U 0.0250 ± 0.0015. Void risk about 2–3%.
+- **Amendments adopted (all six).**
+  1. **Reframe.** N122 is a third replication of the + pattern (a non-adjacent spacer between two coupled clusters), not a test of the n·f pole. The mechanism's ratio expectation is 0.8–1.7 (0.10 → 0.05 and 0.15 → 0.05 alike). The f^−2 bin stays only as a registered, low-prior class. The test is declared low-information.
+  2. **New classes.** "**Declining**": binding with |λ| < 0.0055 at 0.05. "**Touches**": at the floor with |λ| < 5e−4.
+  3. **"Released" redefined.** Released if Δ(T2[J1] → T1[J2]) − 4·floor > 4e−4. H122 is scored only if the four chain λ are equal to within 1e−3 relative. Otherwise the result is cross-face, reported and unscored. An "other face" outcome is pre-declared, and the full active set is reported in every case.
+  4. **Staged design** (replaces the direct jump), both stages with e57 and the same pin, `N36_C0=0.11302977878784821` (the N69b start c):
+     - Stage A: `N56_GAP=0.10 … N36_START=n8_n36_3+_B_devc_b_14.json N36_SUFFIX=_G10_devc122a python e57_floor_release.py 3 +`.
+     - Stage B: `N56_GAP=0.05 … N36_START=n8_n36_3+_G10_devc122a_14.json N36_SUFFIX=_G05_devc122 python e57_floor_release.py 3 +`.
+     - H122 is scored on stage B. The 0.10 → 0.05 chain factor is reported against N121's 1.096 (descriptive). Stage A's bins are the same classes, with the ratio taken over 0.15 → 0.10 (×1.5 for 1/f, ×2.25 for f^−2); descriptive only.
+     - A void at stage A is final for N122 (stage B is not run).
+  5. **U is descriptive,** c-corrected: U + λ_c(c₀ − c) with the endpoint λ_c.
+  6. **Frozen additionally:** labelled KKT copy (scratchpad e54_lab.py) b03280a456e4e308ceac3d292957ce14266185837b628020d3f37d8f968414fd; dec.py ca3134a6f72adbb3b8b17738330664b4ab0e2ce89d2aba6afcff902c4314e311. The endpoint dec.py w values of T2[J1] and T1[J2] are reported. e49 stays serialised with the n42.json backup.
+- **My prediction (unchanged):** released or flat. I accept the reframing.
