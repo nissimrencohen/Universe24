@@ -8688,3 +8688,19 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** (k − 2)/f_mid; E1/2|A2 margin; G3/2|G3/2; L at c₀; J0 ω order; e49 at 0.0125.
 - **My prediction:** trend still nearest, **k 2.0066 ± 0.0005** (drift-extrapolated); trend 0.55, a + b/f² 0.35, constant 0.10. P(score-eligible) ≈ 0.6.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*149*` outputs or checkpoints exist.
+- **Review of N149 (fresh reviewer, read-only; lab3 on 144p): go with amendments.**
+  - **Arithmetic** reproduces (a −0.14394, b 0.0100899; trend 2.006829; 4-point 2.00694; constant 2.008242; L −3.084902; DTARGET −3.10096, unreachable).
+  - **Void risk understated:** N139 voided on a 0.0025 step, and 4 of the last 5 J0 first runs voided: P(void) ≈ 60%. Restarts were always valid.
+  - **Chain** correct. The last-three trend matches N140/N144 practice.
+  - **Drift series:** all four values come from certified points without Maxwell corrections (0.513 used a geometric f_mid; the arithmetic f_mid gives 0.512).
+    - The drift is accelerating (drops 0.003 / 0.008 / 0.019), so the linear extrapolation reads high: linear 2.00644–2.00659, quadratic 2.00633.
+    - The linear version was +2.3e−4 high when backtested at N144.
+  - **Face:** no visible risk (E1/2|A2 forced active gives λ ≈ 1e−8; next gap 0.0716; no ω crossing).
+  - **Reviewer's prediction:** k 2.0064 ± 0.0004; trend 0.77, a + b/f² 0.23; P(score-eligible) ≈ 0.75; ≈ 45% chance of landing within the grading band of 2.00611.
+- **Amendments adopted (all five, before launch, 22:35 UTC):**
+  1. **Void risk restated:** ≈ 60% (the N139 precedent); the restart rule as registered.
+  2. **N140's near-touch rule** applies to E1/2|A2 and G3/2|G3/2: if a margin is ≤ 2e−4, certify with KKT thresholds below that margin and report its λ.
+  3. **δk includes the 144p endpoint term:** δk = pg_end/(σ_min·λ·ln(0.015/0.0125)) + 1.7e−5 < 3e−4.
+  4. **Unscored outcomes written down:** a double void is unscored. The polishing segment must keep max|c − c₀| ≤ 1e−3 (checked by hand over all segments). pg is recomputed by hand on the polished endpoint.
+  5. **Convention:** f_mid is the arithmetic midpoint. The drift series is 0.515 / 0.512 / 0.504 / 0.485.
+- **My prediction (unchanged; registered before review):** trend nearest, k 2.0066 ± 0.0005. Launched.
