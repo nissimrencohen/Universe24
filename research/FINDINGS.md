@@ -1256,6 +1256,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N120r (J0 −, direct 0.15 → 0.05, fixed optimizer e57): graded (near-replication).** A certified minimum on N113's four-equal face; L at common c −0.6811350 vs N113 −0.6811349 (|ΔL| 1e−7); per-gap 3.94833 (N113 3.95215; equal after the Maxwell c-shift to 2e−5). The registered identity bar fails on raw axial a+b (J1/J2 differ 1.2e−4; c differs 4.9e−4; |Δp| 0.38), so not scored "replicates". 14 pin releases, including N116's stuck gap. N116's stall was our bug; J0's 0.05 level is path-independent in L.
 
+- **N122 (J3 +, staged 0.15 → 0.08 → 0.05, e57): the four-gap spinor chain released** (already by 0.08; span − 4·floor 0.288). The maximum is held by T2|G3/2–G3/2|T1 (−0.00513 each, declining ×0.77 from 0.15) and T1|E (−0.0146, ×1.13). U 0.022122 (+0.0038 from 0.15). Third of three + maxima (J0, J1, J3) whose spacer groups release and whose multipliers stay flat or decline as the floor falls. A low-information test (the n·f condition was not met); my prediction met, the reviewer's "flat" failed.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

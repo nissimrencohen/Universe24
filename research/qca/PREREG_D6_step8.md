@@ -7011,3 +7011,21 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - **The four-gap chain has already left** at 0.08: T2[J1]|E5/2 0.1125, E5/2|G3/2 0.1526, G3/2|G3/2 0.1421, G3/2|T1[J2] 0.0805. Span − 4·floor = 0.168 ≫ 4e−4 ("released" by amendment 3's definition). The 1-step stage-A ratios are therefore not defined for the chain.
   - Σλ −0.0317; U(0.08) c-corrected by λ_c(c₀ − c) = 0.021311 + (−0.1306)(1.19e−5) = 0.021309.
 - **Clarification before stage B (no change of bins).** Amendment 3's order is applied as written: first the span test ("released" if span − 4·floor > 4e−4); the equal-λ condition (1e−3 relative) applies only to the binding classes (flat, ~1/f, f^−2, declining, touches). A released chain with a different active set is scored "released", with the full active set reported. Stage B launched now with the registered command.
+
+## N122 result (`n36_3+_G05_devc122.json`, staged with e57): valid. KKT maximum. The four-gap chain **released** (H122), already by 0.08. My prediction ("released or flat") **met**; the reviewer's ("flat") **failed**
+- **Stage B run:** U 0.021311 → **0.022124** (iteration 65, trust region collapsed, path 0.63, last rejects "no decrease" ×3). "E57 releases 0". max|c − c₀| 2.0e−5 (stage A 1.23e−4; valid).
+- **KKT (labelled copy, GAP 0.05, 2e−4):** 3 active, pg 1.2e−9, λ_c −0.1390, σ_min 0.039, rank 4. A KKT maximum with all λ ≤ 0. Labels: T2|G3/2 and G3/2|T1 **−0.0051274** each; T1|E **−0.0145658**. Σλ −0.02482. The 1e−4 band has 0 active (pin buffer; gaps at floor + 1e−4), so it is descriptive only.
+  - T2[J3]|E (binding at 0.08, λ −0.0049) **released** (0.0736).
+- **H122:** chain gaps T2[J1]|E5/2 0.1205, E5/2|G3/2 0.1530, G3/2|G3/2 0.1422, G3/2|T1[J2] 0.0718. Span − 4·floor = **0.288** ≫ 4e−4: "**released**" (amendment 3, applied as clarified before stage B).
+- **Secondary (descriptive).**
+  - The T2|G3/2–G3/2|T1 pair factor is 0.774 from 0.15 (0.869 at 0.08), **declining**. T1|E factor is ×1.132 from 0.15 (×1.191 at 0.08, so 0.951 from 0.08 to 0.05).
+  - U c-corrected: 0.0221240 + (−0.1390)(1.26e−5) = **0.022122**. That is inside my flat band [0.021, 0.028] and below the reviewer's 0.0250 ± 0.0015.
+  - dec.py (J 3) endpoint w: T2[J1] **0.1478**, T1[J2] **0.1384** (start 0.1512 and 0.1139). Their separations from J3 grew: T1[J2] 1.520 → 1.703 and T2[J1] 2.120 → 2.190.
+  - |p − p_N69b| is not needed for scoring (staged).
+- **Checks:** e49 (`n122_verify.json`, GAP 0.05, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 7.5e−15, min_gap 0.0501000, dev 0.0221240, eig vs e38 c3 2.1e−8, track_ok and band_ok True.
+  - J3 ω 2.7645 (N69b 2.6645, stage A 2.7576). The nearest other cluster is 1.21 away (cyclic), so no swap.
+- **Reading.** On J3's + side the maximum shows the same pattern as J0's and J1's, now three of three:
+  - As the floor falls, the spacer chain between the coupled clusters releases.
+  - The maximum is held by a few non-adjacent gaps with nearly flat or declining multipliers.
+  - U rises only by 0.0038 from 0.15 to 0.05.
+  - No + maximum shows f^−2 growth. Declared low-information (the n·f condition was not met here).
