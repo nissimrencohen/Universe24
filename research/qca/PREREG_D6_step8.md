@@ -8335,3 +8335,16 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **KKT (lab3, GAP 0.0175; 2e−4 / 1.5e−4 / 1e−4 agree):** pg **4.4e−6** (marginal, uncertified). Four face gaps at 0.0175000; λ 32.801181 (descriptive only); λ_c 4.5753.
 - **E1/2|A2 at 0.0178411:** margin 3.41e−4, in the (2e−4, 2e−3] bin, not yet scored.
 - **Polishing:** the pre-declared polishing restart `_G0175_devcm141p` (same settings, from the r endpoint, CKPT_RESUME=1) was launched at 19:34 UTC. Nothing is scored until it finishes.
+
+## N141 result (`n36_0+_G0175_devcm141r.json` + polishing `…141p`, e57 via `ckpt_run.py`): valid but **uncertified after polishing → H141a and H141c unscored** (amendment 2)
+- **Runs:**
+  - First run voided (max|c − c₀| 1.30e−3).
+  - Restart `…141r`: valid (6.36e−5; r₀ 0.0224), 2 iterations.
+  - Polishing `…141p`: trust region collapsed at iteration 1 (rejects "no decrease" ×7), dev change 0. pg **4.4e−6** is unchanged. This repeats N137p exactly.
+- **Descriptive only (lab3, GAP 0.0175; thresholds agree):**
+  - Four face gaps at 0.0175000, λ **32.801181** each. λ_c 4.5753; σ_min 0.0397.
+  - **E1/2|A2 at 0.0178411:** margin **3.41e−4**, which would fall in the (2e−4, 2e−3] bin I predicted, against the reviewer's centre +0.0008. A bind is not indicated.
+  - k(0.0225 → 0.0175) = **2.00998**, nearest the trend reference (2.01023, −2.5e−4); Maxwell-corrected 2.00999. My k prediction (2.0101 ± 0.0006) is consistent, but unscored.
+  - (k − 2)/f_mid = 0.499. Half-step from N140: k(0.019 → 0.0175) 2.00901.
+- **Structural observation:** J0's endpoint pg is marginal at 0.02 (2.7e−6) and 0.0175 (4.4e−6) and survives polishing in both, yet certifies at 0.0225 (4.4e−7) and 0.019 (5.1e−7). So the marginal floor is not monotone in the gap; it may depend on the endpoint the void-restart lands on.
+- **E1/2|A2 margin series** (0.025 / 0.0225 / 0.02 / 0.019 / 0.0175): 0.0193 / 0.0115 / 0.0059 (u) / 0.00141 / 0.00034 (u). ln(margin) falls ≈ 1440 per unit g, then ≈ 940: it is decelerating, consistent with an asymptotic approach (a touch) rather than a crossing.

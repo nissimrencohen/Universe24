@@ -1294,6 +1294,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N140 (J0, gap 0.019, certified after a void restart): the λf²-linear trend again nearest.** Per-gap λ 27.805872, k(0.0225 → 0.019) 2.01046 (trend 2.01065; a + b/f² 2.00926; constant 2.01216); Maxwell-corrected 2.01047. My prediction (2.0105 ± 0.0006) and the reviewer's (2.0100 ± 0.0007) met. (k − 2)/f drifts slowly (0.515 → 0.504). E1/2|A2 margin 1.41e−3, closing faster than projected.
 
+- **N141 (J0, gap 0.0175; restart + polishing): uncertified (pg 4.4e−6, polishing made no step), unscored.** Descriptively the face persists (E1/2|A2 margin 3.41e−4), λ 32.801181, k 2.00998 (trend nearest). J0's marginal pg recurs at 0.02 and 0.0175 but not at 0.0225/0.019. The margin series decelerates in log, suggesting E1/2|A2 approaches the floor asymptotically.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
