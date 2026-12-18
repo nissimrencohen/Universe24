@@ -8420,3 +8420,20 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** E|T2[J1] local k (1.935 → 1.833: still falling?); Σλ; L at c₀; release count; J3 ω margin; e49 at 0.025.
 - **My prediction:** k_eff **1.9765 ± 0.003**. Nearest law: trend 0.50, constant 0.40, a + b/f² 0.10. P(keeps rising) ≈ 0.75. P(score-eligible) ≈ 0.75.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*145*` outputs or checkpoints exist.
+- **N143 checks (completes the N143 result):** e49 (`n143_verify.json`, GAP 0.03, CMIN 0.06, serialised; n42.json restored and verified identical) gave checks_ok True; retract_move 1.0e−13; min_gap 0.0301000; dev −0.37432517; eig vs e38 c3 6.4e−9; track_ok and band_ok True. J3 ω (lab3) −2.98843 / 0.01994 / 2.74460 / 2.83490.
+- **Review of N145 (fresh reviewer, read-only; lab3 re-reads): go with amendments (1 and 3 required).**
+  - **Arithmetic** reproduces: k_eff series, references 1.97409 / 1.97799 / 1.98137, midpoints, L −0.4492 (Simpson −0.4480). P(target reached) < 1%; P(void) ≈ 4%.
+  - **Chain** correct. Caveat: the all-segment void check and the 1.5e−4 KKT agreement are done by hand.
+  - **Recomputing at the measured Δ_N is robust:** over Δ_N 0.0750–0.0756 the references move ≤ 7e−5.
+  - **Error from the marginal 0.035 point:** δλ/λ = pg/(σ_min·λ) = 3.3e−5 shifts the references by 2.3e−4 / 1.7e−4 / 1.3e−4, comparable to the ±3e−4 grading band.
+  - **The marginal δk < 1e−3 test is vacuous** (pg 1e−5 gives δk ≈ 4.8e−4).
+  - **Laws are 2-point extrapolations.** In backtests, a + b/f² was nearest three times, with residuals +0.0087 / +0.0061 / −0.0009. The 0.05/0.03 pair gives 1.9593 / 1.9710 / 1.9801.
+  - **Face risk < 3%.** E|E5/2 is free-adjacent; T2[J1]|E5/2 is closing (0.067 now; watch it later).
+  - **Reviewer's prediction:** k_eff 1.9748 ± 0.004; nearest: constant 0.62, trend 0.27, a + b/f² 0.11; keeps rising 0.57; P(score-eligible) ≈ 0.85.
+- **Amendments adopted (all five, before launch, 20:25 UTC):**
+  1. **Free-adjacent test made relative:** |λ|/λ_face < 1e−6 (130p's E1/2|T2 reads 9.0e−9 in absolute terms).
+  2. **Catch-all face class:** any other gap within 2e−4 of the floor with λ ≥ 0.01 → face change; H145b not scored.
+  3. **Grading band** ±max(3e−4, δk_end + 2.3e−4), with δk_end = pg/(σ_min·λ·ln(0.0903/Δ_N)) at the scored endpoint. Marginal-certified endpoints additionally need δk_end < 3e−4.
+  4. **Correction:** E|T2[J1]'s effective-span series is 1.941 → 1.833 (1.935 was nominal).
+  5. The 0.05/0.03-pair references (1.9593 / 1.9710 / 1.9801) are reported descriptively.
+- **My prediction (unchanged):** k_eff 1.9765 ± 0.003; trend 0.50, constant 0.40, a + b/f² 0.10. Launched.
