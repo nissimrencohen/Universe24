@@ -8329,3 +8329,9 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
      - e49 at GAP 0.03 (serialised, n42 backup); J3 ω margin check.
      - Naming: the files carry sgn "+"; the history calls this J3's "−" face (devcm). Same face.
 - **My prediction, revised in k_eff (disclosed: my registered "accelerating" basis was the pin artefact):** keeps rising below 2, **k_eff 1.980 ± 0.010** (k_eff increments 0.039 and 0.0225, ratio 0.58, give a next increment of ≈ 0.013). Falls back 12%, crosses 8%. Launched.
+
+## Interim (2026-12-18 19:35 UTC; not a result)
+- **N141 restart (`_G0175_devcm141r`):** 2 iterations, trust region collapsed. max|c − c₀| **6.36e−5** (valid). Logged r₀ 0.0224 < 0.04, so the bound holds. dev −2.16555343, c 0.11217330.
+- **KKT (lab3, GAP 0.0175; 2e−4 / 1.5e−4 / 1e−4 agree):** pg **4.4e−6** (marginal, uncertified). Four face gaps at 0.0175000; λ 32.801181 (descriptive only); λ_c 4.5753.
+- **E1/2|A2 at 0.0178411:** margin 3.41e−4, in the (2e−4, 2e−3] bin, not yet scored.
+- **Polishing:** the pre-declared polishing restart `_G0175_devcm141p` (same settings, from the r endpoint, CKPT_RESUME=1) was launched at 19:34 UTC. Nothing is scored until it finishes.
