@@ -8249,3 +8249,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   7. **No void restart** (a void is impossible by the bound; if one occurs anyway, it is reported as an anomaly). If 142p runs, its endpoint is scored.
   8. **N136 checks:** e49 (`n136_verify.json`, GAP 0.015, CMIN 0.06, serialised; n42.json restored) gave checks_ok True; retract_move 1.2e−11; min_gap 0.0150001; dev −0.2625014; eig vs e38 c3 1.4e−8; track_ok and band_ok True. This replaces "pending" in the N136 result.
 - **Start sha** (`n8_n36_2+_G0175_devcm138_14.json`) 18d12189bd63c57b09b503d462baa9766a20ca3cb82366e5f9af85091f9d4965. Launched.
+
+## N140 result (`n36_0+_G019_devcm140r.json`, the scored restart after a first-run void; e57 via `ckpt_run.py`): valid, certified KKT minimum; face persists. Per-gap λ **27.805872**, k(0.0225 → 0.019) **2.01046**: **H140c trend nearest** (2.01065, −1.9e−4), not graded (5.1e−4 from the nearer midpoint 2.00995). My prediction (trend, k 2.0105 ± 0.0006) and the reviewer's (k 2.0100 ± 0.0007) **met**.
+- **Runs:**
+  - First run `_G019_devcm140`: trust region collapsed. max|c − c₀| **1.144e−3**: void (registered risk ≈ 75%). dev −1.9843485.
+  - Restart `_G019_devcm140r` from the voided endpoint: 26 iterations, trust region collapsed. max|c − c₀| **6.36e−5** (valid). Logged r₀ 0.0243 < 0.04, so the guarantee applies (bound 6.1e−4). dev −1.98434849, c 0.11217334.
+- **KKT (`lab3_frozen.py`, GAP 0.019; thresholds 2e−4 / 1.5e−4 / 1e−4 agree):** pg **5.1e−7**, λ_c 4.21196, σ_min 0.0396, rank 6.
+  - Exactly the four face gaps bind, at **27.805872** each (equal to 6e−9 relative). They sit at 0.0190000 (within 5e−8, so amendment 1's ≤ 1e−7 is met).
+  - G3/2|G3/2 at +9.3e−6 with λ −1.1e−7 (≥ −1e−6; excluded).
+- **H140a:** persists. E1/2|A2 at **0.0204061** (margin **1.41e−3**). That is outside the near-touch band, but well below the reviewer's projected +0.0029 to +0.0042: the gap is closing faster than projected.
+- **H140c:** k = ln(27.805872/19.792966)/ln(0.0225/0.019) = **2.010456**, against trend 2.01065, a + b/f² 2.00926 and constant 2.01216.
+  - **Maxwell-corrected** (local slope −λ_c/(4f) at both ends): λ(c₀) 27.802348 and 19.79043, giving k **2.010465**. Same class.
+- **Descriptive:** (k − 2)/f_mid = 0.010456/0.02075 = **0.504**. The series 0.515 / 0.513 / (0.507 uncertified) / 0.504 drifts down slowly, as the N140 reviewer noted.
+- **Checks:** e49 pending (running, serialised).
+- **Reading:** this is the fourth certified J0 point where the λf²-linear trend beats both a + b/f² and constant k (now at a 3.5-step extrapolation). But (k − 2)/f is not exactly constant (−2% over three steps), so the trend is an approximation with a slow second-order drift.
+
+## Interim (2026-12-18 19:15 UTC; not a result)
+- **N141 first run (`_G0175_devcm141`):** trust region collapsed. max|c − c₀| **1.30e−3**: void. dev −2.1655534.
+  - The scored restart `_G0175_devcm141r` started automatically. Not yet scored.
+- **Bearing on N141 (disclosed; N141 was frozen at 17:36, before this):** N140's certified E1/2|A2 margin is 1.41e−3 at 0.019. Extrapolating linearly to 0.0175 with N137r's uncertified 0.0059 at 0.02 gives about −1.2e−3, i.e. a likely bind. No N141 rule changes.
