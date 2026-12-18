@@ -6933,3 +6933,21 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   6. **Frozen additionally:** labelled KKT copy (scratchpad e54_lab.py) b03280a456e4e308ceac3d292957ce14266185837b628020d3f37d8f968414fd; dec.py ca3134a6f72adbb3b8b17738330664b4ab0e2ce89d2aba6afcff902c4314e311. The endpoint dec.py w values of T2[J1] and T1[J2] are reported. e49 stays serialised with the n42.json backup.
 - **My prediction (unchanged):** released or flat. I accept the reframing.
 - **Amendment 7 (my error, before any evolution).** Stage A at 0.10 was refused by e57's frozen guard (`assert 0 < g < 0.10`), with no state produced. I am not editing the frozen code. Stage A becomes **gap 0.08**: `N56_GAP=0.08 … N36_SUFFIX=_G08_devc122a`. Stage B starts from `n8_n36_3+_G08_devc122a_14.json`, with the same pin. Stage A ratios are over 0.15 → 0.08 (×1.875 for 1/f, ×3.52 for f^−2; descriptive). The stage B factor is 0.08 → 0.05, and the comparison with N121's 1.096 (0.10 → 0.05) is approximate only. H122 is unchanged (stage B, 0.15 → 0.05 bins).
+
+## N120r result (`n36_0+_G05_devcm120r.json`, e57): valid, certified KKT minimum on N113's face. L at common c matches N113 to 1e−7, but the registered identity check fails on raw a+b, so the strict class is "**graded**", not "replicates". The fix is effective (14 releases, no wrong-sign gap).
+- **Run:** −0.161735 → −0.680417 (iteration 99, trust region collapsed, path 8.67, last rejects "no decrease" ×2). First pin at iteration 9. max|c − c₀| **6.60e−4** at iteration 50 (valid; reviewer's void risk ≈ 20%). "E57 releases 14 [1, 8]" (T2[J1]|E5/2 and **T2[J3]|E**, the N116 wrong-sign gap).
+- **KKT (unrounded labelled copy, GAP 0.05; thresholds 3e−4, 2e−4, 1.5e−4 and 1e−4 all agree):** 4 active: T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 at **3.9483297** each. pg 2.8e−8; λ_c 1.5989; Σλ 15.79332; σ_min 0.0392; rank 5. A KKT minimum, all signs right. Gap offsets < 5e−8 (min_gap 0.05000000025), so L_corr = L_raw to < 1e−6 (no pin buffer at this endpoint). G3/2|G3/2 is clear at 0.0884; it was weakly active in N113, which is allowed. Next gaps: T2[J1]|E5/2 0.0725, E5/2|G3/2 0.0870.
+- **Level:** trapezoid λ̄_c = (1.5989 + 1.6044)/2 = 1.60166; L(0.11223692) = −0.6804170 + 1.60166·(0.11223692 − 0.11268522) = **−0.6811350**. N113 at the same c: **−0.6811349**. |ΔL| 1e−7 (bar 3e−4).
+- **Per-gap:** 3.948330 vs 3.952152 (−0.097%, bar 0.5%). Maxwell-shifted to N120r's c (−7.7 × 4.87e−4): N113 → 3.948401, difference 2e−5 relative.
+- **Identity (amendment 4):**
+  - |p − p_N113| 0.382 and |p − p_N116| 0.952 (29-dim kernel).
+  - J0 ω −2.74846 vs −2.75631 (Δ 7.8e−3).
+  - Axial a+b by cluster (N120r vs N113): J0 −0.847084 vs −0.847864 (Δ 7.8e−4; this is dev − 1/6, i.e. the raw c-offset of L, which the common-c comparison removes); J1 −0.306066 vs −0.306188 (1.22e−4); J2 −0.307185 vs −0.307063 (1.22e−4); J3 −0.306572 vs −0.306521 (5.1e−5).
+  - The bar is "within 1e−4" on raw values with no c-correction registered: **fails** (J0, J1, J2). The endpoints differ in c by 4.87e−4 (each run pins its own start c). I register no post-hoc c-correction of a+b.
+- **Classification:** certified, same face, L and per-gap pass, identity fails → "**graded**" (between "replicates" and "second minimum"; |ΔL| ≪ 1e−3, same face). Not "still stuck" (no gap in band with λ < −1e−3 at any threshold), not "fix inactive" (14 releases), not "uncertified".
+- **Checks:** e49 (`n120r_verify.json`, GAP 0.05, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 1.5e−14, min_gap 0.05000000025, dev −0.6804170, eig vs e38 c3 1.2e−8, track_ok and band_ok True.
+- **Reading:**
+  - With the pin-release fix, the direct path 0.15 → 0.05 reaches the same face and the same level as N113's five-step chain: L agrees to 1e−7 at common c, and the multipliers agree after the Maxwell shift.
+  - The two endpoints are different points (|Δp| 0.38) on what looks like a degenerate minimum set. They differ at about 1e−4 in the other clusters' axial a+b, partly from their different pin c.
+  - The J0 − level at 0.05 is path-independent in L (N116's apparent path dependence was our optimizer bug). Point identity is not shown.
+  - My prediction ("replicates") is met in substance but fails the registered identity bar, so it is scored graded.
