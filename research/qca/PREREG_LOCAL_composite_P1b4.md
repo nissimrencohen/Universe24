@@ -55,3 +55,27 @@ Branch research/local-composite. Written 2026-12-17, before any P1b4 measurement
 - One fresh reviewer; full text and responses in REVIEW_LOCAL_composite.md. Applied: family count (six, not five),
   near-copy distances, audit on all 3 coins, completeness and audit checks in analyze (INCOMPLETE / VOID), classifier
   error per coin, smoke test on the new coins, windows step only after P1b3 ends. Bars unchanged.
+
+## Result (2026-12-18 11:39; windows 03:47–04:12, smoke PASS, main run 04:31:58–10:24:15, audit to 11:39)
+- **H-P1b4: FAIL.** Windows: 26: 1.0728, 38: 1.0605, 34: 1.0590 (all ≥ π/3, equal to H-W2 within 0.001).
+  Smoke test (n = 3, classifier vs refine-all, 3 coins × 2 K × 2 φ): identical tight sets, |dE| = 0.
+- Tight roots at every K in all 12 cells (bar 1 met at p0 ≥ 0.5). Bar 2 fails in all 12 cells, at both cuts:
+
+  | coin (bar) | π/6 | π/3 | 5π/3 | 11π/6 |
+  |---|---|---|---|---|
+  | 26 (0.196) | 0.095 / 0.100 | 0.109 / 0.111 | 0.106 / 0.109 | 0.099 / 0.120 |
+  | 38 (0.2015) | 0.085 / 0.123 | 0.110 / 0.110 | 0.104 / 0.107 | 0.077 / 0.124 |
+  | 34 (0.190) | 0.091 / 0.002 | 0.101 / 0.106 | 0.099 / 0.107 | 0.096 / 0.017 |
+
+  (mean per-K rms at p0 ≥ 0.5 / ≥ 0.6; at the 0.6 cut some K have no tight root and count as 0 — then bar 1 also fails.)
+- Best: 0.124 (coin 38, 11π/6, cut 0.6) = 62 % of the bar. Ratio to the constituent rms 0.27–0.39. Max single
+  tight-root speed 0.249.
+- Audit (1 K × 4 φ × 3 coins): 459 skipped roots refined, 0 tight, max p0 0.39997.
+- Classifier error (max |p0_cls − p0| over refined good roots): 0.55 (26), 0.64 (38), 0.12 (34) — much larger than on
+  coin 46 (2.6e−4). Checked: all 42 roots with error > 0.05 are **over**-estimates (p0_cls > p0), at small hgap
+  (1e−4 to 1e−2, near-degenerate branches, where the linear interpolation lands between branches). Over-estimates only
+  cause extra refinement. An under-estimate below 0.4 would hide a tight root; none is seen among refined roots, and the
+  audit of [0.3, 0.4) finds 0 tight. **Not verified:** roots with p0_cls < 0.3 were never refined.
+- **Meaning (with P1b2, P1b3):** on all six certified coin families, at every tested on-site φ, tight pairs move at
+  about 0.4–0.7 × a free pair (0.27–0.46 × a constituent). The registered question "can tight composites keep up?"
+  has a clear negative answer for contact interactions in this model.
