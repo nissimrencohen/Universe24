@@ -7312,3 +7312,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - My predicted release happened, but the release opened a markedly steeper descent: after T1[J2]|E1/2 lifted, the J0-group gaps also came off the floor and dev fell past −1.07 in two steps.
   - The 8-gap face projection (−1.047) and the reviewer's −1.046 ± 0.004 are not the minimum at 0.035; the true minimum is unknown and below −1.07.
   - No rerun was pre-declared for "target reached". The follow-up is a new pre-registered run (N128).
+
+## N128 (follow-up to N125; prospective): where is J1's − minimum at gap 0.035 after the J2-group release? A pinned descent ladder from N125's endpoint, with e57
+- **Why.** N125 stopped at its target (−1.07) while descending steeply: the trust radius was at its cap, and the J0-group gaps came off the floor after the J2-group release. Finding the true minimum at 0.035 tells us whether the release only shifts the level slightly or opens a much deeper branch. That bears on whether J1's − level is "unbounded" in a stronger sense than the f^−2 face law.
+- **Design (ladder).** Stage s starts from the previous stage's endpoint, at c = c₀ and dev = previous target. Same GAP 0.035, same pin `N36_C0=0.11176961`, e57, N36_MAXIT 400.
+  - DTARGETs: **−1.12, −1.20, −1.30, −1.45, −1.65** (suffixes `_G035_devcm128a` … `_G035_devcm128e`).
+  - Stage a starts from `n8_n36_1+_G035_devcm125_14.json` (sha 7e25e408dd4e7e2deedcd5bffcd281c15aee70ad2faa48097713b0ebf7418542).
+  - The ladder stops at the first stage that does **not** end "target reached". That stage's endpoint is scored.
+  - Each stage's start residual is (step, 0), with step 0.05 / 0.08 / 0.10 / 0.15 / 0.20. Balance-model c peaks with λ_c ≈ 5: 1.6–6e−4.
+  - On a void: one rerun of that stage with half the step. A second void is final.
+- **H128 (primary), the level at the scored stage, at c₀ (c-corrected by λ_c(c₀ − c)), if a certified KKT minimum:**
+  - "**shallow**" (−1.12, −1.07].
+  - "**moderate**" (−1.30, −1.12].
+  - "**deep**" (−1.65, −1.30].
+  - "**unbounded within the ladder**" if stage e also ends target reached (≤ −1.65; reported one-sided).
+  - If the scored stage ends uncertified, maxit, another wall or a J1 swap, it is reported descriptively with its level as a bound.
+- **Secondary:** the active set at the minimum (expected: the J0 group and T1|E, plus whatever replaces the J2 span). Per-group λ, Σλ, λ_c, the J2-group span, e57 releases per stage, J1 ω and the margin to J0.
+- **My prediction: moderate** (−1.12 to −1.30). Basis: the last N125 step was −0.041 at the trust-radius cap, with the J0-group gaps still lifting.
+- **Rules (as N125).** Void if max|c − c₀| > 1e−3 within a stage. KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck". e49 at GAP 0.035 on the scored endpoint (serialised, n42.json backup).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
