@@ -8847,3 +8847,11 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. **Stated limit:** "bound" or "released" speaks only for the N146p start. Secondary: the bound-branch L(0.015) projection against N142's dev_corr −0.262455.
   5. "dev_corr decreasing" is kept but noted as non-binding. **The 0.0130 edge is kept deliberately:** "faster than smooth" means a decline clearly beyond every smooth fit (2.6e−3 below the lowest), not a 1σ deviation.
 - **My prediction (unchanged):** bound 0.55, λ_J0 0.016 ± 0.004 (smooth 0.65 given bound); released 0.25; weak 0.10; other 0.10. Launched.
+
+## Interruption note 4 (2026-12-18, 23:43 UTC; not a result)
+- A container restart killed all four jobs. Each was resumed at 23:45 from its checkpoint (`ckpt_run.py`, CKPT_RESUME=1), with no change to settings:
+  - N149 at accepted iterate 134;
+  - N151 at 48;
+  - N150 polishing `…150p` at 0 (N150's first run had finished: valid, max|c − c₀| 4.81e−4, pg 1.03e−6), via a polishing-only resume script;
+  - the N128 ladder rung t200 at 73.
+- The void check (max|c − c₀| ≤ 1e−3) for the resumed runs is done by hand over the pre-restart log lines plus the resumed segment, as for earlier resumes.
