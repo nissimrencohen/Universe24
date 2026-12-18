@@ -8270,3 +8270,31 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Bearing on N141 (disclosed; N141 was frozen at 17:36, before this):** N140's certified E1/2|A2 margin is 1.41e−3 at 0.019. Extrapolating linearly to 0.0175 with N137r's uncertified 0.0059 at 0.02 gives about −1.2e−3, i.e. a likely bind. No N141 rule changes.
 - **N140 checks (completes the N140 result):** e49 (`n140_verify.json`, GAP 0.019, CMIN 0.06, serialised; n42.json restored and verified identical) gave checks_ok True; retract_move 6.9e−14; min_gap 0.0190000; dev −1.98434849; eig vs e38 c3 1.7e−8; track_ok and band_ok True.
   - J0 ω (lab3 header) −2.77221 / 0.87480 / 1.81373 / 2.23905. The ordering is unchanged from N139 (−2.76730 / 0.87479 / 1.80428 / 2.23358): no swap.
+
+## N143 (own idea; prospective, can fail): does J3's face exponent keep rising toward 2 from below? J3 + 0.035 → 0.03, from N130p, with e57 (checkpointing wrapper)
+- **Why.**
+  - On J3's face the J2-group multiplier (T1[J2]|E1/2, E1/2|A2, A2|T2[J3], equal) is 0.8311576 / 1.1764207 / 1.8074545 / 2.3476970 at 0.06 / 0.05 / 0.04 / 0.035. Values are re-read now with `lab3_frozen.py`; the 0.04 and 0.035 points are marginal (pg 2.3e−6 / 1.8e−6, structural, surviving polishing).
+  - Local k is **1.905 / 1.925 / 1.958**: below 2 and rising, an accelerating approach to 2 from *below*. J0's face approaches 2 from *above* (k − 2 ≈ +0.5 f).
+  - Does J3's exponent keep rising, fall back, or cross 2? No J3 run below 0.035 exists.
+- **Run:** chain `k2/n143_chain_frozen.sh` (sha b849de5d2ed9945e024cb7ebbbb59851b47656e42c27755572c4afd831306bb9).
+  - Settings: `N56_GAP=0.03 N36_OBJ=devc N36_DTARGET=-0.389 N36_C0=0.11405808`; start `n8_n36_3+_G035_devcm130p_14.json` (sha f2b94a8d…9978); suffix `_G03_devcm143`; MAXIT 400; CKPT_RESUME=1; log appended.
+  - On a void (max|c − c₀| > 1e−3 over all segments), one scored restart `_G03_devcm143r` from the voided endpoint.
+  - **L(0.03) ≈ −0.3749:** −0.320720 minus a trapezoid of Σλ 9.204 → ≈ 12.45 over 0.005. DTARGET 0.014 below it, as in N130.
+  - N130's c peak was 2.5e−4.
+- **Certificate rule for J3 (declared before the run, because of the documented structural floor):**
+  - **Certified:** pg < 1e−6.
+  - **Marginal-certified:** 1e−6 ≤ pg ≤ 1e−5, the pre-declared polishing restart `_G03_devcm143p` changes the J2-group λ by < 1e−6 relative, and all λ ≥ −1e−6. Scored, but flagged.
+  - pg > 1e−5 → unscored.
+  - The 0.04 / 0.035 reference points are themselves marginal under this definition.
+- **H143a (face):** the J2 group intact (three binding, equal to 1e−3 relative) plus E|T2[J1].
+  - G3/2|E1/2 or E1/2|T2 binding with λ ≥ 0.01 → face change; H143b then not scored.
+  - Touching (λ < 0.01) is reported, not a face change.
+- **H143b (primary): local k(0.035 → 0.03)** = ln(λ/2.3476970)/ln(7/6), in three bins:
+  - "**falls back**": k < 1.958 (λ < 3.1751);
+  - "**keeps rising below 2**": 1.958 ≤ k < 2.0 (λ in [3.1751, 3.1955));
+  - "**crosses 2**": k ≥ 2.0.
+  - Graded within 2e−3 of an edge.
+  - Reference laws (descriptive; too close to score sharply): constant k 1.95846 (λ 3.17508); λf² linear in f, 2-point 1.96381 (3.17770); 4-point 1.93779 (3.16498); quadratic 1.95727; a + b/f² (0.04 / 0.035) 1.96865 (3.18007).
+- **Secondary:** E|T2[J1] local k (1.935 at 0.04 → 0.035); Σλ; L at c₀; release count; J3 ω margin; (k − 2)/f_mid series (−1.71 / −1.68 / −1.12).
+- **My prediction:** face intact; **keeps rising below 2, k ≈ 1.981 ± 0.015** (λ ≈ 3.188; the increments 0.019, 0.034 per falling step extrapolated linearly in f_mid); P(crosses 2) ≈ 10%, P(falls back) ≈ 15%; P(certified or marginal-certified) ≈ 75%.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*143*` outputs or checkpoints exist.
