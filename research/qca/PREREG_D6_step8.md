@@ -8188,3 +8188,40 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. The chain appends (`>>`). If a container restart forces a relaunch, the void is scored as max|c − c₀| over all segments' logged iterates. Chain `k2/n141_chain_frozen.sh` sha **c5e09e86719acaa672708c1171214d4b6e391faa5a5261d47f40015aaca6a30c**.
   6. **Restart bound:** a void restart's strict decrease bounds |Δc| ≤ ‖r₀‖/40 (logged as r0; the guarantee applies only if r0 < 0.04).
   7. **Frozen at 17:36 UTC, before any N140 result.** N140's first run is still in progress; I have not read its iterates.
+
+## N136 result (`n36_2+_G015_devcm136.json` + polishing `…136p`, e57 via `ckpt_run.py`): valid but **uncertified after polishing → H136a and H136b unscored**. Descriptively, the J0 group has **released**.
+- **Polishing run:** status maxit (400 iterations), dev −0.2625010 → −0.2625014 (change −3.4e−7), "E57 releases 181 [10, 12]": pins still cycling on T1[J0]|A1 and G3/2|E1/2.
+  - max|c − c₀| 5.4e−5 (first pass) and 2.2e−5 (polishing): valid.
+- **KKT (`lab3_frozen.py`, GAP 0.015):**
+  - Thresholds 2e−4 and 1.5e−4 agree: 6 active, pg **6.6e−5** (worse than the first pass's 4.7e−5), λ_c −2.830, rank 7.
+  - At 1e−4 the active set drops to 4 and the fit fails (pg 0.037): descriptive.
+  - **Certificate fails on pg.** The registered fallback "release indicated, uncertified" (amendment 2) was defined for λ_J0 < −1e−6 being the *only* failure. Here the J0 multipliers are ≈ 0 and the failure is pg. So neither hypothesis is formally scored.
+- **Descriptive values:**
+  - **J0 group (labels):** T1[J0]|A1 **0.0152915** (+2.9e−4), A1|G3/2 0.0150087, G3/2|E1/2 0.0150082, E1/2|T2 **0.0180520** (+3.05e−3).
+  - The two gaps at the floor have λ +6.5e−9 / −8.3e−9 (zero).
+  - Span excess S − 4g = **3.36e−3**, 4× the 8e−4 release threshold. **Release indicated, uncertified.**
+  - **J2 group** T1[J2]|E1/2, E1/2|A2, A2|T2[J3]: **2.019157** each (equal to 6e−7). T1|E 0.193586.
+  - Descriptive k(0.025 → 0.015) = ln(2.019157/0.6536863)/ln(5/3) = **2.208**, inside the "keeps falling" bin [2.2, 2.7) and 7.8e−3 above its lower edge.
+- **Predictions (all unscored, since the polishing restart did not certify):**
+  - My H136a "bound, λ_J0 ≈ 0.03" is **contradicted descriptively** (the J0 group released). My H136b k ≈ 2.33 is descriptively 0.12 too high.
+  - The reviewer's J0 0.015 ± 0.03 and J2 2.17 ± 0.07 are both descriptively consistent.
+- **Reading:** e57 cycles pins on the degenerate pair (two of four span gaps at the floor with zero multiplier) and cannot settle. The uncertified pg is an artefact of a release in progress, not a stalled bound face. It is not a proof of release.
+- **Checks:** e49 (`n136_verify.json`, GAP 0.015, serialised, n42.json backup): pending.
+
+## N142 (own idea; prospective, can fail): is J2's 0.015 endpoint path-independent? J2 + 0.0175 → 0.015 from N138 (certified, J0 group bound at λ 0.0607), with e57 (checkpointing wrapper)
+- **Why.** N136 reached 0.015 in one 0.01 step from N133 and found the J0 group released, but uncertified.
+  - The certified path N133 → N134 → N138 has J0-group λ 0.1297 / 0.0949 / 0.0607. Linear in g, that projects ≈ **+0.027 (bound)** at 0.015; the accelerating drops (ρ 2.57) project a release.
+  - So the short step from a bound, certified start either reaches the same released point as N136 (path-independent) or a different stationary point where the J0 group is still bound (path dependence / a second local minimum).
+  - It also gives a second, independent chance to certify the 0.015 point. Not a reproduction: the start, step and expected stall differ.
+- **Run:** `N56_GAP=0.015 N36_OBJ=devc N36_DTARGET=-0.275 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G0175_devcm138_14.json N36_SUFFIX=_G015_devcm142 N36_MAXIT=400 CKPT_RESUME=1 python k2/ckpt_run.py 2 +` (DTARGET as N136). Log appended (`>>`).
+  - Void (max|c − c₀| > 1e−3 over all segments) → one scored restart from the voided endpoint, suffix `_G015_devcm142r`.
+  - Polishing `_G015_devcm142p` if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
+- **H142a (J0 group at a certified endpoint; N136's amended classes):** released (S − 4g > 8e−4, or λ_J0 = 0 at the certificate) / at threshold (all four at the floor, |λ_J0| < 1e−4) / weak (1e−4 ≤ λ < 0.01) / bound (λ ≥ 0.01). Uncertified → unscored; S − 4g reported.
+- **H142b (same point as N136p?):**
+  - Compare dev after correcting both to c₀ by the local slope (dev_corr = dev − λ_c·(c − c₀) with each run's λ_c), and compare the J0-group gaps by label.
+  - "**same**": |Δdev_corr| ≤ 2e−6 and every J0-group gap within 2e−4 of N136p's.
+  - "**different**": |Δdev_corr| > 2e−5, or the J0-group status (bound vs released) differs.
+  - "Indeterminate" in between.
+  - Scored even if N142 is uncertified, provided it is valid and stops by trust-region collapse or maxit with |dev change over the last 50 iterations| < 1e−6. Otherwise unscored.
+- **My prediction (before review):** H142a **released** if certified, but P(certify) only ≈ 35% (the same pin cycling is likely); H142b **same** (P ≈ 70%).
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. N138 start file sha recorded at launch.

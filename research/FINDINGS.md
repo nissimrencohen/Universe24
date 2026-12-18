@@ -1290,6 +1290,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N137p (J0, gap 0.02, polishing):** no step accepted; pg 2.68e−6 unchanged, so N137 stays uncertified and **unscored**. Descriptive k 2.01145 (nearest trend). The marginal pg survives polishing, as with J3 at N130.
 
+- **N136 (J2, gap 0.015, one step from N133; polishing included): the J0 group released, uncertified.** Span excess S − 4g 3.36e−3 (4× threshold), J0 λ ≈ 0, pins cycling (181 releases); pg 6.6e−5 after polishing, so H136a/b are unscored. J2 group λ 2.019157, descriptive k 2.208 (keeps falling). My "bound, λ_J0 ≈ 0.03" is contradicted descriptively; the reviewer's J0 0.015 ± 0.03 and J2 2.17 ± 0.07 are consistent.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
