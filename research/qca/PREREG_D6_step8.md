@@ -7670,3 +7670,20 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **e49 checks (serialised, CMIN 0.06; n42.json restored):**
   - N124 stage B (`n124_verify.json`, GAP 0.03): checks_ok True; retract_move 1.9e−14; min_gap 0.0300000; dev −1.2113298; eig vs e38 c3 1.1e−8; track_ok and band_ok True.
   - N131 (`n131_verify.json`, GAP 0.03): checks_ok True; retract_move 1.1e−14; min_gap 0.0300905; dev −0.2108026; eig vs e38 c3 2.0e−8; track_ok and band_ok True.
+- **Review of N133 (fresh reviewer, read-only): go with amendments.**
+  - **Checks:** edges reproduce, start sha and files match, N131 reproduces.
+  - **Expected L:** a per-group power-law projection gives Σλ(0.025) ≈ 2.62, so L ≈ −0.2220. "Target reached" would need mean Σλ ≥ 3.84, which is impossible. Void bound 4.8e−4.
+  - **Face:** a change is < 1% likely, and the J0 group cannot release.
+  - **"Keeps falling" is nearly predetermined.** All smooth models land in it: a + b/f² 0.6417, k-linear-in-ln f 0.652, k-linear-in-step 0.6566 (k 2.727), quadratic in 1/f 0.660 / 0.666, a + b·f^−p 0.665, log–log quadratic 0.669.
+  - **The real alternative is an accelerating drop in k** (−0.46 per step): k ≈ 2.50, λ ≈ 0.630, exactly at the lower edge.
+  - **Backtests at 0.03:** a + b/f² 2.7% low; quadratic in 1/f and the k-trend 1–2% high.
+  - **Reviewer's prediction:** 0.648 ± 0.014 (k ≈ 2.65). Rises 3%, keeps falling 78%, falls fast 15%, below f^−2 1%, unscored 3%. On co-primary 3, a + b/f² side 55%.
+- **Amendments adopted (all six, before launch).**
+  1. **Frozen:** the unrounded KKT copy actually used is `lab3.py` sha 1f6ecf42f4e94ab10844cb10f101ba5cb87deed8470279bd8e943381c6177aa3. It is a sed of e54_lab.py b03280a4…14fd, which the earlier entries cite as its parent. Also `gauge131.py` sha d6109450c682b348b82eca105b950ed7ec1a6826571deecd037cb9566049bdd5.
+  2. **Edge band:** edges are defined in k on nominal f. Edge-sensitive if |k − edge| < 3e−3, which is about 2e−4 in λ (replacing "3e−3" in λ). k from the actual gaps is reported as descriptive.
+  3. **H133c (sharp co-primary, nearest of two):** a + b/f² **0.6417** (an f^−2 approach) vs quadratic in 1/f **0.6600**. Midpoint 0.6508; graded within ±3e−3. Backtests registered as above.
+  4. **Expected L** corrected to ≈ −0.2220 (mean Σλ ≈ 2.23). Void bound 4.8e−4.
+  5. **H133b classes,** as N131: released, touches, cross-face, a weakly active new gap (not a face change), marginal sign, symmetry-broken.
+     - J2-group equality is structural (one span with flat interior gaps), so it is only a sanity check. The J0 group's span and equality are reported descriptively.
+  6. **References:** the linear-in-step value is k 2.727, λ 0.6566. The accelerating-drop model (≈ 0.630) is added.
+- **My predictions (H133 unchanged):** keeps falling, 0.656 ± 0.015. **H133c:** quadratic side. Launched.
