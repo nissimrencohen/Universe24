@@ -7922,3 +7922,23 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Reading:**
   - The J2-group exponent fell faster than every smooth extrapolation predicted. The multiplier rose ×1.70 over a 1.25 ratio (k 2.38), below even the a + b/f² approach to f^−2.
   - The J0 group on the same face is falling faster each step (its drops doubling), consistent with a release near 0.015, which is N136's question.
+- **Review of N137 (fresh reviewer, read-only): go with amendments.**
+  - **Arithmetic:** all shas and references reproduce (constant k 25.0976 unrounded). L at c₀ −1.87843.
+  - **Void:** the c drift happens during the face slide with the trust radius at its cap (iterations 7–13). DTARGET has no real effect on the peak.
+    - The peak rises as f falls (≈ 1.03e−3 projected at 0.02), and the slide is ≈ 3× longer. First-run void ≈ 55–65%.
+    - The ‖r₀‖/40 bound is rigorous (e32 accepts only strict decreases), but here it is 1.07e−2.
+  - **The pin-move fallback is invalid:**
+    - The excursion is measured from the pin, so the rerun is correlated with the first run.
+    - It leaves the endpoint ≈ 1.7e−4 below c₀, biasing raw k by ≈ +8.6e−4 toward constant k.
+  - **Precision:** DTARGET −1.92 would leave the endpoint ≈ 1.04e−4 below c₀, biasing raw k by +2.6 to +3.6e−4 (as large as the graded band). DTARGET **−1.904** matches N132's endpoint bias (net < 3e−5).
+  - **Face:** E1/2|A2 margin 0.0328 / 0.0328 / 0.0299 / 0.0253 / 0.0193. Quadratic fits touch at f = 0.0187–0.0197; a cubic at 0.0204. **P(binds) ≈ 30%.**
+  - **Reviewer's prediction:** k 2.0112 ± 0.0009 (λ 25.081 ± 0.005). Conditional on scoring: trend 62%, a + b/f² 25%, constant 13%; graded ≈ 25%. Face persists ≈ 70%.
+- **Amendments adopted (all six, before launch).**
+  1. DTARGET **−1.904**.
+  2. **Void handling:** the pin-move fallback is withdrawn. On a void, one scored restart `_G02_devcm137r` from the voided endpoint, same pin and DTARGET. Its ‖r₀‖ ≈ 0.026 guarantees |c − c₀| < 6.5e−4 (strict-decrease bound); the void rule applies to it.
+     - Chain launcher `k2/n137_chain_frozen.sh` (sha 27dc5d5dc04e3db0e4cd3ebf3fe2c4c426636a6951fa860d8fe3dcf8272602d6).
+  3. Maxwell-corrected k (∂λ/∂c ≈ ¼·∂λ_c/∂f; λ_c·f ≈ 0.0799, ≈ −50 at 0.02) reported beside raw k. If the two fall in different bins, H137c is graded.
+  4. Void risk restated: first run ≈ 60%; final ≈ 0 after amendment 2.
+  5. If E1/2|A2 binds with relative λ in (1e−6, 0.01): graded. ≥ 0.01: face change.
+  6. **Conditional follow-up, not scored in N137:** a run at 0.0225 if the face changes. Models there: 2.01056 / 2.01226 / 2.01416.
+- **My predictions (unchanged):** persists; trend nearest (k 2.0115). Launched.
