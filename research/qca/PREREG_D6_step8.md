@@ -8772,3 +8772,35 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. **Corrections:** P(void) ≈ 5–10%; L(0.0125) ≈ −0.8561 (−0.8574 bias-corrected).
   5. **Descriptive:** report w = (k − lnq)/(fq − lnq) against 0.70 / 0.48. T1[J0]|A1 is added to the secondary list.
 - **My prediction stands (value and bins unchanged):** ln Δ-quadratic, k_eff 1.806 ± 0.010; H150c polynomial. Launched.
+
+## N146 result (`n36_2+_G016_devcm146.json` + mandatory polishing `…146p`, e57 via `ckpt_run.py`): valid, **fully certified** after polishing (pg 5.4e−7). **H146a: bound** (λ_J0 **0.0289122**). **H146b: "accelerating"** (2.1e−3 below the 0.031 edge, outside the ±1e−3 band; not graded).
+- **Predictions:**
+  - My modal call ("released", P 0.55) **failed**. My conditional ("if bound, λ_J0 ≈ 0.02, accelerating", P 0.35) has the right class and bin, but the value is 0.009 low.
+  - The reviewer's modal call ("released", 0.50) **failed**. Their conditional (bound, λ_J0 0.028 ± 0.008, accelerating) **met**.
+- **Runs:**
+  - First run: maxit (400 iterations, 28 releases). dev −0.25659615, pg 1.05e−5 (marginal band).
+  - Automatic polishing `…146p`: trust region collapsed. dev change −2.1e−7; pg **5.36e−7**.
+  - max|c − c₀| over both segments **2.04e−5** (valid).
+- **KKT (lab3, GAP 0.016):** at 2e−4 and 1.5e−4 (they agree): 8 active, pg **5.36e−7**, λ_c −2.71663, σ_min 0.00932, rank 9. At 1e−4 the fit fails (pg 0.068): descriptive, as N138.
+  - **J0 group** T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2: **0.0289122** each (equal to 1e−6 relative). Gaps 0.0161 / 0.0161 / 0.0160826 / 0.0161: all four within floor + 2e−4.
+  - **J2 group** T1[J2]|E1/2, E1/2|A2, A2|T2[J3]: **1.7682065** each (equal to 6e−9).
+  - T1|E **0.1877562**. Σλ 5.60802.
+- **H146a:** δλ = pg/σ_min = 5.8e−5, so λ_J0 − δλ = 0.02886 ≥ 0.01: **bound**. Amendment 1 does not arise.
+  - First-run descriptive: S − 4g closed from ≈ 6.4e−3 at the start to 3.8e−4; the polishing completed the closure.
+- **H146b:** 0.02891 < 0.031: "accelerating". Not graded (|Δ| 2.1e−3 > 1e−3).
+- **Secondary:**
+  - J2-group k(0.0175 → 0.016), nominal: ln(1.7682065/1.4853871)/ln(0.0175/0.016) = **1.945** (2.168 at the previous step): a sharp fall.
+  - J0-group local k **−8.27** (−3.35 at the previous step).
+  - T1|E 0.18776 (0.17685 at 0.0175).
+  - **L at c₀** = −0.2565964 + (−2.71663)(c₀ − c = −1.85e−5) = **−0.256546** (registered −0.2568; review −0.2564 to −0.2568).
+  - ω_J −2.2278 / 0.2169 / 1.4541 / 1.5024.
+- **Descriptive (post hoc):**
+  - λ_J0 series 0.1459 / 0.1297 / 0.0949 / 0.0607 / **0.0289** (0.03 → 0.016).
+  - Smooth fits through the newest points now reach zero at **0.01463** (linear, last 2), **0.01489** (quadratic, last 3) and **0.01494** (cubic, last 4). Before N146 the fits gave 0.0130–0.0150.
+  - So a *continuous* vanishing of λ_J0 just below 0.015 is now nearly consistent with the uncertified releases at 0.015 (N136/N142). A first-order jump is not required, but the 0.015 runs' large span excess (3.4e−3 / 6.5e−3) is not explained.
+  - The bound face persists through 0.016 from the N138 start.
+- **Checks:** e49 (GAP 0.016) running, serialised; appended when done.
+- **Reading:**
+  - The release of J2's J0 group lies in (0.015, 0.016) on this path, or exactly at the near-continuous zero ≈ 0.0149, if the 0.015 runs are slow to converge.
+  - Its multiplier falls with accelerating rate. The J2-group exponent dropped by 0.22 in one step as the J0 group weakens.
+  - Both reviewers and I over-weighted the uncertified 0.015 evidence as indicating an onset well above 0.015.
