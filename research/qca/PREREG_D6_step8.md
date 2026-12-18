@@ -7029,3 +7029,26 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The maximum is held by a few non-adjacent gaps with nearly flat or declining multipliers.
   - U rises only by 0.0038 from 0.15 to 0.05.
   - No + maximum shows f^−2 growth. Declared low-information (the n·f condition was not met here).
+
+## N124 (own idea; prospective extrapolation): does J0's − multiplier law hold to gap 0.03? J0 − staged 0.04 → 0.035 → 0.03, with e57
+- **Why.** J0's four-equal face has per-gap λ 0.41927 / 0.96467 / 1.52195 / 1.99709 / 3.95215 / 6.20682 at f = 0.15 / 0.10 / 0.08 / 0.07 / 0.05 / 0.04 (the last is N115, uncertified by pg 1.03e−6). Local k falls slowly: 2.055 → 2.043 → 2.035 → 2.029 → 2.023.
+  - A two-parameter fit a + b/f² gives **b = 0.01000** (0.010002 on the last 3 points, 0.009995 on 4, 0.009975 on 6) and a ≈ −0.04.
+  - Is the level unbounded with an f^−2 law out to f = 0.03 (T2 spacing 4f = 0.12)? Does the face survive? Does "b = 0.0100" hold out of sample?
+  - Not a reproduction: no J0 run below 0.04 exists.
+- **Run (staged, both with e57; pin `N36_C0=0.11223692`, the N113/N115 c basis):**
+  - Stage A: `N56_GAP=0.035 N36_OBJ=devc N36_DTARGET=-1.06 N36_C0=0.11223692 N36_START=n8_n36_0+_G04_devcm115_14.json N36_SUFFIX=_G035_devcm124a N36_MAXIT=400 python e57_floor_release.py 0 +`.
+    Start sha 2f9d032b14ba162f1df9247dec7b693bc472d87200f0604635373cd4335d1adf (start c 0.1121487, 8.8e−5 below the pin).
+  - Stage B: `N56_GAP=0.03 N36_OBJ=devc N36_DTARGET=-1.25 N36_C0=0.11223692 N36_START=n8_n36_0+_G035_devcm124a_14.json N36_SUFFIX=_G03_devcm124 N36_MAXIT=400 python e57_floor_release.py 0 +`.
+  - Expected L at c₀ (from a + b/f²): −1.0213 (0.035) and **−1.2109** (0.03). DTARGETs are about 0.04 below.
+  - The c peak is projected to scale as (d − T)·λ_c, about 4–6e−4 per stage, against N115's 8.5e−4 for a single 0.49 step.
+  - **On a void at stage A or B:** one rerun of that stage with DTARGET 0.02 closer (−1.04 or −1.23); a second void is final.
+- **Predictions (per-gap λ at 0.03):** mechanism (λf²/|q| and q linear in ln f) **10.97**; k = 2 11.03; a + b/f² **11.05–11.07**; quadratic log-log 11.07–11.09; k linear in ln f_mid 11.088; constant local k 2.023 **11.107**. At 0.035 (descriptive): a + b/f² 8.12.
+- **H124a (face):** "persists" if exactly T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 bind (N110 amendment 2 definition), equal to 1e−4 relative. A spinor|spinor gap at the floor with λ ≈ 0 does not count. Any tensor-adjacent label binding is a "face change"; then report and do not score H124b/c. **Prediction: persists.**
+- **H124b (primary, f^−2 continues), mean per-gap λ at 0.03 (raw, 2e−4; Maxwell c-correction ∂λ_gap/∂c ≈ ¼·∂λ_c/∂f, reported):**
+  - "**continues**" if ∈ [10.40, 11.75] (k 1.80–2.20 over 0.04 → 0.03).
+  - "**saturating**" ≤ 10.40.
+  - "**steeper**" ≥ 11.75.
+- **H124c (sharp co-primary, nearest of three):** mechanism 10.97 / a + b/f² 11.06 / constant k 11.107; midpoints 11.015 and 11.084. "Graded" if within 3e−3 of a midpoint. Also the out-of-sample b: (λ(0.03) − λ(0.04)) / (1/0.03² − 1/0.04²); "b = 0.0100 holds" if ∈ [0.00990, 0.01010].
+- **My prediction:** persists; continues; **a + b/f² nearest (11.06 ± 0.02)**; b holds.
+- **Rules (as N113/N115).** Void if max|c − c₀| > 1e−3 over accepted iterates (per stage). KKT minimum certificate pg < 1e−6, λ ≥ −1e−6. Scored only if the four face gaps are within 1e−6 of 0.03; otherwise λ is rescaled by ((Σ face gaps)/0.12)² and reported. "Target reached" (dev ≤ DTARGET + 1e−4) → uncertified, "steeper or unbounded" one-sided. e49 at GAP 0.03 (and 0.035, stage A), serialised, n42.json backup. J0 swap against N115's J0 ω (−2.7563). dec.py q_T2, κ_T2, Δ_T2 (= 4f?) reported.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; dec.py ca3134a6…e311.
