@@ -8077,3 +8077,21 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - KKT pg **2.68e−6** (marginal, uncertified). Four face gaps at 0.0200000; λ 25.082218 (descriptive only).
   - The pre-declared polishing restart `_G02_devcm137p` (from the r endpoint, same settings) was launched at 17:21 UTC. Not scored until it finishes.
 - **N139 first run (`_G0225_devcm139`, 17:07 UTC):** max|c − c₀| **1.034e−3**: void (reviewer 60–70%). dev −1.655896. The scored restart `_G0225_devcm139r` started automatically.
+
+## N139 result (`n36_0+_G0225_devcm139r.json`, the scored endpoint restart after a first-run void; e57 via `ckpt_run.py`): valid, certified KKT minimum; face persists. Per-gap λ **19.792966**, k(0.025 → 0.0225) **2.01216**: **H139c trend nearest** (2.01226), not graded. My prediction (trend, k 2.0122 ± 0.0008) and the reviewer's (k 2.0122 ± 0.0007) **met**.
+- **Runs:**
+  - First run `_G0225_devcm139`: trust region collapsed. max|c − c₀| **1.034e−3**: void. dev −1.655896.
+  - Restart `_G0225_devcm139r`, from the voided endpoint (N137-style amendment): 14 iterations, trust region collapsed. max|c − c₀| **6.4e−5** (valid; bound 7.2e−4). dev −1.6558958, c 0.11217273.
+- **KKT (`lab3_frozen.py`, GAP 0.0225; 2e−4):** pg **4.4e−7**, λ_c 3.55339, σ_min 0.0394, rank 6.
+  - Exactly the four face gaps bind, at **19.7929656** each (equal to 1e−8 relative). G3/2|G3/2 at +5.6e−5 with λ 3.4e−8 (excluded).
+  - **The four face gaps are within 3.4e−8 of 0.0225 (amendment 1's ≤ 1e−7 is met).** E1/2|A2 at **0.0340** (margin 0.0115).
+- **H139a:** persists.
+- **H139c:** k = ln(19.792966/16.011774)/ln(10/9) = **2.01216**, against trend 2.01226 (−1.0e−4), a + b/f² 2.01056 and constant 2.01416. Midpoints 2.01141 / 2.01321: trend, 7.5e−4 from the nearer midpoint, not graded.
+  - **Maxwell-corrected (local slope −λ_c/(4f) at both ends; amendment 2):** λ(c₀) 19.79043 and 16.00972, giving corrected k **2.01216**. Same class (the c bias cancels, as the reviewer showed).
+- **Descriptive (amendment 9, pending N137's certified value):** (k − 2)/f_mid with f_mid = 0.02372: 0.01216/0.02372 = **0.513** (N132's half-steps 0.515 / 0.515). Constant to ≈ 0.4% so far, which is the trend model's content.
+- **L at c₀:** −1.655896 + 3.55339·(6.42e−5) = **−1.655668** (registered −1.65568).
+- **Checks:** e49 (`n139_verify.json`, GAP 0.0225, CMIN 0.06, serialised; n42.json restored): checks_ok True; retract_move 5.1e−14; min_gap 0.0225000; dev −1.6558958; eig vs e38 c3 1.3e−8; track_ok and band_ok True.
+  - J0 ω −2.7700 (approx.) / 0.8752 / 1.8048 / 2.2341 ordering: no swap.
+- **Reading:**
+  - J0's four-equal face multiplier follows the λf²-linear trend to 1e−4 in k at the half step. Equivalently, (k − 2)/f is constant at ≈ 0.51, so the local exponent approaches 2 linearly in f.
+  - This is the third certified point (0.03 → 0.025 → 0.0225) where the trend beats both a + b/f² and constant k.

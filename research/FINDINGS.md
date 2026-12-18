@@ -1286,6 +1286,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N138 (J2 − at gap 0.0175, e57): the J0 group is still bound but falling faster; the J2 exponent keeps declining.** Certified (pg 3.5e−7). J0 group 0.0607 ("bound, strong"; drop ratio 2.57, at the doubling/accelerating edge). J2 group 1.4854, local k 2.17 (between the trend and a + b/f² laws: graded). N_net +3.73. E crossed ω = 0 as the reviewer predicted, shifting gap indices; label-based scoring and the self-checking gauge script handled it.
 
+- **N139 (J0 − at gap 0.0225, e57; scored restart after a first-run void): the λf²-linear trend predicts J0's exponent to 1e−4.** Per-gap λ 19.7930 (certified, pg 4.4e−7), local k 2.01216 against the trend's 2.01226. Both my prediction and the reviewer's were met. Equivalently, (k − 2)/f ≈ 0.51 is constant, so the local exponent approaches 2 linearly in f. The first run voided at 1.034e−3; the endpoint restart (bounded drift) was valid.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
