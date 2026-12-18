@@ -8804,3 +8804,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The release of J2's J0 group lies in (0.015, 0.016) on this path, or exactly at the near-continuous zero ≈ 0.0149, if the 0.015 runs are slow to converge.
   - Its multiplier falls with accelerating rate. The J2-group exponent dropped by 0.22 in one step as the J0 group weakens.
   - Both reviewers and I over-weighted the uncertified 0.015 evidence as indicating an onset well above 0.015.
+
+## N151 (own idea; prospective, can fail): does J2's J0 group follow its smooth decline to 0.0155, or release early? J2 + 0.016 → 0.0155, from N146p (certified, λ_J0 0.0289), with e57 (checkpointing wrapper)
+- **Why.**
+  - λ_J0 0.1459 / 0.1297 / 0.0949 / 0.0607 / 0.0289 (0.03 → 0.016), falling at an accelerating rate.
+  - Smooth fits project **λ_J0(0.0155)**: linear (last 2) 0.0183; quadratic (last 3) 0.0165; cubic (last 4) 0.0160; quadratic in 1/g (last 3) 0.0156. The zero crossing is projected at 0.0146–0.0149.
+  - The uncertified 0.015 runs released with a large span excess.
+  - A continuous (second-order) vanishing predicts λ_J0 ≈ 0.016 at 0.0155, still bound. A first-order release, or a release ahead of the smooth zero, predicts "released" or a much smaller λ.
+  - Not a reproduction: no run at 0.0155 exists.
+- **Run:** chain `k2/n151_chain_frozen.sh` (sha bc0024683c55657e38021cf234049cf76075c5cbba3c1ab232062d7d6785bf4a). It is N146's chain with labels, GAP, DTARGET, start and suffix changed.
+  - Settings: `N56_GAP=0.0155 N36_OBJ=devc N36_DTARGET=-0.2701 N36_C0=0.11381180334056562`; start `n8_n36_2+_G016_devcm146p_14.json` (sha 6abbc7a9…c774); suffix `_G0155_devcm151`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - On a void, restart `…151r`. Mandatory polishing `…p` if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.0155) ≈ −0.25940:** −0.256546 minus Σλ ≈ 5.6–5.8 × 0.0005. DTARGET is 0.0107 below, as N146. A void is very unlikely (small step).
+- **H151a (primary; N146's amended classes, by label):**
+  - **bound:** all four J0-group gaps within floor + 2e−4, and λ_J0 − pg/σ_min ≥ 0.01, at a certified (pg < 1e−6) or marginal-certified (pg ≤ 1e−5) endpoint.
+  - **weak:** 1e−4 ≤ λ_J0 < 0.01 at a fully certified endpoint.
+  - **released:** S − 4g > 8e−4 at each of the last 50 accepted iterates of a valid run; over the last 100 accepted iterates S − 4g opening (end ≥ value 100 earlier) and dev_corr decreasing. Floor-remaining J0 gaps must have |λ| < 1e−4 at lab3 2e−4 and 1.5e−4, otherwise "partial / other".
+  - **at threshold / indeterminate:** otherwise.
+- **H151b (only if bound, sharp): λ_J0(0.0155)**:
+  - < 0.0130 → "**faster than smooth**" (release ahead of the smooth zero);
+  - [0.0130, 0.0174) → "**smooth**" (quadratic / cubic / 1/g);
+  - ≥ 0.0174 → "**slower (linear)**";
+  - band ±1e−3.
+- **H151c (descriptive, sharp): J2-group k(0.016 → 0.0155)**, nominal, against 1.945 (previous step) and 2.168 (the one before).
+- **Secondary:** J2-group λ; T1|E; Σλ; dev_corr (penalty identity); S − 4g history; release count; e49 at 0.0155 (if certified).
+- **My prediction:** **bound** (P 0.55), λ_J0 0.016 ± 0.004 ("smooth" 0.65 given bound); released 0.25; weak 0.10; other 0.10. Reasoning: the certified 0.016 point brought the smooth zero right down to ≈ 0.0149, so at 0.0155 the face should still hold.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm151*` outputs or checkpoints exist.
