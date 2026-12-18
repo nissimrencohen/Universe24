@@ -90,3 +90,29 @@ Only a code test (same K as P1b2's prefilter check) was run. Engine unchanged.
   (analysis.json) is superseded. Timing: the reduced run started 16:24:30, the A1 commit is 16:25:38 (no result can
   arrive in that minute). The flat control may test little: in P1b2 every flat root failed the gap test.
 
+
+## Result (2026-12-18 03:46; run 2026-12-17 05:46 → 2026-12-18 01:31 incl. the A1 restart, audit to 03:46)
+- **H-P1b3: FAIL on the 6 kept φ (both coins); 5 φ stopped for futility (A1).** Verdict from
+  `experiments/p1b3r_analyze.py` (analysis_A1.json); the chain's analysis.json is superseded.
+- Tight roots exist at every K at all kept φ (bar 1 met). Bar 2 fails everywhere, at both cuts:
+
+  | φ/π | coin 46 rms (0.5 / 0.6) | coin 17 rms (0.5 / 0.6) |
+  |---|---|---|
+  | 1/6 | 0.107 / 0.121 | 0.116 / 0.118 |
+  | 2/6 | 0.112 / 0.117 | 0.129 / 0.134 |
+  | 3/6 | 0.098 / 0.098 | 0.105 / 0.105 |
+  | 9/6 | 0.098 / 0.098 | 0.105 / 0.105 |
+  | 10/6 | 0.115 / 0.123 | 0.131 / 0.138 |
+  | 11/6 | 0.109 / 0.111 | 0.121 / 0.131 |
+  | bar (free pair) | 0.199 | 0.202 |
+
+- Best cell: coin 17, φ = 5π/3: 0.131 (0.138 at p0 ≥ 0.6) = 65–68 % of the bar; ratio to the constituent rms 0.35–0.46.
+  Max single tight-root speed 0.225 (constituent v_max 0.46). φ and 2π − φ agree within about 0.01.
+- Speed vs p0 (kept φ, all refined good roots) is **not monotone**: rms 0.09 (p0 0.5–0.6), 0.11–0.12 (0.7–0.8),
+  0.13–0.15 (0.8–0.9), then 0.07–0.08 (0.9–1.0). The bulk at p0 0.4–0.5 (spread states) is slow (0.01–0.02).
+- Audit (3 K × 6 φ, coin 46): 568 skipped roots refined, 0 tight, max p0 0.3993. Classifier valid.
+- Excluded roots in judged cells: 0. Swap parity of tight roots: mixed (both signs at every φ).
+- **Flat control tested nothing:** all 528 roots per φ were refined and all failed the gap test (hgap < 1e−8, the
+  flat coin is degenerate), as the A1 review warned. It cost about 50 CPU-h (4–5 h per job). Not a valid control.
+- Meaning: across 11 on-site interaction strengths and 2 coin families, tight pairs move at about 0.5–0.7 × a free pair.
+  Together with P1b2: no tested (coin, φ) gives composites that keep up. P1b4 tests the other 3 certified families.
