@@ -8641,3 +8641,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - **L at c₀** = −2.5484785 + 5.34354 × 6.35e−5 = **−2.548139** (registered −2.548236).
 - **Checks:** e49 (GAP 0.015) running, serialised; appended when done.
 - **Reading:** this is the **fifth certified J0 step** where the λf²-linear trend is nearest, here over a 4e−3 extrapolation (0.019 → 0.015) with the laws 1.6e−3 / 1.9e−3 apart. The trend law has now beaten a + b/f² and constant k at every certified J0 step from 0.03 to 0.015. (k − 2)/f is not constant, though: −6% from 0.0262 to 0.017. So the trend law is a good local model with a slow second-order drift, not an exact law.
+- **Review of N148 (fresh reviewer, read-only; lab3 on 147p/145p/143/130p/127): go with amendments (1 and 2 required).**
+  - **Arithmetic** reproduces: second differences −0.0164 / −0.0153 / −0.0163 / −0.0195; constant second difference 1.88799.
+    - The quadratic and linear references are on the **f_eff** (Δ_N/3) abscissa, not nominal f_mid; on nominal f the values are nearly the same.
+    - L(0.015) = **−0.7262** by the per-term power law (not −0.7239); DTARGET is still 0.014 below and unreachable.
+    - P(void) ≈ 15% (expected r₀ ≈ 0.175; c-peak/r₀ ratio falling).
+  - **Chain** correct.
+  - **Face:**
+    - No E5/2 squeeze is possible: E|E5/2 and T2[J1]|E5/2 involve different E5/2 levels.
+    - T2[J1]|E5/2 (0.0990 / 0.0841 / 0.0670 / 0.0487 / 0.0302) projects to ≈ 0.012, i.e. a touch: near-degenerate, a small certification risk.
+    - **The real risk is the A1–G3/2–E1/2–T2 run** (G3/2 and E1/2 free; two gaps at the floor; A1|G3/2 0.0221). Its slack above 3×floor projects to ≈ 1e−3 at 0.015; P(face change) ≈ 10%.
+  - **Design:** smooth extrapolations span 1.867–1.908 depending on the abscissa: quadratic in ln Δ 1.8727 (3-point) / 1.8667 (4-point); cubic 1.880–1.885; constant third difference 1.8848. My "quadratic" bin label was misleading (the 5-point quadratic lands in "slower").
+  - **Reviewer's predictions:** k_eff 1.884 ± 0.010; k_E 1.380 ± 0.025; T2[J1]|E5/2 touch 0.85; face change 0.10; P(score-eligible) ≈ 0.70.
+- **Amendments adopted (all four, before launch, 22:21 UTC):**
+  1. **H148b re-binned as the nearest of three laws** (fixed numerically, not recomputed at the measured Δ_N):
+     - **quadratic in ln Δ 1.8727** / **quadratic in f_eff 1.8880** / **linear in f_eff 1.9076**;
+     - edges **1.8804 / 1.8978**; "rebound" ≥ 1.93624;
+     - band ±max(5e−4, δk_end + 2e−4).
+     - Other references (cubic, constant third difference, 4/5-point quadratics) are reported descriptively.
+  2. **Squeeze rule rewritten:** a run of free levels whose bounding gaps all sit within 2e−4 of the floor, with any of them reaching λ ≥ 0.01, is a face change (H148b/c unscored, not invalid). The named candidate is the A1–G3/2–E1/2–T2 run. The E5/2 squeeze is dropped. A T2[J1]|E5/2 touch is reported only.
+  3. **Corrections:** L(0.015) = −0.7262; "f_mid" in the references means f_eff.
+  4. **H148c bins:** < 1.36 / [1.36, 1.382) "quadratic side" / [1.382, 1.40) "linear side" / ≥ 1.40; band ±0.005.
+- **My prediction (in the new bins; the value is unchanged):** H148b **quadratic in f nearest**, k_eff 1.888 ± 0.008 (ln Δ 0.30, f-quadratic 0.50, linear 0.15, rebound 0.05). H148c quadratic side (k_E 1.38 ± 0.03). Launched.
