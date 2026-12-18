@@ -8348,3 +8348,20 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - (k − 2)/f_mid = 0.499. Half-step from N140: k(0.019 → 0.0175) 2.00901.
 - **Structural observation:** J0's endpoint pg is marginal at 0.02 (2.7e−6) and 0.0175 (4.4e−6) and survives polishing in both, yet certifies at 0.0225 (4.4e−7) and 0.019 (5.1e−7). So the marginal floor is not monotone in the gap; it may depend on the endpoint the void-restart lands on.
 - **E1/2|A2 margin series** (0.025 / 0.0225 / 0.02 / 0.019 / 0.0175): 0.0193 / 0.0115 / 0.0059 (u) / 0.00141 / 0.00034 (u). ln(margin) falls ≈ 1440 per unit g, then ≈ 940: it is decelerating, consistent with an asymptotic approach (a touch) rather than a crossing.
+
+## N144 (own idea; prospective, can fail): does E1/2|A2 cross into J0's face or approach the floor asymptotically? J0 + 0.0175 → 0.015, from N141r, with e57 (checkpointing wrapper)
+- **Why.** The E1/2|A2 margin on J0's + face is 0.0193 / 0.0115 / 0.0059 (u) / 0.00141 / 0.00034 (u) at 0.025 / 0.0225 / 0.02 / 0.019 / 0.0175. Linear extrapolations of the last two predicted a bind before 0.0175, and that failed (descriptively).
+  - The log-margin slope is decelerating (≈ 1440 → 940 per unit g), so the gap may *approach* the floor without crossing (a touch, λ ≈ 0) rather than bind with a positive multiplier.
+  - At 0.015 the linear-in-g extrapolation gives −1.4e−3 (a clear bind); the log extrapolation gives ≈ +8e−5 (a touch).
+- **Run:** chain `k2/n144_chain_frozen.sh` (sha c8a65d7012227a32154d45ccf3baf37899ebaad3243a4600f02d4f778c8813e0).
+  - Settings: `N56_GAP=0.015 N36_OBJ=devc N36_DTARGET=-2.5675 N36_C0=0.11223692`; start `n8_n36_0+_G0175_devcm141r_14.json` (sha 227f0ed3…0ccc; valid, uncertified); suffix `_G015_devcm144`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - **Void and polishing:** on a void (max over all segments > 1e−3), one scored restart `…144r`. Polishing `…p` is mandatory and automatic if 1e−6 ≤ pg ≤ 1e−4 (pg read from lab3 at 2e−4). The polished endpoint is the scored one.
+  - **L(0.015) at c₀ = −2.54824:** the certified 0.019 L (−1.98408) minus 4·∫λ dg, with λ ∝ f^−2.009 under a persisting face. DTARGET = L − 1.285 f = **−2.5675**. If E1/2|A2 binds, the target is further out of reach (harmless).
+- **H144a (primary; E1/2|A2 at the scored endpoint, by label):**
+  - "**binds**": within 2e−4 of the floor with λ ≥ 0.01 relative to the face λ → face change (all λ reported).
+  - "**touches**": within 2e−4 with relative λ < 0.01 (including λ ≈ 0).
+  - "**clear**": margin > 2e−4.
+- **Score eligibility:** certified (pg < 1e−6, λ ≥ −1e−6), or marginal-certified as in N143 (1e−6 ≤ pg ≤ 1e−5 after the mandatory polishing, with a margin-error bound pg/σ_min < 1e−4). Otherwise unscored (descriptive).
+- **Secondary (descriptive):** face λ and k(0.019 → 0.015) against trend 2.0088 / a + b/f² / constant (references to be computed from certified points only, at scoring time); (k − 2)/f_mid; G3/2|G3/2; L at c₀; J0 ω order; e49 at 0.015.
+- **My prediction:** **touches** (P 0.45), binds 0.35, clear 0.20; P(score-eligible) ≈ 0.45 (J0's marginal pg recurred at 0.02 and 0.0175).
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*144*` outputs or checkpoints exist.
