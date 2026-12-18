@@ -7440,3 +7440,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   6. Outcome order in full: other wall → non-KKT collapse (polishing restart if eligible) → maxit → target reached → released → touches → cross-face → marginal sign (in-band λ in [−1e−3, −1e−6), descriptive) → symmetry-broken → H129.
   7. Void bound 3.58e−4; target-reached risk < 0.5%.
 - **My predictions (unchanged):** still steepening; weakening continues. N128 and N129 launched.
+
+## N127 result (`n36_3+_G04_devcm127.json`, e57): valid but **uncertified (marginal pg 2.3e−6)**. No polishing restart was pre-declared, so the result is **descriptive only**. Descriptively: F̄ ≈ 1.66 (in the "invariant" band; the co-primary would be "graded" by amendment 2); G3/2|E1/2 **touches**
+- **Run:** −0.223980 → −0.280541 (iteration 239, trust region collapsed, path 0.55, last rejects "no decrease" ×1). max|c − c₀| 3.06e−4 at iteration 11 (valid).
+  - "E57 releases 171 [7, 11]": repeated release and re-pinning of E|E5/2 and G3/2|E1/2. Pin cycling near two λ ≈ 0 gaps is the likely cause of the slow final convergence.
+- **KKT (labelled copy, GAP 0.04; 2e−4 and 1.5e−4 agree):** 6 active, **pg 2.29e−6** (marginal band [1e−6, 1e−5]), λ_c −3.4620, σ_min 0.0267, rank 7.
+  - J2 group **1.8074545** each (equal to 3e−9). E|T2[J1] **1.6687322**.
+  - E|E5/2 at 0.0401078 with λ −1.4e−9; G3/2|E1/2 at **0.0400353** with λ 1.3e−9 (weakly active).
+  - Signs are those of a minimum. At 1e−4 the fit fails (pg 0.52).
+- **Descriptive (not scored):**
+  - **F̄:** dec.py T1[J2] gives q_N 0.0157008 and Δ_N 0.1202739 (Δ_N − 3f = 2.74e−4, inside 3e−4). F̄(κ′(Δ_N)) = **1.6633**; F̄(κ′(3f)) = 1.6557.
+    - Both lie in the "invariant" band [1.60, 1.78] and on the "drift side" of 1.671. They differ by 0.0076 > 0.003, so the co-primary would be "graded" under amendment 2.
+    - Mine (≈ 1.65, drift side) and the reviewer's (1.645 ± 0.03) point the same way. F̄ series: 1.751 / 1.725 / 1.689 / ≈ 1.66.
+  - **H127a:** G3/2|E1/2 at the floor within 2e−4 with λ < 0.01: "**touches**". E1/2|T2 is clear at 0.0436. My "clear" and the reviewer's "clear ≈ 70%" would both have missed.
+  - Local k: J2 group 1.925 (from 0.05); E|T2[J1] 2.048.
+  - kktJ group totals: diagN 6.096, crossN −0.438, restT2 −0.235, T1 −0.0006.
+  - Σλ 7.0911 (reviewer ≈ 7.1). L at c₀: −0.280541 + (−3.4620)(−4.21e−5) = **−0.280396** (expected −0.2816 to −0.283; 1.2e−3 above).
+- **Checks:** e49 (`n127_verify.json`, GAP 0.04, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 5.0e−12, min_gap 0.0400353, dev −0.2805415, eig vs e38 c3 1.3e−8, track_ok and band_ok True. J3 ω 2.8115; nearest J2 at 2.6912 (0.120 = 3f + buffer, on-face).
+- **Reading:**
+  - J3's − face holds to 0.04, and the mechanism factor keeps drifting slowly down (≈ −1.7% this step).
+  - A J0-group gap (G3/2|E1/2) reached the floor with zero multiplier, and the optimizer pin-cycled on it, which left the certificate marginal.
+  - Not scored. A polishing restart would be a new pre-registered run.
