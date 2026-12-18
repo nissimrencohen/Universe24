@@ -8095,3 +8095,6 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Reading:**
   - J0's four-equal face multiplier follows the λf²-linear trend to 1e−4 in k at the half step. Equivalently, (k − 2)/f is constant at ≈ 0.51, so the local exponent approaches 2 linearly in f.
   - This is the third certified point (0.03 → 0.025 → 0.0225) where the trend beats both a + b/f² and constant k.
+- **Correction to the N139 checks line:** the J0 ω values written there ("−2.7700 (approx.) / 0.8752 / 1.8048 / 2.2341") were not read from the output; they were my error.
+  - The actual omegaJ (lab3 header) is **−2.76730 / 0.87479 / 1.80428 / 2.23358**, between N132 (−2.7637 / 0.8750 / 1.7982 / 2.2307) and N137r (−2.7701 / 0.8755 / 1.8117 / 2.2381).
+  - Ordering unchanged: no swap. The conclusion stands.
