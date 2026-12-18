@@ -8098,3 +8098,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Correction to the N139 checks line:** the J0 ω values written there ("−2.7700 (approx.) / 0.8752 / 1.8048 / 2.2341") were not read from the output; they were my error.
   - The actual omegaJ (lab3 header) is **−2.76730 / 0.87479 / 1.80428 / 2.23358**, between N132 (−2.7637 / 0.8750 / 1.7982 / 2.2307) and N137r (−2.7701 / 0.8755 / 1.8117 / 2.2381).
   - Ordering unchanged: no swap. The conclusion stands.
+
+## N140 (own idea; prospective, sharp): does the λf²-linear trend predict J0 at gap 0.0175? J0 − 0.0225 → 0.0175, from N139, with e57 (checkpointing wrapper)
+- **Why.** The trend law has been nearest at 0.025 (N132) and at 0.0225 (N139, to 1e−4 in k). A 0.005 step from 0.0225 separates the three laws by 1.7e−3 and 1.9e−3 in k.
+  - **Disclosure:** I have seen N137's *uncertified* restart value λ(0.02) = 25.0822 (pg 2.7e−6, polishing running). It gives (k − 2)/f ≈ 0.519 over 0.025 → 0.02. It is not used below: the references come only from certified points.
+  - Not a reproduction: no J0 run below 0.02 exists.
+- **Run:** `CKPT_RESUME=1 N56_GAP=0.0175 N36_OBJ=devc N36_DTARGET=-2.1877 N36_C0=0.11223692 N36_START=n8_n36_0+_G0225_devcm139r_14.json N36_SUFFIX=_G0175_devcm140 N36_MAXIT=400 python k2/ckpt_run.py 0 +`.
+  - Start sha 7adb5d298d0501c35a5a693a6d71250789c0d4f7aa2c69c1069025c264fddf4c (certified).
+  - Expected L at c₀ ≈ −2.16525. DTARGET follows the (d − T)/f = 1.285 bias rule.
+  - **Void handling as N137/N139:** a chain with one scored restart `_G0175_devcm140r` from the voided endpoint. First-run void risk is high (≈ 70%: the J0 peaks were 9.6e−4 / 1.31e−3 / 1.03e−3).
+- **References (per-gap λ at 0.0175; k over 0.0225 → 0.0175, ratio 9/7), from the certified 0.03 / 0.025 / 0.0225 points:**
+  - a + b/f² (2-point 0.025 / 0.0225; a −0.10804, b 0.0100749): **32.7895** (k 2.00857).
+  - Trend (λf² linear in f, 3-point): **32.8032** (k 2.01023; 4-point with 0.035: 2.01026).
+  - Constant k 2.01216: 32.8191.
+  - k = 2: 32.7190.
+- **H140c (sharp, nearest of three in k):** midpoints **2.00940** and **2.01120**. Graded within ±3e−4. Raw k scored; Maxwell-corrected k (local slope −λ_c/(4f) at both ends) reported; graded if the classes differ.
+- **H140a (face):** as H139a. Face gaps within 1e−7 of 0.0175, else λ corrected by (1 + kε/f). E1/2|A2 (0.0443 / 0.0340 / 0.0259 at 0.025 / 0.0225 / 0.02, uncertified at 0.02) is projected to reach the floor near 0.0175–0.019: **face-change risk is high (≈ 40–50%)**. If it binds with relative λ ≥ 0.01: face change, H140c not scored.
+- **My prediction:** trend nearest, **k 2.0102 ± 0.0006** (λ 32.803 ± 0.010); face persists with ≈ 55%.
+- **Rules (as N139).** Void on max|c − c₀| > 1e−3 per segment. Certificate pg < 1e−6.
+  - Polishing restart `_G0175_devcm140p` if 1e−6 < pg ≤ 1e−4.
+  - e49 serialised; J0 ω swap check.
+- **Frozen:** as N139; chain to be frozen with its sha before launch.
