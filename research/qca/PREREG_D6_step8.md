@@ -7205,3 +7205,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. Reviewer's mechanism projection registered as descriptive: crossing ≈ 0.039, forced λ(0.035) ≈ −0.3 per gap.
   6. Small end margin (d − T ≈ 0.02) noted as the main uncertified risk. DTARGET −1.07 is kept; −1.06 on the void rerun.
 - **My prediction (unchanged):** released. Launched.
+
+## N117 result (`n36_3+_G05_devcm117.json`; relaunched after the container restart): valid, certified KKT minimum, J2 group intact. **H117a: clear** (my "binds" **failed**; the reviewer's "touches or clear" held). **H117b: invariant**, F̄ = **1.689** (as predicted, F ≈ 1.71; the reviewer's 1.74 ± 0.05 held)
+- **Run:** −0.185508 → −0.223980 (iteration 294, trust region collapsed at δ 6e−8, last rejects none). max|c − c₀| **2.12e−4** at iteration 10 (valid). No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.05; 2e−4 and 1.5e−4 agree):** 5 active, pg **2.3e−7**, λ_c −2.7407, σ_min 0.0252, rank 6. A KKT minimum, all λ ≥ 0.
+  - J2 group T1[J2]|E1/2, E1/2|A2, A2|T2[J3]: **1.1764207** each (equal to 1e−9). E|T2[J1] **1.0566343**. E|E5/2 at the floor with λ 4.5e−9 (weakly active, as in N112).
+  - Σλ **4.58590**. At 1e−4 the fit fails (pg 0.034; pin buffer, E|T2[J1] at +1e−4).
+- **H117a (three-way):** E1/2|T2 **0.0506885** and G3/2|E1/2 **0.052194**, both > floor + 2e−4 and not binding: "**clear**". G3/2→T2 span − 2f = **0.00288** (0 / 0.0051 / 0.0020 before). No "other face change" (T1|E 0.0808, A1|G3/2 0.0634, T2[J3]|E 0.1034).
+- **H117b:** J2 group intact (three binding and equal, no new J3-adjacent binding gap), so scored. dec.py (J 3) row T1[J2]: q_N **0.0156445**, Δ_N **0.15000004** (= 3f to 4e−8), κ′ = ¼csc²(Δ_N/2) = 44.528. F̄ = 1.1764207/(0.0156445 × 44.528) = **1.6888**.
+  - In [1.64, 1.84]: "**invariant**". Secondary narrow band [1.68, 1.76]: inside (0.009 from the lower edge).
+  - Series 1.751 / 1.725 / **1.689** at 0.08 / 0.06 / 0.05: a slow downward drift (−3.6% over the range), smaller than J0's −20%. Declared not separable from a k ≈ 2 law.
+- **Amendment 3 (kktJ JJ 3 NEAR T1[J2], group totals):** diagN **+3.999** (fixed-q term); crossN **−0.268** (reviewer −0.16 ± 0.03: **outside**); restT2 **−0.201** (−0.22 ± 0.05: inside); T1 −0.0007. Reviewer's per-gap 1.21 ± 0.03: **outside** (1.176).
+- **H117c (unscored):** per-gap 1.1764, between the trend (1.169) and the mechanism's lower edge (1.18). Local k 0.06 → 0.05: J2 group **1.905**, E|T2[J1] **2.179**. ρ₅ = Σλ(0.05)/Σλ(0.06) = **1.431**.
+- **L at c₀:** −0.223980 + (−2.7407)(0.11405808 − 0.11411978) = **−0.223811** (expected ≈ −0.224).
+- **Checks:** e49 (`n117_verify.json`, GAP 0.05, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 2.4e−13, min_gap 0.0500000, dev −0.2239799, eig vs e38 c3 1.3e−9, track_ok and band_ok True.
+  - J3 ω 2.7887 (N112 2.7678). The nearest other cluster is J2 at 2.6387 (0.150 away): no swap.
+- **Reading:**
+  - J3's − face holds from 0.08 to 0.05 with the J2-group factor F̄ near 1.7 (drift −3.6%). That is the most stable mechanism amplitude seen so far.
+  - The J0-group gaps did not bind; they sit 0.7–2.2e−3 above the floor.
+  - The registered term split was partly off: crossN is larger in magnitude than projected, and the per-gap value is 3% below the reviewer's point.

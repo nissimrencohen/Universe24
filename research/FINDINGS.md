@@ -1262,6 +1262,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N123 (J2 − at gap 0.05): J2's J2-coupled group turns sharply up.** Per-gap λ 0.0795 (0.0493 at 0.06; local k 2.61 after −0.09 and 0.48): the "f^−2-like" bin. Mine (0.059) and the reviewer's (0.057) both failed. The diag/cross cancellation persists (crossN/diagN −2.13); the jump comes from T1 (+0.148) while restT2 fell (−0.170). The T1|E and J0 groups match linear-k extrapolations to about 1%. Together with N119 (J1's J2 group ×8.3 down at 0.04), the J2-coupled groups are the unpredictable part of the − faces at small gap.
 
+- **N117 (J3 − at gap 0.05): J3's J2-group mechanism factor stays near-invariant.** F̄ = λ/(q·¼csc²(Δ/2)) = 1.689 (1.751 / 1.725 at 0.08 / 0.06; −3.6% drift, against J0's −20%), with Δ = 3f exactly. A certified minimum on N112's face: J2 group 1.1764 each, E|T2[J1] 1.0566, Σλ 4.586 (ρ 1.43). My "a J0-group gap binds" failed (both clear, by 0.7–2.2e−3). The reviewer's crossN (−0.16) and per-gap (1.21) projections missed (−0.27, 1.176). Not separable from a k ≈ 2 law.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
