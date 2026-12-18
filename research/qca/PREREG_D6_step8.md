@@ -8225,3 +8225,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Scored even if N142 is uncertified, provided it is valid and stops by trust-region collapse or maxit with |dev change over the last 50 iterations| < 1e−6. Otherwise unscored.
 - **My prediction (before review):** H142a **released** if certified, but P(certify) only ≈ 35% (the same pin cycling is likely); H142b **same** (P ≈ 70%).
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. N138 start file sha recorded at launch.
+- **Review of N142 (fresh reviewer, read-only): go with amendments.**
+  - **Feasibility:** preflight (a) passes (retract does not depend on GAP; N138 retract_move 8.3e−15). Start gaps ≥ 0.01756. No `*142*` outputs or checkpoints.
+  - **DTARGET −0.275** is shared with N136, so the runs are directly comparable.
+  - **A void is impossible:** 40|c − c₀| ≤ ‖r₀‖ = 0.02622 gives |c − c₀| ≤ 6.6e−4.
+  - **H142b:** the sign convention is correct. The stationary penalty identity λ_c = −1600(c − c₀)/(dev − T) reproduces lab3 (N136p −2.832 vs −2.830; N138 −2.572). N136p dev_corr = −0.2624388.
+    - The 50-iteration stall rule is too loose: the real crawl is ≈ 1e−7 per 100 iterations.
+    - The per-gap 2e−4 test is fragile: T1[J0]|A1 slid 1.3e−4 during N136's polishing.
+  - **Projection error in my text:** constant ρ 2.567 projects **+0.0058 (weak)**, not a release; release needs ρ ≥ 2.733. Smooth fits give +0.003 to +0.036, all positive. N136's S − 4g (if S is monotone) implies a release at g ≳ 0.0158.
+  - **Confound:** a run stuck with pins held on the bound face (λ_J0 < 0) could fail the certificate and score "different" spuriously.
+  - **Reviewer's predictions:**
+    - H142a: released 0.55, at threshold 0.05, weak 0.15, bound 0.25; P(certify) ≈ 0.40.
+    - H142b: same 0.45, different 0.25, indeterminate 0.20, unscored 0.10.
+- **Amendments adopted (all eight, before launch, 18:36 UTC):**
+  1. **Projection text corrected.** The certified path's smooth fits project the J0 group still positive at 0.015 (weak to bound). Only N136 indicates a release. My registered H142a "released" stands, and now goes *against* the smooth fits.
+  2. **H142b eligibility:** valid, and |dev change over the last 100 iterations| < 2e−7.
+  3. **Uncertified status by span:** released if S − 4g > 8e−4; closed if < 4e−4; otherwise indeterminate.
+     - "Different by status" requires the closed run to show λ_J0 ≥ 1e−4 at lab3 thresholds 2e−4 and 1.5e−4.
+     - A closed run with λ_J0 < 0 is a "release-boundary stall" → H142b indeterminate.
+  4. **"Same" gap test:** E1/2|T2 within 2e−4 and S − 4g within 3e−4 of N136p's (3.36e−3), together with |Δdev_corr| ≤ 2e−6. Each gap is reported.
+  5. dev_corr uses the penalty-identity λ_c; lab3's λ_c and the sign of Δdev_corr are also reported.
+  6. **Read by sign:** a certified closed N142 with lower dev_corr than N136p means N136 was unconverged, not two minima.
+  7. **No void restart** (a void is impossible by the bound; if one occurs anyway, it is reported as an anomaly). If 142p runs, its endpoint is scored.
+  8. **N136 checks:** e49 (`n136_verify.json`, GAP 0.015, CMIN 0.06, serialised; n42.json restored) gave checks_ok True; retract_move 1.2e−11; min_gap 0.0150001; dev −0.2625014; eig vs e38 c3 1.4e−8; track_ok and band_ok True. This replaces "pending" in the N136 result.
+- **Start sha** (`n8_n36_2+_G0175_devcm138_14.json`) 18d12189bd63c57b09b503d462baa9766a20ca3cb82366e5f9af85091f9d4965. Launched.
