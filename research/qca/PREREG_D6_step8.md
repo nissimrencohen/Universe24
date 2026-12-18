@@ -8000,3 +8000,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Relaunched at 14:16 UTC with the wrapper:** N136 and N138 (identical commands, from their registered starts).
   - N137 via `n137_chain_ck.sh` (sha e374ad5e3a585370b757ddd40d2e89956f8a7766a41cdf0c9878376450609a29): the frozen chain with only the e57 call replaced by the wrapper. Its first run starts over.
   - N128 via `n128_resume3.sh` (sha 96a486ad2d4c8355fd3885f750c70c2a9800a1f1ed5b279ecdb311ca43ab7708): resume from t190, the same change.
+
+## N138 result (`n36_2+_G0175_devcm138.json`, e57 via `ckpt_run.py`, no resume needed): valid, certified KKT minimum on the same 8-label face.
+- **Scores:**
+  - **H138a:** λ_J0 **0.06066**: "**bound, strong**" (my 0.064 ± 0.015 met; the reviewer's 0.063 ± 0.004 met).
+  - **H138c:** ρ **2.567**: "**doubling**", edge-sensitive (2.6e−4 in λ from the "accelerating" edge 0.0604). My "doubling" is therefore not scored as a hit.
+  - **H138b:** J2 local k **2.1677**: "keeps falling".
+  - **H138d:** **graded** (7.3e−3 below the midpoint 2.175, within ±0.01), so neither my a + b/f² side nor the reviewer's trend side scores.
+- **Run (relaunched after the third restart):** −0.237869 → −0.248784 (iteration 259, trust region collapsed, last rejects "no decrease" ×2). max|c − c₀| **3.4e−5** (valid). "E57 releases 21 [4, 5, 10, 12]" (cosmetic).
+  - As the reviewer predicted, E crossed ω = 0: the T1|E pair is now at ω ≈ −0.046 / −0.028, and the J2 group moved to gap indices (4, 5, 6). Scoring is by label.
+- **KKT (`lab3_frozen.py`, GAP 0.0175; 2e−4 and 1.5e−4 agree):** 8 active, pg **3.5e−7**, λ_c −2.57204, σ_min 0.0099, rank 9. A KKT minimum, all λ > 0.
+  - J2 group T1[J2]|E1/2, E1/2|A2, A2|T2[J3] **1.4853871** each (equal to 2e−9). J0 group **0.0606632** each (equal to 3e−8). T1|E **0.1768467**. Σλ 4.87566.
+  - E1/2|A2 at +6.2e−5 and G3/2|E1/2 at +9.8e−5; the others at +1e−4. At 1e−4 the fit fails (pg 0.065): descriptive.
+  - Next gaps: G3/2|G3/2 0.1554, E5/2|G3/2 0.1622.
+- **H138a (span definitions):** all four J0-group gaps at the floor with λ_J0 0.06066 ≥ 0.05: bound, strong. Not edge-sensitive (0.0107 from 0.05).
+- **H138c:** solving 0.094926 − 0.034729·ρ/(√ρ + 1) = 0.0606632 gives ρ = **2.567** ∈ [1.8, 2.6): doubling. λ is 0.0606632 against the edge 0.0604 (|Δ| 2.6e−4 < 1e−3), so edge-sensitive. The J0 group's drops are close to the "accelerating" class.
+- **H138b:** k = ln(1.4853871/1.1120676)/ln(8/7) = **2.1677** ∈ [2.0, 2.381): keeps falling. Not edge-sensitive (0.01 band).
+- **H138d:** trend 2.099 vs a + b/f² 2.250, midpoint 2.175. 2.1677 is 7.3e−3 below the midpoint, within ±0.01: graded. The outcome is on the trend side, but graded.
+- **Descriptive (min-norm, kktJ JJ 2 NEAR T2[J3]):**
+  - J2 group: diagN 5.8122, crossN −2.0864, **N_net +3.7258**. T1 1.5322, restT2 −0.8018. Identity checks.
+  - `gauge_idx_frozen.py` with GRP 4,5,6 (from lab3's labels; its assert on dev = 3λ passed): cond ≤ 9 N_net 5–95% [3.654, 3.805], sd 0.047.
+  - P_X, N134 → N138 (Δg −0.0025): dev +4.366 (mean Σλ 4.377, −0.3%); T1 +1.464; diagN +5.268; crossN −1.72; restT2 −0.648; N_net +3.548.
+- **Secondary:** J0-group local k −3.35 (accelerating fall). T1|E 0.17685 (k 0.65).
+  - L at c₀: −0.248784 + (−2.57204)(−1.16e−5) = **−0.248754** (expected −0.2486 to −0.2488).
+- **Checks:** e49 (`n138_verify.json`, GAP 0.0175, CMIN 0.06, serialised; n42.json restored): checks_ok True; retract_move 8.3e−15; min_gap 0.0175621; dev −0.2487842; eig vs e38 c3 8.9e−9; track_ok and band_ok True.
+- **Reading:**
+  - Between 0.02 and 0.0175 the J2 exponent fell to 2.17, consistent with a steady decline in k per ln f, between the trend and a + b/f² laws.
+  - The J0 group fell from 0.0949 to 0.0607 (−36% over 1/8 in f). Its drop ratio (≈ 2.57) is at the doubling/accelerating border. The release question at 0.015 is N136's.
