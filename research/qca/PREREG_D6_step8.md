@@ -7829,3 +7829,26 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Rules (as N133/N134).** Void if max|c − c₀| > 1e−3; one rerun with DTARGET −0.265 on a void. Certificate pg < 1e−6, λ ≥ −1e−6. "Target reached" → unscored.
   - Polishing restart `_G015_devcm136p` (same settings from the endpoint) if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
 - **Frozen:** as N134 (e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; lab3_frozen 1f6ecf42…aa3; gauge131_frozen d6109450…bdd5; kktJ c22ad6a3…1993; dec.py ca3134a6…e311).
+- **Review of N136 (fresh reviewer, read-only): go with amendments.**
+  - **Feasibility:** the frozen retract at GAP 0.015 on the N133 start gives a_move 0.0 (preflight passes). The e57 asserts pass, and MAXIT 400 suffices (N126's 0.01 step took 101 iterations).
+  - **Void bound:** ‖r₀‖ ≈ 0.053 gives |c − c₀| < 1.32e−3, so a void is not impossible by construction. N134's running log shows 6.5e−5.
+  - **Arithmetic:** edges and the Simpson L −0.26397 reproduce. "Target reached" would need mean Σλ ≥ 5.29 (< 1%).
+  - **Structure:** the J0 group is one span T1[J0] → T2 with free interior levels A1, G3/2, E1/2 (equal λ to 6e−8). Any single gap opening forces all four λ to 0, so "release" means the span excess S − 4g opening.
+  - **Not predetermined, not a reproduction of N134.**
+    - J0 projections at 0.015 straddle zero: quad in 1/f 0.004, cubic in 1/f 0.027, drops ×2.06 0.027, linear in λ_J2 0.035, quad in λ_J2 −0.029, quad in g 0.072. Backtests at 0.025: −0.0008 / +0.0012 / — / — / — / +0.0041.
+    - J2 projections: log–log quadratic 1.994 (k 2.18), a + b/f² 2.133, constant k-decline 2.126, quad in 1/f 2.251.
+  - **Reviewer's predictions:** J0 0.015 ± 0.03 (bound 45%, weak or at threshold 15%, released 35%, unscored 5%). J2 2.17 ± 0.07 (keeps falling 80%, approaches f^−2 13%).
+- **Amendments adopted (all eight, before launch; N134's result not yet read).**
+  1. **H136a is defined on the span S = ω(T2) − ω(T1[J0]):**
+     - "Released" if S − 4g > 8e−4, or λ_J0 = 0 at the certificate.
+     - "At threshold" if all four gaps are at the floor with |λ_J0| < 1e−4.
+     - "Weak" for 1e−4 ≤ λ < 0.01; "bound" for λ ≥ 0.01.
+     - S − 4g and which end gap opened are reported.
+  2. If the only certificate failure is λ_J0 < −1e−6, the polishing restart runs. If it still fails: "release indicated, uncertified".
+  3. A J0 release (or weak or at threshold) is not an "other face change", so H136b is still scored.
+  4. **The void rerun is replaced** by a pre-declared stage from N134's endpoint: `N56_GAP=0.015 … N36_DTARGET=-0.272 … N36_START=n8_n36_2+_G02_devcm134_14.json N36_SUFFIX=_G015_devcm136s`, other settings as N136.
+  5. c-peak bound 1.32e−3 (not structural); N134 peak ≥ 6.5e−5.
+  6. J0 and J2 reference models with their backtests registered, as above.
+  7. Scoring is by label only: in N134 the unmatched T1 crossed ω = 0 at iteration 23, which shifts the e57/kktJ gap indices.
+  8. Bins frozen now, before N134's result is read.
+- **My predictions (unchanged):** H136a bound (λ_J0 ≈ 0.03); H136b keeps falling (k ≈ 2.33). Launched.
