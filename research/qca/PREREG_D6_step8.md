@@ -7097,3 +7097,36 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - e57 releases (labels).
 - **Rules (as N119).** Void if max|c − c₀| > 1e−3. KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg in [1e−6, 1e−5] is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck" (report; not scored). "Target reached" (dev ≤ −1.07 + 1e−4) → uncertified. e49 at GAP 0.035, serialised, n42.json backup. J1 swap against N119's J1 ω (0.0848).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
+
+## N123 result (`n36_2+_G05_devcm123.json`, e57): valid, certified KKT minimum on N111's 8-label face. J2-group per-gap λ **0.07948**: "**f^−2-like (k ≥ 1.5)**", local k **2.61**. Not "cancellation breaks" (crossN/diagN −2.13). My prediction (accelerating, 0.059) and the reviewer's (0.057 ± 0.004) **both failed**
+- **Run:** −0.176164 → −0.184994 (iteration 105, trust region collapsed, path 0.75, last rejects "no decrease" ×1). max|c − c₀| 4.2e−5 (void impossible, as registered). "E57 releases 2 [6]" (T1[J2]|E1/2).
+- **KKT (unrounded labelled copy, GAP 0.05; 2e−4 and 1.5e−4 agree):** 8 active, pg 4.0e−8, λ_c −1.1921, σ_min 0.0185, rank 9. All λ > 0: a KKT minimum.
+  - J2 group T1[J2]|E1/2, E1/2|A2, A2|T2[J3]: **0.0794786** each (equal to 3e−8 relative).
+  - J0 group **0.1580604** each. T1|E **0.0803527**. Σλ **0.95103**.
+  - Gaps at floor + 1.0e−4 (G3/2|G3/2 E1/2 +9.8e−5): the pin buffer. At 1e−4 the fit fails (pg 0.038), descriptive only.
+  - Next gaps: G3/2|G3/2 0.1428, E5/2|G3/2 0.1536.
+- **H123:** same face, three λ equal, so scored. 0.07948 ≥ 0.0649: "**f^−2-like (k ≥ 1.5)**". Local k 0.06 → 0.05 = ln(0.0794786/0.049343)/ln 1.2 = **2.61**.
+  - Not edge-sensitive. |c − c₀| 3.7e−6, so not c-sensitive.
+  - Series: 0.0438 / 0.04296 / 0.04934 / **0.07948** (k −0.09 → 0.48 → 2.61).
+- **Amendment 6 split (kktJ JJ 2 NEAR T2[J3], J2-group totals, 0.06 → 0.05):**
+
+  | Term | 0.06 | 0.05 | Change |
+  |---|---|---|---|
+  | dev | 0.1480 | 0.2384 | +0.0904 |
+  | T1 | 0.520 | 0.669 | **+0.148** |
+  | diagN | 0.823 | 0.885 | +0.062 |
+  | crossN | −1.933 | −1.883 | +0.051 |
+  | restT2 | 0.738 | 0.568 | **−0.170** |
+
+  - crossN/diagN = **−2.13** (≤ −1): the diag/cross cancellation weakened only slightly. The jump comes from T1 rising and from restT2 no longer compensating (it fell), as the reviewer anticipated. So the label is not "cancellation breaks".
+- **Secondary:**
+  - T1|E 0.08035 (constant k 0.0853, **linear k 0.0813**).
+  - J0 group 0.15806 (constant k 0.1605, **linear k 0.1584**). Both are within 1.2%/0.2% of the linear-k extrapolation.
+  - L at c₀: −0.184994 + (−1.1921)(−3.7e−6) = **−0.184990**. ΔL −0.00884 from N111 (Σλ average 0.892 × 0.01; expected −0.1848).
+- **Checks:** e49 (`n123_verify.json`, GAP 0.05, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 7.6e−12, min_gap 0.0500984, dev −0.1849941, eig vs e38 c3 6.4e−9, track_ok and band_ok True.
+  - J2 ω 1.4437 (N111 1.4443). The nearest other cluster is J3 at 1.5940 (0.150 away, closing from 0.18): no swap, but the margin is shrinking.
+- **Reading:**
+  - J2's J2-coupled group, flat from 0.10 to 0.06, turns sharply upward at 0.05 (×1.61 in one step, local k 2.6).
+  - The other two groups follow their linear-k extrapolations to about 1%. The surprise is confined to the group whose exponent was already rising.
+  - The diag/cross cancellation persists, so the growth is not its breakdown. It is T1's contribution growing while restT2 stops offsetting it.
+  - All three extrapolations underpredicted. With N119 (J1's J2 group collapsing ×8.3 down at 0.04), the J2-coupled groups are the least predictable part of the − faces at small gap.
