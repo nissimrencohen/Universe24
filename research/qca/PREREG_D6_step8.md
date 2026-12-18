@@ -7714,3 +7714,44 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   7. The c-corrected λ (Maxwell, ≈ −2e−3) is reported next to the raw value. Scoring uses raw.
   8. **Checks actually run:** e49 serialised with the n42 backup (as N124, whose e49 has now passed), and the J0 ω ordering (swap check).
 - **My predictions:** persists; continues; H132c (k-scored) **constant** side (my 16.017 ± 0.008 ⇒ k 2.0160; not graded); k drifting down. Launched.
+
+## N134 (own idea; prospective, sharp): J2's J2-coupled group at gap 0.02: which smooth law is nearest? J2 − 0.025 → 0.02, with e57
+- **Why.** J2-group λ 0.2533 / 0.3994 / **0.6537** at 0.035 / 0.03 / 0.025 (N133, certified). Local k 3.18 → 2.95 → 2.70, with declines −0.23 and −0.25.
+  - At 0.025, a + b/f² was 1.8% low and quadratic in 1/f² 1.0% high; the outcome sat 2.84e−3 above their midpoint (N133, graded).
+  - Not a reproduction: no J2 run below 0.025 exists.
+- **Run:** `N56_GAP=0.02 N36_OBJ=devc N36_DTARGET=-0.247 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G025_devcm133_14.json N36_SUFFIX=_G02_devcm134 N36_MAXIT=400 python e57_floor_release.py 2 +`.
+  - Start sha f153660357d6bb1f11b0e61d315558bae6fd385b45f50ceb8bcc43f9eb30f3fb. Start c 1.0e−5 above the pin (N133's c peak was 1.9e−5).
+  - Expected L at c₀ ≈ −0.2384 (projected Σλ(0.02) ≈ 3.95: J2 3 × 1.13, J0 4 × 0.099, T1|E 0.164; mean Σλ ≈ 3.29 over the step). DTARGET ≈ 0.009 below.
+- **References (J2-group per-gap λ at 0.02; k over 0.025 → 0.02 on nominal f, ratio 1.25):**
+  - k = 2: 1.0214. Log–log quadratic: 1.1164 (k 2.399). a + b/f², 2-point on 0.03 / 0.025: **1.1218** (k 2.420). Constant decline −0.25: 1.1293 (k 2.45). Quadratic in 1/f: 1.1440 (k 2.508). Quadratic in 1/f², 3-point: **1.1610** (k 2.574). Constant k 2.702: 1.1946.
+- **H134 (primary, in bins of k):** "holds/rises" k ≥ 2.702 (λ ≥ 1.1946); "keeps falling" 2.2 ≤ k < 2.702 ([1.0680, 1.1946)); "falls fast" 2.0 ≤ k < 2.2 ([1.0214, 1.0680)); "below f^−2" k < 2.
+  - Edge-sensitive if |k − edge| < 3e−3. "Keeps falling" is the likely bin; the sharp test is H134c.
+- **H134c (sharp co-primary):** nearest of a + b/f² **1.1218** vs quadratic in 1/f² **1.1610**. Midpoint 1.1414; graded within ±3e−3.
+- **H134b (face):** same 8 labels with equal J2-group λ (sanity, structural), classes as N133 amendment 5. The J0 group (0.1297, local k −0.65, falling faster) is reported. Release would need λ → 0 (projected ≈ 0.10).
+- **Descriptive:** N_net (min-norm), `gauge131_frozen.py` ensemble, P_X path derivatives N133 → N134, T1|E, Σλ, L at c₀.
+- **My prediction:** keeps falling; **λ 1.145 ± 0.020 (k ≈ 2.53)**; H134c **quadratic side** (by the backtest pattern at 0.025, the outcome sits about 2/3 of the way from a + b/f² to quadratic).
+- **Rules (as N133).** Void if max|c − c₀| > 1e−3. Certificate pg < 1e−6, λ ≥ −1e−6. "Target reached" → unscored.
+  - Polishing restart `_G02_devcm134p` (same command from the endpoint) if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `k2/lab3_frozen.py` 1f6ecf42…aa3; `k2/gauge131_frozen.py` d6109450…bdd5; kktJ.py and dec.py as used for N131/N133.
+
+## N133 result (`n36_2+_G025_devcm133.json`, e57): valid, certified KKT minimum on the same 8-label face. J2-group λ **0.6536863**, local k **2.702**: "**keeps falling**". My prediction (keeps falling, 0.656 ± 0.015, k ≈ 2.7) **met**; the reviewer's (0.648 ± 0.014) **met**. **H133c: graded** (2.84e−3 above the midpoint, on the quadratic side). My "quadratic side" is therefore not scored as a hit.
+- **Run:** −0.210803 → −0.222004 (iteration 125, trust region collapsed, last rejects "no decrease" ×2). max|c − c₀| **1.9e−5** (valid). "E57 releases 1 [7]".
+- **KKT (`lab3_frozen.py`, GAP 0.025; 2e−4 and 1.5e−4 agree):** 8 active, pg **2.3e−7**, λ_c −2.00747, σ_min 0.0129, rank 9. A KKT minimum, all λ > 0.
+  - J2 group T1[J2]|E1/2, E1/2|A2, A2|T2[J3] **0.6536863** each (equal to 3e−8). J0 group **0.1296551** each. T1|E **0.1398947**. Σλ 2.61957.
+  - Gaps at floor + 1e−4, except E1/2|A2 at +2.0e−5 and T1|E at +1e−7. At 1e−4 the fit fails (pg 0.039): descriptive.
+  - Next gaps: G3/2|G3/2 0.1530, E5/2|G3/2 0.1590.
+- **H133b:** persists (same 8 labels, equal J2-group λ).
+- **H133:** k = ln(0.6536863/0.3993833)/ln 1.2 = **2.7024** ∈ [2.5, 2.954): keeps falling. Not edge-sensitive.
+  - k series 3.29 → 3.18 → 2.95 → **2.70** (declines −0.11, −0.23, −0.25). From the actual gaps (0.0301 → 0.0251) k is 2.70 within 0.01 (descriptive).
+- **H133c:** a + b/f² 0.6417 vs quadratic in 1/f 0.6600, midpoint 0.65085. The outcome 0.65369 is +2.84e−3 from the midpoint, within ±3e−3: **graded**. Errors: a + b/f² −1.8%, quadratic +1.0%.
+- **Descriptive (min-norm, kktJ JJ 2 NEAR T2[J3]):**
+  - J2 group: diagN 2.4896, crossN −1.4197, **N_net +1.0699** (the reviewer projected ≈ +1.06). T1 1.2302, restT2 −0.3390. Identity 3λ − T1 − restT2 = 1.0699 checks.
+  - Ensemble (`gauge131_frozen.py`): cond ≤ 9 N_net 5–95% [0.994, 1.151], sd 0.047; cond ≤ 100 min 0.706. |P_null ∇N_net| 0.0036.
+  - P_X, N131 → N133: dev +2.240 (mean Σλ 2.262, −1%); T1 +1.168; diagN +3.062; crossN −1.898; restT2 −0.092; N_net +1.164.
+- **Secondary:** J0 group 0.12966 (local k **−0.65**: −0.17, −0.34, −0.65, its fall accelerating). T1|E 0.13989 (k 0.70).
+  - L at c₀: −0.222004 + (−2.00747)(−1.00e−5) = **−0.221983** (corrected expectation −0.2220).
+- **Checks:** e49 (`n133_verify.json`, GAP 0.025, CMIN 0.06, serialised; n42.json restored): checks_ok True; retract_move 0; min_gap 0.0250001; dev −0.2220036; eig vs e38 c3 9.5e−9; track_ok and band_ok True.
+- **Reading:**
+  - J2's J2-coupled group multiplier rose ×1.64. Its local exponent falls by a near-constant ≈ 0.25 per step, sitting between the a + b/f² (f^−2 approach) and quadratic-in-1/f extrapolations.
+  - The net cancellation term now dominates the identity (N_net ≈ 1.07 of 3λ = 1.96).
+  - The J0 group on this face is falling faster each step.
