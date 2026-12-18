@@ -7461,3 +7461,31 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - J3's − face holds to 0.04, and the mechanism factor keeps drifting slowly down (≈ −1.7% this step).
   - A J0-group gap (G3/2|E1/2) reached the floor with zero multiplier, and the optimizer pin-cycled on it, which left the certificate marginal.
   - Not scored. A polishing restart would be a new pre-registered run.
+
+## N130 (own idea; prospective): does a J0-group gap bind on J3's − face at gap 0.035, and does F̄ keep drifting? J3 − 0.04 → 0.035, with e57
+- **Why.**
+  - On J3's − face the J0-group gap G3/2|E1/2 sat 0 / 1.0e−3 / 2.2e−3 / **0 (touching, λ ≈ 1e−9)** above the floor at 0.08 / 0.06 / 0.05 / 0.04, and e57 pin-cycled on it (N127).
+  - E1/2|T2 sits 3.6e−3 above the floor. G3/2→T2 span − 2f: 0 / 0.0051 / 0.0020 / 0.0029 / 0.0036.
+  - Does the face change at 0.035, with G3/2|E1/2 binding with a real multiplier?
+  - The J2-group factor F̄ (1.751 / 1.725 / 1.689 / ≈ 1.66, last uncertified) is the slowest-drifting amplitude in the series: does it level off?
+  - No J3 run below 0.04 exists.
+- **Run.** `N56_GAP=0.035 N36_OBJ=devc N36_DTARGET=-0.335 N36_C0=0.11405808 N36_START=n8_n36_3+_G04_devcm127_14.json N36_SUFFIX=_G035_devcm130 N36_MAXIT=400 python e57_floor_release.py 3 +`.
+  - Start sha 204baba9e95637aa911539f939c56d6f501c97f41f86d619704cdd0b4e6eac63 (N127's uncertified endpoint, a feasible start). Start c 4.2e−5 above the pin.
+  - Expected L(0.035) ≈ −0.321. Start residual ≈ (0.055, 1.7e−3). Balance c peak ≈ 1.5e−4. The code bound (1.4e−3) is not structural; P(void) ≈ 2%.
+  - **One scored polishing restart is pre-declared** if 1e−6 < pg ≤ 1e−4 (same settings, from the endpoint, suffix `_G035_devcm130p`).
+  - On a void: one rerun with DTARGET −0.325.
+- **H130a (primary, face, three-way, as N117/N127):**
+  - "**binds**": G3/2|E1/2 or E1/2|T2 at the floor (within 2e−4) with λ ≥ 0.01.
+  - "**touches**": at the floor with |λ| < 0.01.
+  - "**clear**": both > floor + 2e−4.
+  - Plus "other face change" (T1|E, A1|G3/2, T2[J3]|E or E|E5/2 with λ ≥ 0.01).
+  - **My prediction: binds.**
+- **H130b (co-primary), F̄(0.035) from dec.py row T1[J2], scored only if the J2 group is intact (three binding, equal to 1e−3 relative):**
+  - "**drift continues**" < 1.657.
+  - "**levels off**" ≥ 1.657 (1.657 is the midpoint between constant 1.663 and the two-point drift 1.6505).
+  - Graded within ±0.003, or if F̄(κ′(Δ_N)) and F̄(κ′(3f)) differ by > 0.003.
+  - References: linear fit in f (4 points) 1.657; in 1/f 1.634. Corresponding per-gap λ (q ≈ 0.01573, κ′(0.105) = 90.79): 2.375 / 2.357 / 2.342; constant k 1.92 → 2.337.
+  - **My prediction: drift continues.**
+- **Secondary:** E|T2[J1] (constant k 2.05 → 2.19); kktJ split; Σλ; L at c₀; e57 release count (pin cycling); J3 ω margin.
+- **Rules (as N127, plus the polishing restart).** Void if max|c − c₀| > 1e−3. Certificate pg < 1e−6, λ ≥ −1e−6. A wrong-sign active gap (λ < −1e−3) → "stuck". "Target reached" → uncertified. e49 at GAP 0.035, serialised, n42.json backup.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
