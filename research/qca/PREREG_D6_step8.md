@@ -6743,3 +6743,41 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   prediction: stall escaped** (the four-group multipliers already match N113, so N116 looks like a stall).
 - **Rules (as N116).** Void if max|c − c₀| > 1e−3 (c₀ 0.11267586; final). KKT certificate pg < 1e−6 with correct signs.
   e49 at GAP 0.05. Frozen: e48 b38ab0f6…4255; e54 b160011e…0e81; e56 76f4c79a…4131; e32 47f02d67…bd0; start cc2783ca0abba41ef628aefe89b914c60954fc1b377df0472f95771d1e2e5ed4.
+
+## Review of N120 / diagnosis of N116 (fresh reviewer): **implementation error in e32 `trial()`**; N116 is not a minimum; N120 as registered would re-stall
+- **Diagnosis (read-only; scripts in the session scratchpad):** the gap function is smooth at N116's endpoint (no
+  label crossing; Jacobian stable to 2e−7). The wrong-sign λ (−0.3131) is robust to the KKT threshold (1.5e−4–3e−4);
+  no subset of the near-floor gaps with λ ≥ 0 is stationary (best residual 2.3e−2). A feasible descent exists and was
+  checked through the retraction: holding c and the four J0-face gaps, dev falls at slope −0.0232 while T2[J3]|E rises
+  (0.0507 at t = 1e−2). **Cause:** `trial()` pins, in round 1, every gap that the *unconstrained* step pushes below
+  floor + 1e−4 and lowers, and never releases a pin; the unconstrained step lowers T2[J3]|E at every radius, so it can
+  never leave. Pins also freeze gaps at their current value (E1/2|T2 sat at floor + 1.000e−4 exactly, held by the pin
+  threshold, not the floor). My N116 reading ("a pure cannot-release artefact is not obvious") was **wrong**; the
+  "four multipliers match N113" comparison is partly an artefact of the 2e−4 band. Replaying `trial()` at N116's
+  endpoint with C0 offsets 0, ±2e−4, ±5e−4 and radii 1e−3 / 1e−5 pins the same five gaps: **N120 would re-stall**.
+- **Logged as an implementation error (our code, e32 `trial()`).** N116 relabelled **"uncertified: optimizer artefact,
+  not a minimum"**. Past certified runs are not affected in sign (their pinned gaps have λ > 0), but gaps frozen at
+  floor + 1e−4 bias levels by ≈ λ·1e−4 (the known "pin buffer"; N113's offsets ≤ 3e−6).
+- **N120 as registered is withdrawn (not run).** It is replaced by a rerun with a reviewed pin-release fix (below).
+- **Fix written (pending review):** `experiments/e57_floor_release.py` = e56 plus a wrapper around `e32.trial` (e32
+  stays frozen): after e32's pin loop, each pin is tentatively dropped and the drop kept if the step without it leaves
+  that gap's linearized value ≥ its current value, pushes no other unpinned gap below floor + 1e−4 while lowering it,
+  and predicts at least the same decrease; repeated until no pin drops. Release events are counted and printed.
+
+## N117 / N119 interrupted (not our code): the container restarted at ≈ 00:35Z on 2026-12-18 and killed both runs mid-way
+- Partial logs kept as `*_killed.log` (not read for results). Both relaunched at 00:35:41Z with the registered
+  commands unchanged (deterministic restarts from the same start files); predictions and amendments unchanged.
+
+## N118 result (`n36_0+_G04_devc118.json`): valid; KKT maximum with T1|E the only binding gap. **H118 "persists"** (U 0.089221) and co-primary λ_T1E **0.03159**, the **middle bin** as predicted (linear continuation 0.0316)
+- **Run:** 0.087921 → 0.089223 (iteration 167, trust region collapsed, path 0.225, last rejects "no decrease" ×2); max =
+  end. max|c − c₀| 1.1e−5 (valid). No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.04):** at 2e−4, 1 active, **T1|E at 0.0401 (floor + 1e−4), λ −0.031588**;
+  projected gradient 8.9e−9; λ_c −0.1890; a KKT maximum (λ ≤ 0). At 1e−4: 0 active, pg 0.012 (pin buffer: T1|E at
+  floor + 1.000e−4; level uncertainty λ·1e−4 ≈ 3e−6). Next gaps 0.1001 (G3/2|T1[J2]), 0.1005 (T2[J1]|E5/2), 0.1237.
+- **Score:** U c-corrected = 0.0892229 + (−0.18901)(0.11302161 − 0.11301246) = **0.089221** (prediction 0.08922);
+  in [0.0890, 0.0895] with |λ| ∈ [0.025, 0.040] and T1|E the only binding gap: **persists (in band)**. Co-primary
+  |λ_T1E| 0.03159 ∈ [0.0312, 0.0330]: **middle bin** (linear 0.0316); my prediction met (declared low-information).
+- **Contrast:** from 0.08 to 0.04 the + maximum rose by **0.0013** while the − level fell by **0.493** (N115,
+  descriptive/uncertified): ratio ≈ 1 : 380. Claim as narrowed: J0's + maximum is limited by a gap not adjacent to J0
+  (T1|E), whose multiplier decays linearly.
+- **Checks:** e49 pending (run after the active jobs, serialised). J0 ω −2.3032 (N105 −2.30408): no swap.

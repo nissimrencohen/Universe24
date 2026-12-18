@@ -1244,6 +1244,11 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   predicted (low news). The reviewer-registered lever decomposition hit all components prospectively: Δ_N 0.1534
   (band 0.150–0.157), lever 0.445 (0.44–0.45), λ/|dκ_N/dg| 0.134 (≈ 0.132). Unpredicted: the J2-coupled group now falls
   (0.529 → 0.420, local exponent −1.26). J0 group k 2.41. L −0.7255.
+- **N116 (J0 − direct 0.15 → 0.05): implementation error, not a result.** It stopped at a non-minimum with T2[J3]|E
+  pinned at the floor (wrong-sign λ −0.313) because e32 `trial()` never releases a pin that the unconstrained step
+  lowers; a feasible descent was verified. Path independence at 0.05 is untested until a fixed optimizer reruns it.
+- **N118 (J0 + at gap 0.04):** the + maximum moved only +0.0013 from 0.08 (U 0.08922 as predicted), held by the
+  non-adjacent T1|E with a linearly decaying multiplier (0.0316): versus −0.49 on the − side (descriptive).
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
