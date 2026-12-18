@@ -7182,3 +7182,26 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   8. c-peak projection lowered to 2–5e−4 per stage.
   9. **Sharper co-primary registered:** the local exponent k(0.04 → 0.03) = ln(λ(0.03)/6.20682)/ln(4/3). Below 2.0155 is the "a + b/f² side"; at or above is the "constant-k side". Edge band ±0.002 is graded. The 0.04 anchor is N115 (uncertified by 3%), as disclosed.
 - **My prediction is unchanged** (11.06 ± 0.02, a + b/f² side), registered before the review and now against both backtests. Stage A launched.
+- **Review of N125 (fresh reviewer, read-only): go with amendments.**
+  - **Checks:**
+    - Shas match. Arithmetic reproduced: zeros 0.0386 and 0.03901; constant k 6.949 and 3.672; Σλ 31.47; L ≈ −1.0475 (trapezoid, slight overestimate).
+    - Target-reached risk ≈ 2% (needs a J0-group local k ≈ 4.4).
+    - Void ≈ 2%: balance model c − C0 ≈ −(d − T)·λ_c/1600, exact for N119. Peak 3.7–4.3e−4, ≤ 5.7e−4 with the ×1.34 overshoot. The start offset points the same way and adds nothing.
+    - The real cost of the small end margin (d − T ≈ 0.02) is a higher chance of an uncertified collapse.
+  - **e57:** the release loop can lift the group. But the gaps start at 0.040 and approach the new floor from above, so they may never pin; e57 then only guards against overshoot. No "stuck" mode exists: a pinned group gap has λ = 0 exactly.
+  - **Structure, verified:** moving E1/2 or A2 alone, at fixed c and other gaps, changes dev by ≤ 2e−9 at N119 and at two generic points (dec.py: zero weight to J1).
+    - So the group is **one span constraint T1[J2] → T2[J3] plus two flat interior positions**. The three λ are equal by construction.
+    - "Partial" is physically the same as "released"; the split is path-dependent (cf. N121).
+  - **Mechanism (kktJ, group totals):**
+    - At 0.08 / 0.06 / 0.05 / 0.04: 3λ = 1.603 / 1.588 / 1.261 / 0.152. Group dκ_N −4.96 / −1.42 / +2.95 / +12.57. Lever +0.23 / +0.04 / −0.07 / −0.23.
+    - With κ′ ≈ −64, the zero crossing is ≈ 0.039. Forced on the floor, λ(0.035) ≈ −0.3 per gap.
+  - **Holes:** in-band λ in [−1e−3, −1e−6) had no class; "mean λ" is redundant.
+  - **Reviewer's prediction:** released. Span lift ≈ 0.005–0.015, J0 group 6.9–7.1, T1|E 3.6–3.7, L ≈ −1.046 ± 0.004. Priors: released 65%, partial 20% (physically released), near release 5%, touches 3%, rebounds 1%, other 6%.
+- **Amendments adopted (all six, before launch).**
+  1. **H125 scores the span.** "Released" if the span T1[J2] → T2[J3] exceeds 3·floor + 2e−4 and every in-band group gap has |λ| < 1e−3. The per-gap split and "partial" are descriptive (flatness ≤ 2e−9). The binding classes (touches / near release / rebounds) use the common per-gap λ with the span at 3·floor (within 2e−4).
+  2. New class "**marginal sign**": an in-band λ in [−1e−3, −1e−6), descriptive.
+  3. e57 rationale corrected: it guards against overshoot. Releases of group labels are logged separately.
+  4. c peak band 3.7–5.7e−4; the start offset is in the same direction (no added peak).
+  5. Reviewer's mechanism projection registered as descriptive: crossing ≈ 0.039, forced λ(0.035) ≈ −0.3 per gap.
+  6. Small end margin (d − T ≈ 0.02) noted as the main uncertified risk. DTARGET −1.07 is kept; −1.06 on the void rerun.
+- **My prediction (unchanged):** released. Launched.
