@@ -7942,3 +7942,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. If E1/2|A2 binds with relative λ in (1e−6, 0.01): graded. ≥ 0.01: face change.
   6. **Conditional follow-up, not scored in N137:** a run at 0.0225 if the face changes. Models there: 2.01056 / 2.01226 / 2.01416.
 - **My predictions (unchanged):** persists; trend nearest (k 2.0115). Launched.
+
+## N138 (own idea; prospective): on J2's − face at gap 0.0175, how far has the J0 group fallen, and does the J2 exponent keep dropping? J2 − 0.02 → 0.0175, from N134, with e57
+- **Why.** On J2's face the J0-group multiplier falls with roughly doubling drops (0.1538 / 0.1459 / 0.1297 / **0.0949** at 0.035 / 0.03 / 0.025 / 0.02). Meanwhile the J2-group exponent falls faster than every smooth law (k 2.95 / 2.70 / 2.38).
+  - N136 (running, 0.025 → 0.015 directly) asks whether the J0 group has released by 0.015. N138 adds the intermediate point on a different path (from N134), so the approach to release can be mapped.
+  - Not a reproduction: no J2 run at 0.0175 exists. The bins below are frozen before N136's result is read.
+- **Run:** `N56_GAP=0.0175 N36_OBJ=devc N36_DTARGET=-0.256 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G02_devcm134_14.json N36_SUFFIX=_G0175_devcm138 N36_MAXIT=400 python e57_floor_release.py 2 +`.
+  - Start sha 2eddfc97cf4ea64f323813d81cb192898fc1edddb239209c1e16793687ea6f2e.
+  - Expected L at c₀ ≈ −0.2488 (mean Σλ ≈ 4.39 over the step: projected Σλ(0.0175) ≈ 4.90). DTARGET ≈ 0.007 below.
+  - J2-face c peaks have been ≤ 7.5e−5.
+- **H138a (primary, J0 group at 0.0175; the span definitions of N136 amendment 1):**
+  - "**bound, strong**" λ_J0 ≥ 0.05.
+  - "**bound, weakening**" 0.01 ≤ λ_J0 < 0.05.
+  - "**weak or at threshold**" all four at the floor with λ_J0 < 0.01.
+  - "**released**" S − 4g > 8e−4, or λ_J0 = 0 at the certificate.
+  - Edge-sensitive within 2e−3 of 0.05 and 0.01.
+  - **My prediction:** bound, strong, **λ_J0 ≈ 0.064 ± 0.015** (drops doubling per 0.005; the half-step drop ≈ 0.031).
+- **H138b (co-primary, J2-group local k over 0.02 → 0.0175, ratio 8/7):**
+  - "**holds**" k ≥ 2.381 (λ ≥ 1.5283).
+  - "**keeps falling**" 2.0 ≤ k < 2.381 ([1.4525, 1.5283)).
+  - "**below f^−2**" k < 2.0.
+  - Edge-sensitive within 3e−3 in k. Scored even if the J0 group releases, unless the J2 group itself changes.
+  - **My prediction:** keeps falling, **k ≈ 2.2 (λ ≈ 1.492)**.
+- **Descriptive:** N_net (min-norm), the gauge ensemble with the J2 group selected by label (the index-matched copy or an equivalent, disclosed), T1|E, Σλ, L at c₀, and once N136 is done, the J0 trajectory 0.02 / 0.0175 / 0.015.
+- **Rules (as N134).** Void if max|c − c₀| > 1e−3; on a void, one scored restart from the voided endpoint (same pin and DTARGET, suffix `_G0175_devcm138r`). Certificate pg < 1e−6, λ ≥ −1e−6. "Target reached" → unscored. Scoring by label.
+  - Polishing restart `_G0175_devcm138p` if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
+- **Frozen:** as N134; plus `gauge134_idx567.py` sha ed2aa98f…706a (label-matched copy; it will be re-checked against kktJ's group indices before use).
