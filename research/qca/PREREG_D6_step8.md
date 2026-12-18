@@ -8474,3 +8474,20 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** J2-group λ; T1|E; Σλ; dev_corr (penalty identity); release count; e49 at 0.016 (if certified).
 - **My prediction:** **released** (P 0.55; the 0.015 release was large and still opening, which suggests the onset is well above 0.015), bound 0.35 (then λ_J0 ≈ 0.02, "accelerating"), other 0.10.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*146*` outputs or checkpoints exist.
+- **Review of N146 (fresh reviewer, read-only): go with amendments.**
+  - **Arithmetic** reproduces. Fits the text left out: quadratic in g on all 4 points 0.041; linear in 1/g 0.046.
+    - Every smooth fit reaches λ_J0 = 0 only below 0.015 (0.0130–0.0150), so a continuous λ → 0 cannot explain the release at 0.015.
+    - L(0.016) −0.2564 to −0.2568 (forward from N138 or back from N142). DTARGET is unreachable. A void is impossible (‖r₀‖ ≈ 0.0187, bound 4.7e−4).
+  - **Chain** correct; shas match; no `*146*` files.
+  - **Span history (hist T_omega):** in N136/N142 the span excess never closed (minima 2.2e−3 / 5.1e−3), then crept up while dev_corr fell. N138's bound face sits at ≈ 4.0e−4.
+  - **The real confound runs the other way:** a 0.016 run starts at excess ≈ 6.4e−3 (N138's span against the lower floor). If it is still closing slowly at maxit, it would pass the last-50 rule and score "released" spuriously.
+  - **Release estimate:** N142's excess ≥ 6.46e−3 and rising, with span slopes −2 to 1.4, puts g* ≈ 0.0161–0.0175. But a first-order or basin effect could leave a bound local minimum reachable from N138.
+  - **Weak cannot be resolved** under marginal certification (δλ up to 0.003). H146b has no edge band, and the 1/g fit (0.0307) sits 3e−4 from the 0.031 edge.
+  - **Reviewer's prediction:** released 0.50, bound 0.35 (λ_J0 0.028 ± 0.008, accelerating), other 0.15.
+- **Amendments adopted (all five, before launch, 20:54 UTC):**
+  1. **"Released"** additionally requires, over the last 100 accepted iterates: S − 4g at the end ≥ its value 100 iterates earlier (opening, not closing), and dev_corr decreasing.
+  2. **At a released endpoint,** the J0-group gaps still on the floor must have |λ| < 1e−4 at lab3 thresholds 2e−4 and 1.5e−4; otherwise "partial release / other".
+  3. **"Bound"** requires λ_J0 − δλ ≥ 0.01 (δλ = pg/σ_min). "Weak" and "at threshold" require full certification (pg < 1e−6).
+  4. **H146b edge band** ±1e−3.
+  5. **Stated limit:** "released" shows only that the N138 start is captured by the released branch at 0.016. It does not prove the bound face ceases to be stationary there.
+- **My prediction (unchanged):** released 0.55, bound 0.35 (λ_J0 ≈ 0.02, accelerating), other 0.10. Launched.
