@@ -8437,3 +8437,21 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. **Correction:** E|T2[J1]'s effective-span series is 1.941 → 1.833 (1.935 was nominal).
   5. The 0.05/0.03-pair references (1.9593 / 1.9710 / 1.9801) are reported descriptively.
 - **My prediction (unchanged):** k_eff 1.9765 ± 0.003; trend 0.50, constant 0.40, a + b/f² 0.10. Launched.
+
+## N142 result (`n36_2+_G015_devcm142.json`, e57 via `ckpt_run.py`): valid, **not converged → H142a and H142b unscored**. Descriptively, the J0 group **released on this path too**, further than N136, and N136 is shown to be unconverged.
+- **Run:** dev −0.248784 → −0.2625182 at maxit (400). "E57 releases 246 [4, 10, 11, 12]" (pin cycling). max|c − c₀| **2.85e−5** (valid; a void was impossible).
+  - dev still falling: −1.0e−6 over the last 100 iterations, which fails amendment 2's < 2e−7 eligibility for H142b. N136p was −6.7e−8.
+- **KKT (lab3, GAP 0.015; 2e−4 and 1.5e−4 agree):** pg **1.65e−4**, above the 1e−4 polishing band, so no polishing restart was eligible and the endpoint is uncertified. λ_c −2.848; rank 7. At 1e−4 the fit fails (pg 0.038).
+- **Descriptive:**
+  - **J0 group (labels):** T1[J0]|A1 0.0156731 (+6.7e−4), A1|G3/2 0.0150164, G3/2|E1/2 0.0150110, E1/2|T2 **0.0207570** (+5.76e−3). Multipliers on the floor gaps −2.8e−8 / −1.4e−7 (≈ 0).
+  - **Span excess S − 4g = 6.46e−3**, against N136p's 3.36e−3: released, by span, on both paths.
+  - **J2 group** 2.062054 / 2.062050 / 2.062048 (equal to 3e−6), against N136p's 2.019157 (+2.1%). T1|E 0.19000.
+  - **dev_corr (penalty-identity λ_c):** N142 **−0.2624550**, N136p −0.2624387. N142 is lower by 1.63e−5 and still descending.
+    - By amendment 6's sign reading, **N136 was unconverged**; this is not evidence for two minima. Both runs drift along the same released branch (span opening, J2 λ rising) under pin cycling.
+- **Predictions:**
+  - Mine: H142a "released", descriptively consistent but unscored; H142b "same", unscored (the endpoints differ, but neither is stationary).
+  - Reviewer's: H142a released 0.55, consistent; H142b unscored 0.10, which is what happened.
+- **Reading:**
+  - The release of J2's J0 group by gap 0.015 is robust to the path: both a one-step and a short-step approach release it, against all smooth extrapolations of the certified path, which projected it still bound.
+  - The released configuration is not reached within 400 e57 iterations. N136's J2 λ (2.019) and its descriptive k (2.208) are lower bounds on a still-moving value: N142 gives k(0.025 → 0.015) = 2.249 descriptively.
+  - e57's pin cycling on the degenerate J0 span blocks certification here.

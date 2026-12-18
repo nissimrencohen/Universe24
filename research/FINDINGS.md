@@ -1298,6 +1298,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N143 (J3, gap 0.03; fully certified, pg 4.9e−7): J3's face exponent keeps rising below 2, decelerating.** On the effective span (pin buffer corrected), k_eff 1.9055 / 1.9444 / 1.9669 / 1.9741 (0.06 → 0.03): increments shrinking fast, consistent with leveling off below 2, a mirror of J0's approach from above. J2-group λ 3.1797592; E|T2[J1] 2.86389 with local k falling (1.935 → 1.833). My prediction (1.980 ± 0.010) and the reviewer's (1.981 ± 0.010) met.
 
+- **N142 (J2, gap 0.015, short step from certified N138): released again, not converged; unscored.** Span excess 6.46e−3 (N136p 3.36e−3), J0 λ ≈ 0, pin cycling (246 releases), pg 1.65e−4, dev still falling. dev_corr is 1.6e−5 below N136p's, so N136 was unconverged (one released branch, not two minima). The J0 release at 0.015 is path-robust, against every smooth extrapolation of the certified path. J2 λ 2.062 (+2.1% vs N136), so k(0.025 → 0.015) ≥ 2.249 descriptively.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
