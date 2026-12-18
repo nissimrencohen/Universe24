@@ -6979,3 +6979,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction: accelerating (≈ 0.059).**
 - **Rules (as N111/N121).** KKT minimum certificate (pg < 1e−6, all λ ≥ −1e−6); a marginal result is descriptive. Wrong-sign active gap → "stuck" (report). e49 at GAP 0.05, serialised, n42.json backup. J2 swap check against N111's J2 ω (1.4443).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14e; dec.py ca3134a6…e311.
+- **Review (fresh reviewer, before launch): go with amendments.**
+  - Shas match. Output names are free. Arithmetic reproduced: constant k 0.05387, linear k 1.0048 → 0.05927, f^−2 0.07106.
+  - Void-impossible bound confirmed: |c − c₀| ≤ 3.46e−4, start c = c₀ exactly. Face risk negligible: next gaps are G3/2|G3/2 0.141 and E5/2|G3/2 0.152, and the smallest λ is 0.049.
+  - **Upper edge misprinted** (k = 1.5 → 0.06490). Lower edge 0.0510 has no stated basis.
+  - **Mechanism (kktJ, 0.10/0.08/0.06), J2-group response:** T1 0.171 / 0.306 / 0.520; diagN 0.685 / 0.751 / 0.823; crossN −1.531 / −1.789 / −1.933; restT2 0.806 / 0.861 / 0.738.
+    - The 0.08 → 0.06 rise came from T1. The diag/cross ratio barely moved. The leading 1/f terms of T1 and total T2 cancel.
+    - So the top bin is not specific to "cancellation breaks".
+  - e57 vs e56 is not a confound for the endpoint (N120r).
+  - **Reviewer's prediction:** 0.057 ± 0.004 (models 0.0533–0.0615). Priors: slowing 0.10, constant k 0.38, accelerating 0.42, top 0.10.
+- **Amendments adopted (all eight, before launch).**
+  1. **Bins:**
+     - "slowing" < **0.0516** (the flat / constant-k midpoint).
+     - "constant k" [0.0516, 0.0565).
+     - "accelerating" [0.0565, **0.0649**).
+     - Top bin ≥ 0.0649.
+  2. "Edge-sensitive" if within **3e−4** of an edge.
+  3. **No per-group c-correction.** Raw λ are scored. If |c − c₀| at the endpoint implies a shift of ≥ 0.6·|c − c₀| across an edge, flag "c-sensitive". The 0.6/gap split is the reviewer's, unverified.
+  4. **New classes:**
+     - Same face but J2-group λ unequal (> 1e−4 relative) → "**symmetry-broken**", descriptive.
+     - A new weakly active gap (1e−6 < λ < 0.01) is reported and is not a face change.
+     - "Cross-face" only for a new binding label or a lost one.
+  5. "**Target reached**" (dev ≤ −0.19 + 1e−4) → uncertified. Outcome order: other wall → non-KKT collapse → maxit → target reached → cross-face → symmetry-broken → H123.
+  6. Top bin renamed "**f^−2-like (k ≥ 1.5)**". "Cancellation breaks" is stated only if crossN/diagN > −1 as well. The kktJ split (T1, diagN, crossN, restT2) is reported.
+  7. kktJ.py frozen at c22ad6a3221af73ffca1525e3ed33c2ff49f92b6a7c6e895b55c94468b591993.
+  8. N95's 0.10 point sits 4.2e−4 away in c, which moves the linear-k prediction by about ±4e−4 (noted).
+- **My prediction (unchanged):** accelerating (≈ 0.059). Launched with e57 on the free core.
