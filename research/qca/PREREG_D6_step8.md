@@ -7381,3 +7381,10 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My predictions:** H129 **still steepening**; H129b **weakening continues** (≈ −1.3).
 - **Rules (as N126).** KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck". Outcome order as N126. e49 at GAP 0.035, serialised, n42.json backup.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
+- **N124 stage A result (descriptive, gap 0.035; `n36_0+_G035_devcm124a.json`).**
+  - **Run:** −0.879433 → **−1.021417** (iteration 117, trust region collapsed, path 1.41). max|c − c₀| **8.02e−4** at iteration 9: valid, but about twice the reviewer's 3–4e−4 projection. "E57 releases 0".
+  - **KKT (labelled copy, GAP 0.035; 2e−4, 1.5e−4 and 1e−4 agree):** four-equal face T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 at **8.127072** each. G3/2|G3/2 at 0.0351 with λ 1e−8 (weakly active, as before). pg 7.8e−8, λ_c 2.2831, σ_min 0.0389. A certified minimum.
+  - Next gaps: E1/2|A2 0.0678, E5/2|G3/2 0.0757, T2[J1]|E5/2 0.0919.
+  - Descriptive comparison (no scoring at 0.035): a + b/f² 8.110–8.119; constant k 2.023 **8.131**. 8.127 lies on the constant-k side, as in the reviewer's backtests.
+  - L at c₀: −1.021417 + 2.2831·(0.11223692 − 0.11218186) = **−1.021291** (a + b/f² envelope −1.0212).
+  - Stage B launched as registered. Given stage A's 8.0e−4 peak, the pre-declared void rerun (DTARGET −1.23, `_G03_devcm124r`) may be needed.
