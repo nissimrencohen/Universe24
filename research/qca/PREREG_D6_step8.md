@@ -6951,3 +6951,31 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The two endpoints are different points (|Δp| 0.38) on what looks like a degenerate minimum set. They differ at about 1e−4 in the other clusters' axial a+b, partly from their different pin c.
   - The J0 − level at 0.05 is path-independent in L (N116's apparent path dependence was our optimizer bug). Point identity is not shown.
   - My prediction ("replicates") is met in substance but fails the registered identity bar, so it is scored graded.
+
+## N123 (own idea; prospective): does J2's J2-coupled group keep accelerating? J2 − at gap 0.05, with e57
+- **Why.**
+  - On J2's − face (8 labels), the three groups move differently as the floor falls 0.10 → 0.08 → 0.06:
+    - T1|E: 0.0297 / 0.043603 / 0.06577 (local k 1.72 → 1.43, falling).
+    - J2 group (T1[J2]|E1/2, E1/2|A2, A2|T2[J3]; a 3f span to T2[J3]): 0.0438 / 0.042958 / 0.049343 (k −0.09 → **+0.48**, rising).
+    - J0 group: 0.1380 / 0.146584 / 0.154927 (k 0.27 → 0.19, falling).
+  - The J2 group is the only one whose exponent is rising. It is held near flat by the T2[J3] diag/cross cancellation (crossN/diagN −2.38 → −2.35). Does the rise continue (cancellation eroding), stall, or jump to the f^−2 behaviour of an uncancelled n·f spacer?
+  - Not a reproduction: no J2 run below 0.06 exists.
+- **Run.** `N56_GAP=0.05 N36_OBJ=devc N36_DTARGET=-0.19 N36_START=n8_n36_2+_G06_devcm111_14.json N36_SUFFIX=_G05_devcm123 N36_MAXIT=400 python e57_floor_release.py 2 +` → `n36_2+_G05_devcm123.json`.
+  - c₀ = N111's end c, 0.11381180334056562. Start sha bb85ffe477b63981b00db991171d3f097c3b8e9eb8d71f2f2db68b3136c2f774.
+  - Expected L(0.05) ≈ −0.1848. The start residual is (−0.1761 + 0.19, 0), so |c − c₀| < 0.014/40 = 3.5e−4: a void is impossible by construction.
+- **Predictions (J2-group per-gap λ at 0.05, step ratio 1.2):**
+  - Constant k 0.48 → **0.0539**.
+  - k linear in ln f_mid (→ 1.005) → **0.0593**.
+  - Cancellation fully broken (~f^−2, ×1.44) → **0.0711**.
+  - Σλ under the first two: 0.888 and 0.892. Σλ is not discriminating, so it is reported only.
+- **H123 (primary), on the mean J2-group λ (raw, 2e−4; c-corrected per group if |c − c₀| > 1e−4):**
+  - "**slowing**" < 0.0510 (k < 0.18).
+  - "**constant k**" [0.0510, 0.0565).
+  - "**accelerating**" [0.0565, 0.0648).
+  - "**cancellation breaks**" ≥ 0.0648.
+  - "Edge-sensitive" if within 0.001 of an edge.
+  - Scored only on N111's 8-label face (binding: gap ≤ floor + 1.5e−4, λ ≥ 0.01 at 2e−4, pg < 1e−6), with the three J2-group λ equal to 1e−4 relative. Otherwise "cross-face", reported with the full active set and per-group λ, and not scored.
+- **Secondary (descriptive):** T1|E and J0-group λ against their constant-k (0.0853, 0.1605) and linear-k (0.0813, 0.1584) values; Σλ; kktJ.py (JJ 2, NEAR T2[J3]) crossN/diagN for the J2 group; e57 releases.
+- **My prediction: accelerating (≈ 0.059).**
+- **Rules (as N111/N121).** KKT minimum certificate (pg < 1e−6, all λ ≥ −1e−6); a marginal result is descriptive. Wrong-sign active gap → "stuck" (report). e49 at GAP 0.05, serialised, n42.json backup. J2 swap check against N111's J2 ω (1.4443).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14e; dec.py ca3134a6…e311.
