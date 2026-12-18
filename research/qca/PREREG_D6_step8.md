@@ -7130,3 +7130,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The other two groups follow their linear-k extrapolations to about 1%. The surprise is confined to the group whose exponent was already rising.
   - The diag/cross cancellation persists, so the growth is not its breakdown. It is T1's contribution growing while restT2 stops offsetting it.
   - All three extrapolations underpredicted. With N119 (J1's J2 group collapsing ×8.3 down at 0.04), the J2-coupled groups are the least predictable part of the − faces at small gap.
+
+## N126 (own idea; prospective, from N123's jump): what does J2's J2-coupled group do at gap 0.04? J2 − 0.05 → 0.04, with e57
+- **Why.**
+  - J2's J2-group per-gap λ is 0.0438 / 0.04296 / 0.04934 / 0.07948 at 0.10 / 0.08 / 0.06 / 0.05 (local k −0.09, 0.48, 2.61). The T1|E and J0 groups follow linear-k extrapolations to about 1%.
+  - J1's J2 group went up, flat, then crashed ×8.3 at 0.04 (N119). J2's went flat, then jumped. Does it keep steepening, settle near constant k, or reverse?
+  - The swap margin is also closing: J2 ω to J3 is 0.18 → 0.150.
+  - No J2 run below 0.05 exists.
+- **Run.** `N56_GAP=0.04 N36_OBJ=devc N36_DTARGET=-0.205 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G05_devcm123_14.json N36_SUFFIX=_G04_devcm126 N36_MAXIT=400 python e57_floor_release.py 2 +`.
+  - Start sha 86a6faff53d7c4be351ae76d2d90807aaa0f4cbf08c740f3e0fc62ed42677069 (start c 0.11381553, 3.7e−6 above the series pin).
+  - Expected L(0.04) ≈ −0.196 to −0.197. The start residual is (−0.18499 + 0.205, 4e−4), so |c − c₀| < 0.0201/40 = **5.0e−4**: a void is impossible by construction.
+  - "Target reached" needs Σλ̄ ≥ 2.0 over the step (registered as one-sided "steeper", uncertified).
+- **Predictions (J2-group per-gap λ at 0.04, step ratio 1.25):** f^−2 (×1.5625) **0.1242**; constant k 2.61 **0.1424**; k linear in ln f_mid (→ 4.45) **0.2148**. T1|E constant k 0.1027; J0 group 0.1620.
+- **H126 (primary), mean J2-group λ (raw, 2e−4):**
+  - "**reverses**" < 0.0795 (below its 0.05 value).
+  - "**f^−2 or slower**" [0.0795, 0.1330).
+  - "**constant k**" [0.1330, 0.1749).
+  - "**still steepening**" ≥ 0.1749.
+  - Edges are geometric midpoints. "Edge-sensitive" within 3e−4.
+  - Scored only on N111's 8-label face with the three λ equal to 1e−4 relative. Otherwise:
+    - "symmetry-broken" (same face, unequal λ), descriptive.
+    - "cross-face" (a label gained or lost), reported and unscored.
+    - "released" (any J2-group gap > floor + 2e−4), reported as a registered class.
+  - A weakly active new gap (1e−6 < λ < 0.01) is reported and is not a face change.
+- **Secondary:** kktJ (JJ 2, NEAR T2[J3]) split of the J2 group (T1, diagN, crossN, restT2); crossN/diagN; T1|E and J0 group against their constant-k values; Σλ; L at c₀; J2 ω and the J3 margin (a swap is reported).
+- **My prediction: constant k (≈ 0.14).**
+- **Rules (as N123 with its amendments).** KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck". Outcome order: other wall → non-KKT collapse → maxit → target reached → released/cross-face → symmetry-broken → H126. e49 at GAP 0.04, serialised, n42.json backup.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
