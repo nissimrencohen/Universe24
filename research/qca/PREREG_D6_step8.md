@@ -7557,3 +7557,23 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   6. The polishing restart is scored only if it certifies; otherwise descriptive. The void check covers both runs. Releases of free gaps are logged separately as cosmetic.
   7. The G3/2→T2 span − 2f diagnostic is dropped (non-physical). The T1[J0] → T2 span is reported instead.
 - **My predictions:** H130a "binds" stands on record and fails by construction. H130b drift continues (unchanged). Launched.
+- **Review of N131 (fresh reviewer, read-only): go with amendments.**
+  - **Checks:**
+    - Shas match. Arithmetic reproduced: N_net +0.1120 / +0.2263 (zeros 0.03113 / 0.03172); λ refs 0.34474 / 0.41363 / mid 0.37762; L ≈ −0.2110; void bound 4.4e−4; target reached < 0.5%.
+    - The upper edge 0.4250 is the midpoint of constant k and a 3-point k-linear fit (0.4367, k 3.53).
+  - **Gauge correction:** the "≈ 0.004" (N129 review) is |P_null ∇N|, not a spread. The min-norm direction is large (|z₀| ≈ 84).
+    - Over 400 random metrics at N129: cond ≤ 9 sd **0.042** (5–95% [−0.399, −0.265]); cond ≤ 100 range [−0.62, −0.11].
+    - So ±0.02 is about half a standard deviation. N_net is still ≈ 6× more stable than diagN or crossN alone.
+    - A fully invariant J2-group version (reduced Hessian) would take ≈ 3 h: future work.
+  - **Identity:** N_net = 3λ − T1 − restT2, with T1 + restT2 = 0.99 ± 0.03. So "breaks" ≈ λ ≳ 0.337, below the f^−2 reference.
+  - **Face-level invariant:** P_N = ΔN*/Δg between consecutive certified endpoints is −0.362 / −0.368 / −0.176 / +0.142, already positive between 0.04 and 0.035. It sums all groups, so it is not J2-specific.
+  - **Term projections to 0.03:** T1 1.08–1.11; restT2 −0.06 to −0.11; N_net +0.11 / +0.23 / +0.17; λ 0.370 / 0.404 / 0.398.
+  - **Reviewer's prediction:** λ 0.40 ± 0.035; N_net +0.21 ± 0.11. H131: breaks 84% (78% with a wider band). H131b: constant k / quadratic 46%, slows 24%, steepens 22%.
+- **Amendments adopted (before launch).**
+  1. Gauge statement corrected as above.
+  2. **H131 edge band widened to ±0.07** (the reviewer's simpler option): "breaks" N_net > +0.07; "at the edge" |N_net| ≤ 0.07; "weakening continues" −0.3285 < N_net < −0.07; "stalls/reverses" ≤ −0.3285.
+     - The metric ensemble is reported descriptively (reviewer's script `gauge131.py`, sha d6109450c682b348b82eca105b950ed7ec1a6826571deecd037cb9566049bdd5, cond ≤ 9, 400 metrics, its fixed seed): min-norm point plus 5–95%.
+  3. **Disclosed:** N_net = 3λ − T1 − restT2. H131 is close to λ ≳ 0.34. The conditional N_net ≈ 3λ − 0.99 is registered.
+  4. Face-level path derivatives P_X (T1, diagN, crossN, restT2, N_net, dev) between N129 and N131 reported as an invariant co-report (descriptive), with the check P_dev ≈ mean Σλ.
+  5. **H131b:** 0.4367 reference written in. Bins made exhaustive: "reverses" < 0.2533; "slows" [0.2533, 0.3776); "constant k / quadratic" [0.3776, 0.4250); "steepens" ≥ 0.4250. Edge-sensitive within 3e−4.
+- **My predictions (unchanged):** breaks; constant k / quadratic. Launched.
