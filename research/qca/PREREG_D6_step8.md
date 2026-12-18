@@ -7249,3 +7249,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   7. Linear-k secondaries listed: T1|E **0.0963**, J0 group **0.1594** (with constant k 0.1027 / 0.1620).
   8. Reference points for the co-primary: term-trend ≈ 0.12; 1/f fits 0.166 and 0.204.
 - **My prediction (unchanged):** constant k (≈ 0.14). Launched with e57.
+
+## N127 (own idea; prospective): does J3's mechanism factor stay invariant, and do the J0-group gaps bind, at gap 0.04? J3 − 0.05 → 0.04, with e57
+- **Why.**
+  - J3's J2-group factor F̄ = λ/(q_N·¼csc²(Δ_N/2)) is 1.751 / 1.725 / 1.689 at 0.08 / 0.06 / 0.05 (Δ_N = 3f exactly). That is the most stable amplitude in the series (J0's drifts −20%).
+  - Is it a near-constant, or a slow linear drift?
+  - The J0-group gaps E1/2|T2 and G3/2|E1/2 stayed 0.7–2.2e−3 above the floor at 0.05. Do they bind at 0.04?
+  - No J3 run below 0.05 exists.
+- **Run.** `N56_GAP=0.04 N36_OBJ=devc N36_DTARGET=-0.30 N36_C0=0.11405808 N36_START=n8_n36_3+_G05_devcm117_14.json N36_SUFFIX=_G04_devcm127 N36_MAXIT=400 python e57_floor_release.py 3 +`.
+  - Start sha 35a6e4e21543461425d1f47408023c5a94fa139324a089145a489928ee6e0973. Start c 0.11411978 (6.2e−5 above the series pin).
+  - Expected L(0.04) ≈ −0.283 (Σλ(0.04) ≈ 7.2). Start d − T ≈ 0.076. With λ_c ≈ −3, the balance-model c peak is ≈ 1.5–2.5e−4.
+  - On a void: one rerun with DTARGET −0.29; a second void is final.
+- **Predictions:**
+  - q_N extrapolated 0.01572; κ′(3·0.04) = 69.53.
+  - J2-group per-gap λ: constant F 1.689 → **1.845**; linear F drift (→ 1.653) → **1.806**; constant k 1.905 → 1.800.
+  - E|T2[J1] (constant k 2.18): 1.718.
+- **H127b (primary), F̄(0.04) from dec.py row T1[J2] at the endpoint, scored only if the J2 group is intact (three binding, equal to 1e−3 relative, no new J3-adjacent binding gap):**
+  - "**invariant**" if F̄ ∈ [1.60, 1.78] (±5% of 1.689).
+  - "**drifts down**" < 1.60; "**drifts up**" > 1.78.
+  - **Sharp co-primary:** constant F (1.689) against linear drift (1.653), midpoint **1.671**; "graded" within ±0.003.
+  - Δ_N − 3f reported (must be within 3e−4).
+  - Declared not separable from a k ≈ 2 law.
+- **H127a (face, three-way, as N117):** "binds" (E1/2|T2 or G3/2|E1/2 with λ ≥ 0.01); "touches" (at the floor within 2e−4, λ < 0.01); "clear". Plus "other face change" (T1|E, A1|G3/2, T2[J3]|E binding). G3/2→T2 span − 2f reported (0 / 0.0051 / 0.0020 / 0.0029).
+- **My predictions:** H127b **invariant**, co-primary **linear drift side** (F̄ ≈ 1.65). H127a **clear**.
+- **Secondary:** kktJ JJ 3 NEAR T1[J2] split (diagN, crossN, restT2); E|T2[J1] and its local k; Σλ, ρ₄; L at c₀ (c-corrected).
+- **Rules (as N117).** Void if max|c − c₀| > 1e−3. KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck". "Target reached" (dev ≤ −0.30 + 1e−4) → uncertified. e49 at GAP 0.04, serialised, n42.json backup. J3 swap check against N117's J3 ω (2.7887).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
