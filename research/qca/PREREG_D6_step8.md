@@ -7987,3 +7987,16 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. T1 and E ω and any ω = 0 crossing are reported.
   6. H138a and H138b are disclosed as near-certain (≈ 96% and 95%). The co-primaries carry the test.
 - **My predictions:** H138a bound, strong (0.064 ⇒ ρ ≈ 2.2): **H138c doubling**. H138b keeps falling, k ≈ 2.2: **H138d a + b/f² side** (2.2 > 2.175; edge region). Launched.
+
+## Interruption note 3 (2026-12-18, ≈ 14:15 UTC) and a checkpointing wrapper
+- A third container restart killed N136 (iteration 367, δ 7.8e−6, nearly done), N137 (iteration 116, first run), N138 (iteration 134) and N128 rung t200 (iteration 18). No outputs were written. Not an implementation error. Old logs are kept as `*_interrupted3.log`.
+- **Checkpointing wrapper** `experiments/k2/ckpt_run.py` (sha dce2a7b7b2e9fae157023fbb5a208eed2615547a1d67c695a983072f5e53b32d). It does not modify frozen code. It imports e32 and records the last `retract()` output. On every accepted iteration that e32.run logs, it atomically writes `runs/E26_tnodes/ckpt/ck_<J><sgn><SUFFIX>.json` = {p, it, c, orig_start}, then runs the frozen e57 as `__main__`.
+  - With `CKPT_RESUME=1` and an existing checkpoint, `N36_START` is replaced by the checkpoint: a restart from the last accepted iterate. The run summary's `start_file` names it.
+  - Checked: the checkpointed p reproduces the logged c exactly (49 parameters).
+- **Effect on scoring (declared now, before any result):**
+  - A resumed run is a restart from an intermediate iterate of the same registered run, with the same pin, target, floor and suffix. Its endpoint is certified by the same KKT test, which does not depend on the path.
+  - The void check takes max|c − c₀| over the accepted iterates of all segments, combining the interrupted logs' `c` values and the final run's hist.
+  - The tracking reference (REF) is re-taken at the resume point, as in any staged or polishing restart.
+- **Relaunched at 14:16 UTC with the wrapper:** N136 and N138 (identical commands, from their registered starts).
+  - N137 via `n137_chain_ck.sh` (sha e374ad5e3a585370b757ddd40d2e89956f8a7766a41cdf0c9878376450609a29): the frozen chain with only the e57 call replaced by the wrapper. Its first run starts over.
+  - N128 via `n128_resume3.sh` (sha 96a486ad2d4c8355fd3885f750c70c2a9800a1f1ed5b279ecdb311ca43ab7708): resume from t190, the same change.
