@@ -8268,3 +8268,5 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **N141 first run (`_G0175_devcm141`):** trust region collapsed. max|c − c₀| **1.30e−3**: void. dev −2.1655534.
   - The scored restart `_G0175_devcm141r` started automatically. Not yet scored.
 - **Bearing on N141 (disclosed; N141 was frozen at 17:36, before this):** N140's certified E1/2|A2 margin is 1.41e−3 at 0.019. Extrapolating linearly to 0.0175 with N137r's uncertified 0.0059 at 0.02 gives about −1.2e−3, i.e. a likely bind. No N141 rule changes.
+- **N140 checks (completes the N140 result):** e49 (`n140_verify.json`, GAP 0.019, CMIN 0.06, serialised; n42.json restored and verified identical) gave checks_ok True; retract_move 6.9e−14; min_gap 0.0190000; dev −1.98434849; eig vs e38 c3 1.7e−8; track_ok and band_ok True.
+  - J0 ω (lab3 header) −2.77221 / 0.87480 / 1.81373 / 2.23905. The ordering is unchanged from N139 (−2.76730 / 0.87479 / 1.80428 / 2.23358): no swap.
