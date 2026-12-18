@@ -8168,3 +8168,23 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Rules.** As N140: certificate pg < 1e−6, λ ≥ −1e−6. Polishing restart `_G0175_devcm141p` if 1e−6 < pg ≤ 1e−4, scored only if it certifies. e49 serialised with the n42 backup (GAP 0.0175, CMIN 0.06); J0 ω swap check; scoring by label.
 - **My prediction (before review):** the face **persists**, margin ≈ +0.0015 ± 0.0010 (P(bind or near-touch) ≈ 25%). If so, the trend law is nearest, k **2.0101 ± 0.0006**.
 - **Frozen:** `k2/lab3_frozen.py` 1f6ecf42…aa3; e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `ckpt_run.py` dce2a7b7…d32d.
+- **Review of N141 (fresh reviewer, read-only): go with amendments.**
+  - **Arithmetic** reproduces (L −2.165312 by the power-law method; −2.165340 by the exact trend integral). The method gives N140's L to 2.8e−5, not 2e−5 (harmless). DTARGET −2.1878 ✓.
+  - **Face:** margin extrapolations at 0.0175 span −0.0021 to +0.0065. P(bind or near-touch) ≈ 40–45%.
+    - My stated 0.0015 ± 0.0010 implied ≈ 10%, not 25%: internally inconsistent.
+  - **Rule gaps:**
+    - "Graded" could score H141c with a multiplier up to 1% relative, far more than the 1.7e−3 separation between the k laws.
+    - A bound gap with λ ≤ 1e−6 had no class.
+    - The near-touch path did not end in a class.
+    - Uncertified, maxit, pin cycling and a double void were not covered.
+  - **Chain:** `>` truncates the log on a relaunch, and `chk` sees only the last segment's history.
+  - **Uncertified risk** ≈ 30% (N137 stalled at pg 2.68e−6). The k part overlaps N140 (same references). e49 must be serialised across N140 and N141.
+  - **Reviewer's prediction:** face persists, P ≈ 0.55, margin +0.0008 ± 0.0025; if it persists, trend nearest, k 2.0101 ± 0.0007.
+- **Amendments adopted (all seven, before launch, 17:36 UTC):**
+  1. H141c is scored only if E1/2|A2 is **inactive** (relative λ ≤ 1e−6 or margin > 2e−4). "Graded" no longer scores H141c.
+  2. Every outcome ends in a class. A bound gap with relative λ ≤ 1e−6 is a **touch**. Uncertified (after the polishing restart), maxit, pin cycling or a double void → H141a **unscored**, with the margin and pin count reported.
+  3. **H141a margin bins** (certified endpoint): **≤ 2e−4** (bind / touch / near-touch, classified as above) / **(2e−4, 2e−3]** / **> 2e−3**.
+  4. **My face probability corrected** (disclosed as a post-review adjustment of the spread, not the centre): margin **+0.0015 ± 0.0015**, P(≤ 2e−4) ≈ 20%; predicted bin **(2e−4, 2e−3]**. k prediction unchanged (trend, 2.0101 ± 0.0006).
+  5. The chain appends (`>>`). If a container restart forces a relaunch, the void is scored as max|c − c₀| over all segments' logged iterates. Chain `k2/n141_chain_frozen.sh` sha **c5e09e86719acaa672708c1171214d4b6e391faa5a5261d47f40015aaca6a30c**.
+  6. **Restart bound:** a void restart's strict decrease bounds |Δc| ≤ ‖r₀‖/40 (logged as r0; the guarantee applies only if r0 < 0.04).
+  7. **Frozen at 17:36 UTC, before any N140 result.** N140's first run is still in progress; I have not read its iterates.
