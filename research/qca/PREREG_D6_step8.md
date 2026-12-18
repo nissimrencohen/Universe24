@@ -7331,3 +7331,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction: moderate** (−1.12 to −1.30). Basis: the last N125 step was −0.041 at the trust-radius cap, with the J0-group gaps still lifting.
 - **Rules (as N125).** Void if max|c − c₀| > 1e−3 within a stage. KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck". e49 at GAP 0.035 on the scored endpoint (serialised, n42.json backup).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
+
+## N126 result (`n36_2+_G04_devcm126.json`, e57): valid, certified KKT minimum on N111's 8-label face. J2-group per-gap λ **0.16561**: "**constant k**" (local k **3.29**). **My prediction met**; the reviewer's (0.125, "f^−2 or slower") **failed**
+- **Run:** −0.184994 → −0.195686 (iteration 101, trust region collapsed, path 0.76, last rejects "no decrease" ×1). max|c − c₀| 3.3e−5 (void impossible). "E57 releases 2 [8, 13]" (A2|T2[J3], A1|G3/2).
+- **KKT (unrounded labelled copy, GAP 0.04; 2e−4 and 1.5e−4 agree):** 8 active, pg 1.5e−8, λ_c −1.4128, σ_min 0.0170, rank 9. A KKT minimum, all λ > 0.
+  - J2 group **0.1656072** each (equal to 3e−8). J0 group **0.1573994** each. T1|E **0.0985153**. Σλ **1.22493**.
+  - All gaps at floor + 1.0e−4 (pin buffer). At 1e−4 the fit fails (pg 0.037), descriptive only.
+  - Next gaps G3/2|G3/2 0.1458 and E5/2|G3/2 0.1552.
+- **H126:** same face, equal λ, so scored. 0.16561 ∈ [0.1330, 0.1749): "**constant k**", not edge-sensitive. Local k 0.05 → 0.04 = ln(0.1656072/0.0794786)/ln 1.25 = **3.29** (the constant-k edge in k is 2.31–3.53). Series 0.0438 / 0.04296 / 0.04934 / 0.07948 / **0.16561**.
+- **Amendment 6 mechanism secondaries (kktJ JJ 2 NEAR T2[J3], J2-group totals):**
+  - dκ_N/dg **207.55** (208.6: hit, −0.5%).
+  - diagN **1.054** (0.94 ± 0.04: **miss**, high).
+  - crossN **−1.713** (−1.88 ± 0.08: **miss**, less negative).
+  - T1 **0.854** (0.86–0.89: miss by 0.006).
+  - restT2 **0.302** (0.19–0.31: hit).
+  - crossN/diagN **−1.625** (−2.38 / −2.35 / −2.13 before): the diag/cross cancellation is now **weakening** step by step and supplied most of this step's growth, with T1 up by 0.185 and restT2 down by 0.266.
+- **Secondary:** T1|E 0.09852 (linear k 0.0963, constant k 0.1027; local k 0.89). J0 group 0.15740 (linear k 0.1594, constant k 0.1620; local k **−0.02**: flat).
+  - L at c₀: −0.195686 + (−1.4128)(−8.2e−6) = **−0.195674** (expected −0.1954 to −0.1967). ΔL −0.01068 from N123.
+- **Checks:** e49 (`n126_verify.json`, GAP 0.04, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 1.7e−14, min_gap 0.0401000, dev −0.1956856, eig vs e38 c3 1.5e−9, track_ok and band_ok True. J2 ω 1.4433, J3 1.5636: margin 0.1203 = 3·0.0401 (on-face, amendment 4).
+- **Reading:**
+  - J2's J2-coupled group keeps growing steeply (k 2.61 → 3.29). It now carries the largest per-gap multiplier on J2's face, while the J0 group has gone flat and T1|E slowed.
+  - The growth is now increasingly from the weakening diag/cross cancellation (ratio −2.13 → −1.63), on top of T1.
+  - The lever is fixed at +3 on this face, so no J1-type crash is possible; the group can only keep growing or level off.

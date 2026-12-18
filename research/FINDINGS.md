@@ -1266,6 +1266,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N125 (J1 − 0.04 → 0.035, e57): target reached (uncertified).** dev −1.0700 at c = c₀ (e49 checks_ok: a genuine feasible point), ≥ 0.023 below the 8-gap face projection −1.047. The J2-group span released as predicted (T1[J2]|E1/2 lifted to 0.104). After that the J0-group gaps also left the floor and the descent steepened (−1.030 → −1.071 in one step, trust radius at its cap). The true minimum at 0.035 is unknown; the follow-up is N128.
 
+- **N126 (J2 − at gap 0.04): J2's J2-coupled group keeps steepening** (per-gap 0.1656, local k 3.29 after 2.61): the "constant k" bin, as I predicted (reviewer 0.125 failed). The diag/cross cancellation is now weakening (crossN/diagN −2.13 → −1.63). Two of five registered term projections hit (dκ_N/dg, restT2). The J0 group went flat (k −0.02); T1|E slowed (k 0.89). L −0.19567 at c₀.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
