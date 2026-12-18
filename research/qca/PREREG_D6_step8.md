@@ -7388,3 +7388,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Descriptive comparison (no scoring at 0.035): a + b/f² 8.110–8.119; constant k 2.023 **8.131**. 8.127 lies on the constant-k side, as in the reviewer's backtests.
   - L at c₀: −1.021417 + 2.2831·(0.11223692 − 0.11218186) = **−1.021291** (a + b/f² envelope −1.0212).
   - Stage B launched as registered. Given stage A's 8.0e−4 peak, the pre-declared void rerun (DTARGET −1.23, `_G03_devcm124r`) may be needed.
+- **Correction to the N125 result (from the N128 review).** The cluster at ω −0.0825 named "J0" there is the **unmatched near cluster N (a T1)**; J0 is at −2.48. J1 is the T2 cluster, its nearest rival is J3 at 2.31, and no swap occurred.
+- **Review of N128 (fresh reviewer, read-only plus a scratch probe): rework, or go only with amendments 1–3.**
+  - **Checks:** shas match.
+  - **N125 is real:**
+    - dec.py (J 1): J1 is closing on N with E between them. Δ_N = T1|E + E|T2[J1] went 0.1343 → 0.1184. N's diag term went −0.572 → −0.706 (cross −0.480 → −0.503). The change is all in T2; T1 is flat.
+    - The single e57 release (T1[J2]|E1/2) was legitimate.
+    - Natural wall: Δ_N ≥ 2·floor = 0.070.
+  - **Disclosed scratch probe** (not a registered run, not e49-verified):
+    - e57 code with WC raised to 400 and a larger initial trust radius, so c stays pinned; target −4; about 30 iterations. Every point passed e32's accept checks.
+    - Points (dev / Δ_N / λ_c / pg): N125 end −1.070 / 0.118 / 5.36 / 1.69; −1.111 / 0.114 / 5.50; −1.302 / 0.098 / 6.60; −1.468 / 0.087 / 7.80; −1.612 / 0.089 / 10.6; −1.890 / 0.077 / 13.9; **−1.995 / 0.073 / 15.2 / 3.28** (|c − c₀| 1.2e−4).
+    - Descent steepens with depth. The plateaus at −1.612 and −1.889 are pin cycling (pg 2.5–3.1, wrong-sign in-band λ), not minima.
+    - A single deep DTARGET with the frozen WC 40 voided (c drift 3.4e−3 within 10 iterations).
+  - **Reviewer's projection:** a minimum near Δ_N ≈ 0.070, with T1|E and E|T2[J1] on the floor. **−2.2 (80% [−2.05, −2.6])**, with a deeper tail.
+  - **Holes:** bins sit above the projected level; no class for the N→E→J1 span at 2·floor; the void rerun is ambiguous; no bound rule for a crawl stop.
+  - **Reviewer's priors on the amended design:** (−2.0, −1.65] 12%; **(−2.3, −2.0] 43%**; (−2.6, −2.3] 22%; ≤ −2.6 10%; uncertified / void / stall 13%. On the original design: "unbounded within ladder" 75%; my registered "moderate" ≈ 3%, effectively refuted by feasible points reachable from the start.
+- **Amendments adopted (all six, before launch).**
+  1. **Ladder:** rungs every 0.10, DTARGET = −1.20, −1.30, …, −2.60 (15 stages; suffix `_G035_devcm128t<|DTARGET|×100>`, e.g. `_G035_devcm128t120`). Same GAP 0.035, pin 0.11176961, e57, MAXIT 400. Stage 1 starts from N125's endpoint; each later stage from the previous endpoint. The ladder stops at the first stage that does not end "bar met" (target reached), and that stage is scored.
+  2. **Bins** (level at c₀, certified minimum):
+     - Kept for completeness: (−1.12, −1.07] shallow; (−1.30, −1.12] moderate; (−1.65, −1.30] deep.
+     - New: (−2.0, −1.65]; **(−2.3, −2.0]**; (−2.6, −2.3].
+     - "Unbounded within ladder": the −2.60 stage also ends target reached.
+  3. **Label** corrected (N, not J0). The J0 swap check is replaced by tracking Δ_N, T1|E and E|T2[J1]. **Span class:** the span N → J1 (T1|E + E|T2[J1]) ≤ 2·floor + 2e−4 with in-band |λ| < 1e−3 is reported as "N-span wall"; the per-gap split is descriptive.
+  4. **Void handling:** a stage with max|c − c₀| > 1e−3 is a void. It is replaced once by an inserted half rung from the same start (target = start − 0.05, suffix `…h`), after which the ladder continues. A second void anywhere is final, and the deepest valid level is reported as an upper bound.
+  5. **Crawl stop** (maxit, or collapse with pg > 1e−5): reported as an upper bound on the minimum, with the labelled-KKT pg and λ.
+  6. This probe is disclosed above. The test is prospective only with respect to the certified minimum and its active set; levels down to ≈ −2.0 are known to be feasible.
+- **My registered prediction ("moderate") is kept on record** and is very likely wrong given the probe. I add no new prediction after seeing the probe.
