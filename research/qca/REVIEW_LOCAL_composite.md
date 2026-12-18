@@ -178,3 +178,19 @@ Reviewer findings (summarized) and my responses:
 14. NOTE: no smoke test on a new coin. **Done:** `p1b4.py smoke` (n = 3, 2 K, 2 φ, each new coin, classifier vs
    refine-all), run before the main run; the chain stops if it fails.
 Not verified by me: `p1b4.py analyze` and `p1b3r_analyze.py` have only been syntax-checked; they run on real data at the end.
+
+## P1c pre-run review (fresh reviewer, 2026-12-18 ~12:30)
+Reviewer findings (summarized) and my responses:
+- NOTEs that hold: W_mask unitary; the bound-state condition on the d × d block Π H Π is correct (the full 576 block
+  would give fake roots at φ = π); the masked psi / V / derivative code is consistent; NV exact; window still valid.
+1. MUST-FIX: wrong step-order wording. U = PT·S(k)·C, so in the W basis the label n_i is the shift just made; "same"
+   picks pairs that just moved together, not pairs that will. **Checked and agreed:** U_s(k) = diag(e^{−ik·n}) G with
+   G = U_s(0), to 1e−15. **Done:** reworded; added forward masks Π_f = (G†⊗G†)Π(G⊗G) (same_f, opp_f, perp_f) through a
+   general projector in PairPi (`proj`, rotated Z1I/Z2J, rotated chi); weakened the FAIL meaning.
+2. SHOULD-FIX: memory about 1 GB per perp process, not 230 MB. **Done** in the prereg; free memory checked before the run.
+3. SHOULD-FIX: replication rule unclear. **Done:** the same cell must pass both bars at both cuts on seed 2; the n = 12
+   rule is stated (tight at both K, rms within 15 % of n = 8 on the same 2 K).
+4. SHOULD-FIX: a FAIL could come from excluded roots. **Done:** analyze reports excluded tight roots per K and labels
+   cells whose bar 1 fails only by exclusion.
+5–6. SHOULD-FIX: tests 2 and 3 could pass with nothing checked. **Done:** asserts > 0 roots per mask in both.
+- NOTE p0_mask formula check: **added** to test 3. NOTE NV compared with ==: **done**, np.rint. Other NOTEs recorded.
