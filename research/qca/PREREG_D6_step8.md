@@ -8298,3 +8298,34 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** E|T2[J1] local k (1.935 at 0.04 → 0.035); Σλ; L at c₀; release count; J3 ω margin; (k − 2)/f_mid series (−1.71 / −1.68 / −1.12).
 - **My prediction:** face intact; **keeps rising below 2, k ≈ 1.981 ± 0.015** (λ ≈ 3.188; the increments 0.019, 0.034 per falling step extrapolated linearly in f_mid); P(crosses 2) ≈ 10%, P(falls back) ≈ 15%; P(certified or marginal-certified) ≈ 75%.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*143*` outputs or checkpoints exist.
+- **Review of N143 (fresh reviewer, read-only; re-read multipliers with lab3): go with amendments. Amendment 1 is essential.**
+  - **Arithmetic** reproduces. Small fixes: λ 3.1751 corresponds to k 1.95846 (k 1.958 gives 3.17485); the third (k − 2)/f_mid is −1.11; 130p reads λ 2.3476981.
+  - **DTARGET** is sensible (the target needs about 25% more mean Σλ: < 2% reachable). c peak 2.5–3e−4; P(void) ≈ 2%.
+  - **Main flaw: the pin buffer.** The J2-group gaps sit at exactly 0.05 but at 0.0401 / 0.0401 / 0.04007 (at 0.04) and 0.0351 ×3 (at 0.035): e32 pins gaps anywhere within 1e−4 above the floor.
+    - On the effective span Δ_N, k_eff = **1.905 / 1.944 / 1.967**: *decelerating*, not accelerating.
+    - Nominal k at 0.03 could be shifted by −0.006 to +0.037 depending on where the gaps land, which is as wide as the middle bin. My "accelerating" rationale was this artefact.
+  - **Marginal rule:** pg ≤ 1e−5 is defensible by error propagation (δk ≈ pg/(σ_min·λ·ln(Δ₀/Δ)) ≈ 2e−4 now, 1.2e−3 at 1e−5). But polishing-stability tests little; 0.04 was never polished; and polishing was not mandatory or automatic, with no 143rp suffix.
+  - **Face:** G3/2|E1/2 and E1/2|T2 are adjacent to free levels, so their λ is zero by construction. "Binds" is impossible unless the T1[J0] → T2 span closes; face-change risk < 3%.
+  - **Reviewer's predictions:** k_eff 1.981 ± 0.010. Amended bins: falls back 10%, keeps rising 78%, crosses 12%. P(score-eligible) ≈ 80% (fully certified ≈ 25%).
+- **Amendments adopted (all five, before launch, 19:25 UTC):**
+  1. **Score on k_eff** = ln(λ/2.3476981)/ln(0.1053000/Δ_N), where Δ_N = T1[J2]|E1/2 + E1/2|A2 + A2|T2[J3] at the scored endpoint (lab3 labels). Nominal k is reported.
+     - **Bins:** "falls back" k_eff < **1.9669**; "keeps rising below 2" [1.9669, 2.0); "crosses 2" ≥ 2.0. Graded within 2e−3 of an edge.
+     - **Reference laws in k_eff** (series on Δ_N 0.18 / 0.15 / 0.1202739 / 0.1053; descriptive): constant k_eff 1.9669; λf²-linear in f_eff (2-point) 1.9712; (4-point) 1.9440; a + b/f_eff² 1.9750.
+  2. **Polishing is mandatory and automatic** if 1e−6 ≤ pg ≤ 1e−4: from the scored endpoint (143, or 143r after a void), suffix `…p`, same settings.
+     - The chain reads pg from lab3 at 2e−4.
+     - The polished endpoint is the scored one. Marginal-certified additionally requires the δk bound < 1e−3.
+     - If polishing is skipped for any reason → unscored.
+     - Chain `k2/n143_chain_frozen.sh` sha **66a8053dff54842297859f29f5df94f56a41aca606587fdceb048f5d08047cb1**.
+  3. **Correction:** the 0.04 reference point (N127) was never polished; it does not meet the marginal-certified definition. It enters the references descriptively.
+  4. **H143a rewritten as N130's structural check:** every gap adjacent only to free levels must have |λ| < 1e−8. Face classes:
+     - "T1|E binds" or "T2[J3]|E binds" (λ ≥ 0.01);
+     - "E|T2[J1] releases" (gap > floor + 2e−4);
+     - "J2 group breaks" (any of the three > floor + 2e−4, or unequal λ beyond 1e−3 relative).
+     - Any class → H143b not scored.
+  5. **Rules restated:**
+     - "Stuck" (an active λ < −1e−3) → unscored. "Target reached" → unscored.
+     - KKT read at 2e−4, and it must agree with 1.5e−4.
+     - Void check over all segments' logged iterates.
+     - e49 at GAP 0.03 (serialised, n42 backup); J3 ω margin check.
+     - Naming: the files carry sgn "+"; the history calls this J3's "−" face (devcm). Same face.
+- **My prediction, revised in k_eff (disclosed: my registered "accelerating" basis was the pin artefact):** keeps rising below 2, **k_eff 1.980 ± 0.010** (k_eff increments 0.039 and 0.0225, ratio 0.58, give a next increment of ≈ 0.013). Falls back 12%, crosses 8%. Launched.
