@@ -7852,3 +7852,12 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   7. Scoring is by label only: in N134 the unmatched T1 crossed ω = 0 at iteration 23, which shifts the e57/kktJ gap indices.
   8. Bins frozen now, before N134's result is read.
 - **My predictions (unchanged):** H136a bound (λ_J0 ≈ 0.03); H136b keeps falling (k ≈ 2.33). Launched.
+
+## Interruption note 2 (2026-12-18, ≈ 12:45 UTC)
+- A second container restart killed four runs before any output files were written: N134 (iteration 176), N136 (iteration 53), N132 stage B (iteration 139), N128 rung t200 (iteration 17). This was not an implementation error.
+- **Restarted at 12:46 UTC, unchanged.** Old logs are kept as `*_interrupted2.log`.
+  - N134 and N136: identical commands.
+  - N128: the same `n128_resume.sh` from t190.
+  - N132: stage B only, from the existing stage-A output. `n132_resumeB.sh` (sha 58f47c083955a2d6fd1a5c5fe70d1b4109f49403b4c35b062367659f142416c0) is the frozen chain with the stage-A lines replaced by "A=_G0275_devcm132a".
+- Stage A (valid, max|c − c₀| 8.87e−4, dev −1.332358) is kept and will be scored descriptively with stage B.
+- No outputs were read between the launch and the restart.
