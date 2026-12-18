@@ -8546,3 +8546,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - H147c: **accelerating decline** (P 0.55).
   - P(score-eligible) ≈ 0.7.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*147*` outputs or checkpoints exist.
+- **N145 checks (completes the N145 result):** e49 (`n145_verify.json`, GAP 0.025, CMIN 0.06, serialised; n42.json restored and verified identical) gave checks_ok True; retract_move 3.3e−12; min_gap 0.0250622; dev −0.44829634; eig vs e38 c3 8.1e−9; track_ok and band_ok True.
+- **Correction to the N145 reading** (from the N147 review's read-only flatness and dec analysis at 145p):
+  - E5/2 is a free spinor level: moving it alone costs nothing (d dev/d gap ≈ 2e−8). So **T2[J1]|E5/2 cannot bind**; it can only touch, and it closes passively as T2[J1] rises (E5/2 stays at ω ≈ 0.086–0.087).
+  - Its margin series is 0.059 / 0.049 / 0.037 / 0.024, which reaches the floor near g ≈ 0.016–0.017, not ≈ 0.019 as I wrote.
+  - **My "approaching face rearrangement" reading is withdrawn.**
+  - dec shows J2's diagonal term scaling as Δ^−1.003 (pure k = 2). The sub-2, falling k_eff comes from cross terms with T2[J1], T2 and T1, each growing ≈ 10% per step as the E|T2[J1] pin drags T2[J1] upward: a smooth redistribution.
+  - The downturn's sign holds on every abscissa (nominal 1.96319; uniform-buffer 1.97037), but its size depends on the abscissa.
+- **Review of N147 (fresh reviewer, read-only): go with amendments.**
+  - **Chain** correct (start 145p).
+  - **L(0.02):** −0.5561 by the power-law integral (the trapezoid overshoots by 2.2e−3), so DTARGET −0.5723 is 0.016 below L: acceptable and unreachable.
+  - **Void risk:** initial residual 0.124; c peak ≈ 4.5e−3 × residual ≈ 5.6e−4; P(void) ≈ 10%.
+  - **H147b tests only a non-smooth rebound:** every smooth extrapolation falls below the edge (linear 1.9558, quadratic-5 1.9597, quadratic-4 1.9488, quadratic-3 1.9394; second differences ≈ −0.016).
+  - **H147c** had no band and used the J2 span; on E|T2[J1]'s own gap the series is 1.9406 / 1.8329 / 1.6997.
+  - **Reviewer's predictions:**
+    - k_eff 1.950 ± 0.010; keeps falling 0.85; accelerating fall 0.45.
+    - H147c accelerating 0.6 (k_E 1.54 ± 0.04).
+    - T2[J1]|E5/2 clear 0.85, touch 0.15.
+    - Face change < 3%; P(score-eligible) ≈ 0.8.
+- **Amendments adopted (all four, before launch, 21:25 UTC):**
+  1. **"Why" corrected as above.** T2[J1]|E5/2 moves into the free-adjacent structural check (a bind is impossible). The downturn is attributed descriptively to cross-term redistribution, not to a face change.
+  2. **H147b in three bins** (k_eff, same band ±max(5e−4, δk_end + 2e−4)): **rebounds** ≥ 1.96494; **linear-or-slower fall** [1.9476, 1.96494); **accelerating fall** < 1.9476.
+  3. **H147c on E|T2[J1]'s own gap:** k_E = ln(λ_E/3.8998772)/ln(g_E(0.025)/g_E(0.02)), with g_E the measured E|T2[J1] gap (0.0251 at 0.025). Edges **1.5664 / 1.6997**: accelerating decline < 1.5664; steady/slowing [1.5664, 1.6997); turns up ≥ 1.6997. Band ±0.005.
+  4. Nominal and uniform-buffer k, the buffers and the c offset are reported. DTARGET −0.5723 is stated as 0.016 below the power-law L.
+- **My prediction (updated to the new bins; the value is unchanged):** k_eff **1.956 ± 0.006**: linear-or-slower fall 0.60, accelerating 0.25, rebound 0.15. H147c accelerating 0.55. Launched.
