@@ -8704,3 +8704,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. **Unscored outcomes written down:** a double void is unscored. The polishing segment must keep max|c − c₀| ≤ 1e−3 (checked by hand over all segments). pg is recomputed by hand on the polished endpoint.
   5. **Convention:** f_mid is the arithmetic midpoint. The drift series is 0.515 / 0.512 / 0.504 / 0.485.
 - **My prediction (unchanged; registered before review):** trend nearest, k 2.0066 ± 0.0005. Launched.
+
+## N148 result (`n36_3+_G015_devcm148.json`, e57 via `ckpt_run.py`): valid, **fully certified** (pg 6.8e−7; no polishing); face intact. J2-group λ **12.009777**, **k_eff(0.02 → 0.015) 1.87988: H148b "quadratic in ln Δ" nearest** (+7.2e−3 from 1.8727; −8.1e−3 from the f-quadratic 1.8880). It sits 5.2e−4 below the 1.8804 edge, just outside the ±5e−4 band, so it is not graded. **H148c: k_E 1.40278, bin "≥ 1.40", graded** (2.8e−3 inside the ±0.005 band of the 1.40 edge).
+- **Predictions:**
+  - Mine (f-quadratic nearest, k_eff 1.888 ± 0.008; H148c quadratic side, k_E 1.38 ± 0.03) **failed** on both classes, narrowly for H148b (−1.0σ in value; 5.2e−4 past the edge).
+  - The reviewer's values (k_eff 1.884 ± 0.010, −0.4σ; k_E 1.380 ± 0.025, +0.9σ) were closer; their bin probabilities were given on the pre-amendment bins.
+  - **Three J3 predictions in a row, I have extrapolated the downturn too shallow.**
+- **Run:** 82 iterations, trust region collapsed. dev −0.55602 → −0.72794728. max|c − c₀| **7.01e−4** (valid). "E57 releases 15 [1, 12, 13, 14]".
+- **KKT (lab3, GAP 0.015):** at 2e−4: 6 active, pg **6.76e−7**, λ_c −8.09712, σ_min 0.02249. At 1.5e−4, G3/2|E1/2 (λ 1.6e−9) drops from the active set with the same pg 6.76e−7.
+  - J2 group **12.009777** each (equal to 1e−9). Gaps 0.0151 / 0.0151 / 0.0150007, so Δ_N = **0.0452007**.
+  - E|T2[J1] **8.212254** (gap 0.0151).
+- **H148a (structural):** holds.
+  - G3/2|E1/2 (0.0151767) and E1/2|T2 (0.0151263) touch with relative λ ≤ 4e−9.
+  - **T2[J1]|E5/2 is clear at 0.016305** (margin 1.3e−3; projected touch not reached).
+  - **The A1–G3/2–E1/2–T2 run:** A1|G3/2 0.0219, slack above 3×floor 7.2e−3, *not* closing (the review projected ≈ 1e−3). No squeeze, no face change.
+  - E|E5/2 0.0385, T2[J3]|E 0.0664, T1|E 0.0822: clear.
+- **Abscissae:** k_eff 1.87988; nominal 1.88252; uniform-buffer 1.89343. The uniform-buffer value would fall in "quadratic in f", so the class depends on the abscissa at this level.
+- **Descriptive:**
+  - **k_eff series** … 1.9741 / 1.9649 / 1.9362 / **1.8799**: second differences −0.0153 / −0.0163 / −0.0195 / **−0.0277**. The curvature is itself steepening.
+  - **E|T2[J1] own-gap k** 1.9406 / 1.8329 / 1.6997 / 1.5461 / **1.4028**: drops 0.108 / 0.133 / 0.154 / 0.143. The first non-increasing drop.
+  - Σλ 44.2416. **L at c₀** = −0.7279473 + 8.09712 × 6.10e−5 = **−0.727453** (power-law expectation −0.7262).
+- **Checks:** e49 (GAP 0.015) running, serialised; appended when done.
+- **Reading:**
+  - J3's face exponent falls with steepening curvature: 1.97 at 0.0325 → 1.88 at 0.0175 (f_eff mid), with no sign of leveling.
+  - The ln Δ-quadratic (constant curvature in log-scale) is closest. A model with curvature growing in f would fit better, but that is post hoc.

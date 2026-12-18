@@ -1306,6 +1306,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N144 (J0, gap 0.015; marginal-certified, first run did not void): the λf²-linear trend nearest again.** Per-gap λ 44.699981, k(0.019 → 0.015) 2.008242 (trend 2.00859; a + b/f² 2.00699; constant 2.01046). The fifth certified J0 step in a row where the trend law wins; (k − 2)/f drifts 0.515 → 0.485. My prediction and the reviewer's (2.0084 ± 0.0005) met. Free-level E1/2|A2 stays clear (6.3e−4).
 
+- **N148 (J3, gap 0.015; fully certified): J3's exponent falls with steepening curvature.** k_eff 1.87988, nearest the ln Δ-quadratic law (just 5e−4 past the f-quadratic edge; class abscissa-dependent). Series 1.974 → 1.965 → 1.936 → 1.880, second differences −0.016 / −0.020 / −0.028. E|T2[J1] own-gap k 1.403 (drop slowed slightly). My predictions (f-quadratic; k_E quadratic side) failed narrowly: my third J3 underestimate of the downturn in a row.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
