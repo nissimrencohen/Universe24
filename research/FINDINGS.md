@@ -1296,6 +1296,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N141 (J0, gap 0.0175; restart + polishing): uncertified (pg 4.4e−6, polishing made no step), unscored.** Descriptively the face persists (E1/2|A2 margin 3.41e−4), λ 32.801181, k 2.00998 (trend nearest). J0's marginal pg recurs at 0.02 and 0.0175 but not at 0.0225/0.019. The margin series decelerates in log, suggesting E1/2|A2 approaches the floor asymptotically.
 
+- **N143 (J3, gap 0.03; fully certified, pg 4.9e−7): J3's face exponent keeps rising below 2, decelerating.** On the effective span (pin buffer corrected), k_eff 1.9055 / 1.9444 / 1.9669 / 1.9741 (0.06 → 0.03): increments shrinking fast, consistent with leveling off below 2, a mirror of J0's approach from above. J2-group λ 3.1797592; E|T2[J1] 2.86389 with local k falling (1.935 → 1.833). My prediction (1.980 ± 0.010) and the reviewer's (1.981 ± 0.010) met.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

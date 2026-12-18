@@ -8384,3 +8384,20 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. **Chain fixed:** `chk` uses max(…, default=0). Chain sha **13c0a6da3c93e1030a9e56b23044c3d05641bf377e52b4baad3a6ae9cb3abcb5**. Unscored classes: double void, maxit without certification, target reached, stuck (an active λ < −1e−3); pin cycling is reported.
      - **Disclosure:** the running N143 chain has the same `chk` bug. If it triggers there, I will run the registered polishing manually from the scored endpoint.
 - **My prediction (disclosed: I have seen N141's uncertified half-step k(0.019 → 0.0175) = 2.00901):** trend nearest, **k 2.0084 ± 0.0005** ((k − 2)/f_mid drifting from 0.504 to ≈ 0.49 at f_mid 0.017). P(score-eligible) ≈ 0.45. Launched.
+
+## N143 result (`n36_3+_G03_devcm143.json`, e57 via `ckpt_run.py`): valid, **fully certified** KKT minimum (pg 4.9e−7, so no polishing); J3's face is intact. J2-group λ **3.1797592**, **k_eff(0.035 → 0.03) 1.97409: "keeps rising below 2"** (7.2e−3 above the 1.9669 edge; not graded). My prediction (k_eff 1.980 ± 0.010) and the reviewer's (1.981 ± 0.010) **met**.
+- **Run:** 160 iterations, trust region collapsed. max|c − c₀| **3.17e−4** (valid). dev −0.32086 → −0.37432517, c 0.11410026. "E57 releases 24 [8, 13]" (cosmetic, free gaps).
+- **KKT (`lab3_frozen.py`, GAP 0.03; 2e−4 and 1.5e−4 agree):** 5 active, pg **4.86e−7**, λ_c −4.59897, σ_min 0.0261, rank 6. **The first fully certified J3 point below 0.05.**
+  - J2 group T1[J2]|E1/2, E1/2|A2, A2|T2[J3]: **3.1797592** each (equal to 3e−9), each gap at 0.0301000, so Δ_N = **0.0903000** (pin buffer +1e−4 each, as at 0.035).
+  - E|T2[J1] **2.8638900** (still binding; no release).
+- **H143a (structural check):** holds.
+  - Free-adjacent gaps |λ| < 1e−8: E1/2|T2 at 0.0301481 has λ −2.1e−10.
+  - G3/2|E1/2 0.0330, A1|G3/2 0.0314, E|E5/2 0.0308: inactive.
+  - T1|E (0.0853) and T2[J3]|E (0.0966) do not bind. No face class applies.
+- **H143b:** k_eff = ln(3.1797592/2.3476981)/ln(0.1053/0.0903) = **1.97409**. Nominal k 1.96801. δk bound 3.8e−5.
+  - Reference laws in k_eff (descriptive): a + b/f_eff² 1.9750 (nearest, −0.9e−3); λf²-linear 2-point 1.9712; constant 1.9669; 4-point 1.9440.
+- **Descriptive:**
+  - **k_eff series** 1.9055 / 1.9444 / 1.9669 / **1.9741**. Increments 0.039 / 0.0225 / 0.0072 (per unit f_mid 3.9 / 3.0 / 1.5): rising, but decelerating sharply. That is consistent with leveling off below 2. (k_eff − 2)/f_eff_mid −1.72 / −1.23 / −0.88 / −0.79.
+  - **E|T2[J1]** local k on the same span ratio: **1.833**, falling (1.935 at 0.04 → 0.035). The two J3-face multipliers move in opposite directions.
+  - Σλ 12.4032. **L at c₀** = −0.374325 + 4.59897 × 4.22e−5 = **−0.374131** (expected ≈ −0.3749).
+- **Checks:** e49 (GAP 0.03) running, serialised; appended when done.
