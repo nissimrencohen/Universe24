@@ -8663,3 +8663,28 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   3. **Corrections:** L(0.015) = −0.7262; "f_mid" in the references means f_eff.
   4. **H148c bins:** < 1.36 / [1.36, 1.382) "quadratic side" / [1.382, 1.40) "linear side" / ≥ 1.40; band ±0.005.
 - **My prediction (in the new bins; the value is unchanged):** H148b **quadratic in f nearest**, k_eff 1.888 ± 0.008 (ln Δ 0.30, f-quadratic 0.50, linear 0.15, rebound 0.05). H148c quadratic side (k_E 1.38 ± 0.03). Launched.
+- **N144 checks (completes the N144 result):** e49 (`n144_verify.json`, GAP 0.015, CMIN 0.06, serialised; n42.json restored and verified identical) gave checks_ok True; retract_move 1.3e−11; min_gap 0.0150000; dev −2.54847848; eig vs e38 c3 3.0e−8; track_ok and band_ok True.
+  - J0 ω (lab3) −2.77726 / 0.87547 / 1.82624 / 2.24792: no swap.
+
+## N149 (own idea; prospective, sharp): does the drift in (k − 2)/f carry J0's exponent off the trend law toward a + b/f²? J0 + 0.015 → 0.0125, from N144p, with e57 (checkpointing wrapper)
+- **Why.**
+  - The λf²-linear trend has been nearest at five certified J0 steps (0.03 → 0.015).
+  - But (k − 2)/f_mid drifts 0.515 / 0.513 / 0.504 / 0.485, i.e. the local exponent is falling faster than the trend law assumes.
+  - At 0.0125 the drift extrapolated linearly gives k ≈ 2.00656, close to the trend/a + b/f² midpoint. The next step either keeps the trend law nearest or hands the lead to a + b/f².
+- **Run:** chain `k2/n149_chain_frozen.sh` (sha 4b2cead82015daefbd06da89a72afff1a37f09fdc2796eca2fc81940cde87628).
+  - Settings: `N56_GAP=0.0125 N36_OBJ=devc N36_DTARGET=-3.1010 N36_C0=0.11223692`; start `n8_n36_0+_G015_devcm144p_14.json` (sha 1d1c73f4…e259); suffix `_G0125_devcm149`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - On a void, restart `…149r`. Mandatory automatic polishing `…p` if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.0125) at c₀ ≈ −3.08490:** N144's L −2.548139 minus 4·∫λ dg with λ ∝ f^−2.0072. DTARGET = L − 1.285 f = **−3.1010**.
+  - N144's first run did not void (7.7e−4) on a 0.004 step; this step is 0.0025.
+- **H149a (structural):**
+  - Four-gap face persists: G3/2|G3/2 and E1/2|A2 relative λ < 1e−6. Any other gap with λ ≥ 0.01 relative → face change; H149c not scored.
+  - Face gaps within 1e−7 of 0.0125, else corrected by (1 + kε/f).
+- **H149c (primary, sharp): nearest of three in k(0.015 → 0.0125)**, references frozen from the certified points:
+  - **a + b/f²** (0.019 / 0.015) **2.00539** (λ 64.4313);
+  - **λf² linear in f** (last three certified: 0.0225 / 0.019 / 0.015) **2.00683** (λ 64.4482). The 5-point fit 2.00713 and the quadratic 2.00665 are reported.
+  - **constant k 2.00824** (λ 64.4648).
+  - Midpoints **2.00611 / 2.00754**; graded within ±3e−4. Maxwell-corrected k reported.
+- **Score eligibility:** certified; or marginal-certified with pg ≤ 1e−5 after polishing and δk = pg/(σ_min·λ·ln(0.015/0.0125)) < 3e−4. Unscored: double void, maxit uncertified, target reached, stuck, polishing skipped.
+- **Secondary:** (k − 2)/f_mid; E1/2|A2 margin; G3/2|G3/2; L at c₀; J0 ω order; e49 at 0.0125.
+- **My prediction:** trend still nearest, **k 2.0066 ± 0.0005** (drift-extrapolated); trend 0.55, a + b/f² 0.35, constant 0.10. P(score-eligible) ≈ 0.6.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*149*` outputs or checkpoints exist.
