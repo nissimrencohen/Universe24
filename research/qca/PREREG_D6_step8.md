@@ -7295,3 +7295,20 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   7. Face priors registered (≈ 7 / 23 / 70%).
   8. Primary declared low-information (P(invariant) ≈ 0.88).
 - **My predictions (unchanged):** invariant; drift side (≈ 1.65); clear. Launched with e57.
+
+## N125 result (`n36_1+_G035_devcm125.json`, e57): **"target reached" → uncertified** (dev −1.0700000 = DTARGET at c = c₀; one-sided "steeper than the 8-gap face projection"). H125 not scored. Descriptively the J2-group span **released**, and the level at 0.035 lies **below −1.07**, ≥ 0.023 under the registered 8-face projection (−1.047)
+- **Run:** −0.911738 → **−1.070000** (iteration 27, status "bar met", residual 1.2e−11). max|c − c₀| **3.06e−4** at iteration 6 (valid). "E57 releases 1 [4]" (T1[J2]|E1/2).
+  - n_pinned per accepted iteration: 0 0 0 0 1 2 6 5 5 5 5 7 … 7 6 7 7 **1 0 0**.
+  - dev path: −0.913 → −0.970 (iteration 5) → slow along the face to −0.998 (iteration 21) → −1.0069 → −1.0301 → **−1.0711** → −1.0700.
+  - The trust radius was at its cap (0.2) from iteration 21 on: the descent was still steep when the target stopped it.
+- **Endpoint (labelled copy, GAP 0.035):** not a KKT point, as expected at a target-reached stop (pg 1.69, λ_c 5.36). Gaps:
+  - E1/2|A2 0.0350139; T1[J0]|A1 0.0350215; T1|E 0.0357953; A2|T2[J3] 0.0363642; E1/2|T2 0.0364344; G3/2|E1/2 0.0366505; A1|G3/2 0.0374452.
+  - **T1[J2]|E1/2 0.1040481**; E|T2[J1] 0.0826; G3/2|G3/2 0.1500.
+  - J2-group span T1[J2] → T2[J3] = 0.1040 + 0.0350 + 0.0364 = **0.1754** > 3·0.035 + 2e−4: released (descriptive; the split is path-dependent, as the review said).
+  - The J0-group gaps have also left the floor (0.0350–0.0374), so the endpoint sits strictly inside the feasible set except for two near-floor gaps.
+- **Checks:** e49 (`n125_verify.json`, GAP 0.035, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 3.3e−12, min_gap 0.0350139, dev −1.0700000, eig vs e38 c3 1.4e−8, track_ok and band_ok True. **The point is genuine.**
+  - J1 ω 0.0359 (N119 0.0848; 0.049 away). The nearest other is J0 at −0.0825 (0.118 away): no swap.
+- **Reading:**
+  - My predicted release happened, but the release opened a markedly steeper descent: after T1[J2]|E1/2 lifted, the J0-group gaps also came off the floor and dev fell past −1.07 in two steps.
+  - The 8-gap face projection (−1.047) and the reviewer's −1.046 ± 0.004 are not the minimum at 0.035; the true minimum is unknown and below −1.07.
+  - No rerun was pre-declared for "target reached". The follow-up is a new pre-registered run (N128).

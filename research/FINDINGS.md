@@ -1264,6 +1264,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N117 (J3 − at gap 0.05): J3's J2-group mechanism factor stays near-invariant.** F̄ = λ/(q·¼csc²(Δ/2)) = 1.689 (1.751 / 1.725 at 0.08 / 0.06; −3.6% drift, against J0's −20%), with Δ = 3f exactly. A certified minimum on N112's face: J2 group 1.1764 each, E|T2[J1] 1.0566, Σλ 4.586 (ρ 1.43). My "a J0-group gap binds" failed (both clear, by 0.7–2.2e−3). The reviewer's crossN (−0.16) and per-gap (1.21) projections missed (−0.27, 1.176). Not separable from a k ≈ 2 law.
 
+- **N125 (J1 − 0.04 → 0.035, e57): target reached (uncertified).** dev −1.0700 at c = c₀ (e49 checks_ok: a genuine feasible point), ≥ 0.023 below the 8-gap face projection −1.047. The J2-group span released as predicted (T1[J2]|E1/2 lifted to 0.104). After that the J0-group gaps also left the floor and the descent steepened (−1.030 → −1.071 in one step, trust radius at its cap). The true minimum at 0.035 is unknown; the follow-up is N128.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
