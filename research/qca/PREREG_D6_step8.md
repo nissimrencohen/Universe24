@@ -6892,3 +6892,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   slowly (J1: +0.0029 from 0.10 to 0.05). Prediction of growth failed (both mine and the reviewer's).
 - **N118 e49 (pending item):** `n118_verify.json`, GAP 0.04: checks_ok True, retract_move 1e−14, min_gap 0.0401, fit dev
   0.0892229, eig vs e38 c3 2.2e−8.
+
+## N122 (own idea; does the n·f spacer mechanism act on a + maximum?): J3 + at gap 0.05 from N69b (gap 0.15), with e57
+- **Why.** On the − side, a group of spacer gaps spanning to a D-coupled cluster at n·f carries multipliers ∝ |κ′(n·f)|
+  ~ f^−2. On the + side, J0's and J1's maxima are held by non-adjacent gaps with nearly flat multipliers, and spacer
+  groups released (J1's J2 group by 0.10, its E|T2[J1] by 0.05). J3's + maximum at 0.15 (N69b, KKT max U 0.018292,
+  Σλ −0.05912) contains a **four-gap spinor chain** T2[J1]|E5/2, E5/2|G3/2, G3/2|G3/2, G3/2|T1[J2] at **−0.0082521
+  each** (a 4f spacing between the tensor clusters T2[J1] and T1[J2]), plus T2|G3/2 and G3/2|T1 (−0.0066226 each) and
+  T1|E (−0.0128642); T1[J0]|A1 at λ ≈ 0.
+- **Run.** `N56_GAP=0.05 N36_OBJ=devc N36_START=n8_n36_3+_B_devc_b_14.json N36_SUFFIX=_G05_devc122 N36_MAXIT=400
+  python e57_floor_release.py 3 +` → `n36_3+_G05_devc122.json` (maximize, DTARGET default; c₀ = 0.11302978).
+- **Predictions (chain per-gap |λ| at 0.05):** flat ≈ 0.0083; f^−1 ×3 → 0.025; f^−2 ×9 → 0.074. U(0.05): flat Σλ
+  0.0183 + 0.0591·0.10 = **0.0242**.
+- **H122 (primary):** chain per-gap |λ| (mean of the binding chain members, raw, 2e−4): "**flat**" ∈ [0.0055, 0.0124]
+  (×0.67–1.5); "**grows ~1/f**" ∈ [0.015, 0.035]; "**grows ~f^−2**" ≥ 0.045; graded between; "**released**" if ≥ 3 of the 4
+  chain gaps unbind (gap > floor + 2e−4 or refit without them pg < 1e−6). **My prediction: released or flat (not
+  growth)**, from the J0/J1 + pattern.
+- **Secondary:** U at c₀ (flat band [0.021, 0.028]); T1|E and the T2|G3/2–G3/2|T1 pair factors; dec.py w of T2[J1] and
+  T1[J2] for J = 3 (are they D-coupled to J3's + band?); |p − p_N69b|.
+- **Rules (as N118/N121).** Void if max|c − c₀| > 1e−3. KKT max certificate (pg < 1e−6, λ ≤ 1e−6); marginal descriptive.
+  e49 at GAP 0.05. J3 swap against N69b's J3 ω (2.6645).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e32 47f02d67…bd0; e57 fd63fdbf…c1f; start 717771cd958ac1caa614d118b08917f599f881364ab5cb9c30a5f1ec20993ceb.
