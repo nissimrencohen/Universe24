@@ -8401,3 +8401,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - **E|T2[J1]** local k on the same span ratio: **1.833**, falling (1.935 at 0.04 → 0.035). The two J3-face multipliers move in opposite directions.
   - Σλ 12.4032. **L at c₀** = −0.374325 + 4.59897 × 4.22e−5 = **−0.374131** (expected ≈ −0.3749).
 - **Checks:** e49 (GAP 0.03) running, serialised; appended when done.
+
+## N145 (own idea; prospective, sharp): which law governs J3's face exponent? J3 + 0.03 → 0.025, from N143 (certified), with e57 (checkpointing wrapper)
+- **Why.** On the effective span, J3's k_eff is 1.9055 / 1.9444 / 1.9669 / 1.9741 and decelerating. At the next step the candidate laws separate by ≈ 4e−3 in k_eff, as wide as J0's discriminations (N139/N140).
+- **Run:** chain `k2/n145_chain_frozen.sh` (sha cab8a834a7372ff5e6e392f76c01486d105b1559aa49f14f2dd466c4c67e00d3; N143's chain with gap, target, start and names changed, and `chk` fixed with default=0).
+  - Settings: `N56_GAP=0.025 N36_OBJ=devc N36_DTARGET=-0.463 N36_C0=0.11405808`; start `n8_n36_3+_G03_devcm143_14.json` (sha 1635bf38…d1b7); suffix `_G025_devcm145`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - **Void:** max over all segments > 1e−3 → one scored restart `…145r`.
+  - **Polishing:** mandatory and automatic if 1e−6 ≤ pg ≤ 1e−4; the polished endpoint is scored.
+  - **L(0.025) at c₀ ≈ −0.44927:** −0.374131 minus a trapezoid of Σλ 12.403 → ≈ 17.65 over 0.005. DTARGET 0.014 below, as N130/N143.
+- **H145a (structural, as N143 amendment 4):** free-adjacent |λ| < 1e−8, and none of the classes "T1|E binds", "T2[J3]|E binds", "E|T2[J1] releases", "J2 group breaks". Any class → H145b not scored.
+- **H145b (primary, sharp): nearest of three laws in k_eff** = ln(λ/3.1797592)/ln(0.0903/Δ_N), with Δ_N the measured three-gap span. References are evaluated at Δ_N = 0.0753 (the observed +1e−4 buffer); if Δ_N differs, the laws are recomputed at the measured Δ_N with the same formulas.
+  - **constant k_eff 1.97409**;
+  - **λf_eff² linear in f_eff** (0.035 / 0.03 certified pair) **1.97799**;
+  - **a + b/f_eff²** (same pair) **1.98137**.
+  - Midpoints **1.97604 / 1.97968**; graded within ±3e−4.
+  - Also reported: the bin (falls back < 1.97409 / keeps rising [1.97409, 2.0) / crosses ≥ 2), nominal k, the quadratic-in-f_mid extrapolation of the k_eff series (1.97494), and the 3-point quadratic λf² law (1.98046).
+- **Score eligibility:** certified; or marginal-certified (1e−6 ≤ pg ≤ 1e−5 after the mandatory polishing, with δk = pg/(σ_min·λ·ln(0.0903/Δ_N)) < 1e−3). Unscored classes: double void, maxit uncertified, target reached, stuck, polishing skipped.
+- **Secondary:** E|T2[J1] local k (1.935 → 1.833: still falling?); Σλ; L at c₀; release count; J3 ω margin; e49 at 0.025.
+- **My prediction:** k_eff **1.9765 ± 0.003**. Nearest law: trend 0.50, constant 0.40, a + b/f² 0.10. P(keeps rising) ≈ 0.75. P(score-eligible) ≈ 0.75.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*145*` outputs or checkpoints exist.
