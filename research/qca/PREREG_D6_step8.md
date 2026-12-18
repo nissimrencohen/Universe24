@@ -8455,3 +8455,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The release of J2's J0 group by gap 0.015 is robust to the path: both a one-step and a short-step approach release it, against all smooth extrapolations of the certified path, which projected it still bound.
   - The released configuration is not reached within 400 e57 iterations. N136's J2 λ (2.019) and its descriptive k (2.208) are lower bounds on a still-moving value: N142 gives k(0.025 → 0.015) = 2.249 descriptively.
   - e57's pin cycling on the degenerate J0 span blocks certification here.
+
+## N146 (own idea; prospective, can fail): where does J2's J0 group release? J2 + 0.0175 → 0.016, from N138 (certified, λ_J0 0.0607), with e57 (checkpointing wrapper)
+- **Why.** On J2's face the J0-group multiplier is 0.1459 / 0.1297 / 0.0949 / 0.0607 (certified) at 0.03 / 0.025 / 0.02 / 0.0175. At 0.015, both paths (N136, N142) released the group (span excess 3.4e−3 / 6.5e−3, uncertified).
+  - Smooth fits of the certified points project λ_J0(0.016) = **+0.040** (linear), +0.035 (quadratic), +0.032 (cubic), +0.030 (quadratic in 1/g): still bound.
+  - The release evidence at 0.015 says it must vanish somewhere in (0.015, 0.0175]. So 0.016 splits the interval.
+  - Not a reproduction: no J2 run at 0.016 exists.
+- **Run:** chain `k2/n146_chain_frozen.sh` (sha 829e34bfb7547174c264cf1bf65bdcd357fb927b10482d032b3b9676f7665787; N145's chain with J2 settings).
+  - Settings: `N56_GAP=0.016 N36_OBJ=devc N36_DTARGET=-0.2675 N36_C0=0.11381180334056562`; start `n8_n36_2+_G0175_devcm138_14.json` (sha 18d12189…4d965); suffix `_G016_devcm146`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - On a void, restart `…146r`. Mandatory polishing `…p` if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.016) ≈ −0.2568:** −0.24878 minus a trapezoid of Σλ 4.88 → ≈ 5.75 over 0.0015. DTARGET ≈ 0.011 below, as N136. Void bound ≈ ‖r₀‖/40 < 1e−3.
+- **H146a (primary; N136's amended span classes, by label):**
+  - **bound:** all four J0-group gaps within floor + 2e−4 and λ_J0 ≥ 0.01, at a certified or marginal-certified endpoint (δλ_J0 = pg/σ_min < 0.003).
+  - **weak:** 1e−4 ≤ λ_J0 < 0.01 under the same conditions.
+  - **released:** S − 4g > 8e−4, scored even if uncertified, provided the run is valid and S − 4g exceeds 8e−4 at each of the last 50 accepted iterates (span-based, as N142 amendment 3).
+  - **at threshold / indeterminate:** otherwise, including uncertified with S − 4g ≤ 8e−4.
+- **H146b (only if bound, sharp): λ_J0(0.016)** against the fits: below +0.031 → "accelerating" (toward release); [0.031, 0.037) → "quadratic"; ≥ 0.037 → "linear or slower". J2-group k(0.0175 → 0.016) reported against the last local k 2.168.
+- **Secondary:** J2-group λ; T1|E; Σλ; dev_corr (penalty identity); release count; e49 at 0.016 (if certified).
+- **My prediction:** **released** (P 0.55; the 0.015 release was large and still opening, which suggests the onset is well above 0.015), bound 0.35 (then λ_J0 ≈ 0.02, "accelerating"), other 0.10.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*146*` outputs or checkpoints exist.
