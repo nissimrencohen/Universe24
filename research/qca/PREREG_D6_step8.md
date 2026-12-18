@@ -6856,3 +6856,18 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - **My N121 prediction (revised before the run, after seeing N68 via the review):** "~1/f" for E|T2[J1] with the
     growth-factor ratio ≤ 1.5, i.e. growth not specific to the adjacent gap (agreeing with the reviewer).
 - **Launch** of both waits for the e57 code review.
+
+## e57 code review (fresh reviewer): **approved** at sha fd63fdbf0f699cd445d1f06c055a5d0fab1d740a2941f68dd317379460537c1f
+- Rule correct (final step leaves no unpinned gap pushed below floor + 1e−4 while lowered; a released gap is not
+  lowered); pred check is only a guard (dropping a pin enlarges the feasible set); terminates; `N8.trial` patch takes
+  effect (e32's `run()` looks it up in module globals). The floor stays enforced by e32's `accept_ok`
+  (g.min < GAP − 1e−10 rejected, radius ÷ 4).
+- **Replay at N116's endpoint** (with e32's retraction and accept_ok): original trial ρ −5231 / −733 / −73 / −5.7 at radii
+  1e−2 … 1e−5 (the stall reproduced); trial_release releases T2[J3]|E at every radius, ρ 1.044 / 1.005 / 1.000 / 1.000,
+  dev −2.3e−4 at 1e−2, T2[J3]|E +7.5e−4; with c0 = end c, releases at δ 0.2 … 1e−4 (ρ 0.85 at 0.2 vs −22 originally);
+  none at δ ≤ 1e−5 (correct: there the step really lowers it). Every released step passed accept_ok.
+- **No regression:** at N113 (J 0) and N114 (J 1) endpoints, zero releases at 1e−2 … 1e−5; pins, pred and step identical.
+- Notes: the printed "E57 releases" counts releases in every trial call (including rejected trials), not accepted
+  steps only (per-iteration logging, amendment 6, not added, to keep the approved sha; the count is described this way).
+  The pin buffer (gaps held at floor + 1e−4) is untouched (bias ≈ λ·1e−4, handled by N120r amendment 1).
+- **N120r and N121 launched** with e57 at this sha.
