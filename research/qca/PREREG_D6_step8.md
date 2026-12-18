@@ -8756,3 +8756,19 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** T2[J1]|E5/2 and E|E5/2 margins; A1-run slack; nominal and uniform-buffer k; Σλ; L at c₀; J3 ω margin; e49 at 0.0125.
 - **My prediction (correcting for my shallow bias):** H150b **ln Δ-quadratic**, k_eff **1.806 ± 0.010** (steeper 0.30, ln Δ 0.35, f-quadratic 0.20, linear-or-slower 0.13, rebound 0.02). H150c "polynomial" [1.29, 1.31), k_E 1.30 ± 0.03. P(score-eligible) ≈ 0.7.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm150*` outputs or checkpoints exist.
+- **Review of N150 (fresh reviewer, read-only; lab3 on 143/145p/147p/148): go with amendments (none strictly required; A1 and A2 strongly recommended).**
+  - Chain, shas and absence of `*devcm150*` outputs and checkpoints verified. Arithmetic reproduces: references 1.80856 / 1.81963 / 1.83771; edges check.
+  - **Convention:** the ln Δ-quadratic uses the mean of the ln Δ endpoints as the abscissa (as N148). Using ln of the arithmetic midpoint gives 1.8048.
+  - **Sensitivity per +1e−4 in Δ_N:** ln Δ-quadratic +4.6e−4, f-quadratic +3.0e−4, linear +1.9e−4. Expected Δ_N is in [0.03770, 0.03780].
+  - **Backtests:** at N147 and N148 the outcome fell between the two quadratics (weight 0.70 / 0.48 from the ln Δ-quadratic). Their midpoint is the 1.8141 edge itself, so the primary is near a coin flip.
+  - **Margins:** T2[J1]|E5/2 0.0163 → linear 0.0094, so touch ≈ 90%. A1-run slack flat (no squeeze risk). T2[J3]|E safe. T1[J0]|A1 0.183 / 0.146 / 0.112 / 0.077, falling about 0.035 per step: watch it. The J3 ω top margin equals Δ_N (structural).
+  - **Void risk** ≈ 5% (c-peak/r₀ falling). L(0.0125) −0.8561 per-term (≈ −0.8574 bias-corrected).
+  - **Main failure mode:** "E5/2 free" has never been tested at contact; a relative λ in [1e−6, 0.01) is undefined (≈ 5%).
+  - **Reviewer's predictions:** k_eff 1.813 ± 0.007. H150b bins: steeper 0.10 / ln Δ 0.45 / f-quadratic 0.38 / linear 0.06 / rebound 0.01. k_E 1.302 ± 0.012 (accelerating 0.16, polynomial 0.58, decelerating 0.26). Touch 0.90; binds 0.05. P(score-eligible) 0.75; P(void) 0.05.
+- **Amendments adopted (all five, before launch, 23:13 UTC):**
+  1. **References at the measured Δ_N:** the three references and the H150b edges are recomputed at the measured Δ_N with the frozen formulas: k_eff series from the five (λ, Δ_N) pairs above; ln Δ abscissa = mean of the endpoint ln Δ; f_eff mid = arithmetic mean of Δ/3; fits on the last 3 / last 3 / last 2 points. The lowest edge = ln Δ-quadratic − ½(f-quadratic − ln Δ-quadratic); the middle edges are the midpoints; rebound stays at 1.87988.
+  2. **T2[J1]|E5/2 contact rule:** relative λ < 1e−6 → touch, reported only; 1e−6 ≤ relative λ and λ < 0.01 → "E5/2 not free", reported and still scored; λ ≥ 0.01 → face class, unscored. "2e−4 and 1.5e−4 agree" means pg and the face λ agree. Free-adjacent active-set membership may differ, as at N148.
+  3. **As N149 amendments 3–4:** δk includes the N148 endpoint term (1.4e−5). The max|c − c₀| ≤ 1e−3 check is done by hand over all segments, since `chk` sees only the current one. pg is recomputed by hand on the polished endpoint.
+  4. **Corrections:** P(void) ≈ 5–10%; L(0.0125) ≈ −0.8561 (−0.8574 bias-corrected).
+  5. **Descriptive:** report w = (k − lnq)/(fq − lnq) against 0.70 / 0.48. T1[J0]|A1 is added to the secondary list.
+- **My prediction stands (value and bins unchanged):** ln Δ-quadratic, k_eff 1.806 ± 0.010; H150c polynomial. Launched.
