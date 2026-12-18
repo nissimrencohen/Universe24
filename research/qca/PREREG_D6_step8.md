@@ -8046,3 +8046,23 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Polishing restart `_G0225_devcm139p` if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
   - e49 serialised; J0 ω swap check.
 - **Frozen:** as N137; `k2/ckpt_run.py` dce2a7b7…d32d.
+- **Review of N139 (fresh reviewer, read-only; N137 not read): go with amendments.**
+  - **Arithmetic:** all references reproduce (2-point trend 2.01223; 4-point, including the uncertified 0.04 point, 2.01190). L at c₀ −1.65568.
+  - λ_c·f ≈ 0.0799 is constant, which confirms the bias rule Δc = (d − T)·λ_c/1600.
+  - **Precision:** the ±3e−4 band is achievable: the c bias cancels when Δc matches at both ends. A 1e−6 face-gap offset at 0.0225 would bias k by ≈ 8e−4, so the gap rule must tighten.
+  - **Wrapper:** checked correct (the accepting retract(q) is the last retract before the log row; the floats round-trip exactly). A resume resets delta and the iteration count.
+  - **Void:** first-run risk ≈ 60–70%. The restart's |Δc| ≤ 7.2e−4.
+  - **Redundancy:** largely redundant with N137 once that is read, but prospective. It adds a hedge if N137 changes face (P ≈ 30%) and a second local-k point (the curvature of k).
+  - **In-sample evidence:** N132's half-step k, c-corrected (stage A Δc 5.0e−5), is 2.0148 / 2.0135. (k − 2)/f = 0.515 / 0.515 leans toward the trend.
+  - **Reviewer's prediction:** k 2.0122 ± 0.0007. Trend nearest 80% (≈ 25% of that graded), a + b/f² 12%, constant 8%.
+- **Amendments adopted (all nine, before launch; N137 not read).**
+  1. **Scoring needs |gap − 0.0225| ≤ 1e−7 for the face gaps.** Otherwise λ is corrected by (1 + kε/f) and the offsets are reported.
+  2. **Maxwell correction:** the local slope −λ_c/(4f) is used at both ends. N132's corrected λ is recomputed the same way: **16.00972** (replacing the secant-based 16.0101 in the N132 result).
+  3. DTARGET **−1.6848**, matching N132's (d − T)/f = 1.285.
+  4. **Chain:** `k2/n139_chain_frozen.sh` (sha ba1f240245d956c2304a23883ae0ede86948f21e44a1f99c3bc7661408e98057). It runs the registered run, then on a void the restart `_G0225_devcm139r` from its endpoint, with CKPT_RESUME=1 in every segment. Polishing from the scored endpoint is manual, as registered.
+  5. No stale checkpoint or output for `_G0225_devcm139*` exists (checked before launch).
+  6. A resume resets delta and the iteration count: accepted.
+  7. First-run void risk 60–70%.
+  8. N132's c-corrected half-step k (2.0148 / 2.0135) is disclosed as prior in-sample evidence.
+  9. **Descriptive, after N137:** is (k − 2)/f constant across the midpoints 0.0262 / 0.0237 / 0.0212?
+- **My prediction (unchanged):** trend nearest, k 2.0122 ± 0.0008. Launched.
