@@ -7157,3 +7157,28 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction: constant k (≈ 0.14).**
 - **Rules (as N123 with its amendments).** KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck". Outcome order: other wall → non-KKT collapse → maxit → target reached → released/cross-face → symmetry-broken → H126. e49 at GAP 0.04, serialised, n42.json backup.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
+- **Review of N124 (fresh reviewer, read-only): go with amendments.**
+  - **Checks:**
+    - Shas match. Arithmetic reproduced: a + b/f² 11.051–11.067; quadratic log-log 11.067–11.088; k-linear 11.074–11.088; k = 2 11.034; constant k 11.108; L(0.035) −1.0212, L(0.03) −1.2107.
+    - The mechanism point 10.972 holds only for a 4-point fit (2/3/6 points: 11.05 / 11.00 / 10.74).
+    - Band misprint: [10.40, 11.75] is k 1.794–2.218.
+    - Driver is fine at 0.035 and 0.03 (tolerances, FD error ≈ 1e−5, T2 is flat so no swap).
+  - **Void and target:**
+    - Each stage starts at a KKT point, so d − T when the floor binds is only ≈ 0.06. The c peak is ≈ 3–4e−4 per stage, void ≈ 5% per stage.
+    - Target-reached risk is negligible.
+  - **Face:** margins are flat (E1/2|A2 +0.033); persists ≈ 95%.
+  - **Error budget** ≈ 1e−3, well below the model gaps (0.047–0.09). The main risk is the absolute pg bar (‖gd‖ rising; N115 failed by 3%).
+  - **b check:** "b = 0.0100 holds" is equivalent to λ ∈ [11.019, 11.117], which every smooth model meets. It is redundant, and its round value is unit-dependent numerology.
+  - **Backtests:** a + b/f² under-predicted 0.05 and 0.04 by 0.012 and 0.011; constant k over-predicted by 0.008 both times.
+  - **Reviewer's prediction:** 11.091 ± 0.013 (k ≈ 2.018). Priors: constant-k bin ≈ 72%, a + b/f² ≈ 28%, mechanism < 1%.
+- **Amendments adopted (all nine, before launch).**
+  1. H124b band relabelled k 1.794–2.218.
+  2. H124a and H124b declared low-information. The b check is descriptive, with window λ ∈ [11.019, 11.117]. No claim that 0.0100 is a constant.
+  3. The mechanism model is defined as the 4-point fit over 0.08–0.04 (10.97). Its window sensitivity and backtests (−0.040 at 0.05, −0.034 at 0.04) are reported.
+  4. **One polishing restart is pre-declared** if 1e−6 < pg ≤ 1e−4 at stage B: same GAP, DTARGET and pin, e57, from the stage-B endpoint, suffix `_G03_devcm124p`. The restart is scored.
+  5. Void-rerun suffixes: `_G035_devcm124ar` and `_G03_devcm124r`. If stage A is rerun, stage B starts from the rerun's endpoint.
+  6. Any fifth label (spinor|spinor included) with λ ≥ 0.01 = face change. λ in (1e−6, 0.01) = "graded" (N113 amendment 4).
+  7. If the raw and Maxwell-corrected λ fall in different H124c bins → graded.
+  8. c-peak projection lowered to 2–5e−4 per stage.
+  9. **Sharper co-primary registered:** the local exponent k(0.04 → 0.03) = ln(λ(0.03)/6.20682)/ln(4/3). Below 2.0155 is the "a + b/f² side"; at or above is the "constant-k side". Edge band ±0.002 is graded. The 0.04 anchor is N115 (uncertified by 3%), as disclosed.
+- **My prediction is unchanged** (11.06 ± 0.02, a + b/f² side), registered before the review and now against both backtests. Stage A launched.
