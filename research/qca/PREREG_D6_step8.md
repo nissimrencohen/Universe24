@@ -7074,3 +7074,26 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Checks:** e49 (`n119_verify.json`, GAP 0.04, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 2.0e−14, min_gap 0.0400000, dev −0.9117384, eig vs e38 c3 7.0e−9, track_ok and band_ok True. J1 ω 0.0848 (N114 0.0867): no swap.
 - **Reading:** J1's J2-coupled group is collapsing toward release. Its multiplier fell ×8.3 between 0.05 and 0.04, far faster than any registered extrapolation (all ≥ 0.18). The registered mechanism variables (Δ_N, crossN, E|T2[J1]) were close, but the negative diag term outran its projection; the zero crossing is now projected just below 0.04. Both predictions failed.
 - **Correction to the N119 secondary line (an unfinished expression):** the J0-group local exponent 0.05 → 0.04 is ln(4.929693/2.777474)/ln 1.25 = **2.571** (N114: 2.41). T1|E local exponent is **1.035** (trend ≈ 0.95 projected).
+
+## N125 (own idea; prospective, from N119's collapse): does J1's J2-coupled group release by gap 0.035? J1 − 0.04 → 0.035, with e57
+- **Why.** The J2-group per-gap λ fell 0.42032 → 0.05065 from 0.05 to 0.04. Linear extrapolation of the last two points gives a zero at **f = 0.0386**; a quadratic through 0.06/0.05/0.04 gives 0.0390. If the group's multiplier crosses zero, its three gaps (T1[J2]|E1/2, E1/2|A2, A2|T2[J3]) must lift off the floor: J1's − face changes from 8 labels to 5 (J0 group + T1|E). That is the first face change predicted from multiplier data in this series.
+  - e57 is required: its release loop frees pins that the linear step would raise; e56's trial could keep them pinned.
+- **Run.** `N56_GAP=0.035 N36_OBJ=devc N36_DTARGET=-1.07 N36_C0=0.11176961 N36_START=n8_n36_1+_G04_devcm119_14.json N36_SUFFIX=_G035_devcm125 N36_MAXIT=400 python e57_floor_release.py 1 +`.
+  - Start sha 248a04f06b1e0eff5f14f65a9a5c311847bb867b9c3dc6f85331ca7211030ae1. Start c 0.11161112 (1.6e−4 below the N114/N119 pin c₀ 0.11176961, kept as the series basis).
+  - Expected L(0.035) ≈ −1.05 (trapezoid with a post-release Σλ ≈ 31). Start d − T ≈ 0.16. Scaled from N119 (0.25 → 5.8e−4), the projected c peak is ≈ 4e−4.
+  - On a void: one rerun with DTARGET −1.06; a second void is final.
+- **H125 (primary), the three J2-group gaps at the KKT endpoint (2e−4):**
+  - "**released**": all three have gap > floor + 2e−4 (λ = 0).
+  - "**partial**": one or two released.
+  - "**touches**": all within floor + 2e−4 with λ < 0.01.
+  - "**near release**": binding with mean λ ∈ [0.01, 0.12).
+  - "**rebounds**": binding with mean λ ≥ 0.12.
+  - **My prediction: released.**
+- **Secondary (descriptive):**
+  - The lift of the released gaps (max and sum above the floor).
+  - J0-group and T1|E λ against no-release constant-k projections (6.95 and 3.67).
+  - Σλ; L at c₀ (c-corrected); E|T2[J1] and any new binding label (cross-face → reported).
+  - kktJ JJ 1 NEAR T1 term split.
+  - e57 releases (labels).
+- **Rules (as N119).** Void if max|c − c₀| > 1e−3. KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg in [1e−6, 1e−5] is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck" (report; not scored). "Target reached" (dev ≤ −1.07 + 1e−4) → uncertified. e49 at GAP 0.035, serialised, n42.json backup. J1 swap against N119's J1 ω (0.0848).
+- **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
