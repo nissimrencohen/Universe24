@@ -7687,3 +7687,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
      - J2-group equality is structural (one span with flat interior gaps), so it is only a sanity check. The J0 group's span and equality are reported descriptively.
   6. **References:** the linear-in-step value is k 2.727, λ 0.6566. The accelerating-drop model (≈ 0.630) is added.
 - **My predictions (H133 unchanged):** keeps falling, 0.656 ± 0.015. **H133c:** quadratic side. Launched.
+- **Review of N132 (fresh reviewer, read-only): go with amendments.**
+  - **Arithmetic:** reproduced. The a + b/f² value is an exact 2-point fit on 0.035 and 0.03; a 3-point least-squares fit gives 16.002.
+  - **c peak:** N124 A and B both peaked at about 8–9e−4 at iteration 9, nearly independent of step size. Expect about 8–9e−4 in both stages: the void risk is real, and DTARGET 0.02 closer will do little.
+  - **Backtests at 0.04 / 0.035 / 0.03:**
+    - Constant k is always high (+0.003 to +0.008). The 2-point a + b/f² is always low (−0.003 to −0.009).
+    - Trend fits are within ±0.003: k linear in ln f, λf² linear or quadratic in f.
+    - At 0.025 they give 16.005–16.014, which straddles the 16.013 midpoint, so the λ-nearest H132c is near a coin flip.
+  - **Bins:** H132b is effectively predetermined (> 99.9%). The k = 2 bin needs k < 2.009: practically impossible.
+  - **Precision:** Maxwell c-correction ≈ −2e−3 per point, largely cancelling raw-to-raw (≈ 3e−4). Pin buffer and KKT ≈ 1e−5.
+  - **Face:** E1/2|A2 is closing faster each step (0.0728 → 0.0678 → 0.0599 → ≈ 0.049 projected) but stays clear. The face persists with ≈ 95% probability.
+  - **Reviewer's prediction:** λ **16.012 ± 0.004**, k 2.0141 ± 0.0014. "k drifting down" ≈ 95%.
+- **Amendments adopted (all eight, before launch).**
+  1. **H132c is replaced by a k-scored version:** nearest of local k(0.03 → 0.025) on nominal f.
+     - Candidates: a + b/f² **2.0121** (λ 16.0057) / trend (λf² linear in f) **2.0145** (16.0128) / constant **2.0168** (16.0195).
+     - Midpoints 2.0133 and 2.01565. Graded within 3e−4 in k.
+     - The original λ midpoint (16.013) coincides with the trend model; that is why it was replaced. The λ-nearest of the original three is still reported, descriptively.
+  2. The a + b/f² fit is relabelled as 2-point; the 3-point value is 16.002.
+  3. Expected c peak ≈ 8–9e−4 per stage (N124 A/B), replacing 5–7e−4. The void risk is stated.
+  4. **Frozen copies committed:**
+     - `experiments/k2/lab3_frozen.py` (sha 1f6ecf42f4e94ab10844cb10f101ba5cb87deed8470279bd8e943381c6177aa3: the unrounded KKT copy actually used, from e54_lab.py b03280a4…14fd).
+     - `k2/gauge131_frozen.py` (d6109450…bdd5).
+     - Chain launcher `k2/n132_chain_frozen.sh` (sha 764906824fd2dba6bab85e8be84f1df6b027dc088bacf34e4f4547bd47972d6b). It runs stage A, then stage B, each with one void rerun 0.02 closer. It stops on a double void or on target reached at stage A.
+  5. **Polishing (if 1e−6 < pg ≤ 1e−4):** `N56_GAP=0.025 N36_OBJ=devc N36_DTARGET=-1.51 N36_C0=0.11223692 N36_START=n8_n36_0+_G025_devcm132_14.json N36_SUFFIX=_G025_devcm132p N36_MAXIT=400 python e57_floor_release.py 0 +`. The void rule applies to it.
+  6. **H132a:** G3/2|G3/2 (spinor|spinor, λ ≈ 0) is excluded explicitly. If it binds with |λ| > 1e−4 relative to the face λ, that is a face change. The E1/2|A2 gap is reported.
+  7. The c-corrected λ (Maxwell, ≈ −2e−3) is reported next to the raw value. Scoring uses raw.
+  8. **Checks actually run:** e49 serialised with the n42 backup (as N124, whose e49 has now passed), and the J0 ω ordering (swap check).
+- **My predictions:** persists; continues; H132c (k-scored) **constant** side (my 16.017 ± 0.008 ⇒ k 2.0160; not graded); k drifting down. Launched.
