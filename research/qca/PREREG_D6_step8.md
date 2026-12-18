@@ -8066,3 +8066,10 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   8. N132's c-corrected half-step k (2.0148 / 2.0135) is disclosed as prior in-sample evidence.
   9. **Descriptive, after N137:** is (k − 2)/f constant across the midpoints 0.0262 / 0.0237 / 0.0212?
 - **My prediction (unchanged):** trend nearest, k 2.0122 ± 0.0008. Launched.
+
+## Interim (2026-12-18 ≈ 16:50 UTC; not results)
+- **N137 first run (`_G02_devcm137`):** status maxit (400 iterations; the residual was flat to 1e−9 for the last ≈ 250). max|c − c₀| **1.31e−3**: void, as the reviewer projected (≈ 60%). dev −1.878711.
+  - By N137 amendment 2, the scored restart `_G02_devcm137r` from the voided endpoint started automatically at 16:37 UTC. Not yet scored.
+- **N136 first pass (`_G015_devcm136`):** status maxit (400), "E57 releases 227 [4, 10, 11, 12]" (pin cycling on J0-group gaps). max|c − c₀| 5.4e−5 (valid). dev −0.262501.
+  - KKT at 2e−4: pg **4.7e−5**, J0-group λ −3.7e−6 / −3.2e−6 / −1.0e−6. E1/2|T2 at 0.01804, so the J0 span excess S − 4g ≈ 3.2e−3 > 8e−4. J2 group 2.01832; T1|E 0.19365.
+  - **Uncertified:** the pre-declared polishing restart `_G015_devcm136p` (same settings, from this endpoint, CKPT_RESUME=1) was launched at 16:48 UTC. Not scored until it finishes.
