@@ -7414,3 +7414,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. **Crawl stop** (maxit, or collapse with pg > 1e−5): reported as an upper bound on the minimum, with the labelled-KKT pg and λ.
   6. This probe is disclosed above. The test is prospective only with respect to the certified minimum and its active set; levels down to ≈ −2.0 are known to be feasible.
 - **My registered prediction ("moderate") is kept on record** and is very likely wrong given the probe. I add no new prediction after seeing the probe.
+- **N128 launch details (before launch).**
+  - The ladder runs from a scratch launcher `n128_ladder.sh` (sha 996b6b10caf129472aae71a4985b89abfaab92d338347d5bfc473db1c5f8f283). It only sequences e57 stages and checks each stage's status and max|c − c₀|; it does not modify any frozen code.
+  - After an inserted half rung, the voided rung is retried from the half rung's endpoint with suffix `…t<NNN>b`. This makes amendment 4's "the ladder continues" explicit.
+  - Log: `runs/E26_tnodes/n128_ladder.log`.
+- **Review of N129 (fresh reviewer, read-only): go with amendments.**
+  - **Checks:**
+    - Shas match. Predictions 0.21630 / 0.25696 / 0.27818. Edges 0.23576 and 0.26736 (k 0 / 2.645 / 3.587). Expected L ≈ −0.2025.
+    - Void bound 3.58e−4. Target-reached risk < 0.5%. dκ_N/dg target 272.1.
+    - **Misprint:** T1|E local k at 0.04 is 0.913, not 0.89 (also in the N126 result). Projections 0.1113 (constant k) and 0.1089 (linear k).
+  - **Gauge:** with the 29-dim kernel metric free, crossN/diagN at 0.04 spans −2.12…−1.37 (condition ≤ 9), and −28…+4.7 (≤ 100) as diagN changes sign. So the ratio is a convention.
+    - N_net = diagN + crossN is robust: −0.86…−0.36 at 0.04; its gauge-shiftable part is ≈ 0.004 against ≈ 0.024 per term.
+    - With diagN > 0, "ratio > −1" ⇔ "N_net > 0". Only dev = 3λ is exactly invariant.
+  - **Term series** (0.08 / 0.06 / 0.05 / 0.04): T1 0.306 / 0.520 / 0.669 / 0.854; restT2 0.861 / 0.738 / 0.568 / 0.302; N_net −1.038 / −1.110 / −0.998 / −0.659.
+    - Projections to 0.035: T1 0.96–0.99; restT2 0.06–0.13; N_net −0.42 to −0.24. λ 0.227–0.258 (the term trend under-predicted the last two points by 25–30%; bias-corrected ≈ 0.29).
+  - **Face** persists ≈ 98% (next gaps moving away; smallest λ T1|E 0.0985 and rising).
+  - **Discrimination:** the constant-k bin does not separate models: quadratic in 1/f 0.257 / 0.2575 / 0.251 (3, 4, 5 points), cubic 0.257, term trend 0.24. Exponential in 1/f gives 0.278; excess over a 0.043 baseline gives 0.296.
+  - **Reviewer's prediction:** λ 0.262 ± 0.030. Priors: slows 19%, constant k 38%, still steepening 39%, other 4%. H129b: N_net ≈ −0.33 ± 0.10, ratio ≈ −1.27 → weakening continues (82%).
+- **N129 amendments adopted (all seven, before launch).**
+  1. **H129b scored on N_net** (min-norm gauge, as registered): "breaks" N_net > 0; "weakening continues" −0.659 < N_net ≤ 0; "stabilizes/reverses" N_net ≤ −0.659. The ratio and its metric spread are descriptive. H129b is declared convention-bound.
+  2. H129b is scored only on N111's face; undefined if diagN ≤ 0.
+  3. Reference models and backtests registered (quadratic in 1/f 0.251–0.2575, backtests −23% at 0.05 and +0.5% at 0.04; cubic 0.257; term trend 0.24; exponential 0.278; baseline-excess 0.296). A "constant k" outcome does not separate constant k from quadratic in 1/f. Edges in k: 0 / 2.645 / 3.587.
+  4. T1|E corrected: local k 0.913; projections 0.1113 / 0.1089.
+  5. One scored polishing restart if 1e−6 < pg ≤ 1e−4 (suffix `_G035_devcm129p`, same settings, from the endpoint).
+  6. Outcome order in full: other wall → non-KKT collapse (polishing restart if eligible) → maxit → target reached → released → touches → cross-face → marginal sign (in-band λ in [−1e−3, −1e−6), descriptive) → symmetry-broken → H129.
+  7. Void bound 3.58e−4; target-reached risk < 0.5%.
+- **My predictions (unchanged):** still steepening; weakening continues. N128 and N129 launched.
