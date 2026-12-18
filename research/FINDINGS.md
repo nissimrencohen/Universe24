@@ -1270,6 +1270,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N127 (J3 − at gap 0.04): uncertified (marginal pg 2.3e−6; descriptive).** F̄ ≈ 1.66 (1.6633 at Δ_N, 1.6557 at 3f): still in the "invariant" band, drifting slowly (1.751 / 1.725 / 1.689 / 1.66). J2 group 1.8075 each, E|T2[J1] 1.6687, Σλ 7.09. G3/2|E1/2 touches the floor with λ ≈ 0; e57 pin-cycled on it (171 releases), which likely left the certificate marginal. L −0.28040 at c₀.
 
+- **N129 (J2 − at gap 0.035): J2's J2-coupled group grows at a near-constant local exponent** (per-gap 0.2533, k 3.18 after 3.29): "constant k" (the reviewer's prediction met; my "still steepening" failed). The gauge-robust net cancellation N_net halved again (−0.66 → −0.33), "weakening continues". All registered term projections hit (T1, restT2, dκ_N/dg). Extrapolated, N_net crosses zero near f ≈ 0.03. The J0 group is slowly falling; T1|E slows. L −0.20240 at c₀.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

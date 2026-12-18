@@ -7489,3 +7489,21 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** E|T2[J1] (constant k 2.05 → 2.19); kktJ split; Σλ; L at c₀; e57 release count (pin cycling); J3 ω margin.
 - **Rules (as N127, plus the polishing restart).** Void if max|c − c₀| > 1e−3. Certificate pg < 1e−6, λ ≥ −1e−6. A wrong-sign active gap (λ < −1e−3) → "stuck". "Target reached" → uncertified. e49 at GAP 0.035, serialised, n42.json backup.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
+
+## N129 result (`n36_2+_G035_devcm129.json`, e57): valid, certified KKT minimum on N111's 8-label face. J2-group per-gap λ **0.25328**: "**constant k**" (local k 3.18). My prediction (still steepening) **failed**; the reviewer's (0.262 ± 0.030, constant-k bin) **met**. **H129b:** N_net **−0.3285**: "**weakening continues**" (mine and the reviewer's −0.33 ± 0.10 both met)
+- **Run:** −0.195686 → −0.202409 (iteration 90, trust region collapsed, path 0.50, last rejects "no decrease" ×2). max|c − c₀| 3.6e−5 (void impossible). "E57 releases 4 [6, 13, 14]".
+- **KKT (unrounded labelled copy, GAP 0.035; 2e−4 and 1.5e−4 agree):** 8 active, pg **1.1e−8**, λ_c −1.5624, σ_min 0.0159, rank 9. A KKT minimum, all λ > 0.
+  - J2 group **0.2532830** each (equal to 2e−8). J0 group **0.1538220** each. T1|E **0.1097115**. Σλ **1.48485**.
+  - Pin buffer: gaps at floor + 9.9e−5 to 1.0e−4. At 1e−4 the fit fails (pg 0.038), descriptive only.
+  - Next gaps: G3/2|G3/2 0.1481, E5/2|G3/2 0.1562.
+- **H129:** same face, equal λ, so scored. 0.25328 ∈ [0.2358, 0.2674): "**constant k**", not edge-sensitive. Local k 0.04 → 0.035 = **3.18** (3.29 before: the steepening has stopped growing). Series 0.04934 / 0.07948 / 0.16561 / **0.25328**.
+  - By amendment 3, this does not separate constant k from quadratic in 1/f (0.251–0.2575).
+- **H129b (min-norm gauge, convention-bound):** diagN **1.2598** > 0 (defined), crossN **−1.5883**, N_net **−0.3285** ∈ (−0.659, 0]: "**weakening continues**". Ratio −1.261 (descriptive; the reviewer projected −1.27 ± 0.12).
+  - Other terms: T1 **0.963** (projected 0.96–0.99: hit); restT2 **0.125** (0.06–0.13: hit); dκ_N/dg 270.81 (272.1: hit, −0.5%).
+- **Secondary:** T1|E 0.10971 (amendment 4: constant k 0.1113, linear k 0.1089; local k 0.81). J0 group 0.15382 (local k −0.17: slowly falling).
+  - L at c₀: −0.202409 + (−1.5624)(−7.4e−6) = **−0.202398** (expected ≈ −0.2025). ΔL −0.00728.
+- **Checks:** e49 (`n129_verify.json`, GAP 0.035, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 7e−16, min_gap 0.0350991, dev −0.2024092, eig vs e38 c3 1.3e−8, track_ok and band_ok True. J2 ω 1.4437, J3 1.5490: margin 0.1053 = 3·0.0351 (on-face).
+- **Reading:**
+  - J2's J2-coupled group keeps growing at a nearly constant local exponent (3.29 → 3.18). The acceleration of the last two steps has stopped, but the group's multiplier still rose by ×1.53.
+  - The registered term projections all landed inside their bands this time. N_net (the gauge-robust net cancellation) halved again, from −0.66 to −0.33; extrapolated, it would cross zero ("cancellation breaks") near 0.03.
+  - The J0 group is slowly falling and T1|E keeps slowing.
