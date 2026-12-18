@@ -8624,3 +8624,20 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** T2[J1]|E5/2 and E|E5/2 margins (touch?); nominal and uniform-buffer k; Σλ; L at c₀; J3 ω margin; e49 at 0.015.
 - **My prediction:** H148b **quadratic**, k_eff **1.888 ± 0.008** (P 0.5; steeper 0.2, slower 0.25, rebound 0.05). H148c [1.36, 1.40), k_E ≈ 1.38 ± 0.03. T2[J1]|E5/2 touches (P 0.6). P(score-eligible) ≈ 0.7.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*148*` outputs or checkpoints exist.
+
+## N144 result (`n36_0+_G015_devcm144.json` + mandatory polishing `…144p`, e57 via `ckpt_run.py`): valid, **marginal-certified** (pg 5.50e−6, δk 1.3e−5 < 1e−3); the four-gap face persists. Per-gap λ **44.699981**, **k(0.019 → 0.015) 2.008242: H144c trend nearest** (2.00859, −3.5e−4), not graded (4.5e−4 from the midpoint 2.00779). My prediction (trend, k 2.0084 ± 0.0005) and the reviewer's (k 2.0084 ± 0.0005, trend ≈ 75%) **met**.
+- **Runs:**
+  - First run: **no void** (max|c − c₀| 7.70e−4 < 1e−3; reviewer risk ≈ 85%). 294 iterations, trust region collapsed, "E57 releases 0". dev −2.16555 → −2.54847848; pg 5.74e−6 (marginal).
+  - Automatic polishing `…144p`: 2 iterations, dev change −4.4e−10, pg **5.50e−6**.
+  - max|c − c₀| over both segments 7.70e−4.
+- **KKT (lab3, GAP 0.015; 2e−4, 1.5e−4 and 1e−4 agree):** 5 active, λ_c 5.34354, σ_min 0.03974, rank 6.
+  - Four face gaps at 0.0150000, λ **44.699981** each (equal to 1e−8 relative).
+  - G3/2|G3/2 at +1e−4 with λ 5.5e−8 (relative 1.2e−9).
+- **H144a (structural check):** holds. E1/2|A2 at **0.0156256** (margin 6.3e−4) is inactive (relative λ 0). G3/2|G3/2 passes too.
+- **H144c:** k = ln(44.699981/27.805872)/ln(0.019/0.015) = **2.008242**; Maxwell-corrected 2.008243. References: a + b/f² 2.00699, trend 2.00859, constant 2.01046.
+- **Descriptive:**
+  - (k − 2)/f_mid = 0.008242/0.017 = **0.485**. Series 0.515 / 0.513 / 0.504 / 0.485 (certified points): a slow downward drift.
+  - The E1/2|A2 margin *widened* from 3.4e−4 (u, 0.0175) to 6.3e−4: free-level placement, as the N144 review said.
+  - **L at c₀** = −2.5484785 + 5.34354 × 6.35e−5 = **−2.548139** (registered −2.548236).
+- **Checks:** e49 (GAP 0.015) running, serialised; appended when done.
+- **Reading:** this is the **fifth certified J0 step** where the λf²-linear trend is nearest, here over a 4e−3 extrapolation (0.019 → 0.015) with the laws 1.6e−3 / 1.9e−3 apart. The trend law has now beaten a + b/f² and constant k at every certified J0 step from 0.03 to 0.015. (k − 2)/f is not constant, though: −6% from 0.0262 to 0.017. So the trend law is a good local model with a slow second-order drift, not an exact law.
