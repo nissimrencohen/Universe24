@@ -1249,6 +1249,10 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
   lowers; a feasible descent was verified. Path independence at 0.05 is untested until a fixed optimizer reruns it.
 - **N118 (J0 + at gap 0.04):** the + maximum moved only +0.0013 from 0.08 (U 0.08922 as predicted), held by the
   non-adjacent T1|E with a linearly decaying multiplier (0.0316): versus −0.49 on the − side (descriptive).
+- **N121 (J1 + at gap 0.05, fixed optimizer):** the J1-adjacent spacer E|T2[J1] *released* instead of growing (my and
+  the reviewer's "~1/f" predictions failed); the maximum is held by the non-adjacent E|E5/2 pair with a nearly constant
+  multiplier (×1.10 from 0.10), as on J0's + side. U 0.06256 (+0.0029 from 0.10). The + maxima move little; the −
+  minima move a lot.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at

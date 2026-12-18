@@ -6871,3 +6871,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   steps only (per-iteration logging, amendment 6, not added, to keep the approved sha; the count is described this way).
   The pin buffer (gaps held at floor + 1e−4) is untouched (bias ≈ λ·1e−4, handled by N120r amendment 1).
 - **N120r and N121 launched** with e57 at this sha.
+
+## N121 result (`n36_1+_G05_devc121.json`, e57): valid; KKT maximum. **H121a: "released"**: E|T2[J1] unbinds (gap 0.0951). Both my revised prediction and the reviewer's ("~1/f growth") **failed**. The maximum is held only by the non-adjacent E|E5/2 pair, whose multiplier barely moves (×1.10)
+- **Run (e57):** 0.059706 → 0.062557 (iteration 96, trust region collapsed, path 0.83, last rejects "no decrease" ×1);
+  max = end. max|c − c₀| 1.0e−4 (valid). No tracking failures. "E57 releases 1 [3]" (T1[J2]|E1/2; counted over all
+  trial calls). |p − p_N68| 0.541.
+- **KKT (unrounded labelled copy, GAP 0.05):** at 2e−4, 2 active: **E|E5/2 and E5/2|T1[J0] −0.0303135 each** (both at
+  floor + 1e−4); projected gradient 1.8e−8; λ_c −0.0497; σ_min 0.050; rank 3. A KKT maximum. Not binding:
+  T1[J2]|E1/2 0.050222 (outside the band), E1/2|A2 0.0898, A2|T2[J3] 0.0921, **E|T2[J1] 0.0951**, G3/2|T1 0.1003.
+  N68 at 0.10 (same tool): E|E5/2 pair −0.0276666, E|T2[J1] −0.0020748, T1[J2]|E1/2 λ −5e−9.
+- **H121a:** E|T2[J1] at 0.0951 > floor + 2e−4: **released** (registered class; the bins and the growth ratio are not
+  scored). Co-condition: the E|E5/2 pair's factor 0.10 → 0.05 is **1.096** (in [1/1.5, 1.5]: flat).
+- **H121b:** U at c₀ = 0.0625567 + (−0.0497)(0.11303506 − 0.11303183) = **0.062557**; in [0.061, 0.066] (the
+  "flat Σλ" band; Σλ −0.0574 → −0.0606). The reviewer's U prediction 0.0629 (0.0625–0.0635): within range.
+- **Checks:** e49 (`n121_verify.json`, GAP 0.05, CMIN 0.06, serialised; n42.json restored): checks_ok True,
+  retract_move 0, min_gap 0.0501, fit dev 0.0625567, eig vs e38 c3 1.5e−8. J1 ω −0.6485 (N100 −0.6325): no swap.
+- **Reading:** on J1's + side, as the floor falls from 0.10 to 0.05 the J1-adjacent spacer E|T2[J1] *releases* rather
+  than grows, and the maximum ends up held by one non-adjacent pair (around the uncoupled E5/2) with an almost
+  constant multiplier, the same pattern as J0's + side (T1|E, N105/N118). The + maxima of J0 and J1 now both rise only
+  slowly (J1: +0.0029 from 0.10 to 0.05). Prediction of growth failed (both mine and the reviewer's).
+- **N118 e49 (pending item):** `n118_verify.json`, GAP 0.04: checks_ok True, retract_move 1e−14, min_gap 0.0401, fit dev
+  0.0892229, eig vs e38 c3 2.2e−8.
