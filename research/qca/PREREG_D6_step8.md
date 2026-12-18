@@ -8596,3 +8596,31 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Below 0.03, J3's face is in a smooth crossover, not a scaling regime. The J2-group exponent curves down at a nearly constant rate (second difference ≈ −0.016 to −0.020 per step), while E|T2[J1]'s exponent falls by ≈ 0.11–0.15 per step.
   - The redistribution mechanism the reviewer identified (cross terms with T2[J1] growing as the E|T2[J1] pin drags T2[J1] upward) is consistent with both trends. It is not proved.
   - Twice in a row I underestimated the downturn. Linear-in-f_mid extrapolation of k_eff is biased upward here; a constant second difference (quadratic) did better.
+- **N147 checks (completes the N147 result):** e49 (`n147_verify.json`, GAP 0.02, CMIN 0.06, serialised; n42.json restored and verified identical) gave checks_ok True; retract_move 4.1e−13; min_gap 0.0200920; dev −0.55601825; eig vs e38 c3 1.1e−8; track_ok and band_ok True.
+
+## N148 (own idea; prospective, sharp): does J3's exponent follow constant curvature? J3 + 0.02 → 0.015, from N147p, with e57 (checkpointing wrapper)
+- **Why.**
+  - The k_eff series 1.90549 / 1.94438 / 1.96690 / 1.97409 / 1.96494 / 1.93624 has second differences ≈ −0.016 / −0.016 / −0.020.
+  - Linear-in-f_mid extrapolation underestimated the downturn twice (N145, N147). Does the curvature stay constant (quadratic), or does the fall slow or steepen?
+  - T2[J1]|E5/2 (free-adjacent; margin 0.0236 → 0.0102) is projected to reach the floor near 0.015–0.017, a touch.
+  - No J3 run below 0.02 exists.
+- **Run:** chain `k2/n148_chain_frozen.sh` (sha 30a6d0806629a9fc05583761cdbf9dae8cc236a26e89f50450372331f6eab5c8).
+  - Settings: `N56_GAP=0.015 N36_OBJ=devc N36_DTARGET=-0.740 N36_C0=0.11405808`; start `n8_n36_3+_G02_devcm147p_14.json` (sha c6f84ce7…d91f); suffix `_G015_devcm148`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - On a void, restart `…148r`. Mandatory automatic polishing `…p` if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.015) ≈ −0.7239:** power-law integral per term from the 0.02 point with k_eff 1.888 and k_E 1.38. DTARGET 0.016 below, as N147.
+  - c peaks are growing (2.5 / 3.2 / 3.9 / 5.0e−4). The expected residual is ≈ 0.17, giving a peak ≈ 7.6e−4: P(void) ≈ 25%.
+- **H148a (structural; as N147):**
+  - Free-adjacent |λ|/λ_face < 1e−6, including T2[J1]|E5/2 and E|E5/2.
+  - Classes: T1|E, T2[J3]|E or any other gap binding with λ ≥ 0.01; E|T2[J1] releases; J2 group breaks. Any class → H148b/c not scored.
+  - **"Squeeze":** if two gaps on opposite sides of a free level both reach the floor and that level acquires λ ≥ 0.01, it is a face change.
+- **H148b (primary): k_eff(0.02 → 0.015)** = ln(λ/6.9877143)/ln(0.060292/Δ_N), with Δ_N measured.
+  - References: constant second difference in step index **1.88799**; quadratic in f_mid (last 3) **1.88806**, (last 4) 1.89046, (last 5) 1.90105; linear in f_mid (last 2) **1.90757**.
+  - Bins: "**steeper than quadratic**" < 1.8781; "**quadratic**" [1.8781, 1.8978); "**slower than quadratic**" [1.8978, 1.93624); "**rebound**" ≥ 1.93624.
+  - Band ±max(5e−4, δk_end + 2e−4).
+- **H148c (co-primary): E|T2[J1] own-gap k** = ln(λ_E/5.4980702)/ln(0.0201/g_E).
+  - Series 1.9406 / 1.8329 / 1.6997 / 1.5461. Quadratic in mid-gap gives 1.372; linear 1.392.
+  - Bins: < 1.36 / [1.36, 1.40) / ≥ 1.40; band ±0.005.
+- **Score eligibility:** as N147 (certified; or marginal-certified with δk_end < 3e−4 after polishing). Unscored classes as N145/N147.
+- **Secondary:** T2[J1]|E5/2 and E|E5/2 margins (touch?); nominal and uniform-buffer k; Σλ; L at c₀; J3 ω margin; e49 at 0.015.
+- **My prediction:** H148b **quadratic**, k_eff **1.888 ± 0.008** (P 0.5; steeper 0.2, slower 0.25, rebound 0.05). H148c [1.36, 1.40), k_E ≈ 1.38 ± 0.03. T2[J1]|E5/2 touches (P 0.6). P(score-eligible) ≈ 0.7.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*148*` outputs or checkpoints exist.
