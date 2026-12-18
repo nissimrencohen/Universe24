@@ -1280,6 +1280,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N130 (J3 − at gap 0.035, e57): uncertified, descriptive only.** pg ≈ 2e−6 survives a pre-declared polishing restart, so the marginal certificate on J3's face looks structural. F̄ 1.654 (drift continues: 1.751 / 1.725 / 1.689 / 1.663 / 1.654). J2-group local k 1.96. The structural check holds: free-level gaps have |λ| < 1e−8, so "binds" was impossible, as the review found.
 
+- **N132 (J0 − staged to gap 0.025, e57): J0's f^−2 law holds to 0.025; λf² rises linearly in f.** Per-gap λ 16.0118 (certified, pg 2.1e−7), local k 2.0142 (series 2.0187 / 2.0169 / 2.0142). The λf²-linear trend model was nearest (the reviewer's 16.012 met; my constant-k side failed). λf² 0.009931 / 0.009956 / 0.009982 / 0.010007 at 0.04 / 0.035 / 0.03 / 0.025. The c peak 9.63e−4 is close to the void line.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

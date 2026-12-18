@@ -7861,3 +7861,40 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - N132: stage B only, from the existing stage-A output. `n132_resumeB.sh` (sha 58f47c083955a2d6fd1a5c5fe70d1b4109f49403b4c35b062367659f142416c0) is the frozen chain with the stage-A lines replaced by "A=_G0275_devcm132a".
 - Stage A (valid, max|c − c₀| 8.87e−4, dev −1.332358) is kept and will be scored descriptively with stage B.
 - No outputs were read between the launch and the restart.
+
+## N132 result (`n36_0+_G025_devcm132.json`, e57; stage A `…G0275_devcm132a`): valid, certified KKT minimum; face persists. Per-gap λ **16.011774**, local k **2.01416**: H132c nearest is the **trend** model (2.0145), not graded. My prediction (constant side) **failed**; the reviewer's (16.012 ± 0.004, k 2.0141 ± 0.0014) **met**. "k drifting down" **met**.
+- **Stage A (0.0275):** −1.211330 → −1.332358 (trust region collapsed). max|c − c₀| 8.87e−4 (valid). pg 2.09e−6 (uncertified, descriptive). λ 13.215425 (registered a + b/f² 13.214).
+- **Stage B (0.025, relaunched after the second restart):** −1.332358 → −1.477870 (iteration 140, trust region collapsed, last rejects "no decrease" ×2). "E57 releases 0".
+  - max|c − c₀| **9.63e−4** (valid, 3.7e−5 inside the void line). The peak series is 8.0 / 9.07 / 8.87 / 9.63e−4.
+- **KKT (`lab3_frozen.py`, GAP 0.025; 2e−4 / 1.5e−4 / 1e−4 agree):** pg **2.1e−7**, λ_c 3.19665, σ_min 0.0393, rank 6.
+  - Exactly the four face gaps bind, at **16.0117744** each (equal to 1e−9 relative). G3/2|G3/2 at 0.0250722 with λ 4.6e−9 (spinor|spinor, excluded).
+  - E1/2|A2 at **0.0443** (series 0.0728 / 0.0678 / 0.0599 / 0.0443: closing faster than the registered ≈ 0.049).
+- **H132a:** persists. **H132b:** 16.0118 ∈ [15.40, 16.56]: continues.
+- **H132c (k-scored):** k(0.03 → 0.025) = ln(16.011774/11.090610)/ln 1.2 = **2.01416**. Midpoints 2.0133 / 2.01565, so the trend model (2.0145) is nearest. 8.6e−4 from the lower midpoint: not graded.
+  - Descriptively, the original λ-nearest is constant k (16.020): |Δ| 0.0078 vs a + b/f² 0.0062, so a + b/f² is λ-nearest.
+  - k series 2.0187 / 2.0169 / **2.0142**: still drifting down, now by 0.0027 per step. Half-steps 0.03 → 0.0275 → 0.025: 2.0145 / 2.0138.
+  - b = (16.011774 − 11.090610)/(1/0.025² − 1/0.03²) = 0.010066.
+- **c-corrected λ (Maxwell, approximate):** ∂λ_gap/∂c ≈ ¼·∂λ_c/∂f ≈ ¼·(−106.7) = −26.7. Δc = c₀ − c = +6.42e−5, so λ(c₀) ≈ 16.0118 − 0.0017 = **16.0101**.
+- **L at c₀:** −1.477870 + 3.19665·(6.42e−5) = **−1.477664** (registered −1.4777).
+- **Checks:** e49 (`n132_verify.json`, GAP 0.025, CMIN 0.06, serialised; n42.json restored): checks_ok True; retract_move 3.2e−14; min_gap 0.0250000; dev −1.4778696; eig vs e38 c3 1.4e−8; track_ok and band_ok True.
+  - J0 ω ordering unchanged (−2.7637 / 0.8750 / 1.7982 / 2.2307; N124 −2.7585 / 0.8732 / 1.7848 / 2.2246): no swap.
+- **Reading:** J0's four-equal face follows f^−2 out to f = 0.025 (T2 spacing 0.10). λf² rises linearly in f toward 0.0100 (0.009931 / 0.009956 / 0.009982 / 0.010007). A linear-in-f trend for λf² predicted the outcome to 3e−4 in k; the two simpler laws bracket it.
+
+## N137 (own idea; prospective, sharp): does the λf²-linear trend keep predicting J0 at gap 0.02? J0 − 0.025 → 0.02, with e57
+- **Why.** λf² = 0.009931 / 0.009956 / 0.009982 / 0.010007 at 0.04 / 0.035 / 0.03 / 0.025, linear in f. The trend model predicted N132's k to 3e−4. At 0.02 the three laws separate by 0.002–0.003 in k.
+  - Not a reproduction: no J0 run below 0.025 exists.
+- **Run (single stage; pin `N36_C0=0.11223692`):** `N56_GAP=0.02 N36_OBJ=devc N36_DTARGET=-1.92 N36_C0=0.11223692 N36_START=n8_n36_0+_G025_devcm132_14.json N36_SUFFIX=_G02_devcm137 N36_MAXIT=400 python e57_floor_release.py 0 +`.
+  - Start sha 4231b808eae2b17f0d6684228308cebc1ff723c29d24f52dd5b9a551a1335973. Expected L at c₀ ≈ −1.8784 (Maxwell integral of 4·(a + b/f²)).
+  - **Void risk is high:** per-stage c peaks were 8.0 / 9.07 / 8.87 / 9.63e−4, nearly independent of step size. On a void: one rerun with the pin moved to the start c (`N36_C0=0.11217273`), with L corrected back to 0.11223692 by λ_c. The void rule is then measured from the new pin. A second void is final.
+- **References (per-gap λ at 0.02; k over 0.025 → 0.02 on nominal f, ratio 1.25):**
+  - k = 2: 25.0184.
+  - a + b/f² (2-point 0.03 / 0.025): **25.0712** (k 2.00945).
+  - λf² linear in f (2/3/4 points): **25.0829** (k 2.01154; range 25.0817–25.0830).
+  - Constant k 2.0142: **25.0978**.
+- **H137a (face):** as H132a (four face gaps bind equal to 1e−4 relative; G3/2|G3/2 excluded unless |λ| > 1e−4 relative). E1/2|A2 (0.0443, closing faster) is reported. If it binds with λ ≥ 0.01 relative, that is a face change: report, and do not score H137c.
+- **H137c (sharp, nearest of three in k):** a + b/f² 2.00945 / trend 2.01154 / constant 2.0142. Midpoints **2.01050** and **2.01287**. Graded within 3e−4 in k.
+- **My prediction:** persists; **trend nearest (λ 25.083 ± 0.004, k 2.0115)**.
+- **Rules (as N132).** Void if max|c − c₀| > 1e−3. Certificate pg < 1e−6. Face gaps within 1e−6 of 0.02. "Target reached" → unscored.
+  - Polishing restart `_G02_devcm137p` from the endpoint if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
+  - e49 serialised with the n42 backup; J0 ω swap check.
+- **Frozen:** as N132 (`k2/lab3_frozen.py` 1f6ecf42…aa3; e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0).
