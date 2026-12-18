@@ -7800,3 +7800,32 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction:** path-independent (the J2 face is a single smooth branch; N131's KKT is non-degenerate, σ_min 0.0145).
 - **Rules:** void if max|c − c₀| > 1e−3; void (implementation-limited) if the start is rejected as infeasible. "Target reached" → unscored.
 - **Frozen:** as N134.
+- **Review of N135 (fresh reviewer, read-only): no-go as written.**
+  - A scratch dry run with the frozen code unmodified (only `N8.OUT` redirected): the retraction (`lm_combined` with the U1 gap penalties) moves the infeasible start by a_move 0.173. **Preflight (a) (a_move ≤ 1e−10) fails.** The outcome is a deterministic void.
+  - A staged upward path fails the same way, so climbing back up the floor is impossible with the frozen code.
+  - Both endpoints are non-degenerate KKT points on the same 8 labels, so the outcome would be predetermined anyway (a reproducibility check). The thresholds were also too tight for the varying pin buffers.
+  - The reviewer proposed a feasible replacement (N126 at 0.04 → 0.03 in one step), but disclosed that it too is a predetermined robustness check.
+- **Decision: N135 is withdrawn and not launched.** The replacement is declined because it is a reproduction-type check, which the standing steering excludes.
+  - A real upward hysteresis test would need a separately frozen and reviewed feasibility-restoration script (future work).
+  - My registered prediction (path-independent) is moot.
+
+## N136 (own idea; prospective): does the J0 group on J2's − face release by gap 0.015? J2 − 0.025 → 0.015 in one step from N133, with e57
+- **Why.** On J2's face the J0-group multiplier is falling faster each step: 0.1538 / 0.1459 / **0.1297** at 0.035 / 0.03 / 0.025 (drops −0.0079, −0.0163, roughly doubling). Doubling drops would give ≈ 0.097 at 0.02 and ≈ 0.031 at 0.015: still bound but near release.
+  - Does the four-gap J0 group (T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2) stay bound, or does the face change? This is independent of N134 (0.02), which runs from the same start along another path.
+  - Not a reproduction: no J2 run below 0.02 exists.
+- **Run:** `N56_GAP=0.015 N36_OBJ=devc N36_DTARGET=-0.275 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G025_devcm133_14.json N36_SUFFIX=_G015_devcm136 N36_MAXIT=400 python e57_floor_release.py 2 +`.
+  - Start sha f153660357d6bb1f11b0e61d315558bae6fd385b45f50ceb8bcc43f9eb30f3fb.
+  - Expected L at c₀ ≈ −0.264 (Simpson over Σλ 2.62 / ≈ 3.95 / ≈ 6.76 at 0.025 / 0.02 / 0.015). DTARGET ≈ 0.011 below.
+  - J2-face c peaks have been ≤ 7.5e−5, so a 0.01 step is expected valid.
+- **H136a (primary, J0 group at 0.015):**
+  - "**bound**": all four J0-group gaps within floor + 2e−4 with λ ≥ 0.01 each.
+  - "**weak**": all four at the floor, 0 ≤ λ < 0.01.
+  - "**released**": at least one J0-group gap > floor + 2e−4. Report which, and the new J0-group structure.
+  - "Other face change" (a new binding label with λ ≥ 0.01, or J2-group change): reported; H136b then not scored.
+  - **My prediction: bound, λ_J0 ≈ 0.03 ± 0.03** (low confidence: P(bound) ≈ 55%).
+- **H136b (co-primary, J2-group per-gap λ, mean k over 0.025 → 0.015 on nominal f, ratio 5/3):** "holds" k ≥ 2.70 (λ ≥ 2.596); "keeps falling" 2.2 ≤ k < 2.70 ([2.011, 2.596)); "approaches f^−2" 2.0 ≤ k < 2.2 ([1.816, 2.011)); "below f^−2" k < 2. Edge-sensitive within 3e−3 in k.
+  - **My prediction: keeps falling, k ≈ 2.33 (λ ≈ 2.15).**
+- **Descriptive:** N_net (min-norm), ensemble, T1|E, Σλ, L at c₀; once N134 is done, comparison of N136 with the 0.02 point (two-step consistency of the k drift).
+- **Rules (as N133/N134).** Void if max|c − c₀| > 1e−3; one rerun with DTARGET −0.265 on a void. Certificate pg < 1e−6, λ ≥ −1e−6. "Target reached" → unscored.
+  - Polishing restart `_G015_devcm136p` (same settings from the endpoint) if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
+- **Frozen:** as N134 (e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; lab3_frozen 1f6ecf42…aa3; gauge131_frozen d6109450…bdd5; kktJ c22ad6a3…1993; dec.py ca3134a6…e311).
