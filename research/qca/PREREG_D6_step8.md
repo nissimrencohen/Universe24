@@ -8730,3 +8730,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The ln Δ-quadratic (constant curvature in log-scale) is closest. A model with curvature growing in f would fit better, but that is post hoc.
 
 - **N148 checks (completes the N148 result):** e49 (`n148_verify.json`, GAP 0.015, serialised, n42.json backed up and restored byte-identical) checks_ok True; retract_move 0.0; min_gap 0.0150007; dev_closed −0.72794728; eig_vs_e38_c3 3.8e−8; track_ok and band_ok True. The N148 certificate stands.
+
+## N150 (own idea; prospective, can fail): does J3's face exponent keep curving down at a growing rate? J3 + 0.015 → 0.0125, from N148 (certified), with e57 (checkpointing wrapper)
+- **Why.**
+  - k_eff series (certified/marginal-certified, f_eff mid 0.0326 / 0.0276 / 0.0226 / 0.0176): 1.97409 / 1.96494 / 1.93624 / 1.87988. The second differences are steepening (−0.0153 / −0.0163 / −0.0195 / −0.0277).
+  - Three J3 predictions in a row underestimated the downturn. This half step asks whether the ln Δ-quadratic (nearest at N148) still holds, or whether the fall is steeper than any constant-curvature law.
+  - No J3 run below 0.015 exists.
+- **Run:** chain `k2/n150_chain_frozen.sh` (sha 9f16e4ccba2a35c746a5a0ec5eb061ed7d6e17b038a3258ea175476d4f4e9333). It differs from the N148 chain only in labels, GAP, DTARGET, start and suffix.
+  - Settings: `N56_GAP=0.0125 N36_OBJ=devc N36_DTARGET=-0.872 N36_C0=0.11405808`; start `n8_n36_3+_G015_devcm148_14.json` (sha 4003712c…136b); suffix `_G0125_devcm150`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - On a void, restart `…150r`. Mandatory automatic polishing `…p` if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.0125) ≈ −0.8566** (per-term power law from 0.015, k_J2 1.81, k_E 1.29). The same method gave −0.72612 at 0.015 against −0.727453 measured, so the expectation is ≈ −0.8579. DTARGET −0.872 is 0.014–0.015 below and unreachable, as before.
+  - P(void) ≈ 20% (half step; c peak 7.0e−4 at N148).
+  - Note: the N128 ladder has an unrelated rung `…128t150` (J1, G035); there is no name collision with `_G0125_devcm150`.
+- **H150a (structural; as N148, amendment 2 squeeze rule):** free-adjacent |λ|/λ_face < 1e−6. Classes: T1|E, T2[J3]|E or any other gap binding with λ ≥ 0.01; E|T2[J1] releases; J2 group breaks; a free-level run squeeze (A1–G3/2–E1/2–T2 named). Any class → H150b/c unscored. A T2[J1]|E5/2 touch (projected margin ≈ 0.016305 − 0.0069 → touch near 0.0125) is reported only.
+- **H150b (primary): k_eff(0.015 → 0.0125)** = ln(λ/12.009777)/ln(0.0452007/Δ_N), with Δ_N measured.
+  - References (fixed numerically, computed at assumed Δ_N 0.0378, f_eff mid 0.013833):
+    - **quadratic in ln Δ (last 3) 1.8086**; **quadratic in f_eff (last 3) 1.8196**; **linear in f_eff (last 2) 1.8377**.
+    - Descriptive: cubic in f_eff (4) 1.8148; cubic in ln Δ (4) 1.8166; quadratic in f_eff (4) 1.8238.
+  - Bins: "**steeper than all**" < 1.8031; "**ln Δ-quadratic**" [1.8031, 1.8141); "**f-quadratic**" [1.8141, 1.8287); "**linear or slower**" [1.8287, 1.87988); "**rebound**" ≥ 1.87988. (The lowest edge is the ln Δ-quadratic minus half the lnΔ–f-quadratic spacing.)
+  - Band ±max(5e−4, δk_end + 2e−4). Note ln(Δ ratio) ≈ 0.18 (vs 0.29 for full steps), so δk is ≈ 1.6× larger per unit pg.
+- **H150c (co-primary): E|T2[J1] own-gap k** = ln(λ_E/8.212254)/ln(0.0151/g_E).
+  - Series 1.9406 / 1.8329 / 1.6997 / 1.5461 / 1.4028 (mid gaps 0.0376 … 0.0176). At mid 0.01385: linear 1.2953; quadratic 1.3021; cubic 1.3206.
+  - Bins: < 1.29 "accelerating"; [1.29, 1.31) "polynomial"; [1.31, 1.36) "decelerating"; ≥ 1.36 "leveling"; band ±0.005.
+- **Score eligibility:** as N148 (certified; or marginal-certified with δk_end < 3e−4 after polishing). Unscored classes as N145/N147/N148.
+- **Secondary:** T2[J1]|E5/2 and E|E5/2 margins; A1-run slack; nominal and uniform-buffer k; Σλ; L at c₀; J3 ω margin; e49 at 0.0125.
+- **My prediction (correcting for my shallow bias):** H150b **ln Δ-quadratic**, k_eff **1.806 ± 0.010** (steeper 0.30, ln Δ 0.35, f-quadratic 0.20, linear-or-slower 0.13, rebound 0.02). H150c "polynomial" [1.29, 1.31), k_E 1.30 ± 0.03. P(score-eligible) ≈ 0.7.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm150*` outputs or checkpoints exist.
