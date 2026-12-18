@@ -7507,3 +7507,31 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - J2's J2-coupled group keeps growing at a nearly constant local exponent (3.29 → 3.18). The acceleration of the last two steps has stopped, but the group's multiplier still rose by ×1.53.
   - The registered term projections all landed inside their bands this time. N_net (the gauge-robust net cancellation) halved again, from −0.66 to −0.33; extrapolated, it would cross zero ("cancellation breaks") near 0.03.
   - The J0 group is slowly falling and T1|E keeps slowing.
+
+## N131 (own idea; prospective, sharp): does the J2-group cancellation break (N_net > 0) at gap 0.03? J2 − 0.035 → 0.03, with e57
+- **Why.**
+  - On J2's − face the gauge-robust net cancellation N_net = diagN + crossN of the J2 group (min-norm gauge; the N129 review showed it is robust to ≈ 0.004 under metric changes, where the separate terms move ≈ 0.024) is −1.038 / −1.110 / −0.998 / −0.659 / −0.3285 at 0.08 / 0.06 / 0.05 / 0.04 / 0.035.
+  - Linear in 1/f over the last two points: **+0.112** at 0.03 (zero at f = 0.0311). Quadratic over three: +0.227 (zero at 0.0317).
+  - A sign change would mean the T2[J3] diagonal term is no longer cancelled by its cross term: the mechanism that kept J2 flat from 0.10 to 0.06 would be gone.
+  - No J2 run below 0.035 exists.
+- **Run.** `N56_GAP=0.03 N36_OBJ=devc N36_DTARGET=-0.22 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G035_devcm129_14.json N36_SUFFIX=_G03_devcm131 N36_MAXIT=400 python e57_floor_release.py 2 +`.
+  - Start sha e0fec75d6b5786e7bdd59d1d538d79632df3c1efe00518ae2023011add5053fc. Start c 7.4e−6 above the pin.
+  - Expected L(0.03) ≈ −0.211. The start residual is (0.0176, 3.0e−4), so |c − c₀| < 4.4e−4: a void is impossible by construction.
+  - Target reached needs Σλ̄ ≥ 3.5 (< 1%).
+  - **One scored polishing restart** if 1e−6 < pg ≤ 1e−4 (suffix `_G03_devcm131p`).
+- **H131 (primary), N_net of the J2 group at the endpoint (kktJ JJ 2 NEAR T2[J3], registered min-norm gauge), scored on N111's 8-label face with equal λ and diagN > 0:**
+  - "**cancellation breaks**" N_net > +0.02.
+  - "**at the edge**" |N_net| ≤ 0.02.
+  - "**weakening continues**" −0.3285 < N_net < −0.02.
+  - "**stalls/reverses**" N_net ≤ −0.3285.
+  - Declared convention-bound (gauge), with the ±0.02 edge band covering the ≈ 0.004 gauge spread ×5.
+- **H131b (co-primary), J2-group per-gap λ (raw, 2e−4):**
+  - "**slows**" < 0.3776 (geometric midpoint of f^−2 0.3447 and constant k 0.4136).
+  - "**constant k / quadratic**" [0.3776, 0.4250).
+  - "**steepens**" ≥ 0.4250.
+  - "Reverses" < 0.2533.
+  - References: quadratic in 1/f 0.404 / 0.408 (3, 4 points); k-trend 0.407; constant k 0.4136.
+- **My predictions:** H131 **cancellation breaks** (N_net ≈ +0.1); H131b **constant k / quadratic** (≈ 0.41).
+- **Secondary:** T1, diagN, crossN, restT2; dκ_N/dg (1/(3·0.03²) = 370); T1|E (k 0.81 → 0.1240); J0 group (k −0.17 → 0.1498); Σλ; L at c₀.
+- **Rules (as N129, with its amendments).** Outcome order: other wall → non-KKT collapse (polishing restart if eligible) → maxit → target reached → released → touches → cross-face → marginal sign → symmetry-broken → H131. e49 at GAP 0.03, serialised, n42.json backup.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
