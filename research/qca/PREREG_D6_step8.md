@@ -8491,3 +8491,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. **H146b edge band** ±1e−3.
   5. **Stated limit:** "released" shows only that the N138 start is captured by the released branch at 0.016. It does not prove the bound face ceases to be stationary there.
 - **My prediction (unchanged):** released 0.55, bound 0.35 (λ_J0 ≈ 0.02, accelerating), other 0.10. Launched.
+
+## N145 result (`n36_3+_G025_devcm145.json` + mandatory polishing `…145p`, e57 via `ckpt_run.py`): valid, **marginal-certified** (pg 2.78e−6, δk 1.3e−4 < 3e−4); face intact. J2-group λ **4.548227**, **k_eff(0.03 → 0.025) 1.96494: "falls back"**, 9.2e−3 *below* the constant law and below all three references. **H145b: constant nearest** (formally; not graded). My prediction (k_eff 1.9765 ± 0.003, trend nearest) **failed** (−3.9σ, wrong law). The reviewer's nearest-law call (constant 0.62) was **met**; their k_eff 1.9748 ± 0.004 **failed** (−2.5σ).
+- **Runs:**
+  - First run: 112 iterations, trust region collapsed, dev −0.37432 → −0.44829634, "E57 releases 20 [8, 14]", pg 3.52e−6 (marginal).
+  - Automatic polishing `…145p`: 3 iterations, dev change +3e−10, pg **2.78e−6**. λ changed by 1.1e−7 relative.
+  - max|c − c₀| over both segments **3.88e−4** (valid).
+- **KKT (lab3, GAP 0.025; 2e−4 and 1.5e−4 agree):** 5 active, λ_c −5.42252, σ_min 0.02666, rank 6.
+  - J2 group **4.548227** each (equal to 4e−9). Gaps 0.0251 / 0.0251 / 0.0250622, so Δ_N = **0.0752622**.
+  - E|T2[J1] **3.899877**.
+- **H145a (structural check):** holds.
+  - E1/2|T2 at 0.0251248 has λ −2.5e−8, relative 5.5e−9 < 1e−6.
+  - No other gap within 2e−4 of the floor has λ ≥ 0.01. T1|E 0.0851, T2[J3]|E 0.0898 are clear.
+- **H145b:** k_eff = ln(4.548227/3.1797592)/ln(0.0903/0.0752622) = **1.96494** (nominal 1.96319).
+  - References recomputed at the measured Δ_N: constant **1.97409**, trend 1.97800, a + b/f² 1.98138. Midpoints 1.97604 / 1.97969.
+  - Grading band ±3.56e−4: not graded. The value lies 9.2e−3 below the nearest law, so **no registered law describes it**.
+  - The 0.05/0.03-pair references (descriptive): 1.9593 / 1.9710 / 1.9801.
+- **Descriptive:**
+  - **k_eff series** 1.9055 / 1.9444 / 1.9669 / 1.9741 / **1.9649**: the J3-face exponent **peaked between 0.035 and 0.025 and turned down**.
+  - **E|T2[J1]** effective local k **1.941 → 1.833 → 1.695**, falling faster each step.
+  - **T2[J1]|E5/2**, which shares the level T2[J1] with E|T2[J1], is closing: 0.0670 → **0.0487** (margin 0.0237). This is the reviewer's "watch it later" gap. Linearly it reaches the floor near g ≈ 0.019.
+    - **Reading (descriptive, not proved):** the face is approaching a rearrangement on the T2[J1] side, and the J2-group exponent turned down as that gap closed.
+  - Σλ 17.5446. **L at c₀** = −0.4482963 + 5.42252 × 4.98e−5 = **−0.448026** (expected ≈ −0.4492 trapezoid / −0.4480 Simpson).
+- **Checks:** e49 (GAP 0.025) running, serialised; appended when done.
+- **Reading:** the "approach to 2 from below" story (N143) does not continue: J3's exponent is non-monotone. Two-point laws extrapolated one step fail by 9e−3 here, even though they held to 1e−4 on J0. The J3 face is not in a scaling regime at these gaps.
