@@ -7275,3 +7275,23 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** kktJ JJ 3 NEAR T1[J2] split (diagN, crossN, restT2); E|T2[J1] and its local k; Σλ, ρ₄; L at c₀ (c-corrected).
 - **Rules (as N117).** Void if max|c − c₀| > 1e−3. KKT minimum certificate pg < 1e−6, λ ≥ −1e−6; marginal pg is descriptive. A wrong-sign active gap (λ < −1e−3) → "stuck". "Target reached" (dev ≤ −0.30 + 1e−4) → uncertified. e49 at GAP 0.04, serialised, n42.json backup. J3 swap check against N117's J3 ω (2.7887).
 - **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; kktJ c22ad6a3…1993; dec.py ca3134a6…e311.
+- **Review of N127 (fresh reviewer, read-only): go with amendments. The primary is low-information; the sharp co-primary carries the content.**
+  - **Checks:**
+    - Shas match. F̄ reproduced 1.7508 / 1.7246 / 1.6888 (N107b, N112, N117). Predictions reproduced 1.846 / 1.807 / 1.800; E|T2[J1] 1.718.
+    - The start file reproduces N117's KKT and kktJ exactly. Expected L by exact power-law integration: −0.2816.
+  - **Void and target:** the start residual is (0.0760, 0.0025), so the code bound is |c − c₀| ≤ 1.9e−3: a void is possible, not excluded by construction. Empirical peaks 4.4e−4 (N112) and 2.1e−4 (N117) → P(void) ≈ 2–3%. Target reached < 1%.
+  - **Face:** E1/2|T2 sat 5.1e−3 / 9.7e−4 / 6.9e−4 above the floor, trend ≈ 4e−4 at 0.04. G3/2|E1/2 sat 0 / 1.0e−3 / 2.2e−3 above it (λ 1.5e−9 when at the floor). Priors: binds ≈ 7%, touches ≈ 23%, clear ≈ 70%. E|E5/2 is weakly active (λ ≈ 1e−9) at every step and had no class.
+  - **Information:** ¼csc²(Δ/2) = Δ^−2(1 + Δ²/12 + …), so constant F̄ is exactly "λ/q ∝ f^−2" (0.12% correction). F̄ is a local-exponent test with q measured.
+    - 1.671 ↔ k_q 1.952; 1.653 ↔ 1.904; ±0.003 ↔ ±0.013 in k.
+    - Constant k (1.800) and linear drift (1.806) are one hypothesis; the q extrapolation does not enter scoring.
+  - **Reviewer's prediction:** F̄ = 1.645 ± 0.03 (k_q fell 1.947 → 1.885). Primary: invariant 0.86, down 0.12, up 0.02. Co-primary: drift side 0.70, graded 0.08, constant side 0.22. Per-gap ≈ 1.79, E|T2[J1] ≈ 1.72, Σλ ≈ 7.1.
+- **Amendments adopted (all eight, before launch).**
+  1. **Drift reference named:** 1.653 is the two-point linear extrapolation in f (0.06, 0.05). A three-point linear fit in f gives 1.676 (constant side); linear in 1/f gives 1.651. The k_q translation is registered. Constant k and linear drift are the same hypothesis.
+  2. **Δ_N:** F̄ is computed from κ′(Δ_N) and also from κ′(3f). If the two differ by > 0.003, the co-primary is "graded".
+  3. F̄ is raw at the endpoint c (as in N117). A Maxwell c-corrected sensitivity is reported.
+  4. **E|E5/2:** λ ≥ 0.01 → "other face change" reported, with H127b still scored if the J2 group is intact. λ in [−1e−3, −1e−6) → uncertified.
+  5. Expected L −0.2816 to −0.283.
+  6. Void: the code bound is 1.9e−3 (not structural), P ≈ 2–3%. Target reached < 1%.
+  7. Face priors registered (≈ 7 / 23 / 70%).
+  8. Primary declared low-information (P(invariant) ≈ 0.88).
+- **My predictions (unchanged):** invariant; drift side (≈ 1.65); clear. Launched with e57.
