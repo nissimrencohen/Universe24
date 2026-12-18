@@ -6781,3 +6781,40 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   descriptive/uncertified): ratio ≈ 1 : 380. Claim as narrowed: J0's + maximum is limited by a gap not adjacent to J0
   (T1|E), whose multiplier decays linearly.
 - **Checks:** e49 pending (run after the active jobs, serialised). J0 ω −2.3032 (N105 −2.30408): no swap.
+
+## N120r (replaces N120; to run only after the e57 fix is approved): J0 − direct 0.15 → 0.05 with the pin-release fix
+- **Why.** The path-independence question of N116 is still open: N116 stalled on our optimizer bug. With e57's release
+  loop the same direct path either reaches N113's minimum or finds a genuinely different one.
+- **Run.** `N56_GAP=0.05 N36_OBJ=devc N36_DTARGET=-0.72 N36_START=n8_n36_0+_B_devcm_ctl90_14.json
+  N36_SUFFIX=_G05_devcm120r N36_MAXIT=400 python e57_floor_release.py 0 +` (start ctl90, sha da4b3859e5681cb41bfad306179e9351f3aea8067887e43abfeca77723f809a7; c₀ 0.11272477).
+  Same start as N116, so the run is also a direct test of the fix (N116's endpoint sha cc2783ca0abba41ef628aefe89b914c60954fc1b377df0472f95771d1e2e5ed4 for comparison).
+- **H120r:** "**replicates N113**" if a certified KKT minimum (pg < 1e−6, all gap λ ≥ 0) on N113's face (the four
+  binding labels; G3/2|G3/2 weakly active or clear), with L at the common c 0.11223692 (trapezoid c-correction with
+  the endpoint's λ_c and N113's 1.604) within **3e−4** of −0.68114 and per-gap λ within 0.5% (Maxwell −7.7);
+  "**second minimum**" if certified on another face or |ΔL| > 1e−3; graded between; "**still stuck**" if a wrong-sign
+  active gap remains (fix ineffective). Release count reported. **My prediction: replicates N113.**
+- **Rules (as N116, its amendments).** Void if max|c − c₀| > 1e−3 (final). e49 at GAP 0.05.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e32 47f02d67…bd0; e57 (sha at approval).
+
+## N121 (own idea; adjacency test on the + side): J1 + at gap 0.05. Does the J1-adjacent gap's multiplier grow while the non-adjacent ones stay flat?
+- **Why.** On the − side the multipliers that grow as f^−2 belong to the spacer gaps of a D-coupled cluster near J. On
+  the + side, J0's maximum is held by the non-adjacent T1|E with an almost constant, linearly decaying multiplier
+  (N105, N118). J1's + maximum (N100, gap 0.15; KKT max, Σλ −0.06746) has 7 active gaps: J2 group T1[J2]|E1/2,
+  E1/2|A2, A2|T2[J3] (−0.007058 each), E|E5/2 and E5/2|T1[J0] (−0.022536 each), G3/2|T1 (λ 0), and **E|T2[J1]**
+  (−0.001216), the only active gap adjacent to J1's own cluster T2[J1]. If adjacency is what makes multipliers grow,
+  E|T2[J1]'s multiplier should grow strongly as the floor falls while the others change little.
+- **Run (with the approved e57).** `N56_GAP=0.05 N36_OBJ=devc N36_START=n8_n36_1+_B_devc100_14.json
+  N36_SUFFIX=_G05_devc121 N36_MAXIT=400 python e57_floor_release.py 1 +` → `n36_1+_G05_devc121.json` (DTARGET
+  default +1/6, maximize; c₀ = N100's end c 0.11303907).
+- **Predictions.** Constant Σλ: U(0.05) = 0.056625 + 0.0675·0.10 = **0.0634**.
+- **H121a (adjacency, primary):** |λ_E|T2[J1]|(0.05) raw at 2e−4: "**flat**" if ≤ 0.0018 (≤ ×1.5); "**grows ~1/f**"
+  if ∈ [0.0025, 0.006] (×2–5); "**grows ~1/f²**" if ≥ 0.008 (≥ ×6.6); graded between; "**released**" if it no longer
+  binds (λ > −1e−6 or gap > floor + 2e−4). Co-condition for "adjacency explains growth": the non-adjacent binding
+  multipliers (J2 group, E|E5/2, E5/2|T1[J0]) change by less than ×1.5 each. **My prediction: grows (~1/f or more)
+  with the non-adjacent ones flat.**
+- **H121b (level, secondary):** U at c₀ in [0.061, 0.066] "flat Σλ"; < 0.061 "decaying"; > 0.066 "growing".
+- **Rules (as N118).** Release test: λ ≥ −1e−6 at 2e−4 with pg < 1e−6 at 1e−4, or gap > floor + 2e−4. Face change
+  (a new binding gap) reported with per-gap λ; H121a still scored if E|T2[J1] binds. Void if max|c − c₀| > 1e−3.
+  KKT certificate pg < 1e−6, λ ≤ 0 (maximum); marginal 1e−6–1e−5 descriptive. e49 at GAP 0.05.
+- **Frozen (pending review):** e48 b38ab0f6…4255; e54 b160011e…0e81; e32 47f02d67…bd0; e57 (sha at approval); start
+  bc707bbf5b874b99ed362c0e05e16f2f2061acaacc0299419573af43aa94de1f.
