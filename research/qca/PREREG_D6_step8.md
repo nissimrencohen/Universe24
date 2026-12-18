@@ -7224,3 +7224,28 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - J3's − face holds from 0.08 to 0.05 with the J2-group factor F̄ near 1.7 (drift −3.6%). That is the most stable mechanism amplitude seen so far.
   - The J0-group gaps did not bind; they sit 0.7–2.2e−3 above the floor.
   - The registered term split was partly off: crossN is larger in magnitude than projected, and the per-gap value is 3% below the reviewer's point.
+- **Review of N126 (fresh reviewer, read-only): go with amendments.**
+  - **Checks:**
+    - Shas match. N123's endpoint recomputed from scratch (8 labels, 0.0794786, Σλ 0.95103).
+    - Predictions reproduced (0.12419 / 0.14244 / 0.21475). Edges 0.1330 and 0.1749 are geometric midpoints. The lower edge 0.0795 is the 0.05 value (k = 0). In k the edges are 0 / 2.31 / 3.53.
+    - Expected L −0.1954 to −0.1967. Start residual (0.020006, 1.5e−4): the "4e−4" was a misprint. Bound 5.0e−4, void impossible.
+    - Target reached needs a J2-group λ ≈ 0.77 (< 1%).
+  - **Mechanism:**
+    - On this face the group's three gaps are the whole span to T2[J3], so Δ_N = 3f exactly. dκ_N/dg 52.2 / 92.5 / 133.05 matches 1/(3f²) to 0.2%. The lever is fixed at +3.
+    - **So J1's crash mechanism (a lever sign change, N119) cannot occur here.**
+    - diagN's bracket is stable (−3.29 / −3.22 / −3.24) → diagN(0.04) ≈ 0.94. crossN scales as −1.78f → −1.88 ± 0.07.
+    - T1 is roughly linear in 1/f. restT2 is falling faster each step. T1 + restT2 has peaked (1.167 / 1.258 / 1.237).
+    - Term trends give 0.06–0.16 (centre ≈ 0.12). Fits: quadratic in 1/f 0.166, cubic 0.204, ln–ln quadratic 0.215. Gauge caveat: only dev is invariant.
+  - **Face and swap:** risk negligible. The J2–J3 ω margin equals the group span (3·floor + buffer), so it cannot cause a swap on-face.
+  - **Hole:** a binding group with λ < 0.01 had no class.
+  - **Reviewer's prediction:** 0.125 (68%: 0.08–0.19). Priors: reverses 0.18, f^−2 or slower 0.37, constant k 0.24, still steepening 0.18, other 0.03.
+- **Amendments adopted (all eight, before launch).**
+  1. Edge description corrected (lower edge = the 0.05 value; k edges 0 / 2.31 / 3.53). Bins unchanged.
+  2. Start residual (0.0200, 1.5e−4). Bound 5.0e−4.
+  3. Expected L −0.1954 to −0.1967.
+  4. Swap clause: on-face, ω_J3 − ω_J2 = 3f + buffer. A swap is meaningful only off-face.
+  5. New class "**touches**" (group binding, λ < 0.01), ordered after released and before cross-face.
+  6. **Registered mechanism secondaries:** dκ_N/dg 208.6; diagN 0.94 ± 0.04; crossN −1.88 ± 0.08; T1 0.86–0.89; restT2 0.19–0.31. A lever sign change is impossible on this face.
+  7. Linear-k secondaries listed: T1|E **0.0963**, J0 group **0.1594** (with constant k 0.1027 / 0.1620).
+  8. Reference points for the co-primary: term-trend ≈ 0.12; 1/f fits 0.166 and 0.204.
+- **My prediction (unchanged):** constant k (≈ 0.14). Launched with e57.
