@@ -8831,3 +8831,19 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction:** **bound** (P 0.55), λ_J0 0.016 ± 0.004 ("smooth" 0.65 given bound); released 0.25; weak 0.10; other 0.10. Reasoning: the certified 0.016 point brought the smooth zero right down to ≈ 0.0149, so at 0.0155 the face should still hold.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm151*` outputs or checkpoints exist.
 - **N146 checks (completes the N146 result):** e49 (`n146_verify.json`, GAP 0.016, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 9.9e−14; min_gap 0.0160826; dev −0.25659635; eig vs e38 c3 6.9e−9; track_ok and band_ok True. The N146 certificate stands.
+- **Review of N151 (fresh reviewer, read-only): go with amendments (1 required).**
+  - Chain, shas and absence of outputs verified. Projections reproduce (0.01833 / 0.01646 / 0.01598 / 0.01561). Omitted fits: linear in 1/g 0.01696; 4-point quadratic in g 0.0192 ("slower" bin).
+  - The pin buffer does not matter: all points sit at floor + ≈1e−4.
+  - The reviewer's dλ/dg power-law cross-check projects ≈ 0.0155, with a zero near 0.0150.
+  - **Slow closure:** N146's S − 4g fell 6.4e−3 → 2.43e−3 in 20 iterates, then about 9e−6 per iterate; it first dropped below 8e−4 at iterate 204 and plateaued at 3.83e−4. N151 starts at ≈ 2.38e−3, so it needs ≈ 225 iterates; maxit is a risk if convergence slows near release.
+  - "dev_corr decreasing" does no work in practice; the opening condition is the guard.
+  - δλ at the marginal limit is ≈ 1.1e−3, larger than the ±1e−3 band.
+  - **Path dependence:** the projected bound-branch L(0.015) ≈ −0.26245 ± 5e−5 is nearly equal to N142's released dev_corr −0.262455 (still falling), so the two branches may coexist (first-order) near 0.015.
+  - **Reviewer's predictions:** bound 0.60 / released 0.15 / weak 0.07 / indeterminate 0.18. If bound, λ_J0 0.0158 ± 0.0025 (faster 0.12, smooth 0.76, slower 0.12).
+- **Amendments adopted (1–4, and 5 by statement; before launch, 23:27 UTC):**
+  1. **(required)** H151b is graded if within max(1e−3, pg/σ_min) of an edge.
+  2. The scored endpoint is the polished `…151p` whenever it runs (otherwise the first run, or `…151r` after a void). Both pg values are reported.
+  3. maxit with S − 4g still closing, or pg > 1e−4, counts as "indeterminate". Any continuation is a separate run, unscored unless newly registered.
+  4. **Stated limit:** "bound" or "released" speaks only for the N146p start. Secondary: the bound-branch L(0.015) projection against N142's dev_corr −0.262455.
+  5. "dev_corr decreasing" is kept but noted as non-binding. **The 0.0130 edge is kept deliberately:** "faster than smooth" means a decline clearly beyond every smooth fit (2.6e−3 below the lowest), not a 1σ deviation.
+- **My prediction (unchanged):** bound 0.55, λ_J0 0.016 ± 0.004 (smooth 0.65 given bound); released 0.25; weak 0.10; other 0.10. Launched.
