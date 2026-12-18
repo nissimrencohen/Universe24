@@ -8365,3 +8365,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary (descriptive):** face λ and k(0.019 → 0.015) against trend 2.0088 / a + b/f² / constant (references to be computed from certified points only, at scoring time); (k − 2)/f_mid; G3/2|G3/2; L at c₀; J0 ω order; e49 at 0.015.
 - **My prediction:** **touches** (P 0.45), binds 0.35, clear 0.20; P(score-eligible) ≈ 0.45 (J0's marginal pg recurred at 0.02 and 0.0175).
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*144*` outputs or checkpoints exist.
+- **Review of N144 (fresh reviewer, read-only; lab3 re-reads): go with amendments. The primary as written cannot do its job.**
+  - **Arithmetic** reproduces (L −2.548236; exact trend integral −2.548234; DTARGET −2.5675). First-run void risk ≈ 85% (3 of 3 recent J0 first runs voided); restarts were valid (r₀ ≈ 0.022–0.024, |Δc| ≤ 6e−4). The 141r start is fine.
+  - **"Binds" is structurally impossible.** E1/2|A2 lies between two free levels. Forced into lab3's active set, its λ is 2.2e−8 (141r) / 6.4e−8 (140r) against a face λ of 32.8 / 27.8, with pg unchanged. The T1[J2] → T2[J3] span is 0.440 → 0.424 and would have to close to 0.045. G3/2|G3/2 already "touches" at every J0 point with λ ≈ 1e−7.
+  - **My margin-series reading was wrong.** Log slopes 87 / 206 / 269 / 1432 / 944: the "deceleration" rests on one pair of points. My "+8e−5" needed an undisclosed slope of 580; a constant slope gives +3.2e−5. The series reflects where the optimizer leaves the free levels, not physics.
+  - **My marginal rule** (pg/σ_min < 1e−4) has the units of a multiplier, not a gap, and would have failed 141r (1.11e−4). Free-level positions are not fixed by stationarity at all.
+  - **Chain bugs:** `chk` crashes on a segment with zero accepted steps (as in 137p and 141p), which aborts before DONE, or before polishing after a void restart. Double void, maxit, pin cycling, target reached and stuck have no stated outcome.
+  - **Reviewer's predictions:** binds < 1%, touches 0.80, clear 0.19; k 2.0084 ± 0.0005 (trend nearest ≈ 75%); P(score-eligible) ≈ 0.5.
+- **Amendments adopted (all four, before launch, 19:59 UTC):**
+  1. **H144a becomes a structural check** (as N130/N143): |λ(E1/2|A2)|/λ_face < 1e−6, plus whether e32 pinned it. Touch vs clear is **descriptive only**. My registered class prediction ("touches 0.45 / binds 0.35") is withdrawn as ill-posed; it is recorded here, not scored.
+  2. **Primary H144c: k(0.019 → 0.015)**, nearest of three, with references frozen now from the certified points (0.03 / 0.025 / 0.0225 / 0.019):
+     - a + b/f² (0.0225 / 0.019) **2.00699** (λ 44.687);
+     - λf² linear in f (last three certified) **2.00859** (λ 44.704; the 4-point fit gives 2.00868, reported);
+     - constant k **2.01046** (λ 44.723).
+     - Midpoints **2.00779 / 2.00952**; graded within ±3e−4. Maxwell-corrected k reported.
+     - Scored only if the four-gap face persists (G3/2|G3/2 and E1/2|A2 with relative λ < 1e−6).
+  3. **Marginal rule** (N143's δk form): 1e−6 ≤ pg ≤ 1e−5 after the mandatory polishing, and pg/(σ_min·λ·ln(0.019/0.015)) < 1e−3. Otherwise unscored.
+  4. **Chain fixed:** `chk` uses max(…, default=0). Chain sha **13c0a6da3c93e1030a9e56b23044c3d05641bf377e52b4baad3a6ae9cb3abcb5**. Unscored classes: double void, maxit without certification, target reached, stuck (an active λ < −1e−3); pin cycling is reported.
+     - **Disclosure:** the running N143 chain has the same `chk` bug. If it triggers there, I will run the registered polishing manually from the scored endpoint.
+- **My prediction (disclosed: I have seen N141's uncertified half-step k(0.019 → 0.0175) = 2.00901):** trend nearest, **k 2.0084 ± 0.0005** ((k − 2)/f_mid drifting from 0.504 to ≈ 0.49 at f_mid 0.017). P(score-eligible) ≈ 0.45. Launched.

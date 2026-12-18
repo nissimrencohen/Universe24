@@ -6,7 +6,7 @@ chk() { $PY - "$1" <<'P'
 import json, sys, e32_n8_family as N8
 s=sys.argv[1]; c0=0.11223692
 r=json.load(open(N8.OUT/f'n36_0+{s}.json')); d=json.load(open(N8.OUT/f'n8_n36_0+{s}_14.json'))
-print(r['status'].replace(' ','_'), max(abs(h['c']-c0) for h in d['hist'] if h['accepted']), r['dev_final'], d.get('start',{}).get('norm_rt'))
+print(r['status'].replace(' ','_'), max((abs(h['c']-c0) for h in d['hist'] if h['accepted']), default=0.0), r['dev_final'], d.get('start',{}).get('norm_rt'))
 P
 }
 run() { echo "$(date -u +%T) N144 start $2 from=$1" >> $LOG
