@@ -1258,6 +1258,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N122 (J3 +, staged 0.15 → 0.08 → 0.05, e57): the four-gap spinor chain released** (already by 0.08; span − 4·floor 0.288). The maximum is held by T2|G3/2–G3/2|T1 (−0.00513 each, declining ×0.77 from 0.15) and T1|E (−0.0146, ×1.13). U 0.022122 (+0.0038 from 0.15). Third of three + maxima (J0, J1, J3) whose spacer groups release and whose multipliers stay flat or decline as the floor falls. A low-information test (the n·f condition was not met); my prediction met, the reviewer's "flat" failed.
 
+- **N119 (J1 − at gap 0.04): J1's J2-coupled group is collapsing toward release.** A certified minimum on the same 8-gap face. J2-group per-gap λ 0.0507 (0.420 at 0.05: ×8.3 down in one step). Both registered predictions failed: mine 0.24, the reviewer's mechanism 0.18 (nearest of five models, all ≥ 3.5× too high). Δ_N 0.134, crossN 0.91 and E|T2[J1] 0.094 matched their registrations; the negative diag term outran its projection. L −0.91115 at c₀; T1|E 3.198; J0 group 4.930.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

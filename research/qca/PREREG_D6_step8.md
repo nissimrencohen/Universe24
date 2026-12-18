@@ -7052,3 +7052,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction:** persists; continues; **a + b/f² nearest (11.06 ± 0.02)**; b holds.
 - **Rules (as N113/N115).** Void if max|c − c₀| > 1e−3 over accepted iterates (per stage). KKT minimum certificate pg < 1e−6, λ ≥ −1e−6. Scored only if the four face gaps are within 1e−6 of 0.03; otherwise λ is rescaled by ((Σ face gaps)/0.12)² and reported. "Target reached" (dev ≤ DTARGET + 1e−4) → uncertified, "steeper or unbounded" one-sided. e49 at GAP 0.03 (and 0.035, stage A), serialised, n42.json backup. J0 swap against N115's J0 ω (−2.7563). dec.py q_T2, κ_T2, Δ_T2 (= 4f?) reported.
 - **Frozen (pending review):** e48 b38ab0f6…4255; e32 47f02d67…bd0; e57 fd63fdbf…c1f; labelled KKT copy b03280a4…14fd; dec.py ca3134a6…e311.
+
+## N119 result (`n36_1+_G04_devcm119.json`): valid, certified KKT minimum on N109's 8-gap face. J2-group per-gap λ **0.0507**: "**near release**" (< 0.12). My prediction (accelerating, 0.24) **failed**; the reviewer's mechanism point (0.18 ± 0.05) **failed**, though it is the nearest of the five registered models
+- **Run (relaunched after the container restart):** −0.725981 → −0.911738 (iteration 337, trust region collapsed at δ 3e−8, last rejects none; flat to 5e−10 over the last iterations). max|c − c₀| **5.78e−4** at iteration 7 (valid). No tracking failures.
+- **KKT (unrounded labelled copy, GAP 0.04; 2e−4 and 1.5e−4 agree exactly):** 8 active, pg **2.7e−7**, λ_c 3.7148, σ_min 0.0469, rank 9. A KKT minimum, all λ > 0.
+  - J2 group T1[J2]|E1/2, E1/2|A2, A2|T2[J3]: **0.0506515** each (equal to 1e−6). Gap offsets +1.0e−4, +1e−7 and +2.5e−5.
+  - J0 group: **4.929693** each. T1|E **3.198392** (offset +1.0e−4). Σλ 23.0691.
+  - At 1e−4 the fit fails (pg 0.57; the pin buffer, as the reviewer noted).
+  - Next gap: E|T2[J1] **0.0942** (registered ≈ 0.093).
+- **H119:** all three J2-group gaps are within floor + 2e−4 with λ ≥ 0.01, so not released. Mean 0.05065 < 0.12: "**near release**". Not edge-sensitive.
+  - Series: 0.44662 / 0.53421 / 0.52929 / 0.42032 / **0.05065** at 0.10 / 0.08 / 0.06 / 0.05 / 0.04, a fall by ×8.3 in one step.
+- **Co-primary (nearest on log error):** mechanism 0.18 (|ln| 1.27), cubic 0.202 (1.38), quad-3pt 0.240 (1.56), linear 0.311 (1.81), quad-4pt 0.319 (1.84). Nearest: **mechanism**, but every model overshoots by ×3.5 or more.
+- **Mechanism quantities (registered, amendment 1; kktJ JJ 1 NEAR T1, gauge-dependent split):**
+  - Δ_N **0.1343** (registered [0.131, 0.136]): hit.
+  - J2-group diagN **−0.7085**: < 0 as registered, but beyond the −0.41 to −0.49 range.
+  - crossN **+0.906** (≈ 0.96 registered; −6%).
+  - E|T2[J1] 0.0942: hit.
+  - The lever was not recomputed (not printed by the frozen kktJ; gauge-dependent anyway).
+  - The negative diag term grew faster than projected, which is where the fall came from.
+- **Secondary:** T1|E 3.198 (exponent-trend projection 3.14; +1.9%). J0 group 4.930 (k 2.4 projection 4.75; local k 0.05 → 0.04 = ln(4.9297/x)/ln 1.25 against N114's J0 group). L c-corrected to c₀: −0.911738 + 3.7148·(1.585e−4) = **−0.911150**.
+- **Checks:** e49 (`n119_verify.json`, GAP 0.04, CMIN 0.06, serialised; n42.json restored): checks_ok True, retract_move 2.0e−14, min_gap 0.0400000, dev −0.9117384, eig vs e38 c3 7.0e−9, track_ok and band_ok True. J1 ω 0.0848 (N114 0.0867): no swap.
+- **Reading:** J1's J2-coupled group is collapsing toward release. Its multiplier fell ×8.3 between 0.05 and 0.04, far faster than any registered extrapolation (all ≥ 0.18). The registered mechanism variables (Δ_N, crossN, E|T2[J1]) were close, but the negative diag term outran its projection; the zero crossing is now projected just below 0.04. Both predictions failed.
