@@ -7577,3 +7577,93 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. Face-level path derivatives P_X (T1, diagN, crossN, restT2, N_net, dev) between N129 and N131 reported as an invariant co-report (descriptive), with the check P_dev ≈ mean Σλ.
   5. **H131b:** 0.4367 reference written in. Bins made exhaustive: "reverses" < 0.2533; "slows" [0.2533, 0.3776); "constant k / quadratic" [0.3776, 0.4250); "steepens" ≥ 0.4250. Edge-sensitive within 3e−4.
 - **My predictions (unchanged):** breaks; constant k / quadratic. Launched.
+
+## Interruption note (2026-12-18)
+- The container restarted at ≈ 04:05 UTC. That killed **N130** at iteration 170 (δ 3e−8, before DONE; no output files) and **N128 rung t200** at iteration 5. This was not an implementation error.
+- Both were restarted unchanged at 10:58 UTC. The old logs are kept as `*_interrupted.log`.
+- N130: identical command, from the start.
+- N128: `n128_resume.sh` (sha 5480694647a933f6a5b9a0cde73190037bed5e982589f6b51b7bd18cdb60ec43). It is the registered launcher with only three changes: the start file is t190, prevmag is 1.9, and the rung list begins at 200. Rungs t120–t190 all reached their targets with no voids.
+
+## N124 stage B result (`n36_0+_G03_devcm124.json`, e57): valid, certified KKT minimum; face persists. Per-gap λ **11.090610**: "**continues**"; H124c nearest is **constant k** (not graded). My prediction (a + b/f², 11.06 ± 0.02) **failed**; the reviewer's (11.091 ± 0.013) **met**. b = 0.010047: "holds".
+- **Run:** −1.021417 → −1.211330 (iteration 128, trust region collapsed, last rejects "no decrease" ×1). DTARGET −1.25 not reached, so this is a stationary endpoint. "E57 releases 0".
+  - max|c − c₀| **9.07e−4** at iteration 9 (pin 0.11223692): valid, but near the 1e−3 void line.
+- **KKT (unrounded labelled copy, GAP 0.03; 2e−4 / 1.5e−4 / 1e−4 agree):** pg **1.66e−7**, λ_c 2.66296, σ_min 0.0391.
+  - Exactly T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2 bind, each at 11.0906101 (equal to 4e−9 relative). G3/2|G3/2 sits at 0.0301 with λ −1.1e−8 (spinor|spinor, does not count). All four face gaps are at 0.0300000.
+- **H124a:** persists. **H124b:** 11.0906 ∈ [10.40, 11.75]: continues. Local k: 0.04 → 0.03 = **2.0177**, against the co-primary 2.0155 (+0.002). 0.035 → 0.03 = 2.0169; 0.04 → 0.035 = 2.0187 (k keeps drifting slowly down).
+- **H124c:** 11.0906 > midpoint 11.084, so constant k (11.107) is nearest. Its distance from the midpoint is 6.6e−3 > 3e−3, so not graded. a + b/f² (11.06) was 0.031 low.
+  - b out of sample = (11.090610 − 6.20682)/(1/0.03² − 1/0.04²) = **0.010047** ∈ [0.00990, 0.01010]: holds. Using the certified 0.035 point instead: 0.010053.
+- **L at c₀:** −1.211330 + 2.66296·(6.44e−5) = **−1.211158** (registered −1.2109; +2.6e−4).
+- **Checks:** e49 pending (appended below when done).
+- **Reading:** J0's four-equal face follows an f^−2 law out to f = 0.03 (T2 spacing 0.12). The local exponent sits just above 2 and drifts down by about 0.002 per step. It is closer to constant k than to the a + b/f² intercept model, which underpredicted.
+
+## N131 result (`n36_2+_G03_devcm131.json`, e57): valid, certified KKT minimum on the same 8-label face. **H131: N_net +0.1980: "breaks"** (min-norm). All 400 cond ≤ 9 metrics give N_net > 0 (p5 0.133). **H131b:** J2 group **0.39938**: "**constant k / quadratic**". My predictions **met** (both). The reviewer's (λ 0.40 ± 0.035; N_net +0.21 ± 0.11) **met**.
+- **Run:** −0.202409 → −0.210803 (iteration 100, trust region collapsed, last rejects "no decrease"). max|c − c₀| **7.5e−5** (valid). "E57 releases 7 [6, 7, 8, 14]" (cosmetic: the gaps were re-pinned).
+- **KKT (unrounded, GAP 0.03; 2e−4 and 1.5e−4 agree):** 8 active, pg **9.6e−8**, λ_c −1.75342, σ_min 0.0145, rank 9. A KKT minimum, all λ > 0.
+  - J2 group T1[J2]|E1/2, E1/2|A2, A2|T2[J3] **0.3993833** each (equal to 2e−8). J0 group **0.1459272** each. T1|E **0.1231155**. Σλ 1.90497.
+  - Pin buffer: gaps at floor + 1e−4. At 1e−4 the fit fails (pg 0.050): descriptive.
+  - Next gaps: G3/2|G3/2 0.1499, E5/2|G3/2 0.1575.
+- **H131b:** 0.39938 ∈ [0.3776, 0.4250): constant k / quadratic, not edge-sensitive.
+  - Local k 0.035 → 0.03 = **2.954**. The series 3.29 → 3.18 → 2.95 is now falling.
+  - λ series 0.0795 / 0.1656 / 0.2533 / **0.3994** at 0.05 / 0.04 / 0.035 / 0.03.
+- **H131 (kktJ JJ 2 NEAR T2[J3], min-norm):**
+  - J2 group diagN **+1.6632**, crossN **−1.4652**, N_net **+0.1980** > +0.07: **breaks**. Ratio −0.881 (descriptive).
+  - Identity check: 3λ − T1 − restT2 = 1.1981 − 1.0866 + 0.0864 = 0.1979.
+  - Other terms: T1 **1.0866** (projected 1.08–1.11: hit); restT2 **−0.0864** (−0.06 to −0.11: hit); dκ_N/dg 368.2.
+- **Metric ensemble (reviewer's `gauge131.py`, seed 1, 400 metrics):**
+  - cond ≤ 9: N_net min 0.090, p5 0.133, median 0.200, p95 0.270, sd 0.042.
+  - cond ≤ 100: min −0.075, p5 0.057, sd 0.090.
+  - |P_null ∇N_net| 0.0041. Rerun at N129 reproduces the review: −0.3285, sd 0.042.
+- **Face-level path derivatives P_X = ΔX/Δg, N129 → N131 (invariant, descriptive):** dev +1.679 (check: mean Σλ 1.695, −1%); T1 +1.022; diagN +2.472; crossN −1.944; restT2 +0.130; N_net +0.528.
+- **Secondary:** J0 group 0.14593 (still slowly falling: local k −0.34). T1|E 0.12312 (local k 0.75).
+  - L at c₀: −0.210803 + (−1.75342)(1.01e−5) = **−0.210820** (expected ≈ −0.2110).
+- **Checks:** e49 pending (appended below when done).
+- **Reading:**
+  - The J2-group diag/cross cancellation has broken: N_net went −0.66 → −0.33 → **+0.20** in the min-norm gauge, and it is positive in every metric of the cond ≤ 9 ensemble.
+  - The multiplier keeps rising (×1.58), but the local exponent has begun to fall (2.95). By the identity, the break is equivalent to λ ≳ (T1 + restT2)/3 ≈ 0.33.
+
+## N132 (own idea; prospective extrapolation): does J0's f^−2 law hold to gap 0.025, and which law is nearest? J0 − staged 0.03 → 0.0275 → 0.025, with e57
+- **Why.** Certified per-gap λ: 6.20682 (uncertified) / 8.127072 / **11.090610** at 0.04 / 0.035 / 0.03. Local k: 2.0187 then 2.0169, drifting down slowly. N124 favoured constant k over the a + b/f² intercept model.
+  - Not a reproduction: no J0 run below 0.03 exists.
+- **Run (staged; pin `N36_C0=0.11223692`):**
+  - Staged because N124 stage B, a single 0.005 step, peaked at max|c − c₀| 9.07e−4, and a 0.005 step at 0.025 carries about 1.4× the L change. Two 0.0025 steps keep each stage near 5–7e−4.
+  - Stage A: `N56_GAP=0.0275 N36_OBJ=devc N36_DTARGET=-1.36 N36_C0=0.11223692 N36_START=n8_n36_0+_G03_devcm124_14.json N36_SUFFIX=_G0275_devcm132a N36_MAXIT=400 python e57_floor_release.py 0 +`.
+    Start sha 928b9fe0d7eebbac878ba2ee2b86956915ca88a8c1a275dacc8df89551e6f161.
+  - Stage B: `N56_GAP=0.025 N36_OBJ=devc N36_DTARGET=-1.51 N36_C0=0.11223692 N36_START=n8_n36_0+_G0275_devcm132a_14.json N36_SUFFIX=_G025_devcm132 N36_MAXIT=400 python e57_floor_release.py 0 +`.
+  - Expected L at c₀ (Maxwell integral of 4·(a + b/f²)): **−1.3322** (0.0275) and **−1.4777** (0.025).
+  - **On a void at stage A or B:** one rerun of that stage with DTARGET 0.02 closer; a second void is final.
+- **Predictions (per-gap λ at 0.025):**
+  - k = 2: **15.971**.
+  - a + b/f² on the 3 certified-or-last points (b 0.0100532, a −0.07965): **16.006**.
+  - Constant local k 2.0169: **16.020**.
+  - At 0.0275 (descriptive): a + b/f² 13.214.
+- **H132a (face):** "persists" if exactly the four N110 face gaps bind, equal to 1e−4 relative (as H124a). Otherwise "face change": report it, and do not score H132b/c.
+- **H132b (f^−2 continues), mean per-gap λ at 0.025 (raw, 2e−4):** "continues" if ∈ [15.40, 16.56] (k 1.8–2.2 over 0.03 → 0.025); "saturating" ≤ 15.40; "steeper" ≥ 16.56.
+- **H132c (sharp, nearest of three):** k = 2 15.971 / a + b/f² 16.006 / constant k 16.020. Midpoints 15.988 and 16.013. "Graded" if within 3e−3 of a midpoint.
+  - Also k(0.03 → 0.025), reported against 2.0169 (constant), and "k still drifting down" if it is < 2.0169 − 5e−4.
+- **My prediction:** persists; continues; **constant k nearest (16.017 ± 0.008)**; k drifting down (≈ 2.015).
+- **Rules (as N124).** Void if max|c − c₀| > 1e−3 over accepted iterates (per stage). KKT minimum certificate pg < 1e−6, λ ≥ −1e−6. Scored only if the four face gaps are within 1e−6 of 0.025.
+  - "Target reached" (dev ≤ DTARGET + 1e−4) → unscored (the level is not a minimum).
+  - Polishing restart `_G025_devcm132p` (same command from the stage-B output) if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; labelled KKT copy b03280a4…14fd (unrounded scratch copy lab3.py as used for N124/N131).
+
+## N133 (own idea; prospective): after the J2-group cancellation broke, does its local exponent keep falling? J2 − 0.03 → 0.025, with e57
+- **Why.** J2-group λ 0.0795 / 0.1656 / 0.2533 / **0.3994** at 0.05 / 0.04 / 0.035 / 0.03. Local k 3.29 → 3.18 → **2.954**, falling after its peak. N_net −0.66 → −0.33 → +0.20 (broke at N131).
+  - Does the exponent keep falling toward the J0-like f^−2 (k → 2), or does it level off? Not a reproduction: no J2 run below 0.03 exists.
+- **Run:** `N56_GAP=0.025 N36_OBJ=devc N36_DTARGET=-0.23 N36_C0=0.11381180334056562 N36_START=n8_n36_2+_G03_devcm131_14.json N36_SUFFIX=_G025_devcm133 N36_MAXIT=400 python e57_floor_release.py 2 +`.
+  - Start sha 91f9bf6cc60d2fff39ea5673af3c2ccf14215aa4521dda7e6e0f5793cac72922.
+  - Expected L at c₀ ≈ −0.2216 (Maxwell, mean Σλ ≈ 2.15 over the step). DTARGET is ≈ 0.008 below, as for N129/N131.
+  - The single-step c peak was 7.5e−5 at N131, so no staging is needed.
+- **H133 (primary), J2-group per-gap λ at 0.025, in bins of local k over 0.03 → 0.025:**
+  - "rises" k ≥ 2.954: λ ≥ **0.6844**.
+  - "keeps falling" 2.5 ≤ k < 2.954: λ ∈ [0.6300, 0.6844).
+  - "falls fast" 2.0 ≤ k < 2.5: λ ∈ [0.5751, 0.6300).
+  - "below f^−2" k < 2: λ < 0.5751.
+  - Edge-sensitive within 3e−3 of a boundary.
+  - Reference points: linear-in-step k (2.72) 0.6558.
+- **H133b (face):** "persists" if the same 8 labels bind with equal λ in the J2 group (to 1e−4 relative); otherwise "face change", reported, and H133 not scored.
+- **Descriptive:** N_net (min-norm, kktJ JJ 2 NEAR T2[J3]), plus the `gauge131.py` ensemble and P_X path derivatives N131 → N133. The identity N_net = 3λ − T1 − restT2 makes N_net dependent on λ, so it is not scored separately.
+  - J0 group and T1|E reported (both slowly falling or slowing).
+- **My prediction:** persists; **keeps falling** (k ≈ 2.7, λ 0.656 ± 0.015).
+- **Rules (as N131).** Void if max|c − c₀| > 1e−3. KKT minimum certificate pg < 1e−6, λ ≥ −1e−6. "Target reached" → unscored.
+  - Polishing restart `_G025_devcm133p` if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
+- **Frozen:** as N132; kktJ.py and dec.py as used for N129/N131.
