@@ -8027,3 +8027,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Reading:**
   - Between 0.02 and 0.0175 the J2 exponent fell to 2.17, consistent with a steady decline in k per ln f, between the trend and a + b/f² laws.
   - The J0 group fell from 0.0949 to 0.0607 (−36% over 1/8 in f). Its drop ratio (≈ 2.57) is at the doubling/accelerating border. The release question at 0.015 is N136's.
+
+## N139 (own idea; prospective, sharp): J0 at gap 0.0225: which law is nearest at the half step? J0 − 0.025 → 0.0225, from N132, with e57 (checkpointing wrapper)
+- **Why.** N132's k (2.01416) sat nearest the λf²-linear trend. N137 (running, 0.02) tests it over a full step; N139 tests the same three laws at the half step on a separate run, frozen before N137's result is read.
+  - This was the conditional follow-up point of N137 amendment 6; here it runs unconditionally as its own test. Not a reproduction: no J0 run at 0.0225 exists.
+- **Run:** `CKPT_RESUME=1 N56_GAP=0.0225 N36_OBJ=devc N36_DTARGET=-1.6845 N36_C0=0.11223692 N36_START=n8_n36_0+_G025_devcm132_14.json N36_SUFFIX=_G0225_devcm139 N36_MAXIT=400 python k2/ckpt_run.py 0 +`.
+  - Start sha 4231b808…5973 (N132). Expected L at c₀ ≈ −1.6557. DTARGET follows the N137 review's bias rule, (d − T)/f ≈ 1.28.
+  - **Void handling (as N137 amended):** on a void, one scored restart `_G0225_devcm139r` from the voided endpoint, same pin and DTARGET. Expected first-run void risk is ≈ 50–60%.
+- **References (k over 0.025 → 0.0225, ratio 10/9; per-gap λ):**
+  - a + b/f² (2-point 0.03 / 0.025): **2.01056** (19.7896).
+  - Trend (λf² linear in f, 3-point): **2.01226** (19.7932).
+  - Constant k 2.01416: 19.7971.
+  - k = 2: 19.7676.
+- **H139c (sharp, nearest of three in k):** midpoints **2.01141** and **2.01321**. Graded within ±3e−4 in k. Raw k scored; the Maxwell-corrected k is reported (N137 amendment 3), and if the two fall in different classes, the result is graded.
+- **H139a (face):** as H137a (E1/2|A2 at 0.0443 at N132 reported; binding with relative λ in (1e−6, 0.01) → graded; ≥ 0.01 → face change, H139c not scored).
+- **My prediction:** persists; **trend nearest (k 2.0122 ± 0.0008)**.
+- **Rules (as N137).** Void if max|c − c₀| > 1e−3 (all segments, including any checkpoint resume). Certificate pg < 1e−6.
+  - Polishing restart `_G0225_devcm139p` if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
+  - e49 serialised; J0 ω swap check.
+- **Frozen:** as N137; `k2/ckpt_run.py` dce2a7b7…d32d.
