@@ -7667,3 +7667,6 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Rules (as N131).** Void if max|c − c₀| > 1e−3. KKT minimum certificate pg < 1e−6, λ ≥ −1e−6. "Target reached" → unscored.
   - Polishing restart `_G025_devcm133p` if 1e−6 < pg ≤ 1e−4; scored only if it certifies.
 - **Frozen:** as N132; kktJ.py and dec.py as used for N129/N131.
+- **e49 checks (serialised, CMIN 0.06; n42.json restored):**
+  - N124 stage B (`n124_verify.json`, GAP 0.03): checks_ok True; retract_move 1.9e−14; min_gap 0.0300000; dev −1.2113298; eig vs e38 c3 1.1e−8; track_ok and band_ok True.
+  - N131 (`n131_verify.json`, GAP 0.03): checks_ok True; retract_move 1.1e−14; min_gap 0.0300905; dev −0.2108026; eig vs e38 c3 2.0e−8; track_ok and band_ok True.
