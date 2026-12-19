@@ -8913,3 +8913,23 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** T2[J1]|E5/2, E|E5/2, T1[J0]|A1, A1-run slack; nominal and uniform-buffer k; Σλ; L at c₀; e49 at 0.01 if eligible.
 - **My prediction:** H152b **steady fall**, k_eff **1.806 ± 0.012** (renewed acceleration 0.15, steady 0.50, leveling 0.30, rebound 0.05). H152c steady (k_E 1.23 ± 0.03). P(score-eligible) ≈ 0.6.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm152*` outputs or checkpoints exist.
+- **Review of N152 (fresh reviewer, read-only; lab3 on 147p/148/150p2): go with amendments (1 and 2 required).**
+  - Chain, shas and absence of outputs verified. Arithmetic reproduces: C 1.83324, linear 1.80235, quadratic 1.80024; edges 1.81779 / 1.78690. Each +1e−4 in Δ_N moves linear +2.1e−4. All 4- and 5-point fits give 1.793–1.812 ("steady"). H152c ≈ 1.226. L(0.01) −1.0369 to −1.0382.
+  - **N150's pg rise is real** (it is stable under lab3's dev step and gap-Jacobian step): the polisher lowered dev while worsening stationarity. Using N150 as a reference point is acceptable (≈ 1% of the bin widths).
+  - **Abscissa dependence:** at N148, A2|T2[J3] sat ≈ 1e−4 below the other gaps. On the uniform-buffer abscissa dk/df is 0.7 / 7.5 / 7.9 / **21.9**; on the nominal one … 8.4 / **22.5**. So "steepening stopped" holds only on the measured-Δ_N abscissa (the better-justified and smoother one). dk_eff/dΔ_N ≈ 270.
+  - **Margins:** T2[J1]|E5/2 nearly flat (0.0302 / 0.0163 / 0.0160), touch ≈ 5%. T1[J0]|A1 → ≈ 0.047 at 0.01 (my 0.032 applied a per-0.005 drop to a 0.0025 step). No squeeze. **P(void) 5–10%:** 0.0125 → 0.01 is the same 0.0025 step as N150, not a full step.
+  - **Reviewer's predictions:** k_eff 1.805 ± 0.010 (renewed 0.10 / steady 0.72 / leveling 0.16 / rebound 0.02); k_E 1.228 ± 0.012 (steady 0.92); touch 0.05; P(score-eligible) 0.80; P(void) 0.07.
+- **Amendments adopted (all five, before launch, 00:09 UTC):**
+  1. **(required) Eligibility pinned down:**
+     - The scored endpoint is the `…152p` output file whenever polishing runs, even if it accepts no step.
+     - δk includes the N150p2 start-point term (≈ 1.4e−4), so in practice the alternate path accepts end pg up to only ≈ 1.6e−5.
+     - H152c under the alternate path additionally requires the two endpoints' k_E to agree within 5e−4; otherwise H152c is unscored.
+  2. **(required, disclosure) Abscissa:**
+     - "Stopped accelerating" (and the N150 reading) holds on the measured-Δ_N abscissa only; on the uniform-buffer and nominal abscissae dk/df rose to ≈ 22 at N150.
+     - The result will report uniform-buffer and nominal k and the individual J2 gaps. If |Δ_N − 0.0303| > 5e−5, it is flagged abscissa-sensitive.
+     - Scoring stays on measured Δ_N.
+  3. **Corrections:** T1[J0]|A1 projection ≈ 0.047; P(void) ≈ 5–10% (same 0.0025 step as N150).
+  4. **Rebound edge kept at C + 0.01, deliberately:** with the fall stopped, k ≈ C is "leveling", and "rebound" means a clear rise, not noise around C.
+  5. **Descriptive:** report dk/df and its ratio to 12.44, and the two-step k(0.015 → 0.01) from the certified N148.
+- **Correction to the N150 reading (from amendment 2):** "the steepening stopped" is abscissa-dependent (measured Δ_N only). The FINDINGS entry is corrected accordingly.
+- **My prediction (unchanged):** steady fall, k_eff 1.806 ± 0.012; H152c steady. Launched.
