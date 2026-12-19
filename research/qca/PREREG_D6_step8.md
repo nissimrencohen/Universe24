@@ -9310,3 +9310,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** (k − 2)/f_mid; both-ended Maxwell k; G3/2|G3/2, E1/2|A2 and E5/2|T1[J0] margins; L at c₀; e49 at 0.0075.
 - **My prediction:** drift law, k **2.00337 ± 0.00030** (the quadratic drift, since linear drift read high at four of five steps). a + b/f² side 0.20, drift 0.60, trend 0.15, constant 0.05. P(score-eligible) ≈ 0.6.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm158*` outputs or checkpoints exist.
+
+## N159 (own idea; prospective, can fail): is the release at 0.015 path-independent, or does the bound branch nearest the transition persist (hysteresis)? J2 + 0.0155 → 0.015, from N153 (certified bound, λ_J0 0.01506), with e57 (checkpointing wrapper)
+- **Why.**
+  - N155 (from N146p at 0.016), N142 and N136 all released at 0.015.
+  - A first-order transition with hysteresis would let the bound face survive as a local minimum below g*, most plausibly when started from the bound point nearest the transition, which is N153.
+  - Under a continuous vanishing, a bound face below g* is not a minimum, so the run must release.
+  - The test is sharp only in one direction: "bound or weak at 0.015" would show coexistence with N155's released branch, which is a first-order signature. "Released" is the continuous-compatible outcome, and on its own it is not decisive.
+- **Run:** chain `k2/n159_chain_frozen.sh` (sha 1f43eb480212375e184d2bb006b156e22417386c6cec994ad9b80f1aef614ab5).
+  - It is N157's re-frozen chain (MAXIT 800) with labels, GAP 0.015, DTARGET −0.2732 (= N155's), suffix `_G015_devcm159` and lab3 gap changed.
+  - Start `n8_n36_2+_G0155_devcm153_14.json` (sha 18cd7307…74a7; feasible: all gaps ≥ 0.015598, above the new floor).
+  - Void restart; polishing (MAXIT 800) if 1e−6 ≤ pg ≤ 1e−4. The start excess at the new floor is S − 4g ≈ 3.98e−4 + 4 × 5e−4 = **2.40e−3**.
+- **H159a (primary):** N157's amended classes, with N157's amendments 1 and 3 (the weak-at-marginal rule and the seam).
+  - **"Coexistence"** = bound or weak here while N155 is released.
+- **H159b (if released): branch identity.** Do the same two J0 gaps open (E1/2|T2 and T1[J0]|A1, as in N142 and N155)?
+  - "Same branch" if both are off the floor by > 2e−4 and the other two J0 gaps are on it; otherwise "different branch".
+- **H159c (if both released): end-state comparison.** dev_corr is compared with N155's −0.2624233.
+  - |Δ| < 5e−5 → "same basin";
+  - otherwise, the lower value is reported as the better minimum. Both endpoints are unconverged, so this is descriptive.
+- **Secondary:** S − 4g trajectory (does it first close, as N155's did to iterate ≈ 30, then open?); λ_J0 trajectory sign; J2-group λ vs N155's 2.03892; e49 if certified.
+- **Interpretation, with N157 (stated now):**
+  - N159 released + N157 weak or bound → continuous with g* ∈ (0.015, 0.01525), with no hysteresis seen on this path.
+  - N159 bound or weak (with N155 released) → coexistence: first order with a metastable bound branch, whatever N157 shows.
+  - N159 released + N157 released → g* > 0.01525 or first order without visible hysteresis. Excess size and dev_corr are reported.
+- **Stated limits:** one path, one start, finite iterations. "Released" can also mean the bound face became unstable along this path. An indeterminate (maxit) end is likely: the excess must close by ≈ 2e−3 or open.
+- **My prediction:** released 0.45 (same branch 0.40); bound or weak 0.15; at threshold 0.05; indeterminate 0.35.
+  - Reason: N155 from a bound 0.016 start already released, and N157's excess is closing slowly toward a small baseline, which argues mildly against strong metastability.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm159*` outputs or checkpoints exist.
