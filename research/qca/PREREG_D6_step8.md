@@ -9355,3 +9355,23 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. Cosmetic L/DTARGET point noted. No change.
 - **My prediction, revised for 0.009 (the original for 0.0075 stays above):** drift law, k **2.0038 ± 0.0002**; a + b/f² side 0.25, drift 0.60, trend 0.10, constant 0.05. E5/2|T1[J0] margin 0.014 ± 0.003. P(score-eligible) ≈ 0.6.
 - Launched.
+- **Review of N159 (fresh reviewer, read-only): go with amendments (A1, A2, A3, A5 required).**
+  - Chain, sha, start sha and feasibility verified: lab3 at 0.015 gives min gap 0.015598 with nothing active. Start excess 2.398e−3 (J2-group excess 1.8e−3). DTARGET equals N155's.
+  - **The saddle concern is handled.** Bound and weak need a certified or marginal endpoint with λ_J0 − δλ > 0, which makes the face a local minimum in the J0-opening directions. Lingering near an unstable face is "indeterminate", and a certified λ < 0 is "not a minimum".
+  - **The "Why" conflates g* with g_b.** g* is the dev crossing of the branches; g_b is where λ_J0 → 0, the bound face's stability limit. No bound face survives below g_b in either picture. So "bound at 0.015" means g_b < 0.015 while N155's state coexists, which contradicts every fit except the linear one (0.01496).
+  - **Matrix row 1 does not follow.** With g_b ∈ (0.015, 0.01525), the order is set by the size of the released excess below g_b. A missing bound-side hysteresis says nothing.
+  - **Closure rates:** N151 ≈ 3e−6 per iterate; N157 ≈ 4e−7 per iterate and slowing (its polishing was at 1.049e−3 after 26 iterates). To score bound, N159 must close ≈ 2.0e−3, which is practically unreachable within 800 + 800 iterates. So **P(bound or weak) ≈ 0.03**, and the run is effectively released vs indeterminate.
+  - N136 reached 2.19e−3 (below N159's start) at iterate 100 and still reopened. N155 bottomed at iterate 29 (3.53e−3), then opened at ≈ 6.5e−7 per iterate. Void risk ≈ 2% (max|c − c₀| 1.9e−5 in N155 and N157).
+  - My reason "N157 closing argues against metastability" is weak: slow closure above g_b is expected in both pictures.
+  - **Reviewer's predictions:** released 0.65 (same branch 0.85 given release; "same basin" 0.6); indeterminate 0.26; bound or weak 0.03; partial or other 0.03; released (continuous) 0.01; at threshold 0.01; not a minimum 0.01.
+- **Amendments adopted (all six, before launch, 05:15 UTC):**
+  1. **(A1, required) "Why" restated:** "bound or weak at 0.015" would mean that the bound face's stability limit g_b lies below 0.015 while N155's large-excess released state coexists at the same gap. That is a first-order signature, against every bound-side fit but the linear one. **The test cannot be sharp toward coexistence within 800 + 800 iterates.** Its real information is whether the released state is path-independent (H159b/c), now the primary reading.
+  2. **(A2, required) Matrix row 1 replaced:** N159 released + N157 weak or bound → g_b ∈ (0.015, 0.01525). The order is judged by excess size (N155 amendment 4), not by N159.
+  3. **(A3, required) Rows added:**
+     - N157 indeterminate + N159 released → g_b not located further. N159 gives path-independence evidence only.
+     - N159 indeterminate → no reading on hysteresis. Trajectories are reported only.
+  4. **(A4) On bound or weak:** dev_corr is reported against N142 (−0.2624550) and N155 (−0.2624233). "Metastable" stays undetermined unless the difference exceeds 2e−6 plus the uncertainty.
+  5. **(A5, required) Opening guard tightened:** "opening" requires the end value minus the value 100 accepted iterates earlier to be ≥ 1e−5. The last-50 and last-100 windows are computed across the first run plus polishing (N157 is scored the same way, since its polishing is already running and it shares the class).
+  6. **(A6) Void check:** after a container restart, the void check is done by hand across all segments (interruption note 5), with the follow-up-script procedure.
+- **My prediction, revised after the review (the original stays above):** released 0.60 (same branch 0.50 overall; "same basin" 0.35 overall); indeterminate 0.33; bound or weak 0.03; other 0.04.
+- Launched.
