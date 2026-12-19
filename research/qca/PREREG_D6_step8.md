@@ -10009,3 +10009,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Stated limits:** one path; rates are trust-radius-limited; the g-slope comes from two points at different S.
 - **My prediction:** opening 0.60, flat or mixed 0.25, closing 0.15. Classes: released 0.45, indeterminate 0.45, other 0.10.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm167*` outputs or checkpoints exist.
+- **Review of N167 (fresh reviewer, read-only): go with amendments (1–3 required, 4–6 recommended).**
+  - Launcher sha, diff and all five frozen shas verified. Start sha d2c3fd1a…0650 verified.
+  - Lab3 at 0.0149 gives min gap 0.01515 and S − 4g = 2.312e−3, so the start is feasible. No `*devcm167*` outputs or checkpoints exist. An empty `n167_chain.log` was created by my monitor's `touch` (disclosed).
+  - **The per-row g-slope mostly reflects step size** (N160 6.5e−6 per row, N164 1.7e−6). ΔS/Δpath is steady within runs:
+    - N157 / N157p −0.0092 / −0.0068;
+    - N160 / N160p −0.0059;
+    - N164 +0.0059;
+    - released runs at 0.015: +0.011 to +0.021.
+  - The linear g-extrapolation (0.041) overshoots every observed value; 0.01–0.02 is likelier.
+  - After a ≈ +1.2e−4 transient, S ≈ 2.43e−3, which is N159's band. Both S-lines (per row, zero 2.2e−3; normalised, zero ≈ 1.2e−3) predict opening. **The main risk is step size:** at N164's ≈ 2e−6 per row, end − 200 ≈ 4e−6, "flat or mixed" whatever the sign.
+  - The reviewer read N166's interim (48 rows, still in its transient; no reading).
+  - **Reviewer's predictions:** H167 opening 0.60 / flat or mixed 0.32 / closing 0.08. H167b (with amendment 3) released 0.35 / indeterminate 0.57 / other 0.08.
+- **Amendments adopted (all six, before launch, 12:39 UTC):**
+  1. **(required)** "Low-excess" and the claim that N167 separates "set by g" from "needs high excess" are withdrawn. At S ≈ 2.3–2.45e−3 opening is expected under both readings, so **only closing is informative**, as configuration or path dependence relative to N159.
+  2. **(required)** "Flat or mixed" means **no reading** (as N164), not "the band extends to 0.0149". ΔS/Δpath over the last 200 rows is reported next to it.
+  3. **(required)** H167b's released signature is measured from the **pin buffer (g + 1e−4)**, not the floor. T1[J0]|A1 must be > 2e−4 above the buffer, and the two floored J0 gaps (A1|G3/2, G3/2|E1/2) must lie within 2e−5 of the buffer.
+  4. Secondary: ΔS/Δpath, with ±0.003 sign bands, path summed within segments.
+  5. After any resume, the windows are also reported with the 50 rows after the resume left out.
+  6. **Joint N166/N167 matrix:**
+     - both open → release at or below 0.015 from S ≳ 1.9e−3 on both paths;
+     - N166 closing with N167 opening → excess or barrier dependence at 0.015;
+     - N167 closing → configuration or path dependence relative to N159, whatever N166 does.
+- **My prediction, revised after the review (the original stays above):** opening 0.55, flat or mixed 0.33, closing 0.12. Classes: released 0.35, indeterminate 0.55, other 0.10.
+- Launched.
