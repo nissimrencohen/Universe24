@@ -1316,6 +1316,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N152 (J3, gap 0.01; valid, not score-eligible: pg 2.3e−5 after polishing; abscissa-sensitive): J3's fall resumed steepening (descriptive).** k_eff 1.7911 ("steady" bin, 4.5e−3 above the acceleration edge; nominal 1.802, uniform-buffer 1.818); dk/df 11.2 → 12.4 → 16.8, so the N150 "stop" was a pause, not a regime change. Two-step k from certified N148: 1.810. G3/2|E1/2 and E1/2|T2 left the floor. My 1.806 ± 0.012 and the reviewer's 1.805 ± 0.010 were each ≈ 1.3σ high (unscored). Below 0.015 this face no longer certifies to 1e−5.
 
+- **N149 (J0, gap 0.0125; marginal-certified after void restart and polishing): trend and a + b/f² now tie (graded).** k 2.006339, 2.3e−4 above the trend / a + b/f² midpoint (inside ±3e−4; trend nearest at −4.9e−4); Maxwell-corrected 2.005647 would favor a + b/f². (k − 2)/f 0.515 → 0.461, drift accelerating, as predicted. My value (2.0066 ± 0.0005) and the reviewer's (2.0064 ± 0.0004) met; the class is graded, so neither law call scores.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

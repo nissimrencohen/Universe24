@@ -9090,3 +9090,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. **New class "bound face not a minimum":** all four certified on the floor with λ_J0 < −max(1e−4, δλ). N151's floor-gap check is restored: at a released endpoint, gaps still on the floor need |λ| < 1e−4, else "partial / other".
   6. Launched now: the fourth core is idle, so this is 4 jobs on 4 cores. N155's reading will be combined with N153's.
 - **My prediction (revised before launch for the corrected excess; the original stays above):** weak 0.18; at threshold 0.07; bound 0.03; released 0.25; released (continuous) 0.05; bound face not a minimum 0.02; indeterminate 0.40.
+
+## N149 result (scored endpoint `n36_0+_G0125_devcm149rp.json`: the registered restart after a first-run void, then mandatory polishing; e57 via `ckpt_run.py`): valid, **marginal-certified** (pg 1.016e−6, δk 1.9e−5 < 3e−4); the four-gap face persists. Per-gap λ **64.442412**, **k(0.015 → 0.0125) 2.006339: H149c graded** (2.3e−4 above the trend / a + b/f² midpoint 2.00611, inside ±3e−4). The nearest law is the trend (−4.9e−4); a + b/f² is +9.5e−4 away and constant −1.90e−3.
+- **Predictions:**
+  - Mine (trend nearest, k 2.0066 ± 0.0005): the value is **met** (−0.5σ). The class is graded, so "trend nearest" is not scored as a hit.
+  - The reviewer's (k 2.0064 ± 0.0004; trend 0.77; ≈ 45% chance of landing in the grading band): value met (−0.15σ); the in-band outcome is what they flagged.
+- **Runs:**
+  - **First run:** 135 accepted iterates before the 23:43 restart, then 288 after resume. max|c − c₀| **2.08e−3** in the pre-restart segment, so a **void**, caught by hand (operational note). dev −3.08520956.
+  - **Registered restart `…149r`:** trust region collapsed. max|c − c₀| 6.34e−5 (valid; r₀/40 = 4.0e−4). dev −3.08520957, pg 1.023e−6.
+  - **Polishing `…149rp`:** 16 accepted. dev −3.08520957 (change −5e−10); max|c − c₀| 6.34e−5; pg **1.016e−6**.
+- **KKT (lab3, GAP 0.0125, at `…149rp`):**
+  - At 2e−4: 6 active, λ_c +6.42080, σ_min 0.03991, rank 7.
+  - At 1.5e−4 and 1e−4: 5 active (E1/2|A2 drops), same pg 1.017e−6.
+  - Four face gaps at 0.0125000, λ 64.442412 each (equal to 7e−9 relative).
+- **H149a (structural, with amendment 2's near-touch rule):** holds.
+  - G3/2|G3/2 at +1.08e−6 with λ 4.4e−8 (relative 7e−10).
+  - E1/2|A2 at +1.77e−4 (margin ≤ 2e−4, so thresholds below it were used): λ −3.6e−8 at 2e−4 and inactive at 1.5e−4/1e−4.
+  - Next gap 0.0585. Face persists.
+- **H149c:** k = ln(64.442412/44.699981)/ln(0.015/0.0125) = **2.006339**.
+  - **Maxwell-corrected** (λ_c +6.42, c₀ − c = 6.34e−5): λ 64.434275, k **2.005647**. That would be a + b/f²-nearest (+2.6e−4) and is reported only (the registered primary is uncorrected).
+  - The correction is larger than at earlier J0 steps (positive λ_c and a 6.3e−5 c offset).
+- **Descriptive:**
+  - (k − 2)/f_mid = 0.006339/0.01375 = **0.461**. Series 0.515 / 0.512 / 0.504 / 0.485 / **0.461**: the drift continues and accelerates (drops 0.003 / 0.008 / 0.019 / 0.024).
+  - The trend law's lead is now marginal: the outcome sits at the trend / a + b/f² midpoint.
+  - **L at c₀** = −3.0852096 + 6.42080 × 6.34e−5 = **−3.084803** (registered −3.08490).
+- **Checks:** e49 (GAP 0.0125) running, serialised; appended when done.
+- **Reading:** this is the sixth certified J0 step. The λf²-linear trend law, nearest at every step from 0.03 to 0.015, now ties with a + b/f² within the grading band. The (k − 2)/f drift predicted the crossover, and both predictions were met in value. J0's exponent approaches 2 from above faster than the trend law.
