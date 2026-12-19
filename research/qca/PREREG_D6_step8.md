@@ -9291,3 +9291,4 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
     - The released endpoint is neither converged nor certified.
     - The smooth bound-side fits still put the zero at 0.0150–0.0152, so "a continuous vanishing just above 0.015, followed by a large-amplitude released branch" is not excluded. The large, still-growing excess argues against a small continuous opening.
   - **N157 (0.01525) decides between these by the interpretation matrix:** weak or bound there means continuous with g* ∈ (0.015, 0.01525); released there means g* > 0.01525 or first order.
+- **N156 checks (completes the N156 result):** e49 (`n156_verify.json`, GAP 0.01, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 6.5e−12; min_gap 0.0100000; dev −3.89120848; eig vs e38 c3 4.0e−8; track_ok and band_ok True. The N156 certificate stands.
