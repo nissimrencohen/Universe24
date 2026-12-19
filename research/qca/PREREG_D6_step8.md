@@ -9986,3 +9986,26 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The reviewer's (opening 0.45 / flat 0.30) failed too.
   - The opening sign was right, but its size was about 10× below the interpolation's expectation (+2e−5 over 200 rows).
 - **Predictions on H164b:** indeterminate was modal for both (mine 0.55, reviewer's 0.65): met.
+
+## N167 (own idea; prospective, can fail): does the span open below 0.015 from the low-excess N164 family? J2 + 0.01505 → 0.0149, from N164's endpoint, with e57 (checkpointing wrapper)
+- **Why.**
+  - N164 (0.01505) and N160 (0.0151) show a quasi-static band, with drift +1.0e−8 and −3.9e−8 per row at S ≈ 1.7 and 1.46e−3. N159 released at 0.015, but only from high excess (S ≳ 2.6e−3).
+  - Below the band, the g-slope of the drift (−9.8e−4 per unit g, from N164 and N160, which mix S levels) predicts clear opening at 0.0149, at ≈ +1.6e−7 per row.
+  - The reviewer's N164 rate-vs-S line at 0.015 predicts near zero at S ≈ 2.2e−3. Its trust-radius-normalised zero is ≈ 1.2e−3, which predicts opening.
+  - So a step 1.5e−4 below N164 separates "release is set by g" (opening) from "release needs high excess or a barrier" (closing or flat). It complements N166 (0.015 from N160p's lower excess).
+- **Run:** chain `k2/n167_chain_frozen.sh` (sha f627929855352b2fe37941890b23fa0a6d2fc7a7371e7f541fe21e0ee7d86a5a).
+  - It is N164's chain (MAXIT 800) with labels, GAP 0.0149, start, suffix and lab3 gap changed. DTARGET stays −0.2728, unreachable (≈ 0.01 below any measured L).
+  - Start `n8_n36_2+_G01505_devcm164_14.json` (sha d2c3fd1a…0650; feasible: lab3 printed min gap 0.01515 ≥ 0.0149, a downward step).
+  - Start excess at the new floor: S − 4g ≈ 1.712e−3 + 4 × 1.5e−4 = **2.31e−3**. The J2 excess is ≈ 7.5e−4, so an early transient is expected.
+  - Void restart; polishing (MAXIT 800) if 1e−6 ≤ pg ≤ 1e−4. A preflight refusal of polishing, as in N164, leaves the first-run endpoint as the scored one.
+- **H167 (primary):** the span trend exactly as H164 (N160's H160 with amendments 1–3 and N164 amendment 4: rows from the log). Both 200 → end and end − 200 earlier ≥ +1e−5 is "**opening**"; both ≤ −1e−5 is "**closing**"; otherwise "**flat or mixed**".
+  - Expected under the g-slope: 200 → end ≈ +9e−5; end − 200 ≈ +3e−5.
+- **Reading matrix:**
+  - Opening → release below 0.015 does not need high excess on this path; the g-slope reading is supported.
+  - Closing → a state-dependent (barrier) basin persists 1.5e−4 below the band, against the g-slope; this favours first order.
+  - Flat or mixed → the quasi-static band extends to 0.0149; the g-slope is not supported.
+- **H167b:** N157's classes at the scored endpoint, with N159 amendment 5 and N160 amendment 4's guards (J2 excess ≤ 3.1e−4 from row 200; T1[J0]|A1 > 2e−4 off the floor as the released-branch signature).
+- **Secondaries:** S at row 200; late rate per row and trust-radius-normalised; within-run rate-vs-S; dev_corr vs N159 (−0.2624153, the released basin).
+- **Stated limits:** one path; rates are trust-radius-limited; the g-slope comes from two points at different S.
+- **My prediction:** opening 0.60, flat or mixed 0.25, closing 0.15. Classes: released 0.45, indeterminate 0.45, other 0.10.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm167*` outputs or checkpoints exist.
