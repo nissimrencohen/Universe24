@@ -9669,3 +9669,19 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. **Two-ended check:** ΔL is compared with −½(Σλ₀.₀₃₅ + Σλ₀.₀₃)·Δg. A residual > 0.01 flags a branch jump. e49 runs with an explicit n42.json backup and restore, serialised, as before.
 - **My prediction, revised after the review (the original stays above):** wall persists 0.85; ≈ f^−2 0.40, ≈ f^−1 0.35, ≈ constant 0.05, slower 0.02, faster 0.05, other 0.13. Point estimate −2.485 ± 0.02.
 - Launched.
+
+## N160 H160 result (first run `n36_2+_G0151_devcm160`, 800 accepted rows, maxit, max|c − c₀| 1.9e−5, valid; H160b follows after the registered polishing, pg 1.02e−5 → `…160p` running): **H160 "flat or mixed" (unscored)**
+- **Span trend** (J0 span S − 4g per accepted row of the first run; the n8 hist holds 800 accepted rows, with the start not stored as a row, so row 200 is the 200th accepted iterate; a one-row offset is immaterial):
+  - row 200 **1.4815e−3** → end **1.4580e−3**: 200 → end = **−2.35e−5** (meets "closing", ≤ −1e−5);
+  - end − value 200 rows earlier = **−7.7e−6** (misses "closing" by 2.3e−6).
+  - So per amendment 2 the class is **flat or mixed**, read descriptively (amendment 5) as "**g_b ≈ 0.0151 within a few e−5**".
+- **Descriptive:** the closure is slow and very steady: −3.9e−6 per 100 rows, constant within ±1e−7 from row 200 to 800 (1.4815 / 1.4776 / 1.4735 / 1.4696 / 1.4657 / 1.4618 / 1.4580e−3). It is a genuine slow closing, below the registered resolution of the late-window rule.
+  - The early transient rose 1.357e−3 → 1.485e−3 by row ≈ 100, during the J2 closure, as the review described.
+- **Guards (amendment 4):** J2 excess ≤ 3.0003e−4 from row 200 on (pinned); n_pinned 4–7 over rows 200–800.
+- **Predictions on H160:**
+  - Mine, revised (closing 0.40, flat or mixed 0.25), failed: the modal call missed.
+  - The reviewer's (opening 0.40 modal) failed too. Their flat or mixed was 0.30, and their prediction that the null sits at 0.01509–0.01513, so the late rule would hit its threshold, was borne out.
+- **Rate comparison (descriptive, post hoc; the states differ in excess level, and rates are trust-radius-limited):** last-200 rates per row are N159 (0.015) ≈ +2.3e−7 (100-window), N160 (0.0151) **−3.9e−8**, N157p (0.01525) −2.1e−7.
+  - Linear interpolation puts the zero of the drift at **g ≈ 0.01509**, just below 0.0151.
+  - With N157, this puts the bound face's stability limit on this path at 0.0150–0.0151, as the polynomial fits (0.01496–0.01502, overshoot-corrected 0.01505–0.0151) said. It disfavours the power-law (0.01516) and β = ½ (0.01531) fits.
+  - This reading is descriptive: the registered rule did not resolve it.
