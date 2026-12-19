@@ -9783,3 +9783,32 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Stated limits:** rates are trust-radius-limited and depend on the current excess level (N159 at ≈ 2.6e−3, N160 at ≈ 1.46e−3, N157 at ≈ 0.8e−3), so the interpolation mixes states. One path. The start is N160's first-run endpoint, not its polished one (`…160p` is still running), for timeliness.
 - **My prediction:** opening 0.55, flat or mixed 0.25, closing 0.20. Classes: released 0.35, indeterminate 0.55, other 0.10.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm164*` outputs or checkpoints exist.
+- **N162 checks (completes the N162 result):** e49 passed: checks_ok True; track_ok and band_ok True. The N162 certificate stands.
+  - Run: `n162_verify.json`, J1, GAP 0.03, CMIN 0.06, serialised; n42.json restored and verified identical.
+  - retract_move 0.0; min_gap 0.0300000; dev −2.49696220; eig vs e38 c3 5.8e−9.
+- **Review of N163 (fresh reviewer, read-only): go with amendments (1 and 2 required, 3–5 recommended).**
+  - Launcher, shas, start (feasible at 0.025: min gap 0.0300, pg 4.20) verified. No `*devcm163*` outputs or checkpoints exist.
+  - References and N162 exponents confirmed: Σλ 1.989; wall 2.117 (2.107 / 2.127); J0 1.093; E pair −3.914. Shares at 0.03: wall 89.1%, J0 10.8%, E pair 0.11%.
+  - N162's ΔL matches the exact power law at k = 1.989 to 1.8e−4. **So its +0.0050 two-ended residual was trapezoid curvature, not a branch effect.**
+  - **Composition:** k_Σ ≈ 0.91·k_wall + 0.09·k_J0. With fixed components, k_Σ = 2.014 (wall share +0.02). An E-pair release changes it by ≤ 0.006.
+  - **The material risk is a J0 release:** it would give k_Σ ≈ 1.49, "slowing" by composition, not force law.
+  - Face risks are low (T1[J2]|E1/2 ≈ 0.040 at 0.025). Void ≈ 3%. ≈ 1 h.
+  - **Reviewer's predictions:**
+    - H163a wall persists 0.88; P(certified) 0.80; J0 release ≈ 0.08.
+    - H163b ≈ f^−2 0.72 / steepening 0.18 / slowing 0.10; k_Σ 2.02 ± 0.07.
+    - L −3.065 ± 0.008.
+- **Amendments adopted (all five, before launch, 10:09 UTC):**
+  1. **(required) Two-ended check:** ΔL is compared with the exact integral of Σλ₀.₀₃·(g/0.03)^−k_Σ over [0.025, 0.03], using the measured k_Σ. A residual > 0.003 flags a branch jump.
+  2. **(required) Composition rule.**
+     - H163b is scored as a force law only if all four J0 gaps are still active at 2e−4. Otherwise the class is "**face changed (J0 released)**", and k_Σ and k_W are reported descriptively.
+     - Σλ is lab3's 2e−4 "sum" over all active gaps; newly touching gaps are included and reported by label.
+     - An E-pair release is allowed and does not affect scoring.
+  3. **Co-primary, the wall-pair exponent** k_W = ln(λ̄_W(0.025)/42.1184)/ln(1.2) (N162: 2.117):
+     - "**drifting toward 2**" < 2.06;
+     - "**steady**" [2.06, 2.18);
+     - "**steepening**" ≥ 2.18.
+     - Graded within ±0.02.
+  4. Exponents are also reported with effective floors, ln(0.0301/0.0251) (≈ +0.007).
+  5. **My prediction, revised (the original stays above):** k_Σ **2.02 ± 0.07** (≈ f^−2 0.65, steepening 0.20, slowing 0.15); k_W 2.12 ± 0.06 (steady 0.6, drifting 0.25, steepening 0.15). The original 2.05 assumed a steepening wall.
+  - e49 at 0.025 runs serialised after the ladder.
+- Launched.
