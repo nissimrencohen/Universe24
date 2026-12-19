@@ -10033,3 +10033,11 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
      - N167 closing → configuration or path dependence relative to N159, whatever N166 does.
 - **My prediction, revised after the review (the original stays above):** opening 0.55, flat or mixed 0.33, closing 0.12. Classes: released 0.35, indeterminate 0.55, other 0.10.
 - Launched.
+- **N167 first launch aborted at preflight (12:39:43 UTC, zero iterates; no data).** e32's preflight (a) requires the start's retraction move to be ≤ 1e−10. N164's endpoint moves **1.67e−10** under retraction, so the run was refused and the chain stopped at "no pg", as designed. The outputs of suffix `_G0149_devcm167` hold no iterates and are not scored.
+- **Correction to the N164 result:** the polishing refusal had the same cause: `a_move` is the retraction distance (tolerance 1e−10), not a stationarity test. "Already-stationary start" is withdrawn. The refusal is a 1.7e−10 numerical tolerance miss on the stored endpoint (the U1 and tensor residuals there are 2.4e−14 and 1.2e−14), not an error in our code. The F98 entry is corrected accordingly.
+- **Amendment 7 (before relaunch, 12:50 UTC): re-retracted start.** `k2/retract_start.py` (new; sha f0e43fcdcb14741350b5fdf4457d1957a49b112e3310eedfff56d4de8e370339) applies e32's own `retract()` under the driver's module state (E17.GAP 0.01505, CMIN 0.06).
+  - It writes `n8_n36_2+_G01505_devcm164ret_14.json` (sha 2e886f4f…c7e3): move 1.67e−10, |Δc| 0, residuals 2.4e−14 / 1.2e−14. A second retraction moves **9.8e−11**, so preflight (a) passes, with a small margin.
+  - The point is the N164 endpoint to 1.7e−10. Every H167 prediction, reading and amendment is unchanged.
+  - Chain re-frozen with this start and a fresh suffix `_G0149_devcm167b`: `k2/n167_chain_frozen.sh`, sha **c5be60a4ee073600f915ac4e31bb0ceed85f7536e499c4c4af7910180b9b1e6c**. The diff from the reviewed version is only the start file, the suffix and the header comment.
+  - **Deferred completion of N164:** the registered polishing `…164p` will run from the same re-retracted start on the next free core. H164b is re-scored at its end; the first-run H164b above stays on record.
+- Relaunched.

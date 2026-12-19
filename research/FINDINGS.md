@@ -1339,7 +1339,7 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 ## F98 — N164 (J2, gap 0.01505): span quasi-static; registered "opening" prediction failed (flat or mixed)
 - From N160's first-run endpoint, the J0 span at 0.01505 opened by only +6.0e−6 (row 200 → end) and +2.0e−6 (last 200 rows). Both are below the ±1e−5 thresholds, so H164 is "flat or mixed": no reading beyond N160 (registered matrix).
 - The opening was steady at ≈ +1e−8 per row (normalised +0.005), about 10× slower than the interpolation predicted. Both modal "opening" predictions failed.
-- The endpoint class is indeterminate (marginal pg 2.7e−6; E1/2|T2 detached by 1.4e−3; J0 multipliers ≈ 0). The registered polishing was refused by the frozen driver's preflight on the stationary start.
+- The endpoint class is indeterminate (marginal pg 2.7e−6; E1/2|T2 detached by 1.4e−3; J0 multipliers ≈ 0). The registered polishing was refused by the frozen driver's preflight (a): the stored endpoint is 1.7e−10 off its retraction, above the 1e−10 tolerance. It is deferred to a re-retracted start.
 - Descriptively, the drift is near zero over 0.01505–0.0151 at S ≈ 1.5–1.7e−3, a quasi-static band rather than a sharp release point. Details: PREREG N164 result.
 
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
