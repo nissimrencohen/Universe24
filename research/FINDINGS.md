@@ -1322,6 +1322,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N156 (J0, gap 0.01; marginal-certified after void restart): the drift law predicted k.** k 2.004824 (both-ended Maxwell 2.004830), in the pre-declared "drift law" bin (λf² quadratic in f): 1.6e−4 from its value, against 5.9e−4 (a + b/f²) and 6.0e−4 (trend). (k − 2)/f 0.515 → 0.429, falling faster. My 2.0049 ± 0.0004 and the reviewer's 2.00490 ± 0.00020 met. A curvature extrapolation, not an independent mechanism.
 
+- **N155 (J2, gap 0.015 from the nearest certified bound start N146p; uncertified, pg 9.5e−5): released, with a large, growing span excess.** S − 4g 4.8e−3 and rising (E1/2|T2 +3.6e−3, T1[J0]|A1 +7.9e−4: the same two gaps as N142). With N153 certified bound at 0.0155 (λ_J0 0.0151), this is the pre-declared first-order signature; caveat: the released endpoint is unconverged, and the bound-side fits put the zero at 0.0150–0.0152. Both modal predictions (indeterminate) failed; released was each forecast's second choice. N157 at 0.01525 is the decider.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

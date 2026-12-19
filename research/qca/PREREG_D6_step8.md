@@ -9243,7 +9243,7 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Runs:**
   - **First run:** 80 accepted iterates before the 02:21 restart, then 400 after resume, ending at maxit. Pre-restart max|c − c₀| **3.07e−3**, so a **void** (hand check, interruption note 5). dev −3.89120369.
   - **Registered restart `…156r`:** trust region collapsed. max|c − c₀| 6.28e−5 (valid; r₀/40 ≈ 3.2e−4). dev −3.89120848, pg 1.753e−6.
-  - **Polishing `…156rp`:** no step accepted; the endpoint and pg are unchanged. Per N152 amendment 1's convention, the \`…p\` output file is the scored endpoint.
+  - **Polishing `…156rp`:** no step accepted; the endpoint and pg are unchanged. Per N152 amendment 1's convention, the `…p` output file is the scored endpoint.
 - **KKT (lab3, GAP 0.01; 2e−4, 1.5e−4 and 1e−4 agree on pg and face λ):** 6 active (5 at 1e−4), λ_c +8.03834, σ_min 0.04009, rank 7.
   - Four face gaps at 0.0100000, λ 100.799724 each (equal to 2.5e−9 relative).
 - **H156a (structural, near-touch rule):** holds.
@@ -9258,3 +9258,36 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Reading:**
   - The seventh certified J0 step. The pre-declared curvature extrapolation, λf² quadratic in f (linear drift of (k − 2)/f), predicted k to 1.6e−4; the overshoot-corrected quadratic drift to 1.1e−4. It cleanly beat both named two-parameter laws: a + b/f² by 5.9e−4 and the trend by 6.0e−4.
   - As the review noted, this is a curvature extrapolation through the same points, not an independent mechanism. J0's exponent keeps approaching 2 from above, with (k − 2)/f falling at an accelerating rate.
+
+## N155 result (scored endpoint `n36_2+_G015_devcm155p.json`; e57 via `ckpt_run.py`, resumed once after the 02:21 restart): valid, uncertified (pg 9.5e−5). **H155a: released** (the class needs no certification: S − 4g > 8e−4 over the last 50 accepted iterates, opening over the last 100, and the J0 gaps still on the floor have |λ| < 1e−4).
+- **Predictions:** neither modal call held. Mine was indeterminate (0.40, revised before launch), with released at 0.25. The reviewer's was indeterminate (0.45), with released also at 0.25. Both modal predictions **failed**; the outcome was each forecast's second choice.
+- **Runs:**
+  - **First run:** 239 + 400 accepted iterates (one resume), ending at maxit. max|c − c₀| 1.94e−5 over both segments (valid). pg 8.1e−5, which triggered polishing.
+  - **Polishing `…155p`:** 400 iterates, maxit, 0 releases. max|c − c₀| 1.90e−5. dev −0.26247477 → **−0.26247729**, still descending (−2.5e−6 over 400 iterates).
+- **Span history (amendment 4):**
+  - S − 4g 4.39e−3 (start) → 3.59e−3 (iterate ≈ 30) → 4.04e−3 (iterate 239) → 4.35e−3 (end of first run) → **4.80e−3** (end of polishing).
+  - That is the maximum, still rising at ≈ 1.1e−6 per iterate. **A large excess** (≳ 3e−3).
+- **KKT (lab3, GAP 0.015, at `…155p`; 2e−4 and 1.5e−4 agree):** 6 active, pg 9.47e−5, λ_c −2.83863, σ_min 0.01021.
+  - J2 group 2.03892 (± 1.5e−6); T1|E 0.19189.
+  - **J0 group:**
+
+    | Gap | Position | λ |
+    |---|---|---|
+    | A1\|G3/2 | 0.0151062 (floor) | −3.6e−8 |
+    | G3/2\|E1/2 | 0.0151183 (floor) | −8.9e−8 |
+    | T1[J0]\|A1 | **0.0158862** (+7.9e−4) | off the floor |
+    | E1/2\|T2 | **0.0186858** (+3.6e−3) | off the floor |
+
+  - So the same two J0 gaps open as in N142, which had E1/2|T2 +5.8e−3 and T1[J0]|A1 +6.7e−4.
+- **Secondary:**
+  - **dev_corr** = −0.2624773 − (−2.83863)(1.90e−5) = **−0.2624233**. N142: −0.2624550, i.e. 3.2e−5 lower and further along the same released branch.
+  - Bound-branch projection L(0.015) ≈ −0.26245 ± 5e−5. N155 is 2.7e−5 above it and still descending, so this is not decisive.
+  - J2-group λ 2.03892 vs N142's 2.06205: N155 is less advanced along the branch.
+  - H155b is not applicable (no certified bound endpoint).
+- **Reading (pre-declared):**
+  - By N155 amendment 4, "a large excess (≳ 3e−3) together with a bound N153" is the **first-order signature**. Both hold: N153 is certified bound at 0.0155 with λ_J0 0.0151, and N155 released from the nearest bound start, with excess 4.8e−3 and growing.
+  - Three paths to 0.015 (N136, N142, N155) all release, with the same two J0 gaps opening.
+  - **Caveats:**
+    - The released endpoint is neither converged nor certified.
+    - The smooth bound-side fits still put the zero at 0.0150–0.0152, so "a continuous vanishing just above 0.015, followed by a large-amplitude released branch" is not excluded. The large, still-growing excess argues against a small continuous opening.
+  - **N157 (0.01525) decides between these by the interpretation matrix:** weak or bound there means continuous with g* ∈ (0.015, 0.01525); released there means g* > 0.01525 or first order.
