@@ -9014,3 +9014,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The two-step k from certified N148 (1.810) avoids N150 entirely and is consistent with a steady-to-steepening fall.
   - pg certification gets harder below 0.015 on this face (N150 and N152 are both above 1e−5 after polishing). The J3 sequence is therefore ending its certifiable range.
 - **Checks:** e49 not run (not eligible).
+
+## N154 (own idea; prospective, can fail): hysteresis at J2 0.0155: does the released branch from 0.015 survive a step back up, or re-close onto the bound face? J2 + 0.015 → 0.0155, from the released N142 endpoint, with e57 (checkpointing wrapper)
+- **Why.**
+  - With the certified 0.016 point, smooth fits put λ_J0 = 0 at 0.0146–0.0149: a continuous (second-order) release just below 0.015.
+  - The N151 review noted that the bound-branch L(0.015) ≈ −0.26245 nearly equals N142's released dev_corr (−0.262455, still falling), so the two branches may coexist (first order) near 0.015.
+  - **A second-order release predicts no released branch at 0.0155.** Started from the released N142 configuration (E1/2|T2 +5.8e−3, S − 4g 6.5e−3), e57 should re-close onto the bound face. **A first-order release (hysteresis) predicts the released branch persists** at 0.0155.
+  - This complements N153, which reaches 0.0155 from the bound side.
+- **Run:** chain `k2/n154_chain_frozen.sh` (sha printed below). It is N151's chain with labels, start and suffix changed; GAP 0.0155, DTARGET −0.2701, C0 0.11381180334056562, MAXIT 400, void restart, polishing if 1e−6 ≤ pg ≤ 1e−4. Start `n8_n36_2+_G015_devcm142_14.json` (sha printed below); suffix `_G0155_devcm154`.
+- **H154a (primary):** N153's amended classes (λ_J0 = min of the four; "on the floor" = within floor + 2e−4 and active at lab3 2e−4 and 1.5e−4).
+  - bound (λ_J0 − pg/σ_min ≥ 0.01, certified or marginal);
+  - weak;
+  - at threshold;
+  - **released**: S − 4g > 8e−4 over the last 50 accepted iterates and *not closing* over the last 100 (end ≥ value 100 earlier − 1e−5). The opening requirement is relaxed to "not closing", since the run starts released.
+  - released (continuous): certified or marginal, a J0 gap above floor + 2e−4, the rest |λ| < 1e−4, S − 4g ≤ 8e−4;
+  - **re-closing**: S − 4g decreasing over the last 100 and below its start value, but not yet bound. This is descriptive evidence against hysteresis, not scored as bound.
+  - indeterminate: otherwise.
+- **H154b (secondary, sharp, only if both N153 and N154 are bound):** the endpoints coincide: |Δλ_J0| ≤ max(1e−3, δλ₁ + δλ₂) and |Δdev_corr| ≤ 1e−6.
+- **Secondary:** S − 4g trajectory; dev_corr (penalty identity) vs N153; J2-group λ; release count; trust-radius history.
+- **Stated limit:** a released or re-closing outcome speaks for this one path, and an indeterminate outcome (pin cycling, as N136/N142) is likely. 400 iterates may not settle a degenerate span.
+- **My prediction:** re-closes to **bound** 0.30; re-closing but not converged 0.25; released (hysteresis) 0.20; indeterminate 0.20; other 0.05. Basis: the smooth λ_J0 trend favors a continuous release below 0.015, so at 0.0155 the bound face should be the only minimum.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm154*` outputs or checkpoints exist.
+- **N154 shas:** chain ca3d2e64fad32da6cf21080ae0d983fd2f9495cbdad769723292ad9c972d71d2; start 466474d38e9b78a36996bc3ec18b669edfe2c36e3c9dcb5f55ad38a7ee812b59.
