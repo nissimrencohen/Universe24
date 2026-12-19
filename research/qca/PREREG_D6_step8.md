@@ -8882,3 +8882,34 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Every constant- or growing-curvature extrapolation (including mine, corrected for my earlier shallow bias) overshot downward.
   - This is a single uncertified step, so a test at 0.01 is needed.
 - **Checks:** e49 is not run (not score-eligible).
+
+## N152 (own idea; prospective, can fail): has J3's exponent fall stopped accelerating? J3 + 0.0125 → 0.01, from N150p2, with e57 (checkpointing wrapper)
+- **Why.**
+  - k_eff 1.97409 / 1.96494 / 1.93624 / 1.87988 / 1.83324 (N150, descriptive). dk_eff/df_eff per step: 1.83 / 5.74 / 11.25 / **12.44**.
+  - The steepening stopped at N150 (uncertified, but δk ≪ bin distances). Is that real, giving a steady roughly linear fall, or the start of leveling? Or was N150 a fluctuation, with acceleration resuming?
+  - No J3 run below 0.0125 exists.
+- **Run:** chain `k2/n152_chain_frozen.sh` (sha 21d0f7771f5b85a3771b60c111c21d6937dc80aa135a6b032396d6aa593ca7b2). It is N150's chain with labels, GAP, DTARGET, start and suffix changed.
+  - Settings: `N56_GAP=0.01 N36_OBJ=devc N36_DTARGET=-1.052 N36_C0=0.11405808`; start `n8_n36_3+_G0125_devcm150p2_14.json` (sha f6824095…16dc; the lowest-dev N150 endpoint); suffix `_G01_devcm152`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - On a void, restart `…152r`. Mandatory polishing `…p` if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.01) ≈ −1.0373** (per-term power law from L(0.0125) −0.855181, k_J2 1.80, k_E 1.22). DTARGET is 0.015 below.
+  - P(void) ≈ 15% (full step in GAP; c peak 4.8e−4 at the half step and 7.0e−4 at N148's full step).
+- **H152a (structural):** as N150 (amendment 2 contact rule for T2[J1]|E5/2; squeeze rule; any other gap binding with λ ≥ 0.01, E|T2[J1] release or J2-group break → H152b/c unscored).
+  - Watch T1[J0]|A1, at 0.0623 and falling ≈ 0.03 per 0.005: projected ≈ 0.032 at 0.01, still clear. If it reaches the floor, it extends the A1 run.
+- **H152b (primary): k_eff(0.0125 → 0.01)** = ln(λ/16.668742)/ln(0.0377995/Δ_N), with Δ_N measured.
+  - References, recomputed at the measured Δ_N with these frozen formulas (k_eff series of the six (λ, Δ_N) pairs including N150p2; f_eff mid = mean of Δ/3):
+    - **constant ("leveling")** = 1.83324;
+    - **linear in f_eff (last 2)** ≈ 1.8024 at Δ_N 0.0303;
+    - **quadratic in f_eff (last 3)** ≈ 1.8002 (descriptive; nearly equal to linear).
+  - Edges, from constant C and linear Lf: upper = (C + Lf)/2 ≈ 1.8178; lower = Lf − (C − Lf)/2 ≈ 1.7870.
+  - Bins: "**renewed acceleration**" < lower; "**steady fall**" [lower, upper); "**leveling**" [upper, 1.84324); "**rebound**" ≥ 1.84324.
+  - Band ±max(5e−4, δk_end + 2e−4).
+- **H152c (co-primary): E|T2[J1] own-gap k** = ln(λ_E/10.384226)/ln(0.0126/g_E).
+  - Series … 1.5461 / 1.4028 / 1.2965. At mid 0.01135: linear and quadratic both ≈ 1.226.
+  - Bins: < 1.20 "accelerating"; [1.20, 1.25) "steady"; ≥ 1.25 "decelerating"; band ±0.005.
+- **Score eligibility (new, motivated by N150's pg sensitivity, registered prospectively):**
+  - The scored endpoint is the polished one if polishing runs.
+  - Eligible if it is certified, or marginal-certified (pg ≤ 1e−5, δk_end < 3e−4).
+  - **Or**, if the polished endpoint fails only by 1e−5 < pg ≤ 1e−4 while the first-run endpoint has pg ≤ 1e−5: scored if the two endpoints' k_eff agree within 1e−4, with δk computed at the larger pg and required < 3e−4.
+- **Secondary:** T2[J1]|E5/2, E|E5/2, T1[J0]|A1, A1-run slack; nominal and uniform-buffer k; Σλ; L at c₀; e49 at 0.01 if eligible.
+- **My prediction:** H152b **steady fall**, k_eff **1.806 ± 0.012** (renewed acceleration 0.15, steady 0.50, leveling 0.30, rebound 0.05). H152c steady (k_E 1.23 ± 0.03). P(score-eligible) ≈ 0.6.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm152*` outputs or checkpoints exist.
