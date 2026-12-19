@@ -9066,3 +9066,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Stated limit:** speaks for this path only. A weak or at-threshold outcome is evidence for a continuous release near 0.015 on this path; it does not exclude a lower released branch elsewhere.
 - **My prediction:** weak 0.25 (λ_J0 ≈ 0.003); at threshold 0.10; bound 0.05; released 0.25; released (continuous) 0.05; indeterminate 0.30 (slow closure near a vanishing multiplier, as N151).
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm155*` outputs or checkpoints exist.
+- **Review of N155 (fresh reviewer, read-only; retract check at GAP 0.015 moves p 9.9e−14, so preflight passes): go with amendments (1–3 required).**
+  - Chain and shas verified; start feasible.
+  - λ_J0 projections reproduce. Omitted fits: linear in 1/g 0.0042, 4-point quadratic 0.0079, quartic 0.0011. **A power law a(g − g*)^β fits the last three exactly with g* = 0.01545, β = 0.56:** a continuous release *above* 0.015, so released at 0.015.
+  - L(0.015) −0.26242 to −0.26248.
+  - **Start excess is 4.38e−3** at the new floor, not ≈ 2.4e−3 (that was N151's).
+  - H155b as written cannot discriminate: N142's −0.262455 is 5e−6 from the projection.
+  - **The inference does not follow:** first order with a metastable bound face predicts bound or weak from the closest start; continuous release above 0.015 predicts release. Bound or weak only shows the bound face is a local minimum at 0.015.
+  - N136 passed near N146p's configuration (excess 2.19e−3 at iterate ≈ 100) and reopened.
+  - "Weak" needs pg ≲ 1e−6. The biggest risk is maxit while closing (120–580 slow iterates projected).
+  - **Reviewer's predictions:** indeterminate 0.45 / released 0.25 / weak 0.12 / at threshold 0.05 / released (continuous) 0.05 / bound 0.03 / other 0.05. If bound or weak, λ_J0 0.003 ± 0.003.
+- **Amendments adopted (1–5; 6 answered; before launch, 01:30 UTC):**
+  1. **Correction:** start excess **4.38e−3** (≈ 1.8× N151's closure). The maxit/indeterminate risk is raised accordingly.
+  2. **Inference restated:**
+     - Bound, weak or at threshold shows the bound face is a local minimum at 0.015 on this path.
+     - Released shows it is not reached, or not a minimum, from this start.
+     - Neither alone decides the order. The β ≈ 0.56 fit (g* ≈ 0.01545) is named as the continuous alternative that predicts release.
+  3. **H155b sharpened** (for a certified bound, weak or at-threshold endpoint): compare dev_corr directly with N142's −0.2624550, a feasible point at 0.015 and so an upper bound on the released branch. λ_c is reported both ways.
+     - N155 higher by > 2e−6 → a lower released point exists: **metastable bound face (first order)**.
+     - Lower by > 2e−6 → no evidence of coexistence.
+     - Otherwise → indeterminate.
+  4. On a release, report max S − 4g and its trend. A large excess (≳ 3e−3) with a bound N153 is the first-order signature; a small excess points to continuous.
+  5. **New class "bound face not a minimum":** all four certified on the floor with λ_J0 < −max(1e−4, δλ). N151's floor-gap check is restored: at a released endpoint, gaps still on the floor need |λ| < 1e−4, else "partial / other".
+  6. Launched now: the fourth core is idle, so this is 4 jobs on 4 cores. N155's reading will be combined with N153's.
+- **My prediction (revised before launch for the corrected excess; the original stays above):** weak 0.18; at threshold 0.07; bound 0.03; released 0.25; released (continuous) 0.05; bound face not a minimum 0.02; indeterminate 0.40.
