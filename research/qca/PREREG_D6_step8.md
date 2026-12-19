@@ -9236,3 +9236,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
      - Both weak or bound → g* < 0.015, against all current fits.
   5. **Disclosure:** N155's live log (span re-opening) was visible when my N157 predictions were written. **My prediction, revised now after that interim and the review, and so labelled:** weak or bound 0.40, λ_J0 0.0065 ± 0.002 (power law 0.45, polynomial 0.35, faster 0.15, slower 0.05); released 0.15; at threshold 0.05; indeterminate 0.35. The original stays above.
 - Launched.
+
+## N156 result (scored endpoint `n36_0+_G01_devcm156rp.json`: the registered restart after a first-run void, then mandatory polishing, which accepted no step; e57 via `ckpt_run.py`): valid, **marginal-certified** (pg 1.75e−6, δk 3.7e−6 < 3e−4); the four-gap face persists. Per-gap λ **100.799724**, **k(0.0125 → 0.01) 2.004824: H156b "drift law"** (2.1e−4 above the 2.00461 edge, outside the ±1.5e−4 band; not graded). The both-ended Maxwell-corrected k is 2.004830, in the same bin.
+- **Predictions:** mine (drift law, k 2.0049 ± 0.0004) **met** (−0.2σ); the reviewer's (k 2.00490 ± 0.00020; drift 0.88) **met** (−0.4σ).
+- **Distances to the references:** linear drift 2.00498 (−1.6e−4); quadratic drift 2.00493 (−1.1e−4); a + b/f² 2.00423 (+5.9e−4); trend 2.00542 (−6.0e−4); constant 2.00634.
+- **Runs:**
+  - **First run:** 80 accepted iterates before the 02:21 restart, then 400 after resume, ending at maxit. Pre-restart max|c − c₀| **3.07e−3**, so a **void** (hand check, interruption note 5). dev −3.89120369.
+  - **Registered restart `…156r`:** trust region collapsed. max|c − c₀| 6.28e−5 (valid; r₀/40 ≈ 3.2e−4). dev −3.89120848, pg 1.753e−6.
+  - **Polishing `…156rp`:** no step accepted; the endpoint and pg are unchanged. Per N152 amendment 1's convention, the \`…p\` output file is the scored endpoint.
+- **KKT (lab3, GAP 0.01; 2e−4, 1.5e−4 and 1e−4 agree on pg and face λ):** 6 active (5 at 1e−4), λ_c +8.03834, σ_min 0.04009, rank 7.
+  - Four face gaps at 0.0100000, λ 100.799724 each (equal to 2.5e−9 relative).
+- **H156a (structural, near-touch rule):** holds.
+  - G3/2|G3/2 at +1.7e−5 with λ −2.1e−7 (relative 2.1e−9).
+  - E1/2|A2 at +1.41e−4 with λ −8.8e−8 (relative 8.7e−10).
+  - No non-face relative λ in [1e−6, 0.01) (amendment 4). Next gap 0.0360 (E5/2|T1[J0]). Face persists.
+- **Descriptive:**
+  - (k − 2)/f_mid = 0.004824/0.01125 = **0.429**. Series 0.515 / 0.512 / 0.504 / 0.485 / 0.461 / **0.429**; drops 0.003 / 0.008 / 0.019 / 0.024 / 0.032.
+  - **L at c₀** = −3.8912085 + 8.03834 × 6.28e−5 = **−3.890704** (registered −3.890846).
+  - c offset 6.28e−5 (steady, as at every J0 endpoint).
+- **Checks:** e49 (GAP 0.01) running, serialised; appended when done.
+- **Reading:**
+  - The seventh certified J0 step. The pre-declared curvature extrapolation, λf² quadratic in f (linear drift of (k − 2)/f), predicted k to 1.6e−4; the overshoot-corrected quadratic drift to 1.1e−4. It cleanly beat both named two-parameter laws: a + b/f² by 5.9e−4 and the trend by 6.0e−4.
+  - As the review noted, this is a curvature extrapolation through the same points, not an independent mechanism. J0's exponent keeps approaching 2 from above, with (k − 2)/f falling at an accelerating rate.
