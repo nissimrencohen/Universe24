@@ -9140,3 +9140,22 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction:** **drift law**, k **2.0049 ± 0.0004** (a + b/f² side 0.25, drift 0.50, trend 0.20, constant 0.05). P(score-eligible) ≈ 0.65.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm156*` outputs or checkpoints exist.
 - **N149 checks (completes the N149 result):** e49 (`n149_verify.json`, GAP 0.0125, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 9.2e−14; min_gap 0.0125000; dev −3.08520957; eig vs e38 c3 1.8e−8; track_ok and band_ok True. The N149 certificate stands.
+- **Review of N156 (fresh reviewer, read-only; lab3 on 149rp at 0.01 and 0.0125): go with amendments (1 and 2 required).**
+  - Chain clean (sha 22926679…2371); start feasible (all gaps ≥ 0.0125).
+  - References reproduce: a + b/f² 2.004233; trend 2.005415 (2-point 2.005174, 4-point 2.005593); constant 2.006339; drift linear 2.004981, quadratic 2.004930, cubic 2.004935. L(0.01) −3.890846.
+  - The first drift point is (0.0275, 0.5151), not (0.0262, 0.515) (that was N132's Maxwell-corrected half step); no registered number changes.
+  - **N149 record errors:**
+    - The Maxwell-corrected k must be both-ended (N140 convention). Endpoint c offsets are 6.34–6.42e−5 at every J0 endpoint, so the corrected k is **2.006341**, not 2.005647. The one-ended −7e−4 shift was an artefact.
+    - The G3/2|G3/2 margin is 1.08e−5, not 1.08e−6.
+  - Bins are resolvable; keeping the primary uncorrected is fine. The registered edges lean toward the drift bin (midpoints 2.004607 / 2.005198).
+  - **Distinctness:** the drift law is in effect λf² quadratic in f through the same three points: (k − 2)/f = p + qf, generalizing trend (q = 0) and a + b/f² (p = 0). It is a pre-declared curvature extrapolation, not an independent mechanism.
+  - **Backtests:** linear drift read high by 1.0–1.5e−4 at three steps; quadratic drift −3e−5 / +1e−5; trend misses grew (−1.9 / −3.4 / −4.9e−4).
+  - E1/2|A2 binding risk ≈ 10%.
+  - **Reviewer's predictions:** k 2.00490 ± 0.00020 (a + b/f² 0.05, drift 0.88, trend 0.07); P(graded) ≈ 0.3; P(score-eligible) ≈ 0.6.
+- **Amendments adopted (all five, before launch, 01:41 UTC):**
+  1. **(required) N149 corrected:** both-ended Maxwell-corrected k = **2.006341**. The N149 sentences "would be a + b/f²-nearest" and "the correction is larger than at earlier J0 steps" are **withdrawn**. For N156 the corrected k is both-ended; if corrected and uncorrected k fall in different bins, the result counts as graded.
+  2. **(required) N149 corrected:** G3/2|G3/2 margin **1.08e−5**.
+  3. **Edges moved to the midpoints** between references: "a + b/f² side" < **2.00461**; "drift law" [2.00461, 2.00520); "trend side" [2.00520, 2.00588); "constant or above" ≥ 2.00588. Graded band as registered.
+  4. **Start term 1.8e−6.** A relative λ in [1e−6, 0.01) on any non-face gap makes the outcome unscored.
+  5. **Framing:** the hypothesis is "λf² quadratic in f (linear drift in (k − 2)/f)". Backtests as above; quadratic-drift value 2.00493. The first drift point is fixed to (0.0275, 0.5151).
+- **My prediction (unchanged):** drift law, k 2.0049 ± 0.0004. Launched.
