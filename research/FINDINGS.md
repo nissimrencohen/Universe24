@@ -1318,6 +1318,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N149 (J0, gap 0.0125; marginal-certified after void restart and polishing): trend and a + b/f² now tie (graded).** k 2.006339, 2.3e−4 above the trend / a + b/f² midpoint (inside ±3e−4; trend nearest at −4.9e−4); (both-ended Maxwell-corrected 2.006341; an earlier one-ended 2.005647 was an artefact, corrected after the N156 review). (k − 2)/f 0.515 → 0.461, drift accelerating, as predicted. My value (2.0066 ± 0.0005) and the reviewer's (2.0064 ± 0.0004) met; the class is graded, so neither law call scores.
 
+- **N153 (J2, gap 0.0155; continuation of N151, fully certified): J2's J0 group still bound, on the smooth curve.** λ_J0 0.01506 (series 0.146 / 0.130 / 0.095 / 0.061 / 0.029 / 0.015); fits now cross zero at 0.0150–0.0152 (power law g* 0.01516, β 0.72): a continuous vanishing right at the uncertified 0.015 releases. My revised prediction (bound, 0.016 ± 0.006) and the reviewer's (bound, 0.019 ± 0.006) met. J2-group k fell to 1.814.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

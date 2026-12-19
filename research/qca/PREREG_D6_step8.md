@@ -9159,3 +9159,32 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. **Start term 1.8e−6.** A relative λ in [1e−6, 0.01) on any non-face gap makes the outcome unscored.
   5. **Framing:** the hypothesis is "λf² quadratic in f (linear drift in (k − 2)/f)". Backtests as above; quadratic-drift value 2.00493. The first drift point is fixed to (0.0275, 0.5151).
 - **My prediction (unchanged):** drift law, k 2.0049 ± 0.0004. Launched.
+
+## N153 result (`n36_2+_G0155_devcm153.json`, e57 via `ckpt_run.py`; the continuation of N151): valid, **fully certified** (pg 5.8e−7; no polishing). **H153a: bound**, λ_J0 **0.0150556**. **H153b: "smooth"** (2.1e−3 above the 0.0130 edge; not graded).
+- **Predictions:**
+  - My revised prediction (bound 0.50, λ_J0 0.016 ± 0.006) **met** (−0.2σ). The superseded original (0.40, λ 0.012, "faster than smooth") would have failed on the bin.
+  - The reviewer's (bound 0.58, λ_J0 0.019 ± 0.006; smooth 0.50) **met** (−0.7σ).
+  - N151's registered predictions (bound, 0.016 / 0.0158) are consistent with the path they described, but stay unscored (N151 amendment 3).
+- **Run:** 309 accepted iterates, trust region collapsed. dev −0.25944809 → −0.25946220; max|c − c₀| 1.84e−5 (valid).
+  - S − 4g 6.36e−4 → 3.99e−4 (mid-run) → **3.98e−4** (plateau, the bound baseline).
+  - Together with N151 that is ≈ 757 accepted iterates on this path (amendment 6).
+- **KKT (lab3, GAP 0.0155; 2e−4 and 1.5e−4 agree):** 8 active, pg **5.83e−7**, λ_c −2.76580, σ_min 0.00917, rank 9. At 1e−4 the fit fails (pg 0.035): descriptive, as N138/N146.
+  - **J0 group** T1[J0]|A1, A1|G3/2, G3/2|E1/2, E1/2|T2: **0.0150556** each (equal to 2e−6 relative). Gaps 0.0156 / 0.0156 / 0.015598 / 0.0156: all within floor + 2e−4.
+  - J2 group **1.8730374** each. T1|E 0.19196. Σλ 5.87130.
+- **H153a:** δλ = pg/σ_min = 6.4e−5, so λ_J0 − δλ = 0.01499 ≥ 0.01: **bound**.
+- **Secondary:**
+  - J2-group k(0.016 → 0.0155) **1.814** (1.945 / 2.168 before).
+  - J0-group local k **−20.6**.
+  - **dev_corr** = −0.2594622 − (−2.76580)(1.84e−5) = **−0.2594113**.
+- **Descriptive (post hoc):**
+  - λ_J0 series 0.1459 / 0.1297 / 0.0949 / 0.0607 / 0.0289 / **0.01506** (0.03 → 0.0155).
+  - Fits through the newest points cross zero at **0.01496** (linear, last 2), **0.01501** (quadratic, last 3) and **0.01502** (cubic, last 4).
+  - A power law a(g − g*)^β through the last three gives **g* = 0.01516, β = 0.72**. (The N155 review's version through 0.0175 / 0.016 / … gave 0.01545 / 0.56; the new point pulls g* down.)
+  - The bound face therefore vanishes continuously at g* ≈ 0.0150–0.0152 on this path. A smooth zero is consistent with the uncertified releases at 0.015.
+- **Checks:** e49 (GAP 0.0155) running, serialised; appended when done.
+- **Reading:**
+  - Approached through bound certified points 0.0175 → 0.016 → 0.0155, J2's J0-group multiplier falls smoothly and steeply toward zero. A continuous (second-order-like) vanishing at g* ≈ 0.0150–0.0152 is the simplest description.
+  - N155 (0.015 from the 0.016 point) is now sitting essentially at g*. It reads as follows:
+    - a weak or at-threshold endpoint fits the continuous picture;
+    - a release with a small excess fits a g* just above 0.015;
+    - a large-excess release with dev_corr below the bound-branch value would indicate coexistence (first order).
