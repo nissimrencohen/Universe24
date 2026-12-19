@@ -9639,3 +9639,4 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Rules as N128:** void if max|c − c₀| > 1e−3 within a rung; certificate pg < 1e−6 and λ ≥ −1e−6; a crawl stop (maxit, or collapse with pg > 1e−5) is reported as an upper bound.
 - **My prediction:** wall persists 0.75. If so: ≈ f^−1 0.35, ≈ f^−2 0.30, flat or slower 0.15, faster 0.10, uncertified or void 0.10. Point estimate L(0.03) ≈ −2.48 ± 0.03.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm162*` outputs exist.
+- **N128 checks (completes the N128 result):** e49 (`n128_verify.json`, J1, GAP 0.035, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 5.0e−15; min_gap 0.0350000; dev −2.09178899; eig vs e38 c3 3.3e−9; track_ok and band_ok True. The N128 certificate stands.
