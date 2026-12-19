@@ -1314,6 +1314,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N151 (J2, gap 0.0155; maxit, pg 2.5e−4): indeterminate, unscored.** After 448 iterates the J0-group span excess is still closing slowly (6.4e−4 vs the bound baseline ≈ 3.8e−4; it took ≈ 225 iterates at 0.016); the unconverged J0 multipliers are ≈ 0 but unresolved (δλ ≈ 0.025). Neither my prediction (bound, λ_J0 0.016) nor the reviewer's can be scored. The J0 group appears to be at the edge of release near 0.0155; a continuation is needed.
 
+- **N152 (J3, gap 0.01; valid, not score-eligible: pg 2.3e−5 after polishing; abscissa-sensitive): J3's fall resumed steepening (descriptive).** k_eff 1.7911 ("steady" bin, 4.5e−3 above the acceleration edge; nominal 1.802, uniform-buffer 1.818); dk/df 11.2 → 12.4 → 16.8, so the N150 "stop" was a pause, not a regime change. Two-step k from certified N148: 1.810. G3/2|E1/2 and E1/2|T2 left the floor. My 1.806 ± 0.012 and the reviewer's 1.805 ± 0.010 were each ≈ 1.3σ high (unscored). Below 0.015 this face no longer certifies to 1e−5.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

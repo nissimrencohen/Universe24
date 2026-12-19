@@ -8990,3 +8990,27 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. If the container restarts again, the void check is done by hand across segments (interruption note 4).
   6. **Stated:** this is effectively one ≈ 848-iterate run on this path.
 - Launched.
+
+## N152 result (`n36_3+_G01_devcm152.json` + polishing `…152p`, e57 via `ckpt_run.py`): valid, **not score-eligible** → **H152b and H152c unscored.** The polished pg is 2.28e−5 and the first-run pg 2.69e−5, both above 1e−5, so neither the main nor the alternate eligibility path applies. **The result is also abscissa-sensitive** (Δ_N 0.030198, 1.0e−4 off 0.0303).
+- **Runs:**
+  - First run: trust region collapsed. dev −0.85602 → −1.04052039; max|c − c₀| **6.80e−4** (no void); pg 2.69e−5.
+  - Polishing `…152p`: 40 accepted, trust region collapsed. dev −1.04056730; max|c − c₀| 7.7e−5; pg **2.28e−5**.
+- **KKT (lab3, GAP 0.01, at `…152p`; 2e−4 and 1.5e−4 agree):** 4 active, λ_c −10.70978, σ_min 0.01976, rank 5.
+  - J2 group **24.920116** each. Individual gaps: A2|T2[J3] **0.0100000** / E1/2|A2 0.010098 / T1[J2]|E1/2 0.0101, giving Δ_N **0.030198**.
+  - E|T2[J1] **13.692849**.
+- **H152a (structural):** holds. G3/2|E1/2 and E1/2|T2 have **left the floor** (0.01192 / 0.01133, inactive; they touched at 0.015 and 0.0125).
+  - T2[J1]|E5/2 0.01318, clear (slack 3.2e−3).
+  - A1|G3/2 0.0176; T1[J0]|A1 **0.0456** (reviewer projected 0.047); T2[J3]|E 0.0498; E|E5/2 0.0591; T1|E 0.0790. No class.
+- **Descriptive values** (not scored):
+  - k_eff = ln(24.920116/16.668742)/ln(0.0377995/0.030198) = **1.79111**. First-run endpoint 1.79117; the two agree to 6e−5.
+  - At the measured Δ_N: C 1.83324, linear 1.80214. Edges 1.78658 / 1.81769. k_eff falls in "**steady fall**", 4.5e−3 above the "renewed acceleration" edge, with δk ≈ 3.5e−4.
+  - Abscissae: nominal **1.8022**, uniform-buffer **1.8183**. The uniform-buffer value would be "leveling"; the measured-Δ_N value is "steady".
+  - dk/df **16.85**, ratio to 12.44: 1.35. Two-step k(0.015 → 0.01) from the certified N148: **1.8098**.
+  - **k_E** = ln(13.692849/10.384226)/ln(0.0126/0.0101) = **1.2506**: on the "steady"/"decelerating" edge (within ±0.005, so graded).
+  - Σλ 88.453. **L at c₀** = −1.0405673 + 10.70978 × 7.65e−5 = **−1.039748** (power law −1.0373).
+- **Predictions (for the record):** my k_eff 1.806 ± 0.012 (−1.2σ) and the reviewer's 1.805 ± 0.010 (−1.4σ). Both of us named the "steady" bin, which the measured-Δ_N value occupies. Unscored.
+- **Reading:**
+  - On measured Δ_N, dk/df went 11.25 → 12.44 → 16.85 over the last three steps. The N150 "stop" looks like a pause in a still-steepening fall, not a change of regime. The other abscissae show the same with dk/df ≈ 22.
+  - The two-step k from certified N148 (1.810) avoids N150 entirely and is consistent with a steady-to-steepening fall.
+  - pg certification gets harder below 0.015 on this face (N150 and N152 are both above 1e−5 after polishing). The J3 sequence is therefore ending its certifiable range.
+- **Checks:** e49 not run (not eligible).
