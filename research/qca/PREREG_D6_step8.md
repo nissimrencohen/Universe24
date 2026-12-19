@@ -9188,3 +9188,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
     - a weak or at-threshold endpoint fits the continuous picture;
     - a release with a small excess fits a g* just above 0.015;
     - a large-excess release with dev_corr below the bound-branch value would indicate coexistence (first order).
+
+## N157 (own idea; prospective, sharp, can fail): just above the projected zero, is J2's J0 group weakly bound at the smooth-curve value? J2 + 0.0155 → 0.01525, from N153 (certified, λ_J0 0.01506), with e57 (checkpointing wrapper)
+- **Why.**
+  - After N153, smooth fits through the certified bound points cross zero at 0.0150–0.0152; the power law gives g* 0.01516, β 0.72.
+  - At 0.01525 they project **λ_J0** = linear 0.0081, quadratic 0.0075, cubic 0.0074, power law **0.0058**.
+  - A continuous vanishing predicts a weakly bound face there, with λ_J0 ≈ 0.006–0.008. An earlier (first-order) release would give "released" from this close start.
+  - This complements N155 (0.015) and, unlike it, sits above every projected zero.
+- **Run:** chain `k2/n157_chain_frozen.sh` (sha 72fe0414bf229883425923a0b7118ceb79de1e6cd8025f6dc4d1d0c2f82134cd). It is N151's chain with labels, GAP 0.01525, DTARGET −0.2716 (L ≈ −0.26089 − 0.0107), start and suffix changed. Start `n8_n36_2+_G0155_devcm153_14.json` (sha 18cd7307…74a7; feasible: all gaps ≥ 0.015598). Suffix `_G01525_devcm157`; MAXIT 400; void restart; polishing if 1e−6 ≤ pg ≤ 1e−4.
+  - The start excess at the new floor is S − 4g ≈ 3.98e−4 + 4 × 2.5e−4 = **1.40e−3**.
+- **H157a (primary):** N155's classes, as amended (λ_J0 = min of four; "on the floor"; bound; weak; at threshold; released; released (continuous); bound face not a minimum; indeterminate).
+  - **One registered change:** "weak" is also scored at a marginal endpoint (pg ≤ 1e−5) when δλ = pg/σ_min < 5e−4 and λ_J0 − δλ ≥ 1e−4. A weak λ is otherwise unresolvable short of full certification.
+- **H157b (if bound or weak; sharp): λ_J0(0.01525):**
+  - < 0.0045 → "**faster than power law**";
+  - [0.0045, 0.0067) → "**power-law (g* ≈ 0.0152)**";
+  - [0.0067, 0.0095) → "**polynomial (zero ≈ 0.0150)**";
+  - ≥ 0.0095 → "**slower**".
+  - Graded within ±max(5e−4, δλ) of an edge.
+- **Secondary:** S − 4g trajectory; J2-group k(0.0155 → 0.01525); dev_corr; the updated zero-crossing estimate from all certified points; e49 if certified.
+- **Stated limit:** speaks for this path (N138 → N146p → N151 → N153) only.
+- **My prediction:** weak (or bound) **0.55**, λ_J0 **0.007 ± 0.002** (power-law 0.40, polynomial 0.45, faster 0.10, slower 0.05). Released 0.15; at threshold 0.05; indeterminate 0.25.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm157*` outputs or checkpoints exist.
