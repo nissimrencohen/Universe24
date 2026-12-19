@@ -9292,3 +9292,21 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
     - The smooth bound-side fits still put the zero at 0.0150–0.0152, so "a continuous vanishing just above 0.015, followed by a large-amplitude released branch" is not excluded. The large, still-growing excess argues against a small continuous opening.
   - **N157 (0.01525) decides between these by the interpretation matrix:** weak or bound there means continuous with g* ∈ (0.015, 0.01525); released there means g* > 0.01525 or first order.
 - **N156 checks (completes the N156 result):** e49 (`n156_verify.json`, GAP 0.01, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 6.5e−12; min_gap 0.0100000; dev −3.89120848; eig vs e38 c3 4.0e−8; track_ok and band_ok True. The N156 certificate stands.
+- **N157 interim (first run ended 05:07:48 UTC; not a result):** 800 iterates, maxit. S − 4g 1.41e−3 → **1.06e−3**, still closing at a slowing ≈ 4e−7 per iterate. pg 7.1e−5, so the registered polishing (MAXIT 800) started at 05:07:54. N157 is scored when the polishing ends.
+
+## N158 (own idea; prospective, sharp, can fail): does the drift law predict J0's exponent again at 0.0075? J0 + 0.01 → 0.0075, from N156rp, with e57 (checkpointing wrapper)
+- **Why.** The drift law (λf² quadratic in f, i.e. linear drift in (k − 2)/f) predicted N156 to 1.1–1.6e−4, against 6e−4 for both two-parameter laws. One success may be luck; this repeats the test one step further, with references frozen now.
+- **Run:** chain `k2/n158_chain_frozen.sh` (sha 0f719308db40a1850d876304afff8f510e0e5b4e74a518e6983f6761d82ed620). It is N156's chain with labels, GAP 0.0075, DTARGET −5.2451, start and suffix changed. Start `n8_n36_0+_G01_devcm156rp_14.json` (sha 8fc8a670…6197; feasible: all gaps ≥ 0.01); suffix `_G00075_devcm158`; MAXIT 400; void restart; polishing if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.0075) at c₀ ≈ −5.23551** (−3.890704 minus 4·∫λ dg, k 2.0040). DTARGET = L − 1.285 f = **−5.2451**.
+  - P(void) ≈ 60%. On a restart (interruption note 4/5), the void check is done by hand over all segments, with the follow-up-script procedure.
+- **H158a (structural):** as N156, including the near-touch rule and N156 amendment 4 (a relative λ in [1e−6, 0.01) on a non-face gap → unscored). Watch E5/2|T1[J0] (0.0360 at N156, falling).
+- **H158b (primary): k(0.01 → 0.0075)** = ln(λ/100.799724)/ln(4/3), uncorrected. Corrected k is both-ended; if the two fall in different bins, the result is graded. References frozen from certified points (no Maxwell):
+  - a + b/f² (0.0125 / 0.01) **2.00291**;
+  - **drift law**: linear (k − 2)/f, last 2, **2.00347**; quadratic, last 3, **2.00337**; cubic, last 4, 2.00331. λf² quadratic in f (0.015 / 0.0125 / 0.01) gives 2.00347.
+  - trend λf² linear in f (0.015 / 0.0125 / 0.01) **2.00392**;
+  - constant 2.00482.
+- **Bins** (midpoints between the linear-drift value and its neighbours): "**a + b/f² side**" < 2.00319; "**drift law**" [2.00319, 2.00370); "**trend side**" [2.00370, 2.00437); "**constant or above**" ≥ 2.00437. Graded within ±max(1.5e−4, δk + 5e−5).
+- **Score eligibility:** as N156. The start term is pg/(σ_min·λ·ln(4/3)) for N156rp = 1.7525e−6/(0.04009 × 100.80 × 0.28768) = 1.5e−6.
+- **Secondary:** (k − 2)/f_mid; both-ended Maxwell k; G3/2|G3/2, E1/2|A2 and E5/2|T1[J0] margins; L at c₀; e49 at 0.0075.
+- **My prediction:** drift law, k **2.00337 ± 0.00030** (the quadratic drift, since linear drift read high at four of five steps). a + b/f² side 0.20, drift 0.60, trend 0.15, constant 0.05. P(score-eligible) ≈ 0.6.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm158*` outputs or checkpoints exist.
