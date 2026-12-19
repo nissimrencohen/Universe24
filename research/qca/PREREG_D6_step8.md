@@ -9766,3 +9766,20 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Starting from the bound branch nearest the transition, no hysteresis was seen. The test could not be sharp toward coexistence within 800 + 800 iterates (amendment 1).
 - **With N160's descriptive null (drift zero at g ≈ 0.01509) and N157's closure:** on this path the bound face loses stability at g_b ≈ 0.0150–0.0151, and below it the system goes to one released branch whatever the start. The released excess is large (≥ 3e−3 to 4.8e−3) and still growing, with N159's opening accelerating.
   - Whether that is a first-order jump or a continuous opening with a steep amplitude is not settled. The excess being ≥ 3e−3 within ≈ 1e−4 of g_b argues for the former (N155 amendment 4), with N155's caveat that the released states are unconverged.
+
+## N164 (own idea; prospective, can fail): does the span open just below the descriptive drift null? J2 + 0.0151 → 0.01505, from N160's first-run endpoint, with e57 (checkpointing wrapper)
+- **Why.**
+  - N160's H160 was "flat or mixed" (unscored). Descriptively, the drift rates of N159 (0.015, opening), N160 (0.0151, slowly closing) and N157p (0.01525, closing) interpolate to a zero at g ≈ 0.01509.
+  - If that null is real, 0.01505 lies below it and the span should **open** at ≈ +1e−7 per row (linear interpolation in g). A closing span would put g_b below 0.01505 and contradict the interpolation.
+  - This turns N160's descriptive reading into a registered, failable sign test.
+- **Run:** chain `k2/n164_chain_frozen.sh` (sha b4ff65081a205e29e125dca08b10e5ebf103da49c3e1728b2da7339a291984e9).
+  - It is N160's chain (MAXIT 800) with labels, GAP 0.01505, start, suffix and lab3 gap changed.
+  - DTARGET −0.2728 is L − 0.0107, with L ≈ −0.26208 extrapolated linearly from N153 → N157 dev_corr (unreachable).
+  - Start `n8_n36_2+_G0151_devcm160_14.json` (sha 9e89ae66…b902; feasible: all gaps ≥ 0.0151, a downward step). The start excess at the new floor is S − 4g ≈ 1.458e−3 + 4 × 5e−5 = **1.658e−3**.
+  - Void restart; polishing (MAXIT 800) if 1e−6 ≤ pg ≤ 1e−4.
+- **H164 (primary): the span trend, exactly as N160's H160 with N160's amendments 1–3** (accepted rows of the first run or restart; 200 → end and end − 200 rows earlier, both ≥ +1e−5 for "**opening → g_b > 0.01505**", both ≤ −1e−5 for "**closing → g_b < 0.01505**", otherwise "**flat or mixed**").
+  - Expected under the interpolation: 200 → end ≈ +6e−5; end − 200 earlier ≈ +2e−5.
+- **H164b:** N157's classes at the scored endpoint after polishing, with N159 amendment 5 and N160 amendment 4's guards (J2 excess ≤ 3.1e−4 from row 200; T1[J0]|A1 > 2e−4 off the floor as the released-branch signature).
+- **Stated limits:** rates are trust-radius-limited and depend on the current excess level (N159 at ≈ 2.6e−3, N160 at ≈ 1.46e−3, N157 at ≈ 0.8e−3), so the interpolation mixes states. One path. The start is N160's first-run endpoint, not its polished one (`…160p` is still running), for timeliness.
+- **My prediction:** opening 0.55, flat or mixed 0.25, closing 0.20. Classes: released 0.35, indeterminate 0.55, other 0.10.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm164*` outputs or checkpoints exist.
