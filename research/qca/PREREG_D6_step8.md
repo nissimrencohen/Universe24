@@ -8938,3 +8938,18 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The frozen chain's `chk` sees only the resumed segment, so it would have skipped the registered restart.
   - I replaced the chain's parent process with `k2/n149_followup.sh` (sha cdbb0428…b5e0). It waits for the resumed first run to end, then runs exactly the chain's remaining registered steps: scored restart `…149r` from the voided endpoint, lab3, and mandatory polishing.
   - The N128 rung t200 was checked the same way: 6.8e−5 / 3.6e−5 across segments, valid. N151's two segments are at ≤ 1.9e−5.
+
+## N151 result (`n36_2+_G0155_devcm151.json`, e57 via `ckpt_run.py`, resumed once after the 23:43 restart): valid, **not converged → H151a "indeterminate" (amendment 3), H151b unscored.**
+- **Runs:**
+  - First run: 48 accepted iterates before the restart, then 400 after resume, ending at **maxit**. dev −0.25944809. max|c − c₀| ≤ 1.9e−5 over both segments (valid).
+  - pg **2.49e−4**, above 1e−4, so no polishing ran (the chain's registered rule).
+- **KKT (lab3, GAP 0.0155; 2e−4 and 1.5e−4 agree):** 7 active, λ_c −2.76140, σ_min 0.01003. **δλ = pg/σ_min ≈ 0.025, so no multiplier is resolved to better than ±0.025.**
+  - J2 group 1.87863 / 1.87863 / 1.87864. T1|E 0.18973.
+  - J0 group: T1[J0]|A1 2.0e−5, A1|G3/2 1.7e−5, G3/2|E1/2 5.3e−6. E1/2|T2 is not in the active set; it sits at 0.0158341, 3.3e−4 above the floor and outside floor + 2e−4.
+- **Span history (resumed segment, hist T_omega):** S − 4g 1.80e−3 → 1.55e−3 (100) → 1.20e−3 (200) → 8.16e−4 (300) → 7.20e−4 (350) → **6.41e−4** (400). It is still **closing** (8.2e−4 a hundred iterates earlier) at ≈ 1.6e−6 per iterate, so "released" is excluded by the opening guard.
+- **Classification:** maxit with S − 4g still closing and pg > 1e−4 → **indeterminate** (amendment 3). Neither my prediction (bound 0.55, λ_J0 0.016) nor the reviewer's (bound 0.60, 0.0158) can be scored.
+- **Descriptive:**
+  - At 0.016 the closure to the bound baseline (≈ 3.8e−4) took ≈ 225 iterates from an excess of 2.4e−3. Here, from ≈ 2.4e−3, it is still 2.6e−4 above that baseline after 448 iterates. The closure slowed by ≳ 2× over a 5e−4 step, as expected near a vanishing multiplier.
+  - The unconverged J0 multipliers are ≈ 0 (≤ 2e−5), but δλ ≈ 0.025, so this is no evidence on λ_J0.
+  - dev −0.25944809 against L(0.0155) ≈ −0.25940 (registered); L at c₀ = −0.25944809 + 2.7614 × (−1.84e−5) ≈ −0.259499.
+- **Reading:** at 0.0155 the J0 group sits at the edge of release: the face is nearly but not fully closed, with near-zero, unresolved multipliers. Whether a converged endpoint is bound (λ_J0 ≈ 0.016 by smooth extrapolation), weak, or released needs a continuation, registered separately (amendment 3).
