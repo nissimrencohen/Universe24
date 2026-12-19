@@ -9926,3 +9926,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - **dev_corr** = −0.2618504 − (−2.80831)(1.869e−5) = **−0.2617980**. That is within 1.9e−5 of the linear bound-branch extrapolation L ≈ −0.261779 used for DTARGET.
   - J2 excess pinned at 3.0e−4. The `…160p` trend at N164's scoring will be this closing.
   - Predictions on classes: mine (indeterminate 0.60) met; the reviewer's (indeterminate 0.62) met.
+
+## N166 (own idea; prospective, sharp in both directions, can fail): bistability at 0.015? J2 + 0.0151 → 0.015, from N160p's low-excess endpoint, with e57 (checkpointing wrapper)
+- **Why (the N164 review's follow-up 6, brought forward).**
+  - Every run that released at 0.015 (N136, N142, N155, N159) did so from high excess (S ≳ 2.6e−3 after transients). The late rates there fall linearly with S toward zero near **S ≈ 2.2e−3**.
+  - From a low-excess start the outcome is untested:
+    - **closing** at 0.015 from S ≈ 1.9e−3, while high-excess runs open at the same gap, would show two attractors at one gap: **bistability, the first-order signature** this line of runs has been after;
+    - **opening** would show release from low excess too, with no barrier, which favours a single attractor.
+  - Unlike N159 (from the bound point N153, which had a high start excess, 2.4e−3), this start is N160p: J0 span excess 1.419e−3 at 0.0151, still closing.
+- **Run:** chain `k2/n166_chain_frozen.sh` (sha fb300df7538367b13f30b770ed07e4e9133b8a22dba9e2f5f159d13ff67851df). It is N159's chain (GAP 0.015, DTARGET −0.2732 as N155 and N159, MAXIT 800, void restart, polishing if 1e−6 ≤ pg ≤ 1e−4) with labels, start and suffix changed.
+  - Start `n8_n36_2+_G0151_devcm160p_14.json` (sha 7ec52931…0f28; feasible: all gaps ≥ 0.0152). Suffix `_G015_devcm166`.
+  - **Start excess at 0.015:** S − 4g = 1.419e−3 + 4 × 1e−4 = **1.819e−3**. The J2 excess at the new floor is 6.0e−4, so expect an early transient of ≈ +1e−4 (scaled from N160), giving S ≈ 1.9e−3 by row ≈ 100.
+- **H166 (primary): the span trend, exactly as N160's H160 with N160's amendments 1–3** (log rows of the first run or restart; 200 → end and end − 200 rows earlier, both ≥ +1e−5 → "**opening**", both ≤ −1e−5 → "**closing**", otherwise "**flat or mixed**").
+- **Interpretation (stated now):**
+  - **Closing:** two attractors at 0.015 (bistability, first-order signature): a bound-side basin at low excess and the released branch at high excess (N155/N159). It is reported with the closure rate and whether it stalls above the bound baseline (≈ 4e−4). If it stalls, the result is reported as a third state, not as bistability.
+  - **Opening:** release from low excess, so path-independence extends down to S ≈ 1.9e−3. The low-excess side of the S-line (zero at 2.2e−3) is refuted, and no barrier is seen.
+  - **Flat or mixed:** an attractor boundary near S ≈ 1.9e−3 at 0.015 (descriptive).
+- **H166b:** N157's classes at the scored endpoint after polishing, with N159 amendment 5 and N160 amendment 4's guards. The released-branch signature (T1[J0]|A1 > 2e−4 off the floor) and dev_corr against N155/N159 are reported.
+- **Secondary:** S at row 200; the late rate per row; the within-run rate-vs-S slope; comparison with the S-line (predicted rate at S ≈ 1.9e−3 ≈ −1.9e−7 per row).
+- **Stated limits:** one start; finite iterations; trust-radius-limited rates. N164 (0.01505, running) shares the start lineage (N160).
+- **My prediction:** opening 0.45, closing 0.35, flat or mixed 0.20. Classes: released 0.25, indeterminate 0.65, other 0.10.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm166*` outputs or checkpoints exist.
