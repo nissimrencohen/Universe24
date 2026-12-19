@@ -9837,3 +9837,36 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Correction to the N159 reading (from this review):** "four paths to 0.015 all release" holds only from high excess (S ≳ 2.6e−3 after transients). Path-independence below that is untested. The N159 F98 entry is amended accordingly.
 - **My prediction, revised after the review (the original stays above):** opening 0.45, flat or mixed 0.30, closing 0.25.
 - Launched.
+
+## N163 result (scored rung `n36_1+_G0025_devcm163t310.json`, n8 sha 8eed9554…b37b): valid, **certified KKT minimum**, wall persists, all four J0 gaps active
+- **Headline:** **H163b k_Σ 2.0917: "≈ f^−2", graded** (8e−3 below the 2.10 edge, inside ±0.03). **Co-primary k_W 2.1100: "steady"** (not graded).
+- **Predictions:**
+  - Mine, revised (k_Σ 2.02 ± 0.07, ≈ f^−2 modal; k_W 2.12 ± 0.06, steady modal): **met** (k_Σ +1.0σ, graded; k_W −0.2σ).
+  - The reviewer's (k_Σ 2.02 ± 0.07, ≈ f^−2 0.72): **met** (graded). Their L −3.065 ± 0.008 **missed** (1.6σ deeper).
+  - My original (k_Σ 2.05 ± 0.07): met (+0.6σ).
+- **Ladder:** t260–t300 all ended "bar met" (6–7 min each, maxdc ≤ 1.57e−4). **t310** (target −3.10): 89 accepted iterates, trust region collapsed at dev −3.07766999. max|c − c₀| 7.5e−5. "E57 releases 3 [7]" (E|E5/2). No restart.
+- **KKT (lab3, J1, GAP 0.025; 2e−4 and 1.5e−4 agree):** 9 active, **pg 3.43e−7**, λ_c +1.73279, σ_min 0.0389, rank 10. All λ ≥ 0, so it is a KKT minimum.
+
+  | Gap(s) | λ |
+  |---|---|
+  | Wall pair T1\|E / E\|T2[J1] | **61.6104 / 62.1485** |
+  | J0 group (all four active) | **3.655219** each |
+  | T1[J2]\|E1/2, E1/2\|A2, E5/2\|T1[J0] | 1.7e−7, 4.7e−8, 8.5e−8 (touching, newly at the floor; included in Σλ per amendment 2) |
+
+  - E|E5/2 released (0.184 off the floor); the E-pair release is allowed.
+  - Σλ **138.3797**. Shares: wall 89.4%, J0 10.6%.
+- **H163a: wall persists.** Span 0.0250000 + 0.0251000 = 0.0501 ≤ 2·floor + 2e−4 + 1e−6. All four J0 gaps are active, so the composition rule is met and H163b is scored.
+- **Exponents (0.03 → 0.025, ln 1.2):**
+  - k_Σ **2.0917**;
+  - k_W **2.1100** (N162 2.117);
+  - k_J0 **1.992** (N162 1.093);
+  - with effective floors (amendment 4) k_Σ 2.0993, k_W 2.1177.
+- **H163c:** level at c₀ = −3.0776700 + 1.73279 × 2.419e−5 = **−3.077628**. That is in the "≈ f^−2" L bin (−3.0923, −3.0389], but 0.0136 deeper than the f^−2 reference −3.0640.
+- **Two-ended check (amendment 1): flag fires.** ΔL = −0.580670, against the exact integral at k_Σ 2.0917 of −0.571935. The residual is **−0.0087**, beyond the 0.003 threshold. Under the registered rule this flags a possible branch jump.
+  - **Descriptive decomposition (post hoc):** at 0.03 both wall gaps sat at the pin buffer (floor + 1e−4). At 0.025, **T1|E sits exactly on the floor** (0.0250000), so its effective floor dropped by 0.0051, not 0.005. At λ ≈ 62 that adds ≈ −0.0062.
+  - The remaining ≈ −0.0026 is within 0.003, plus the E|E5/2 release (negligible λ at release).
+  - So the flag is mostly pin-buffer bookkeeping, not evidence of a different branch. That reading is post hoc and recorded as such; the registered flag stands.
+- **Checks:** e49 (J1, GAP 0.025) running, serialised; appended when done.
+- **Reading:**
+  - Over two steps (0.035 → 0.03 → 0.025), J1's wall-set − minimum has Σλ exponents 1.99 and 2.09, and a steady wall-pair exponent of 2.12 and 2.11. The force law at the wall is ≈ f^−2.1, steady, not drifting toward 2 over this range.
+  - The J0 group's exponent jumped from 1.09 to 1.99 as the E|E5/2 pair released.
