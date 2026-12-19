@@ -9139,3 +9139,4 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** (k − 2)/f_mid; Maxwell-corrected k; the E1/2|A2 and G3/2|G3/2 margins; L at c₀; e49 at 0.01.
 - **My prediction:** **drift law**, k **2.0049 ± 0.0004** (a + b/f² side 0.25, drift 0.50, trend 0.20, constant 0.05). P(score-eligible) ≈ 0.65.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm156*` outputs or checkpoints exist.
+- **N149 checks (completes the N149 result):** e49 (`n149_verify.json`, GAP 0.0125, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 9.2e−14; min_gap 0.0125000; dev −3.08520957; eig vs e38 c3 1.8e−8; track_ok and band_ok True. The N149 certificate stands.
