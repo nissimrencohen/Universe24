@@ -8855,3 +8855,30 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - N150 polishing `…150p` at 0 (N150's first run had finished: valid, max|c − c₀| 4.81e−4, pg 1.03e−6), via a polishing-only resume script;
   - the N128 ladder rung t200 at 73.
 - The void check (max|c − c₀| ≤ 1e−3) for the resumed runs is done by hand over the pre-restart log lines plus the resumed segment, as for earlier resumes.
+
+## N150 result (`n36_3+_G0125_devcm150.json` + polishing; e57 via `ckpt_run.py`): valid but **not score-eligible** (the polished endpoint's pg 1.039e−5 is above the 1e−5 marginal limit) → **H150b and H150c unscored.** Descriptively, k_eff **1.8332**, in the "linear or slower" bin, 4.5e−3 above its edge (1.8287). Both my 1.806 ± 0.010 and the reviewer's 1.813 ± 0.007 would have failed.
+- **Runs:**
+  - **First run:** trust region collapsed. dev −0.7279 → −0.85602350; max|c − c₀| **4.81e−4** (no void); pg **1.03e−6** (just inside the marginal band).
+  - **Polishing**, interrupted by the 23:43 container restart: the resumed polishing (`…150p`) accepted no step. Its stored point (retracted from the it-0 checkpoint) has pg 1.04e−5.
+  - I first logged that as a resume-path error and re-ran the polishing cleanly without resume (`…150p2`). It accepted a step (dev −2.5e−7 lower, −0.85602375; max|c − c₀| 9.2e−5) and also has pg **1.039e−5**.
+  - So the pg rise is not a resume artefact. It is real sensitivity: a 1e−9-scale move of the point changes pg tenfold. The "implementation error" note in the log is withdrawn.
+  - Per amendment 3 the polished endpoint is scored, so the run is not score-eligible.
+- **KKT (lab3, GAP 0.0125; 2e−4 and 1.5e−4 agree on pg and face λ) at `…150p2`:** 6 active (5 at 1.5e−4), λ_c −9.18828, σ_min 0.02071, rank 7.
+  - J2 group **16.668742** each (equal to 5e−9). Gaps 0.0125995 / 0.0126 / 0.0126, so Δ_N **0.0377995**.
+  - E|T2[J1] **10.384226**.
+  - The first-run endpoint has λ 16.668752 and E 10.384031, so k_eff differs by 4e−6.
+- **H150a (structural):** holds.
+  - G3/2|E1/2 and E1/2|T2 touch with relative λ ≤ 4e−9.
+  - **T2[J1]|E5/2 stays clear at 0.016014** (projected touch near 0.0094; not reached). The A2 contact rule does not arise.
+  - A1-run slack 7.5e−3 (flat). T1[J0]|A1 **0.0623** (falling ≈ 0.015 per half step). T2[J3]|E 0.0584, E|E5/2 0.0487, T1|E 0.0809: clear.
+- **Descriptive values** (not scored):
+  - k_eff = ln(16.668742/12.009777)/ln(0.0452007/0.0377995) = **1.83324**. δk at pg 1.04e−5 = 1.7e−4, small compared with the 4.5e−3 distance to the bin edge.
+  - References at the measured Δ_N (amendment 1): ln Δ-quadratic 1.80856, f-quadratic 1.81963, linear 1.83771. Edges 1.8030 / 1.8141 / 1.8287. Interpolation weight w = 2.23 (vs 0.70 / 0.48).
+  - Nominal k 1.7980; uniform-buffer k ≈ 1.833.
+  - **k_E** = ln(10.384226/8.212254)/ln(0.0151/0.0126) = **1.2965** (would be the "polynomial" bin; reviewer 1.302 ± 0.012).
+  - Σλ 60.3905. **L at c₀** = −0.8560237 + 9.18828 × 9.17e−5 = **−0.855181** (power-law expectation −0.8561; the c offset is larger than at N148).
+- **Reading (descriptive):**
+  - dk_eff/df_eff by step: 1.83 / 5.74 / 11.25 / **12.44**. The steepening of J3's exponent fall has *stopped*: below f_eff ≈ 0.016 the fall is close to linear in f, not accelerating.
+  - Every constant- or growing-curvature extrapolation (including mine, corrected for my earlier shallow bias) overshot downward.
+  - This is a single uncertified step, so a test at 0.01 is needed.
+- **Checks:** e49 is not run (not score-eligible).

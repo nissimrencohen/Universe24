@@ -1310,6 +1310,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N146 (J2, gap 0.016; fully certified after polishing): J2's J0 group is still bound.** λ_J0 0.0289 (series 0.146 / 0.130 / 0.095 / 0.061 / 0.029, accelerating fall); smooth fits now reach zero at 0.0146–0.0149, so a near-continuous vanishing just below 0.015 is nearly consistent with the uncertified 0.015 releases. J2-group k fell 2.168 → 1.945 in one step. My modal prediction (released, 0.55) and the reviewer's (released, 0.50) failed; the reviewer's conditional bound value (0.028 ± 0.008) met.
 
+- **N150 (J3, gap 0.0125; valid, not score-eligible: polished pg 1.04e−5 > 1e−5): J3's exponent fall stopped steepening (descriptive).** k_eff 1.8332, in the "linear or slower" bin, 4.5e−3 from its edge (δk 1.7e−4); dk/df per step 1.8 / 5.7 / 11.2 / 12.4, i.e. the curvature vanished. My 1.806 ± 0.010 (bias-corrected toward steeper) and the reviewer's 1.813 ± 0.007 would both have failed, now in the opposite direction. pg is extremely sensitive near this face (a 1e−9 move changes pg tenfold). T2[J1]|E5/2 stayed clear (0.016).
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
