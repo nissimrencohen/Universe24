@@ -9337,3 +9337,21 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction:** released 0.45 (same branch 0.40); bound or weak 0.15; at threshold 0.05; indeterminate 0.35.
   - Reason: N155 from a bound 0.016 start already released, and N157's excess is closing slowly toward a small baseline, which argues mildly against strong metastability.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm159*` outputs or checkpoints exist.
+- **Review of N158 (fresh reviewer, read-only): no-go as registered; go with amendment 1 (required).**
+  - Chain, shas, start feasibility and all arithmetic reproduce (a + b/f² 2.002908; trend 2.003918; drift linear 2.003471, quadratic 2.003367, cubic 2.003306; λf² quadratic 2.003467; L −5.235511; start term 1.51e−6).
+  - **Face risk (decisive):** lab3 on the certified chain shows E5/2|T1[J0] at 0.1309 / 0.1135 / 0.0969 / 0.0691 / 0.0360 (f = 0.0225 / 0.019 / 0.015 / 0.0125 / 0.01). Its fall is speeding up: −0.0253, then −0.0306 per 0.0025 step. Every fit puts the margin at −0.001 to −0.018 at 0.0075 (zero at f ≈ 0.0079–0.0082). So P(face change, unscored) ≈ 0.8.
+  - **Informativeness:** the drift bin is bracketed by a + b/f² (missed low) and the trend (missed high), so landing between them is close to forced. The value is the informative part. Shrinking a + b/f² misses put k near the low edge; P(graded) ≈ 0.35. P(void) ≈ 60–65%.
+  - Wording: linear drift read high at **4 of 4** testable steps, not 4 of 5.
+  - **Reviewer's predictions:** as registered, P(score-eligible) ≈ 0.15. At 0.009: k **2.00375 ± 0.00012**; a + b/f² side 0.25 / drift 0.70 / trend 0.05; P(graded) ≈ 0.45; P(score-eligible) ≈ 0.6.
+- **Amendments adopted (before launch, 05:12 UTC):**
+  1. **(required) GAP 0.01 → 0.009** (step ln(10/9)). Chain re-frozen: `k2/n158_chain_frozen.sh` sha **d11003b6dea84538808a785d0225670640a79912c1938d9a51e2e171d2e16ef1**. The only changes from the registered 0f719308… are GAP 0.009, DTARGET −4.3504, suffix `_G0009_devcm158` and the lab3 gap. The start is unchanged and feasible (all gaps ≥ 0.01).
+     - **Primary H158b:** k(0.01 → 0.009) = ln(λ/100.799724)/ln(10/9).
+     - **References (reviewer's, checked):** a + b/f² **2.00345**; drift linear **2.00386**, quadratic **2.00379**; λf² quadratic 2.00388; trend **2.00436**; constant 2.00482.
+     - **Bins:** "a + b/f² side" < 2.003655; "drift law" [2.003655, 2.00411); "trend side" [2.00411, 2.00459); "constant or above" ≥ 2.00459. Graded band as registered.
+     - L(0.009) ≈ −4.3388 (−4.3386 at k 2.0038; DTARGET is unreachable either way). Start term 4.1e−6.
+  2. **(required) Sharp secondary:** the E5/2|T1[J0] margin above the floor at the endpoint, projected at **0.012–0.016** (registered range [0.008, 0.020]). If it becomes active (within 2e−4 with λ ≥ 1e−6 relative), that is a face change and H158b is unscored.
+  3. The drift bin is bracketed by two laws that miss in opposite directions. The informative score is therefore also the value: **|k − 2.00379| ≤ 1.5e−4** is reported as "quadratic drift met".
+  4. "4 of 5" corrected to "4 of 4" (the original line stays).
+  5. Cosmetic L/DTARGET point noted. No change.
+- **My prediction, revised for 0.009 (the original for 0.0075 stays above):** drift law, k **2.0038 ± 0.0002**; a + b/f² side 0.25, drift 0.60, trend 0.10, constant 0.05. E5/2|T1[J0] margin 0.014 ± 0.003. P(score-eligible) ≈ 0.6.
+- Launched.
