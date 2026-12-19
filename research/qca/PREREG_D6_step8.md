@@ -10102,3 +10102,19 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - k_W,eff **2.072 ± 0.03** (steady 0.62, drifting 0.33, steepening 0.05). H168c converging 0.50, constant or faster 0.35, reversal 0.15.
   - k_Σ 2.00 ± 0.08 (≈ f^−2 0.75). L −4.544 ± 0.006.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm168*` outputs exist.
+- **Review of N168 (fresh reviewer, read-only): go with amendments (1–2 required, 3–5 recommended).**
+  - Launcher sha, diff and frozen shas verified. Start sha b6a0a9d7…0519 verified; it is feasible at 0.0175 (lab3: smallest gaps 0.0201, pg 6.36). No `*devcm168*` outputs or checkpoints exist.
+  - **Rung coverage:** t460 is scored for L ∈ (−4.60, −4.50]. Even constant multipliers (−4.4687) only move this to t450. An unscored end needs L < −4.70 (< 1%).
+  - The N165 numbers, the k_W,eff series (2.1238 / 2.0948 / 2.0813) and all level references reproduce.
+  - **"Drift halving" is not meaningful:** per-gap effective exponents scatter by ±0.04 (T1|E 2.114 / 2.048 / 2.100; E|T2[J1] 2.134 / 2.143 / 2.063). **H168c is unresolvable as written:** its whole "converging" bin lies inside the graded zone.
+  - **Level:** every gap starts at the pin buffer, so N165's shallow bias does not carry over. A wall gap that ends on the floor deepens L by ≈ 0.012, so ±0.006 is too tight and the tail is deep.
+  - **Face risks:** the degenerate T1[J2]|E1/2 and E1/2|A2 (λ ≈ 1e−7) are not adjacent to the wall, so they move k_Σ by ≈ X/37. E5/2|T1[J0] likely stays released (≈ 0.0186; rebind ≈ 15%). J0 release ≈ 3%.
+  - **Reviewer's predictions:** wall persists 0.92; certified 0.80. k_W,eff 2.075 ± 0.035 (steady 0.63 / drifting 0.33 / steepening 0.04). H168c converging 0.22 / constant or faster 0.41 / reversal 0.37. k_Σ 2.01 ± 0.07 (≈ f^−2 0.80). L −4.548 ± 0.010.
+- **Amendments adopted (all five, before launch, 12:57 UTC):**
+  1. **(required)** The composition rule is **N163 amendment 2**, not N165 amendment 2. H168b is scored as a force law only if all four J0 gaps are active at 2e−4; otherwise the result is "face changed" and k_W,eff is unscored. H168d keeps N165 amendment 4 (no newly binding gap with λ ≥ 0.5; otherwise also report k_Σ without the new gaps).
+  2. **(required) H168c is descriptive.** It is scored only if Δ < −0.034 ("faster drift") or Δ > +0.025 ("reversal"); otherwise there is no reading. My "converging 0.50" is withdrawn.
+  3. If the ladder ends unbounded, t470 is reported as an upper bound, unscored.
+  4. The end pin state of every wall and J0 gap is reported. The L band is widened (below).
+  5. Spans are computed from lab3 gap values at 7 decimals.
+- **My prediction, revised after the review (the original stays above):** k_W,eff 2.072 ± 0.035 (steady 0.60, drifting 0.35, steepening 0.05). H168c scored outcome 0.20 (faster drift 0.10, reversal 0.10). k_Σ 2.00 ± 0.08. **L −4.548 ± 0.012, skewed deep.**
+- **Launch:** deferred until a core frees (4 jobs running). An automatic waiter launches the ladder once fewer than 4 venv-python processes have run for 90 s in a row; the start time will be in `n168_ladder.log`.
