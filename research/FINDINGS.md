@@ -1326,6 +1326,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N157 (J2, gap 0.01525 from bound N153; valid, maxit after 800 + 800 iterates, pg 6.4e−5): indeterminate, unscored.** The J0-group span excess closed 1.41e−3 → 7.62e−4 without reopening (still −2.1e−7 per iterate); E1/2|T2 stays 3.6e−4 off the floor, and the floor multipliers (≈ 1e−6) are not λ_J0. dev_corr −0.2608910 equals the bound-branch projection. Descriptively this leans to g_b < 0.01525 (as all smooth fits say) and against the β = ½ fit; the closure is trust-radius-limited, so it is not a certificate. My modal (weak/bound) failed; the reviewer's (indeterminate) met.
 
+- **N158 (J0, gap 0.009; marginal-certified after a void restart and polishing): the drift law predicted k again, now to 1.2e−5.** Per-gap λ 124.493968, k(0.01 → 0.009) 2.003802 (both-ended Maxwell 2.003817), in the pre-declared "drift law" bin. The quadratic drift of (k − 2)/f gave 2.00379; a + b/f² (2.00345) and the trend (2.00436) missed on opposite sides. (k − 2)/f_mid = 0.400. The gap was moved from 0.0075 to 0.009 before launch, because the review projected a face change. E5/2|T1[J0] is now 0.0099 above the floor (falling faster than projected), so the four-gap J0 face should end near f ≈ 0.0085. This is a curvature extrapolation, not a mechanism. Both predictions were met.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

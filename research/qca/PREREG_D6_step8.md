@@ -9452,3 +9452,46 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   6. **The first-order reading keeps N155's caveat:** a continuous vanishing followed by a large released branch is not excluded, and 4.8e−3 is a lower bound. The pin premise is corrected as above.
 - **My prediction, revised after the review (the original stays above):** closing 0.40, opening 0.35, flat or mixed 0.25. Classes unchanged.
 - Launched.
+
+## N158 result (scored endpoint `n36_0+_G0009_devcm158rp.json`, n8 sha 40984284…96ed6: the registered restart after a first-run void, then mandatory polishing, which accepted one step; e57 via `ckpt_run.py`, no container restart): valid, **marginal-certified** (pg 2.78e−6, δk 5.3e−6 including the start term 4.1e−6 → ≤ 9.4e−6). The four-gap face persists.
+- **Headline:** per-gap λ **124.493968**, **k(0.01 → 0.009) 2.003802: H158b "drift law"** (1.5e−4 above the 2.003655 edge, outside the ±1.5e−4 band; not graded).
+  - **Quadratic drift met:** |k − 2.00379| = **1.2e−5** (amendment 3).
+  - Both-ended Maxwell-corrected k (local slope −λ_c/(4f) at each end, N140 convention) is **2.003817**, in the same bin.
+- **Predictions:**
+  - Mine, revised for 0.009 (drift law, k 2.0038 ± 0.0002): **met** (+0.0σ).
+  - The reviewer's (k 2.00375 ± 0.00012, drift 0.70): **met** (+0.4σ).
+  - My original (0.0075) prediction is moot: the gap was changed before launch.
+- **Distances to the references:**
+
+  | Reference | Value | Distance |
+  |---|---|---|
+  | Quadratic drift | 2.00379 | **+1.2e−5** |
+  | Linear drift | 2.00386 | −5.8e−5 |
+  | λf² quadratic | 2.00388 | −7.8e−5 |
+  | a + b/f² | 2.00345 | +3.5e−4 |
+  | Trend | 2.00436 | −5.6e−4 |
+  | Constant | 2.00482 | — |
+
+- **Runs:**
+  - **First run:** 400 iterates, maxit. max|c − c₀| **1.95e−3** → **void** (by the chain's `chk`, no restart).
+  - **Registered restart `…158r`:** 276 accepted iterates, trust region collapsed. max|c − c₀| 6.20e−5. pg 2.19e−6.
+  - **Polishing `…158rp`:** one step accepted, trust region collapsed. max|c − c₀| 6.20e−5. dev −4.33929479. No e57 releases in any segment.
+- **KKT (lab3, GAP 0.009; 2e−4, 1.5e−4 and 1e−4 agree):** 6 active (5 at 1e−4), pg 2.78e−6, λ_c **+8.93753**, σ_min 0.04019, rank 7.
+  - Four face gaps at 0.0090000, with λ 124.4939674–124.4939677 (equal to 3e−9 relative).
+- **H158a (structural, near-touch rule):** holds.
+  - G3/2|G3/2 at +5.3e−5 with λ +1.7e−7 (relative 1.4e−9).
+  - E1/2|A2 at +1.01e−4 with λ −2.8e−7.
+  - No non-face relative λ in [1e−6, 0.01).
+- **Amendment 2 (sharp secondary): the E5/2|T1[J0] margin is 0.0099042.** That is inside the registered [0.008, 0.020], but **below the projected 0.012–0.016 and below my 0.014 ± 0.003**: the fall keeps accelerating.
+  - Margins by f: 0.0566 / 0.0260 / **0.0099** at 0.0125 / 0.01 / 0.009.
+  - Per 0.001: −0.0122, then **−0.0161**.
+  - Projected activation at f ≈ **0.0084–0.0086**, so the four-gap J0 face ends just below this gap.
+- **Descriptive:**
+  - (k − 2)/f_mid = 0.003802/0.0095 = **0.400**. Series 0.515 / 0.512 / 0.504 / 0.485 / 0.461 / 0.429 / **0.400**; the drops (per f_mid unit) keep growing.
+  - **L at c₀** = −4.3392948 + 8.93753 × 6.20e−5 = **−4.338740** (registered −4.3388).
+  - c offset 6.20e−5 (steady).
+- **Checks:** e49 (GAP 0.009) running, serialised; appended when done.
+- **Reading:**
+  - The eighth certified J0 step, and the second in a row where the pre-declared curvature extrapolation (quadratic drift of (k − 2)/f) predicted k: to 1.1e−4 at N156 and **1.2e−5** here. Both two-parameter laws missed by 3.5–5.6e−4, in opposite directions.
+  - As both reviews stressed, the drift law is a curvature extrapolation through the same points, not a mechanism. Its value-level success is the informative part.
+  - The four-gap face is about to end: E5/2|T1[J0] activates near f ≈ 0.0085.
