@@ -9889,3 +9889,32 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **N163 checks (completes the N163 result):** e49 passed: checks_ok True; track_ok and band_ok True. The N163 certificate stands.
   - Run: `n163_verify.json`, J1, GAP 0.025, CMIN 0.06, serialised; n42.json restored and verified identical.
   - retract_move 4.5e−14; min_gap 0.0250000; dev −3.07766999; eig vs e38 c3 1.6e−8.
+- **Review of N165 (fresh reviewer, read-only): go with amendments (1–3 required, 4–6 recommended).**
+  - Launcher, shas, start (feasible at 0.02: min gap 0.025, pg 5.29) and rung coverage verified (t400 expected to be scored). No `*devcm165*` outputs or checkpoints exist.
+  - References and N163 exponents confirmed.
+  - **The registered per-gap two-ended method does not close N163.** Per-gap power laws on exact gap values give ΣΔL_i −0.57639, so the residual is **−0.0043 > 0.003**: the N165 check would have fired on N163. My N163 decomposition does not reproduce: bookkeeping removes −0.0045, not −0.0062.
+    - Calibration: N162 closes to −1.4e−4. Per-gap trapezoids give +0.0048 (N162) and +0.0062 (N163), so the true ΔL lies between the per-gap power-law and trapezoid values.
+    - The method is also ill-posed for gaps touching at one end: the fitted exponent reaches ≈ 73, and the trapezoid differs by 0.0045.
+  - **N163's "effective-floor" k_W 2.1177 had the correction in the wrong direction.** On the true wall span (0.0602 → 0.0501) k_W is **2.095**, and N162 is 2.124 on the same basis. So the span-effective series drifts −0.03 per step, projecting ≈ 2.065 at the 2.06 edge.
+    - The pin state at 0.02 alone rescales nominal k_W by ±0.02–0.03. Per-gap wall exponents diverge: T1|E 2.114 → 2.048, E|T2[J1] 2.134 → 2.143.
+  - **Face at 0.02:** E5/2|T1[J0] is releasing (λ 0.091 → 0.050 → 8.5e−8). T1[J2]|E1/2 and E1/2|A2 fell faster than the floor and may bind. Neither is adjacent to the wall or the J0 group, so the effect on k_W is small, but the effect on k_Σ is large (+X/45 for a new λ X). The J0 release risk is ≈ 4%.
+  - **Reviewer's predictions:** wall persists 0.92; certified 0.80. Effective k_W 2.08 ± 0.04; nominal k_W 2.085 ± 0.045 (steady 0.60, drifting 0.30, steepening 0.10). k_Σ 2.10 ± 0.05; L −3.955 ± 0.012. A new gap binds with λ > 0: 0.5 (λ ≥ 1: 0.2). E5/2|T1[J0] releases: 0.6.
+- **Amendments adopted (all six, before launch, 11:25 UTC):**
+  1. **(required) Two-ended check:**
+     - ΔL is flagged only if it falls outside the per-gap [power-law, trapezoid] bracket widened by 0.003 at each end.
+     - Gaps with λ < 1e−3 at either end use a trapezoid over their own floor change.
+     - Disclosed: N163 fails the per-gap power-law rule at 0.003 (residual −0.0043) but lies inside the bracket.
+  2. **(required) Primary is the span-effective k_W:** k_W,eff = ln(λ̄_W(0.02)/61.8794)/ln(0.0501000/span₀.₀₂), with span₀.₀₂ = T1|E + E|T2[J1] at the endpoint.
+     - Bins unchanged in value: "drifting toward 2" < 2.06; "steady" [2.06, 2.16); "steepening" ≥ 2.16; graded ±0.02.
+     - Nominal k_W is reported too. Prior series: span-effective **2.124 / 2.095**; nominal 2.117 / 2.110.
+     - The "steady ≈ 2.11" framing in the Why is withdrawn: on the span basis the exponent may be drifting.
+  3. **(required) N163 record corrected** (below).
+  4. **H165c** is scored as a force law only if no newly binding gap has λ ≥ 0.5; otherwise k_Σ is also reported without the new gaps. The fixed-composition prediction (2.097) sits inside the graded zone at 2.10.
+  5. Per-gap wall exponents, the pin state of each wall and J0 gap, and the touching gaps' λ are reported.
+  6. e49 at 0.02 runs serialised after the ladder, with the n42.json backup and restore.
+- **Correction to the N163 result (from this review; mine):**
+  - (i) The effective-floor k_W was computed with the correction in the wrong direction. On the true wall span (0.0602 → 0.0501), **k_W,eff = 2.095** (not 2.1177), and N162's is 2.124. The reading "steady, not drifting toward 2" is withdrawn: on the span basis the series drifts −0.03 per step, while the nominal series (2.117 / 2.110) looks steady.
+  - (ii) The post hoc decomposition of the −0.0087 residual is withdrawn. Per-gap power-law bookkeeping removes −0.0045, leaving **−0.0043**. ΔL lies inside the per-gap [power-law, trapezoid] bracket.
+  - (iii) e49 passed (recorded above). The N163 F98 entry is amended.
+- **My prediction, revised after the review (the original stays above):** span-effective k_W **2.075 ± 0.04** (drifting 0.40, steady 0.55, steepening 0.05). k_Σ 2.10 ± 0.06. L −3.955 ± 0.012.
+- Launched.
