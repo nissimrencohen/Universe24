@@ -9209,3 +9209,4 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Stated limit:** speaks for this path (N138 → N146p → N151 → N153) only.
 - **My prediction:** weak (or bound) **0.55**, λ_J0 **0.007 ± 0.002** (power-law 0.40, polynomial 0.45, faster 0.10, slower 0.05). Released 0.15; at threshold 0.05; indeterminate 0.25.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm157*` outputs or checkpoints exist.
+- **N153 checks (completes the N153 result):** e49 (`n153_verify.json`, GAP 0.0155, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 2.1e−15; min_gap 0.0155980; dev −0.25946220; eig vs e38 c3 1.3e−8; track_ok and band_ok True. The N153 certificate stands.
