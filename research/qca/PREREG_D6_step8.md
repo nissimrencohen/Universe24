@@ -9736,3 +9736,33 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Checks:** the two-ended envelope check (ΔL vs −½(Σλ₀.₀₃ + Σλ₀.₀₂₅)·Δg, residual > 0.01 flags a branch jump); per-group λ and local exponents (wall pair, J0 group, E pair); λ_c; e49 at GAP 0.025.
 - **My prediction:** wall persists 0.85. k_Σ **2.05 ± 0.07** (≈ f^−2 0.60, steepening 0.30, slowing 0.10). L ≈ −3.066 ± 0.01. P(certified) ≈ 0.75.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm163*` outputs exist.
+
+## N159 result (scored endpoint `n36_2+_G015_devcm159p.json`, n8 sha 9dec3c1f…aa36; e57 via `ckpt_run.py`, no restart): valid, uncertified (pg 4.5e−5). **H159a: released. H159b: same branch. H159c: same basin** (descriptive)
+- **Runs:**
+  - First run: 800 iterates, maxit, max|c − c₀| 1.92e−5, pg 4.3e−5. That triggered the registered polishing.
+  - Polishing `…159p`: 800 iterates, maxit, max|c − c₀| 1.90e−5. dev −0.26246894.
+- **Span (first run plus polishing, amendment 5):** S − 4g 2.41e−3 (start) → 2.36e−3 (row 8) → 2.62e−3 (200) → 2.78e−3 (800, end of first run) → **3.04e−3** (end).
+  - Last-50 minimum 3.02e−3 > 8e−4. End − 100 earlier **+3.4e−5** (≥ 1e−5); end − 200 earlier +7.6e−5. **Opening, and accelerating:** per 200 rows +2.6 / +3.2 / +3.6 / +3.4 / +3.0 / +4.6 / +5.0 / +7.5e−5.
+- **KKT (lab3, GAP 0.015; 2e−4 and 1.5e−4 agree):** 6 active, pg 4.49e−5, λ_c −2.82928, σ_min 0.0101.
+  - J2 group 2.01612 (± 5e−7); T1|E 0.19378.
+  - **J0 group:**
+
+    | Gap | Position | λ |
+    |---|---|---|
+    | A1\|G3/2 | 0.015104 (floor) | −1.4e−8 |
+    | G3/2\|E1/2 | 0.0151115 (floor) | −9.0e−9 |
+    | T1[J0]\|A1 | **0.0155134** (+5.1e−4) | off the floor |
+    | E1/2\|T2 | **0.0173129** (+2.3e−3) | off the floor |
+
+  - So "released": the J0 gaps still on the floor have |λ| < 1e−4.
+- **H159b: same branch.** The same two J0 gaps open as in N142 and N155, both > 2e−4 off the floor, while the other two stay on it.
+- **H159c:** dev_corr = −0.26246894 − (−2.82928)(1.897e−5) = **−0.2624153**, against N155's −0.2624233. |Δ| = 8.0e−6 < 5e−5, so "**same basin**". Both endpoints are unconverged, so this is descriptive. J2-group λ 2.01612 (N155 2.03892).
+- **Predictions:**
+  - Mine, revised (released 0.60, same branch 0.50 overall, same basin 0.35 overall): **met** on all three.
+  - The reviewer's (released 0.65; same branch 0.85 given release; same basin 0.6): **met**.
+- **Interpretation (amendments 2 and 3):** N159 released and N157 indeterminate, so g_b is not located further by this pair. N159 gives **path-independence evidence**:
+  - Four paths to 0.015 (N136, N142, N155 and now N159 from the nearest certified bound point N153) all release.
+  - Three of them open the same two J0 gaps, and the two read here end in the same basin within 8e−6.
+  - Starting from the bound branch nearest the transition, no hysteresis was seen. The test could not be sharp toward coexistence within 800 + 800 iterates (amendment 1).
+- **With N160's descriptive null (drift zero at g ≈ 0.01509) and N157's closure:** on this path the bound face loses stability at g_b ≈ 0.0150–0.0151, and below it the system goes to one released branch whatever the start. The released excess is large (≥ 3e−3 to 4.8e−3) and still growing, with N159's opening accelerating.
+  - Whether that is a first-order jump or a continuous opening with a steep amplitude is not settled. The excess being ≥ 3e−3 within ≈ 1e−4 of g_b argues for the former (N155 amendment 4), with N155's caveat that the released states are unconverged.
