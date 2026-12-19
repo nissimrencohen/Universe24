@@ -8953,3 +8953,18 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The unconverged J0 multipliers are ≈ 0 (≤ 2e−5), but δλ ≈ 0.025, so this is no evidence on λ_J0.
   - dev −0.25944809 against L(0.0155) ≈ −0.25940 (registered); L at c₀ = −0.25944809 + 2.7614 × (−1.84e−5) ≈ −0.259499.
 - **Reading:** at 0.0155 the J0 group sits at the edge of release: the face is nearly but not fully closed, with near-zero, unresolved multipliers. Whether a converged endpoint is bound (λ_J0 ≈ 0.016 by smooth extrapolation), weak, or released needs a continuation, registered separately (amendment 3).
+
+## N153 (own idea; prospective, can fail): continued to convergence, is J2's J0 group at 0.0155 bound, weak or released? J2 + 0.0155, continuation from the N151 endpoint, with e57 (checkpointing wrapper)
+- **Why.** N151 was indeterminate: maxit with S − 4g still closing (6.4e−4, against the ≈ 3.8e−4 bound baseline), pg 2.5e−4, and J0 multipliers ≈ 0 but unresolved (δλ ≈ 0.025). Amendment 3 requires a continuation to be registered separately. Here it is, with predictions made before it runs.
+- **Run:** chain `k2/n153_chain_frozen.sh` (sha cba709aa9b8830cd3efd2976cc2e4b2808cc4a208c4ed48f474d6bd0bbd01a3b). It is the N151 chain with labels, start and suffix changed. Settings are identical: `N56_GAP=0.0155 N36_OBJ=devc N36_DTARGET=-0.2701 N36_C0=0.11381180334056562`. Start `n8_n36_2+_G0155_devcm151_14.json` (sha ba5a59f4…8098); suffix `_G0155_devcm153`; MAXIT 400; mandatory polishing if 1e−6 ≤ pg ≤ 1e−4.
+- **H153a (primary):** N151's classes, unchanged, including N146's amendments and N151's amendments 1–3. The scored endpoint is the polished one if it runs.
+  - bound: all four J0-group gaps within floor + 2e−4 and λ_J0 − pg/σ_min ≥ 0.01, certified or marginal (pg ≤ 1e−5).
+  - weak: 1e−4 ≤ λ_J0 < 0.01, fully certified.
+  - released: S − 4g > 8e−4 over the last 50 accepted iterates, and opening over the last 100.
+  - indeterminate: otherwise, including maxit while still closing, or pg > 1e−4.
+  - **Additional class "at threshold":** fully certified with λ_J0 < 1e−4 and all four gaps on the floor (a continuous release exactly at 0.0155).
+- **H153b (only if bound):** N151's bins for λ_J0: < 0.0130 faster than smooth / [0.0130, 0.0174) smooth / ≥ 0.0174 slower. Graded within max(1e−3, pg/σ_min).
+- **Secondary:** the S − 4g trajectory (continuing N151's); J2-group k(0.016 → 0.0155); dev_corr vs N142's released −0.262455 projected; T1|E; e49 at 0.0155 if certified.
+- **Stated limit:** as N146/N151, the result speaks for this path (N138 → N146p → N151) only.
+- **My prediction:** bound **0.40** (λ_J0 0.012 ± 0.005, so the "faster than smooth" bin is likely: the slow closure suggests λ well below the smooth 0.016); weak 0.15; at threshold 0.05; released 0.15; indeterminate 0.25 (maxit again).
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm153*` outputs or checkpoints exist.
