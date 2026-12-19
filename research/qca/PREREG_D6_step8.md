@@ -9036,3 +9036,33 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction:** re-closes to **bound** 0.30; re-closing but not converged 0.25; released (hysteresis) 0.20; indeterminate 0.20; other 0.05. Basis: the smooth λ_J0 trend favors a continuous release below 0.015, so at 0.0155 the bound face should be the only minimum.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm154*` outputs or checkpoints exist.
 - **N154 shas:** chain ca3d2e64fad32da6cf21080ae0d983fd2f9495cbdad769723292ad9c972d71d2; start 466474d38e9b78a36996bc3ec18b669edfe2c36e3c9dcb5f55ad38a7ee812b59.
+- **Review of N154 (fresh reviewer, read-only; a scratch dry run of the frozen retract at GAP 0.0155): NO-GO.**
+  - The N142 start has six gaps below 0.0155. retract's penalty max(0, GAP − g) moves p by 6.3e−3 in one LM iteration, while preflight (a) needs ≤ 1e−10. So the run voids at once, as N135 did: "climbing back up the floor is impossible with the frozen code".
+  - Also noted:
+    - The dichotomy is asymmetric: a spinodal in (0.015, 0.0155) makes re-closing non-diagnostic.
+    - N142 is a descent-path point, not a branch point.
+    - The "released" and "re-closing" classes overlap and are fragile under pin cycling.
+- **N154 is WITHDRAWN (not launched, 01:26 UTC).** My predictions stay on record. The frozen chain file stays in the tree, unused.
+- **My error, recorded:** I did not check start-point feasibility against the higher floor, although N135 had established the same failure.
+
+## N155 (own idea; prospective, can fail; the feasible alternative from the N154 review): from a bound start one small step away, does J2's J0 group at 0.015 release (first order) or stay weakly bound (continuous)? J2 + 0.016 → 0.015, from N146p (certified, λ_J0 0.0289), with e57 (checkpointing wrapper)
+- **Why.**
+  - Smooth fits through the certified bound points project **λ_J0(0.015)** = linear 0.0077, quadratic 0.0031, cubic 0.0017, quadratic in 1/g 0.0006: weakly bound, a continuous release at ≈ 0.0146–0.0149.
+  - The two earlier 0.015 runs (N136 from 0.025, N142 from 0.0175) started far away and released with large span excesses, uncertified.
+  - A **continuous** release predicts that a start from 0.016 (excess ≈ 2.4e−3 at the new floor) closes to a weak or at-threshold bound face at 0.015.
+  - A **first-order** release (the released branch lower in dev) predicts that this start also releases, with dev_corr below the bound-branch projection (≈ −0.26245) and near N142's −0.262455.
+  - This start differs from N136/N142 (closest bound start). It is a different path, not a reproduction.
+- **Run:** chain `k2/n155_chain_frozen.sh` (sha e465b70f7dc365d4895f123592cda1df9436def7046d65e5b51a27c2f322a788). It is N151's chain with labels, GAP 0.015, DTARGET −0.2732 (0.0107 below L ≈ −0.26245, as N146/N151) and suffix changed. Start `n8_n36_2+_G016_devcm146p_14.json` (sha 6abbc7a9…c774, as N151); suffix `_G015_devcm155`; MAXIT 400; void restart; polishing if 1e−6 ≤ pg ≤ 1e−4.
+  - The start is feasible (all gaps ≥ 0.0160826 > 0.015), so it is not the N154 failure.
+- **H155a (primary):** N153's amended classes (λ_J0 = min of four; "on the floor" = within floor + 2e−4 and active at 2e−4 and 1.5e−4):
+  - bound (λ_J0 − pg/σ_min ≥ 0.01; certified or marginal);
+  - weak (λ_J0 − pg/σ_min ≥ 1e−4, λ_J0 < 0.01, fully certified);
+  - at threshold (|λ_J0| < max(1e−4, pg/σ_min), all four on the floor, certified);
+  - released (S − 4g > 8e−4 over the last 50 accepted iterates and opening over the last 100: end ≥ value 100 earlier);
+  - released (continuous) (certified or marginal, a J0 gap above floor + 2e−4, the rest |λ| < 1e−4, S − 4g ≤ 8e−4);
+  - indeterminate (otherwise, including maxit while closing or pg > 1e−4).
+- **H155b (descriptive, sharp):** dev_corr (penalty identity) against (i) the bound-branch projection −0.26245 ± 5e−5 and (ii) N142's released −0.262455 (an upper bound; still falling). A converged released endpoint with dev_corr < −0.2625 would show the released branch lower: first order.
+- **Secondary:** the S − 4g trajectory (from ≈ 2.4e−3 at the new floor); J2-group k(0.016 → 0.015); trust-radius history; release count; e49 at 0.015 if certified.
+- **Stated limit:** speaks for this path only. A weak or at-threshold outcome is evidence for a continuous release near 0.015 on this path; it does not exclude a lower released branch elsewhere.
+- **My prediction:** weak 0.25 (λ_J0 ≈ 0.003); at threshold 0.10; bound 0.05; released 0.25; released (continuous) 0.05; indeterminate 0.30 (slow closure near a vanishing multiplier, as N151).
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm155*` outputs or checkpoints exist.
