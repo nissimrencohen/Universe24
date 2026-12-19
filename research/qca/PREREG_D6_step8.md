@@ -9965,3 +9965,24 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   4. **Reported:** rate per row divided by the median trust radius (with N160, N164, N159) and the E1/2|T2 position per 100 rows.
   5. **My prediction, revised (the original stays above):** opening 0.40, flat or mixed 0.40, closing 0.20 (to a bound face ≤ 0.03). The S-line's −1.9e−7 per row is dropped as the main expectation.
 - Launched.
+
+## N164 result (first run `n36_2+_G01505_devcm164`, 800 accepted rows, maxit, max|c − c₀| 1.88e−5, valid; scored endpoint = the first-run endpoint, see polishing): **H164 "flat or mixed" (unscored). H164b: indeterminate.**
+- **Polishing:** registered (pg 2.70e−6 ∈ [1e−6, 1e−4]) and launched as `…164p`. The frozen e57 driver refused it at preflight (a): `a_move` 1.7e−10, `a_dc` 0, so zero iterates ran. This is a driver refusal on an already-stationary start, not an error in our code. The scored endpoint is therefore the first-run endpoint, `n8_n36_2+_G01505_devcm164_14.json` (sha d2c3fd1a…0650).
+- **Span trend** (J0 span S − 4g per accepted log row, amendment 4):
+  - row 200 **1.70596e−3** → end **1.71200e−3**: 200 → end = **+6.04e−6** (misses "opening", ≥ +1e−5);
+  - end − value 200 rows earlier = **+1.99e−6** (misses).
+  - So the class is **flat or mixed**: per amendment A1's matrix, **no reading beyond N160**.
+- **Descriptive:** after a transient (1.654 → 1.704e−3 by row 100, the J2 closure), the span opens slowly and very steadily, at ≈ +1.0e−6 per 100 rows. Per 100 rows: 1.6544, 1.7043, 1.70596, 1.70693, 1.70786, 1.70894, 1.71002, 1.71098e−3.
+  - Late rate **+9.96e−9 per row**. The median trust radius is 1.95e−6, giving a normalised rate of **+0.0051** (N160 −0.0065, N159 +0.007, N155 +0.014).
+- **H164b (N157 classes; N159 amendment 5; N160 amendment 4 guards), lab3 at 0.01505:** pg 2.70e−6 (marginal), σ_min 0.00975, rank 8, λ_c −2.816. Class: **indeterminate**.
+  - The J0 group is split: A1|G3/2 and G3/2|E1/2 sit at the pin buffer, and T1[J0]|A1 is +6.1e−6 above it. Their multipliers are ≈ −1e−7, so not bound. E1/2|T2 is detached at +1.405e−3.
+  - It is not released: the opening is 1.0e−6 per 100 rows, below 1e−5, and T1[J0]|A1 is far below the 2e−4 released signature.
+  - J2's group (T1[J2]|E1/2, E1/2|A2, A2|T2[J3]) is bound at λ 1.987, and T1|E is active at 0.195.
+  - Guards: the J2 excess stays pinned (3.0e−4). dev −0.2621572; dev_corr −0.2621045 (N160p −0.2617980; N159 −0.2624153).
+- **Secondaries (amendment 3):** S at row 200 = 1.706e−3. Within the run the rate barely changes, so the rate-vs-S slope is unresolved. At the time of scoring, `…160p` was closing at ≈ −4.6e−8 per row.
+  - **Descriptive interpolation, mixing S levels (A2):** N164 (0.01505, S 1.71e−3, +1.0e−8) and N160 (0.0151, S 1.46e−3, −3.9e−8) give a drift zero at **g ≈ 0.01506**. The drift is near zero over 0.01505–0.0151 at these excesses: a quasi-static band, not a sharp release point.
+- **Predictions on H164:** both modal calls failed.
+  - Mine (original opening 0.55; revised opening 0.45 / flat 0.30) failed.
+  - The reviewer's (opening 0.45 / flat 0.30) failed too.
+  - The opening sign was right, but its size was about 10× below the interpolation's expectation (+2e−5 over 200 rows).
+- **Predictions on H164b:** indeterminate was modal for both (mine 0.55, reviewer's 0.65): met.

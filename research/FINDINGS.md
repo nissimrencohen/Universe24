@@ -1336,6 +1336,12 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N163 (J1 − level, gap 0.03 → 0.025, ladder from N162; certified KKT minimum, pg 3.4e−7; e49 ok): the wall force is ≈ f^−2.1 nominally.** Level at c₀ −3.077628. k_Σ is 2.0917 ("≈ f^−2", graded at the 2.10 edge). The wall-pair exponent is 2.110 ("steady"; N162 2.117), and the J0 group's exponent rose 1.09 → 1.99 as E|E5/2 released. On the true wall span (0.0602 → 0.0501) the wall exponent is 2.095, after 2.124 at N162: a possible drift toward 2 that the nominal values (2.117 / 2.110) hide. This corrects my first "effective" 2.1177, which had the wrong sign of correction, per the N165 review. The registered two-ended envelope check fired (residual −0.0087 > 0.003). Per-gap power-law bookkeeping leaves −0.0043; ΔL lies inside the per-gap [power-law, trapezoid] bracket. My first decomposition (−0.0062 from pin buffers) did not reproduce. Predictions on k_Σ and k_W were met; the reviewer's L prediction missed (1.6σ deeper).
 
+## F98 — N164 (J2, gap 0.01505): span quasi-static; registered "opening" prediction failed (flat or mixed)
+- From N160's first-run endpoint, the J0 span at 0.01505 opened by only +6.0e−6 (row 200 → end) and +2.0e−6 (last 200 rows). Both are below the ±1e−5 thresholds, so H164 is "flat or mixed": no reading beyond N160 (registered matrix).
+- The opening was steady at ≈ +1e−8 per row (normalised +0.005), about 10× slower than the interpolation predicted. Both modal "opening" predictions failed.
+- The endpoint class is indeterminate (marginal pg 2.7e−6; E1/2|T2 detached by 1.4e−3; J0 multipliers ≈ 0). The registered polishing was refused by the frozen driver's preflight on the stationary start.
+- Descriptively, the drift is near zero over 0.01505–0.0151 at S ≈ 1.5–1.7e−3, a quasi-static band rather than a sharp release point. Details: PREREG N164 result.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
