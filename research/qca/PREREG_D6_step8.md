@@ -9375,3 +9375,4 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   6. **(A6) Void check:** after a container restart, the void check is done by hand across all segments (interruption note 5), with the follow-up-script procedure.
 - **My prediction, revised after the review (the original stays above):** released 0.60 (same branch 0.50 overall; "same basin" 0.35 overall); indeterminate 0.33; bound or weak 0.03; other 0.04.
 - Launched.
+- **N128 interim (not a result):** rung t200 ended "bar met" (dev −2.0000) at 05:49 UTC after three restarts. Across all segments max|c − c₀| is 6.8e−5 / 3.6e−5 / 1.46e−5, so it is valid. The level is already inside the reviewer's modal bin (−2.3, −2.0]. Rung t210 (target −2.1) started from the t200 endpoint. Nothing is scored until a rung ends without "bar met".
