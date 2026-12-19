@@ -9812,3 +9812,28 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. **My prediction, revised (the original stays above):** k_Σ **2.02 ± 0.07** (≈ f^−2 0.65, steepening 0.20, slowing 0.15); k_W 2.12 ± 0.06 (steady 0.6, drifting 0.25, steepening 0.15). The original 2.05 assumed a steepening wall.
   - e49 at 0.025 runs serialised after the ladder.
 - Launched.
+- **Review of N164 (fresh reviewer, read-only): go with amendments (A1 and A2 required).**
+  - Chain, shas and start verified. Lab3 at 0.01505 gives a printed min gap of 0.0152 (5e−5 above the new printed floor), so it is feasible. Start excess 1.658e−3; J2 excess at the new floor 4.5e−4, giving an early transient of ≈ +4–5e−5.
+  - It is safe to run alongside `…160p`: separate files and checkpoints.
+  - An empty `n164_chain.log` exists, created by my monitor's `touch` at 10:09:35 (disclosed; no N164 output).
+  - **Rates (last 200 rows):** N159 +2.29e−7 (N159p +3.79e−7); N160 −3.84e−8; N157 −3.84e−7; N157p −2.10e−7.
+    - g-only interpolation at 0.01505 gives 200 → end +4.8e−5 to +1.2e−4 and end − 200 +1.6e−5 to +3.9e−5. **The N157p → N160 extrapolation alone gives +1.1e−5 / +3.8e−6, which is flat or mixed.** The zero falls at 0.01508–0.01514.
+  - **The rate depends on the excess S, not only on g:**
+    - At 0.01525 the closing rate shrinks as S falls.
+    - At 0.0151 it is flat in S (|b| ≲ 1e−4).
+    - **At 0.015, the late rates of five runs lie on one line in S (2.7 / 3.0 / 3.3 / 4.3 / 6.1e−3 → +2.3 / 3.8 / 3.5 / 9 / 20e−7), extrapolating to zero near S ≈ 2.2e−3. No run at 0.015 has been measured below S ≈ 2.6e−3 after its transient,** so path-independent release at 0.015 is shown only from high excess.
+    - Using that line, rate(0.015, S ≈ 1.7e−3) ≈ −2.2e−7, and N164 would close. Using the S-matched N157 → N160 slope gives +7.7e−8, so opening, with end − 200 ≈ 1.5 × threshold. The sign is genuinely uncertain.
+  - **Reviewer's predictions:** H164 opening 0.45, flat or mixed 0.30, closing 0.25. Classes: released 0.25, indeterminate 0.65, other 0.10.
+- **Amendments adopted (all six, before launch, 10:11 UTC):**
+  1. **(A1, required) Reading of "closing" restated:** at S ≈ 1.7e−3, closing means either g_b < 0.01505 or a state-dependent (low-excess, barrier) basin. It does not by itself refute "g_b ≈ 0.01509", since at 0.015 the rate-vs-S line also extrapolates to closing at this excess. **N160 + N164 matrix:**
+     - N164 opening → the drift null lies in (0.01505, 0.0151) at S ≈ 1.5–1.7e−3; the polynomial-fit reading is supported.
+     - N164 closing → either g_b < 0.01505, or release at 0.015 requires high excess (a barrier), which would favour first order. Follow-up 6 decides.
+     - N164 flat or mixed → no reading beyond N160.
+  2. **(A2, required) Expected range disclosed** as above. The 0.01509 null mixes S levels (it is not defined independently of S).
+  3. **Secondaries:** S at row 200; the late rate per row; the null with the S-matched N157-first-run → N160 slope; N164's within-run rate-vs-S slope; the `…160p` trend at the time of scoring.
+  4. **Rows** are taken from the log (accepted rows with T_omega, as N160's H160 result); the difference from the n8 hist is ≈ 4e−8.
+  5. **Feasibility wording corrected** (printed min 0.0152, 5e−5 above the floor). The empty log is noted above.
+  6. **Follow-up registered as an intent:** if N164 closes, a run at 0.015 from a low-excess start (S ≲ 1.8e−3) tests release at low excess.
+- **Correction to the N159 reading (from this review):** "four paths to 0.015 all release" holds only from high excess (S ≳ 2.6e−3 after transients). Path-independence below that is untested. The N159 F98 entry is amended accordingly.
+- **My prediction, revised after the review (the original stays above):** opening 0.45, flat or mixed 0.30, closing 0.25.
+- Launched.
