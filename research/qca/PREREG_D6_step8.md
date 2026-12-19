@@ -9536,3 +9536,43 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **N158 checks (completes the N158 result):** e49 passed: checks_ok True; track_ok and band_ok True; the N158 certificate stands.
   - Run: `n158_verify.json`, GAP 0.009, CMIN 0.06, serialised; n42.json restored and verified identical.
   - retract_move 1.1e−12; min_gap 0.0090000; dev −4.33929479; eig vs e38 c3 5.3e−8.
+- **Review of N161 (fresh reviewer, read-only): go with amendments (1 and 2 required).**
+  - Chain, sha, start sha and feasibility verified (nothing active at 0.008; min gap 0.009). No `*devcm161*` or `*G0008*` files exist.
+  - **All references reproduce:** a + b/f² 2.003042; drift 2.003263 / 2.003244 / 2.003247; λf² quadratic 2.003256; trend 2.003674 (2-point 2.003400, 4-point 2.003938); constant 2.003802. L −4.89906 to −4.89909; DTARGET correct.
+  - **Bin edges mix two drift variants:** 2.00315 uses linear drift, 2.003455 quadratic.
+  - **E5/2|T1[J0] margin series** (f 0.03 → 0.009): 0.1327 / 0.1190 / 0.1084 / 0.0945 / 0.0819 / 0.0566 / 0.0260 / 0.0099.
+    - Every fit projects a negative margin at 0.008, from −0.002 to −0.009 (zero at f* 0.0082–0.0085). The registered [−0.010, −0.006] is too narrow on the open side.
+    - P(binds) ≈ 0.85. At 0.0085 every fit stays open, and 0.00825 sits inside the f* band, so 0.008 is the right step.
+  - **Well-posedness:** the E5/2|T1[J0] gradient lies 98.5% outside the active span, so rank goes 7 → 8 with σ_min ≈ 0.04 (well conditioned).
+    - Risks are a first active-set kink (slower convergence, pin cycling, early collapse) and G3/2|G3/2 / E1/2|A2 picking up multipliers. N156 amendment 4 was not restated.
+    - At a marginal endpoint, the noise on a just-active multiplier, pg/σ_min, reaches ≈ 2.5e−4, comparable to the 1e−6 relative threshold (≈ 1.5e−4 absolute).
+  - **Mechanism:** "load sharing" is the wrong argument. The **envelope bound** is the right one:
+    - D5 ≥ D4 for f < f*, with equal value and slope at f*, and dD/df = Σλ_active. So Σ₄λ′ ≤ Σ₄λ_cf − λ5 − κ(f* − f), with κ ≥ 0, and λ̄₄ falls at least λ5/4 below the counterfactual.
+    - The static decomposition alone points the other way. The E5/2 gradient projects on the face gaps with −0.29 / −0.25 / −0.09 / −0.02 and on c with +0.45.
+    - **Size:** Δk ≈ −0.0135·λ5. "On" needs λ5 ≲ 0.022, while the would-be violation suggests λ5 much larger. So the binds branch is mostly a sign test.
+  - **Reviewer's predictions:**
+    - H161a: binds 0.83, touches 0.04, stays open 0.09, other 0.04.
+    - H161b if binds: below 0.80, on 0.17, above 0.03.
+    - If not binding: k 2.00325 ± 0.00015 (drift 0.65, a + b/f² side 0.15, trend side 0.15, constant 0.05).
+    - P(void) ≈ 0.7; P(score-eligible) ≈ 0.45.
+- **Amendments adopted (all six, before launch, 08:59 UTC):**
+  1. **(required) Mechanism replaced by the envelope bound.** Pre-registered consistency checks for the binds branch:
+     - (i) λ̄₄ + λ5/4 ≤ λ̄₄_cf + tol, where λ̄₄_cf = 157.5994 (quadratic drift; the trend gives 157.6081), tol = 0.01 + 3·pg/σ_min;
+     - (ii) L_obs(0.008) at c₀ ≥ −4.89908 − 1e−5;
+     - (iii) **k_tot** = ln((Σ_all face λ/4)/124.493968)/ln(9/8) is reported against the drift law, as the family-level test.
+     - "Below" is expected whenever λ5 ≳ 0.022. A failure of (i) or (ii) is reported as an inconsistency (implementation or non-minimum), not as physics.
+  2. **(required) "Binds" requires** λ5 ≥ max(1e−6·λ̄₄, 3·pg/σ_min), with lab3's 2e−4, 1.5e−4 and 1e−4 thresholds agreeing; otherwise the outcome is "**indeterminate**".
+     - N156 amendment 4 is restated for every gap other than E5/2|T1[J0]: a relative λ in [1e−6, 0.01) there counts as "**other**", and H161b is then unscored.
+  3. **Margin projection corrected** to [−0.009, −0.002], with the zero at f* 0.0082–0.0085.
+  4. **Sharp secondaries (binds branch):**
+     - the four face λ split in the order T1[J0]|A1 > A1|G3/2 > G3/2|E1/2 > E1/2|T2 (from the projection coefficients −0.29 / −0.25 / −0.09 / −0.02);
+     - λ_c against the four-gap extrapolation 9.84–10.06 (the direct term is −0.45·λ5, so λ_c is expected below).
+  5. **Bin edges use the quadratic drift (2.003244) throughout:**
+     - if not binding: a + b/f² side < 2.003143; drift law [2.003143, 2.003459); trend side [2.003459, 2.003738); constant or above ≥ 2.003738;
+     - if binds: below < 2.002944; on [2.002944, 2.003544]; above > 2.003544.
+  6. **P(void) raised to ≈ 0.7.**
+- **My prediction, revised after the review (the original stays above):**
+  - H161a: binds 0.80, touches 0.05, stays open 0.10, other 0.05.
+  - H161b if binds: below 0.75, on 0.20, above 0.05. The split order holds (0.6).
+  - P(score-eligible) ≈ 0.45.
+- Launched.
