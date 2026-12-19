@@ -1324,6 +1324,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N155 (J2, gap 0.015 from the nearest certified bound start N146p; uncertified, pg 9.5e−5): released, with a large, growing span excess.** S − 4g 4.8e−3 and rising (E1/2|T2 +3.6e−3, T1[J0]|A1 +7.9e−4: the same two gaps as N142). With N153 certified bound at 0.0155 (λ_J0 0.0151), this is the pre-declared first-order signature; caveat: the released endpoint is unconverged, and the bound-side fits put the zero at 0.0150–0.0152. Both modal predictions (indeterminate) failed; released was each forecast's second choice. N157 at 0.01525 is the decider.
 
+- **N157 (J2, gap 0.01525 from bound N153; valid, maxit after 800 + 800 iterates, pg 6.4e−5): indeterminate, unscored.** The J0-group span excess closed 1.41e−3 → 7.62e−4 without reopening (still −2.1e−7 per iterate); E1/2|T2 stays 3.6e−4 off the floor, and the floor multipliers (≈ 1e−6) are not λ_J0. dev_corr −0.2608910 equals the bound-branch projection. Descriptively this leans to g_b < 0.01525 (as all smooth fits say) and against the β = ½ fit; the closure is trust-radius-limited, so it is not a certificate. My modal (weak/bound) failed; the reviewer's (indeterminate) met.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

@@ -9376,3 +9376,26 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction, revised after the review (the original stays above):** released 0.60 (same branch 0.50 overall; "same basin" 0.35 overall); indeterminate 0.33; bound or weak 0.03; other 0.04.
 - Launched.
 - **N128 interim (not a result):** rung t200 ended "bar met" (dev −2.0000) at 05:49 UTC after three restarts. Across all segments max|c − c₀| is 6.8e−5 / 3.6e−5 / 1.46e−5, so it is valid. The level is already inside the reviewer's modal bin (−2.3, −2.0]. Rung t210 (target −2.1) started from the t200 endpoint. Nothing is scored until a rung ends without "bar met".
+
+## N157 result (scored endpoint `n36_2+_G01525_devcm157p.json`, sha of n8 65f17217…7cd1; e57 via `ckpt_run.py`, no restart): valid, uncertified (pg 6.4e−5). **H157a: indeterminate.** H157b not applicable.
+- **Runs:**
+  - First run: 800 iterates, maxit, max|c − c₀| 1.9e−5.
+  - Registered polishing `…157p`: 800 iterates, maxit, max|c − c₀| 1.86e−5. Trust radius 3.1e−5 throughout, with 7 pins. dev −0.26094276.
+- **Span (first run plus polishing, per N159 amendment 5):** S − 4g 1.41e−3 (start) → 1.06e−3 → **7.62e−4** (end).
+  - It is still closing: −2.06e−5 over the last 100 iterates, ≈ −2.1e−7 per iterate over the last 200, slowing.
+  - Not "released": the minimum over the last 50 is 7.62e−4 < 8e−4, and the span is closing.
+  - Not bound or weak: pg > 1e−5. The J2-group excess is pinned at 3.0e−4 (bound baseline).
+- **KKT (lab3, GAP 0.01525; 2e−4 and 1.5e−4 agree; 1e−4 fails):** 7 active, pg 6.42e−5, λ_c −2.78655, σ_min 0.00984.
+  - J2 group 1.92845 (± 1e−6); T1|E 0.19323.
+  - **J0 group:** T1[J0]|A1, A1|G3/2 and G3/2|E1/2 on the floor, with λ 1.5e−6, 1.4e−6 and 4.2e−7 (unresolved: δλ = pg/σ_min ≈ 6.5e−3). **E1/2|T2 is still off the floor at 0.0157089 (+3.6e−4 above the pinned others).** The face is incomplete, so these multipliers are not λ_J0.
+- **Predictions:**
+  - Mine, revised before launch (weak or bound 0.40, modal), **failed**. My indeterminate was 0.35.
+  - The reviewer's modal indeterminate (0.40) **met**.
+  - The review's main risk (maxit ≈ 40%) was realised, even with MAXIT 800 + 800.
+- **Secondary:**
+  - **dev_corr** = −0.26094276 − (−2.78655)(1.857e−5) = **−0.2608910**. This equals the bound-branch projection L ≈ −0.26089 used for DTARGET (registered in the prereg).
+  - J2-group λ 1.92845 (N153 at 0.0155: see N153 result).
+- **Reading:**
+  - **Interpretation matrix (N159 amendment 3):** N157 indeterminate → g_b not located further by N157.
+  - **Descriptive only:** the span closed throughout 1600 iterates with no sign of reopening, and dev_corr sits on the bound-branch projection. That leans toward "g_b < 0.01525" (as every smooth fit says) and against the β = ½ fit (g* 0.01531, release at 0.01525). It is not a certificate: the closure is trust-radius-limited.
+  - Stated limit: this path only.
