@@ -10076,3 +10076,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **N164 deferred polishing launched (12:53 UTC)** per N167 amendment 7: `k2/n164p_frozen.sh` (sha ad146ca66ba8d6a518dd5667596fa05cb370a49690a2764583141922500f413e).
   - It runs N164's registered polishing (MAXIT 800, same env), from `n8_n36_2+_G01505_devcm164ret_14.json` with suffix `_G01505_devcm164p2`. A void (max|c − c₀| > 1e−3) is reported, with no restart.
   - H164b is re-scored at its end with the same classes and guards. The trend over the polishing segment is reported descriptively; H164 stays as scored.
+
+## N168 (own idea; prospective, can fail): does J1's span-effective wall exponent keep converging (drift halving), or reach the "drifting toward 2" bin? J1 − at GAP 0.02 → 0.0175, from N165's certified minimum (t400), with the N128-design ladder
+- **Why.**
+  - The span-effective wall exponent went 2.124 → 2.095 → 2.081, with the drift per step halving (−0.029, then −0.014). Continued halving puts the next value at ≈ 2.074, still "steady". A constant drift gives ≈ 2.067, also steady. A return to N163's pace gives ≈ 2.052, drifting.
+  - J0's group exponent has been erratic (1.09, 1.99, 1.22). This step tests whether that was pin-state noise or a trend.
+  - One more point at a smaller ratio (1.143) separates convergence to ≈ 2.07 from a continued approach to 2.
+- **Run:** ladder `k2/n168_ladder_frozen.sh` (sha 16b5eb24f289d26df87c2dc31a7dad5371c491bc737003f1b433e33528902743).
+  - It is N165's launcher with GAP 0.0175, log `n168_ladder.log`, start `n8_n36_1+_G002_devcm165t400_14.json` (sha b6a0a9d7…0519; certified, e49 retract_move 2.4e−14; feasible as a downward step) and prevmag 3.9315.
+  - Rungs −4.00 … −4.70 by 0.1 (suffix `_G00175_devcm168t<NNN>`). t460 is expected to be the scored rung.
+  - Everything else as N165, including the hand void check after any restart.
+- **H168a (structural):** as N165 (wall persists if both wall gaps are active with λ ≥ 1 and span ≤ 2·floor + 2e−4 + 1e−6). Composition rule and new-gap handling as N165 amendments 2 and 4.
+- **H168b (primary): k_W,eff = ln(λ̄_W(0.0175)/97.8455)/ln(0.0402/span₀.₀₁₇₅),** with span₀.₀₁₇₅ = T1|E + E|T2[J1] at the endpoint.
+  - Bins: "drifting toward 2" < 2.06; "steady" [2.06, 2.16); "steepening" ≥ 2.16; graded ±0.02.
+  - Nominal k_W (ln 1.142857) and the per-gap effective exponents are reported.
+- **H168c (secondary, descriptive unless outside the pin-state band):** the step change Δ = k_W,eff − 2.0813.
+  - "Converging" for Δ ∈ [−0.014, +0.005]; "constant or faster drift" for Δ < −0.014; "reversal" for Δ > +0.005.
+  - Pin-state effects are ≈ ±0.02, so a Δ within ±0.02 of an edge is graded.
+- **H168d: k_Σ** = ln(Σλ(0.0175)/214.8854)/ln(1.142857). Bins as N165 ("slowing" < 1.90; "≈ f^−2" [1.90, 2.10); "steepening" ≥ 2.10; graded ±0.03).
+  - Level references (exact, from Σλ(0.02) = 214.8854 and L −3.931521): k 1 −4.5054; 1.9 −4.5413; **2.0 −4.5455**; 2.1 −4.5497; 2.2 −4.5539; 3 −4.5893.
+- **Two-ended check:** as N165 amendment 1 (per-gap [power-law, trapezoid] bracket widened by 0.003; trapezoid for λ < 1e−3 at either end).
+- **Secondary:** per-group λ and exponents; k_J0; shares; pin states; λ_c; e57 releases; e49 at GAP 0.0175 (serialised, n42.json backup and restore).
+- **Stated limits:** one path; three prior points; nominal vs effective exponents differ by up to 0.03 through pin states. The J0 group can change k_Σ by ±0.05 at this ratio.
+- **My prediction:** wall persists 0.90; certified 0.80.
+  - k_W,eff **2.072 ± 0.03** (steady 0.62, drifting 0.33, steepening 0.05). H168c converging 0.50, constant or faster 0.35, reversal 0.15.
+  - k_Σ 2.00 ± 0.08 (≈ f^−2 0.75). L −4.544 ± 0.006.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm168*` outputs exist.
