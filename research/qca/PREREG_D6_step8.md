@@ -9716,3 +9716,23 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - J1's wall-set − minimum deepens by 0.405 for a 0.005 floor drop, and the total multiplier scales as f^−1.99. The wall pair, which carries 89% of Σλ, scales as f^−2.1.
   - So the J1 − level on this face follows the same f^−2 force law as the J0 face (where k → 2 from above), although here the active structure is a two-gap geometric wall (N and J1 two floor gaps apart) rather than J0's four-gap face.
   - One step; whether the exponent drifts toward 2 as J0's does needs a further step.
+
+## N163 (own idea; prospective, can fail): does J1's wall-set force stay f^−2 one step further? J1 − at GAP 0.03 → 0.025, from N162's certified minimum (t250), with the N128-design ladder
+- **Why.** N162 gave Σλ ∝ f^−1.99 over 0.035 → 0.03, but the parts differ: the wall pair goes as f^−2.12, the J0 group as f^−1.09, and the E|E5/2 pair is releasing (−3.9). As the wall's share grows (89% at 0.03), Σλ's exponent should move toward the wall's. A second step tests whether J1's − level keeps an f^−2 force law, as J0's face does (k → 2), or drifts.
+- **Run:** ladder `k2/n163_ladder_frozen.sh` (sha a6a1cdb0729ad14777f00d7d741b567177a58a839dcd22cfe7e1f1282bf811dd). It is N162's launcher with GAP 0.025, log `n163_ladder.log`, start `n8_n36_1+_G003_devcm162t250_14.json` (sha abf74056…c7a; feasible: all gaps ≥ 0.03), prevmag 2.497, rungs −2.60 … −3.40 (suffix `_G0025_devcm163t<NNN>`). Void handling, stopping rule, pin, e57, MAXIT 400 and the checkpointing wrapper are as N128 and N162. After a restart, the void check is done by hand.
+- **H163a (structural):** as N162 with its amendments 1 and 4. The wall persists if T1|E and E|T2[J1] are both active with λ ≥ 1 and span ≤ 2·floor + 2e−4 + 1e−6; the J0 group's status is a secondary.
+- **H163b (primary, certified minimum with the wall): k_Σ** = ln(Σλ(0.025)/94.5039)/ln(1.2).
+  - "**slowing**" < 1.90; "**≈ f^−2**" [1.90, 2.10); "**steepening**" ≥ 2.10. Graded within ±0.03 of an edge.
+- **H163c (level at c₀, exact power-law references from Σλ(0.03) = 94.504):**
+
+  | Σλ law | L(0.025) |
+  |---|---|
+  | Constant | −2.9695 |
+  | f^−1 | −3.0139 |
+  | f^−2 | **−3.0640** |
+  | f^−3 | −3.1207 |
+
+  - Bins at the midpoints: −2.9917 / −3.0389 / −3.0923. L moves only ≈ 0.0054 per 0.1 in exponent, so H163b is the sharp test.
+- **Checks:** the two-ended envelope check (ΔL vs −½(Σλ₀.₀₃ + Σλ₀.₀₂₅)·Δg, residual > 0.01 flags a branch jump); per-group λ and local exponents (wall pair, J0 group, E pair); λ_c; e49 at GAP 0.025.
+- **My prediction:** wall persists 0.85. k_Σ **2.05 ± 0.07** (≈ f^−2 0.60, steepening 0.30, slowing 0.10). L ≈ −3.066 ± 0.01. P(certified) ≈ 0.75.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm163*` outputs exist.
