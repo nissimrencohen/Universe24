@@ -8968,3 +8968,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Stated limit:** as N146/N151, the result speaks for this path (N138 → N146p → N151) only.
 - **My prediction:** bound **0.40** (λ_J0 0.012 ± 0.005, so the "faster than smooth" bin is likely: the slow closure suggests λ well below the smooth 0.016); weak 0.15; at threshold 0.05; released 0.15; indeterminate 0.25 (maxit again).
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm153*` outputs or checkpoints exist.
+- **Review of N153 (fresh reviewer, read-only; lab3 on the N151 endpoint reproduces): go with amendments (1 and 2 required).**
+  - Chain and shas verified; no outputs.
+  - The start file carries only p. The pin set and release logic are rebuilt every step, so nothing is lost. What resets: trust radius (1.25e−4 → 1e−3), the ω tracking reference, the path and release counters, U0perp and preflight. N151 already took the same reset at its resume.
+  - In effect this is one ≈ 848-iterate run.
+  - **My "slow closure means small λ_J0" reasoning is wrong:** the slowdown is the trust radius (sticky at 1.25e−4 for 94 of N151's last 100 iterates). Closure per unit path is ≈ 85% of N146's, and the ddev/dS proxy is not falling toward 0.
+  - The J0 multipliers ≈ 0 are structural: with E1/2|T2 off the floor, the others must carry ≈ 0. pg stays > 1e−4 until E1/2|T2 is pinned.
+  - **"At threshold" is ill-defined,** and there is a hole: certified with a J0 gap above floor + 2e−4 and S − 4g ≤ 8e−4.
+  - **Projection:** ≈ 145 iterates to the pin, ≈ 250 left to converge. P(pg > 1e−4 at end) ≈ 20%, P(polishing fails) ≈ 20%.
+  - **Reviewer's predictions:** bound 0.58 / weak 0.04 / at threshold 0.01 / released 0.03 / indeterminate 0.34. If bound, λ_J0 0.019 ± 0.006 (faster 0.15, smooth 0.50, slower 0.35).
+- **Amendments adopted (all six, before launch, 01:19 UTC):**
+  1. **(required) One basis for the classes:**
+     - λ_J0 = the minimum of the four J0-group multipliers.
+     - "On the floor" = within floor + 2e−4 and active at lab3 2e−4 and 1.5e−4.
+     - Weak and at-threshold both require all four on the floor.
+     - At threshold: |λ_J0| < max(1e−4, pg/σ_min).
+     - Weak: λ_J0 − pg/σ_min ≥ 1e−4 and λ_J0 < 0.01.
+  2. **(required)** A certified or marginal endpoint with any J0-group gap above floor + 2e−4, the remaining floor gaps at |λ| < 1e−4, and S − 4g ≤ 8e−4 is a new scored class, **"released (continuous)"**.
+  3. **Reasoning corrected:** the slowdown is the trust radius, not geometry. **My prediction is revised before launch:** bound 0.50, with λ_J0 0.016 ± 0.006 (the smooth projection); weak 0.08; at threshold 0.02; released (either kind) 0.10; indeterminate 0.30. (The superseded 0.40 / 0.012 stays on record above.)
+  4. **Disclosed:** the reset state as listed; the trust-radius history will be reported.
+  5. If the container restarts again, the void check is done by hand across segments (interruption note 4).
+  6. **Stated:** this is effectively one ≈ 848-iterate run on this path.
+- Launched.
