@@ -9399,3 +9399,25 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - **Interpretation matrix (N159 amendment 3):** N157 indeterminate → g_b not located further by N157.
   - **Descriptive only:** the span closed throughout 1600 iterates with no sign of reopening, and dev_corr sits on the bound-branch projection. That leans toward "g_b < 0.01525" (as every smooth fit says) and against the β = ½ fit (g* 0.01531, release at 0.01525). It is not a certificate: the closure is trust-radius-limited.
   - Stated limit: this path only.
+
+## N160 (own idea; prospective, sharp, can fail): which side of g_b is 0.0151? The polynomial fits say bound; the power law and β = ½ fits say released. J2 + 0.01525 → 0.0151, from N157p, with e57 (checkpointing wrapper)
+- **Why.**
+  - The certified bound points (λ_J0 0.1459 / 0.1297 / 0.0949 / 0.0607 / 0.0289 / 0.01506 at 0.03 / 0.025 / 0.02 / 0.0175 / 0.016 / 0.0155) give two families of fits that disagree at 0.0151.
+  - The polynomial fits put g_b at 0.01496 / 0.01501 / 0.01502 (linear, quadratic, cubic) and predict a bound face at 0.0151 with λ_J0 **0.0040 / 0.0028 / 0.0026**.
+  - The power law (g* 0.01516, β 0.72) and the β = ½ fit (g* 0.01531) put 0.0151 below g_b, so the face must release.
+  - N157 (0.01525) closed for 1600 iterates without certifying. A step to 0.0151 separates the families by the *sign* of the span trend, which is readable within one 800-iterate run even when certification is out of reach.
+- **Run:** chain `k2/n160_chain_frozen.sh` (sha 911f3e4b2bc031b1ce516676a39d03952714accfade4367afebde2d9ebcddd0b).
+  - It is N159's chain (MAXIT 800) with labels, GAP 0.0151, start, suffix and lab3 gap changed. DTARGET −0.2725 is L − 0.0107, with L ≈ −0.26178 extrapolated linearly from N153 → N157 dev_corr (unreachable either way).
+  - Start `n8_n36_2+_G01525_devcm157p_14.json` (sha 65f17217…7cd1; feasible: all gaps ≥ 0.01535, a downward step). Suffix `_G0151_devcm160`.
+  - Void restart; polishing (MAXIT 800) if 1e−6 ≤ pg ≤ 1e−4. The start excess at the new floor is S − 4g ≈ 7.62e−4 + 4 × 1.5e−4 = **1.36e−3**.
+- **H160 (primary): span trend in the first run.** S − 4g (J0 span, from the n8 hist, as the N159 reviewer's script) is read over accepted iterates **200 → 800 of the first run** (or of the restart, if the first run voids). Iterates before 200 are excluded as the start transient: N155 bottomed at 29 and N159 at 8.
+  - "**Opening → g_b > 0.0151 (power-law / β = ½ side)**": end − value at 200 ≥ +1e−5 **and** end − value 100 earlier ≥ +1e−5.
+  - "**Closing → g_b < 0.0151 (polynomial side)**": both ≤ −1e−5.
+  - "**Flat or mixed**": otherwise; unscored.
+- **H160b (classes, as N157 with N159 amendment 5, at the scored endpoint after any polishing):** reported. If certified bound or weak, λ_J0 is compared with the polynomial values: < 0.0021 "below the polynomials"; [0.0021, 0.0045] "on them"; > 0.0045 "above".
+- **Interpretation (stated now):**
+  - Closing here plus N157 closing → g_b < 0.0151 on this path. Then N155/N159's releases at 0.015 sit within ≈ 1e−4 of g_b, and the excess size (≈ 4.8e−3) argues for a first-order release just below a nearly vanished bound face.
+  - Opening → g_b ∈ (0.0151, 0.01525). The power-law family is favoured over the polynomials.
+- **Stated limits:** the trend is trust-radius-limited, so it gives a sign, not a rate. One path. "Closing" could in principle be slow relaxation of a face that later reopens (as N155's span closed until iterate 29). The 200-iterate exclusion and the two-window rule are the guard.
+- **My prediction:** closing 0.50, opening 0.35, flat or mixed 0.15. Classes: indeterminate 0.60, released 0.30, bound or weak 0.05, other 0.05.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm160*` outputs or checkpoints exist.
