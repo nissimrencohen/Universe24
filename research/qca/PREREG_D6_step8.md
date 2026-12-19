@@ -9870,3 +9870,19 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Reading:**
   - Over two steps (0.035 → 0.03 → 0.025), J1's wall-set − minimum has Σλ exponents 1.99 and 2.09, and a steady wall-pair exponent of 2.12 and 2.11. The force law at the wall is ≈ f^−2.1, steady, not drifting toward 2 over this range.
   - The J0 group's exponent jumped from 1.09 to 1.99 as the E|E5/2 pair released.
+
+## N165 (own idea; prospective, can fail): is J1's wall force exponent steady at ≈ 2.11, or drifting? J1 − at GAP 0.025 → 0.02, from N163's certified minimum (t310), with the N128-design ladder
+- **Why.** The wall-pair exponent was 2.117 and then 2.110 over two steps. J0's exponent drifts toward 2 from above at an accelerating rate. A third J1 point separates "steady ≈ 2.11" from a drift toward 2 or a steepening. It is cheap (≈ 1 h).
+- **Run:** ladder `k2/n165_ladder_frozen.sh` (sha 80b7d4402ecc7b1d4b36b695ec0451d25f3ccb72152d746ecf7f57269c8fe809). It is N163's launcher with GAP 0.02, log `n165_ladder.log`, start `n8_n36_1+_G0025_devcm163t310_14.json` (sha 8eed9554…b37b; feasible: all gaps ≥ 0.025), prevmag 3.0777, rungs −3.20 … −4.20 (suffix `_G002_devcm165t<NNN>`). Everything else as N163; hand void check after any restart.
+- **H165a (structural):** as N163 (wall persists if both wall gaps are active with λ ≥ 1 and span ≤ 2·floor + 2e−4 + 1e−6). Composition rule as N163 amendment 2: H165b is scored as a force law only if all four J0 gaps are active at 2e−4. Newly touching gaps (T1[J2]|E1/2, E1/2|A2 and E5/2|T1[J0] already touch at 0.025) are included in Σλ and reported by label. **A newly binding gap with λ ≥ 1** is reported as "face extended" and H165b is still scored on the wall pair.
+- **H165b (primary): k_W** = ln(λ̄_W(0.02)/61.8794)/ln(1.25):
+  - "**drifting toward 2**" < 2.06;
+  - "**steady**" [2.06, 2.16);
+  - "**steepening**" ≥ 2.16.
+  - Graded within ±0.02. Effective-floor exponents are also reported.
+- **H165c: k_Σ** = ln(Σλ(0.02)/138.3797)/ln(1.25), bins as N163 ("slowing" < 1.90; "≈ f^−2" [1.90, 2.10); "steepening" ≥ 2.10; graded ±0.03).
+  - Level references (exact, from Σλ(0.025)): k 2.0 **−3.9425**; 2.1 −3.9526; 2.2 −3.9628; k 1 −3.8496; k 3 −4.0506.
+- **Two-ended check (lesson from N163):** per active gap, ΔL_i = −∫λ_i dg_i over that gap's own effective-floor change (power law per gap between its endpoint λ). Gaps active at only one end are counted with zero λ at the other. ΔL is compared with ΣΔL_i; a residual > 0.003 flags a branch jump.
+- **Secondary:** per-group λ and exponents; shares; λ_c; e57 releases; e49 at GAP 0.02.
+- **My prediction:** wall persists 0.85. k_W **2.11 ± 0.05** (steady 0.65, drifting 0.20, steepening 0.15). k_Σ 2.10 ± 0.07. L ≈ −3.955 ± 0.015.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm165*` outputs exist.
