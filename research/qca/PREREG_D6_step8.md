@@ -10070,3 +10070,9 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - E5/2|T1[J0] releases (reviewer 0.6): met. A new gap binds with λ ≥ 1 (0.2): did not happen.
 - **Reading:** on the span basis the wall exponent stays in "steady" and its drift is slowing (2.124 → 2.095 → 2.081), consistent with an approach to ≈ 2.06–2.07 over this range. That is not established, being three points with ±0.02-level pin-state effects. k_Σ dipped below 2 because the J0 group's force grew slowly this step (k 1.22), not because the wall changed.
 - **Checks:** e49 (J1, GAP 0.02) running, serialised, with the n42.json backup; appended when done.
+- **N165 checks (completes the N165 result):** e49 passed: checks_ok True; track_ok and band_ok True. The N165 certificate stands.
+  - Run: `n165_verify.json`, J1, GAP 0.02, CMIN 0.06, serialised; n42.json restored and verified identical.
+  - retract_move 2.4e−14; min_gap 0.0201000; dev −3.93175858; eig vs e38 c3 9.0e−10.
+- **N164 deferred polishing launched (12:53 UTC)** per N167 amendment 7: `k2/n164p_frozen.sh` (sha ad146ca66ba8d6a518dd5667596fa05cb370a49690a2764583141922500f413e).
+  - It runs N164's registered polishing (MAXIT 800, same env), from `n8_n36_2+_G01505_devcm164ret_14.json` with suffix `_G01505_devcm164p2`. A void (max|c − c₀| > 1e−3) is reported, with no restart.
+  - H164b is re-scored at its end with the same classes and guards. The trend over the polishing segment is reported descriptively; H164 stays as scored.
