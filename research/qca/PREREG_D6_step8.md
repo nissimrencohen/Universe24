@@ -9576,3 +9576,4 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - H161b if binds: below 0.75, on 0.20, above 0.05. The split order holds (0.6).
   - P(score-eligible) ≈ 0.45.
 - Launched.
+- **Correction to amendment 1 (made at 09:00:18 UTC, ≈ 1 min after launch, before any iterate was readable; arithmetic slip, mine):** λ̄₄_cf is **157.6229** (quadratic drift k 2.003244: 124.493968 × (9/8)^2.003244), not 157.5994. The trend value is **157.6309**, not 157.6081. Check (i) uses 157.6229. The reviewer's "≈ 157.6" agrees.
