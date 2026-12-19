@@ -10041,3 +10041,32 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Chain re-frozen with this start and a fresh suffix `_G0149_devcm167b`: `k2/n167_chain_frozen.sh`, sha **c5be60a4ee073600f915ac4e31bb0ceed85f7536e499c4c4af7910180b9b1e6c**. The diff from the reviewed version is only the start file, the suffix and the header comment.
   - **Deferred completion of N164:** the registered polishing `…164p` will run from the same re-retracted start on the next free core. H164b is re-scored at its end; the first-run H164b above stays on record.
 - Relaunched.
+
+## N165 result (scored rung `n36_1+_G002_devcm165t400.json`, n8 sha b6a0a9d7…0519; the first rung not ending "bar met"): valid, **certified KKT minimum**, wall persists, all four J0 gaps active. **H165b (span-effective k_W) 2.0813: "steady"** (0.021 above the 2.06 edge, just outside grading). **H165c k_Σ 1.9723: "≈ f^−2".**
+- **Ladder:** t320–t390 all ended "bar met" (6–8 min each, maxdc ≤ 2.0e−4). **t400** (target −4.00) collapsed its trust region at dev −3.93175858; max|c − c₀| 1.27e−4. No restart and no container restart, so no hand void check was needed.
+- **KKT (lab3, J1, GAP 0.02; 2e−4 and 1.5e−4 agree):** 8 active, **pg 6.82e−7**, λ_c +2.35872, σ_min 0.0322, rank 9. All λ ≥ 0, so it is a KKT minimum.
+
+  | Gap(s) | λ |
+  |---|---|
+  | Wall pair T1\|E / E\|T2[J1] | **97.4187 / 98.2723** (λ̄_W 97.8455) |
+  | J0 group (all four active) | **4.798587** each |
+  | T1[J2]\|E1/2, E1/2\|A2 | 7.6e−8, 5.5e−8 (still touching) |
+
+  - **E5/2|T1[J0] released** (0.0207646, 6.6e−4 off the floor).
+  - Σλ **214.8854**. Shares: wall 91.1%, J0 8.9%.
+- **Pin states (amendment 5):** both wall gaps and all four J0 gaps sit at the pin buffer (0.0201). At 0.025, T1|E, E1/2|T2 and G3/2|E1/2 were on the floor, and the others were at the buffer.
+- **H165a: wall persists.** Span 0.0201 + 0.0201 = **0.0402** ≤ 2·floor + 2e−4 + 1e−6. All four J0 gaps are active, so the composition rule is met. No new gap binds with λ ≥ 0.5, so H165c is scored.
+- **Exponents (0.025 → 0.02):**
+  - **k_W,eff = ln(97.8455/61.8794)/ln(0.0501/0.0402) = 2.0813** (primary). Series 2.124 / 2.095 / **2.081**: the step-to-step drift has halved (−0.029, then −0.014).
+  - Nominal k_W **2.0534** ("drifting" on the nominal basis; reported only). Series 2.117 / 2.110 / 2.053.
+  - Per gap, effective: T1|E **2.100**, E|T2[J1] **2.063**. Nominal: 2.053 for both.
+  - **k_Σ 1.9723**; k_J0 (nominal) **1.220**. The J0 group's exponent is erratic: 1.093, 1.992, 1.220.
+- **Level at c₀:** −3.9317586 + 2.35872 × 1.006e−4 = **−3.931521**. That is 0.011 shallower than the k 2.0 reference (−3.9425) and 0.008 shallower than the exact power law at k_Σ 1.972 (−3.9397).
+- **Two-ended check (amendment 1): no flag.** ΔL = **−0.853893**. The per-gap power-law sum is −0.853396 (residual −5.0e−4) and the per-gap trapezoid −0.874367, so ΔL lies inside the widened bracket [−0.87737, −0.85040]. Per-gap bookkeeping closes the level to 5e−4; the shallower level reflects the smaller effective floor drops, not a branch change.
+- **Predictions:**
+  - **H165b.** Mine, revised (k_W,eff 2.075 ± 0.04, steady 0.55) met (+0.16σ); the reviewer's (2.08 ± 0.04) met (+0.03σ). My original (k_W 2.11 ± 0.05, steady 0.65) **failed** on its own (nominal) basis: 2.053, drifting, −1.1σ. The reviewer's nominal 2.085 ± 0.045 also put the result in a different bin (−0.7σ).
+  - **H165c.** The bin was met, but every point value missed: mine 2.10 ± 0.06 (−2.1σ), the reviewer's 2.10 ± 0.05 (−2.6σ), my original 2.10 ± 0.07 (−1.8σ).
+  - **L** −3.955 ± 0.012 (both) **missed**: the level is 1.9σ shallower.
+  - E5/2|T1[J0] releases (reviewer 0.6): met. A new gap binds with λ ≥ 1 (0.2): did not happen.
+- **Reading:** on the span basis the wall exponent stays in "steady" and its drift is slowing (2.124 → 2.095 → 2.081), consistent with an approach to ≈ 2.06–2.07 over this range. That is not established, being three points with ±0.02-level pin-state effects. k_Σ dipped below 2 because the J0 group's force grew slowly this step (k 1.22), not because the wall changed.
+- **Checks:** e49 (J1, GAP 0.02) running, serialised, with the n42.json backup; appended when done.

@@ -1342,6 +1342,12 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - The endpoint class is indeterminate (marginal pg 2.7e−6; E1/2|T2 detached by 1.4e−3; J0 multipliers ≈ 0). The registered polishing was refused by the frozen driver's preflight (a): the stored endpoint is 1.7e−10 off its retraction, above the 1e−10 tolerance. It is deferred to a re-retracted start.
 - Descriptively, the drift is near zero over 0.01505–0.0151 at S ≈ 1.5–1.7e−3, a quasi-static band rather than a sharp release point. Details: PREREG N164 result.
 
+## F98 — N165 (J1 − wall, gap 0.025 → 0.02): certified; span-effective wall exponent 2.081 ("steady"), drift slowing
+- Certified KKT minimum (pg 6.8e−7); the wall persists (λ 97.42 / 98.27), all four J0 gaps are active, and E5/2|T1[J0] released.
+- Span-effective k_W is 2.081, in the "steady" bin (just outside grading). The series 2.124 / 2.095 / 2.081 shows its drift halving. Nominal k_W is 2.053, and the original nominal-basis prediction (2.11) failed.
+- k_Σ 1.972 ("≈ f^−2") came in below every point prediction (2.10, −2 to −2.6σ). The cause is the J0 group's slow growth this step (k 1.22; series 1.09 / 1.99 / 1.22), not the wall.
+- The level is −3.931521, 1.9σ shallower than predicted. The per-gap two-ended bookkeeping closes it to 5e−4, so there is no branch flag. e49 is pending. Details: PREREG N165 result.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
