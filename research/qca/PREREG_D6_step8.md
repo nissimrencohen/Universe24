@@ -8933,3 +8933,8 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. **Descriptive:** report dk/df and its ratio to 12.44, and the two-step k(0.015 → 0.01) from the certified N148.
 - **Correction to the N150 reading (from amendment 2):** "the steepening stopped" is abscissa-dependent (measured Δ_N only). The FINDINGS entry is corrected accordingly.
 - **My prediction (unchanged):** steady fall, k_eff 1.806 ± 0.012; H152c steady. Launched.
+- **N149 operational note (2026-12-19 00:40 UTC; per interruption note 4's hand void check):**
+  - N149's first run had max|c − c₀| **2.08e−3** in its pre-restart segment (135 accepted iterates). That is a void under the registered rule; the resumed segment is at 6.3e−5.
+  - The frozen chain's `chk` sees only the resumed segment, so it would have skipped the registered restart.
+  - I replaced the chain's parent process with `k2/n149_followup.sh` (sha cdbb0428…b5e0). It waits for the resumed first run to end, then runs exactly the chain's remaining registered steps: scored restart `…149r` from the voided endpoint, lab3, and mandatory polishing.
+  - The N128 rung t200 was checked the same way: 6.8e−5 / 3.6e−5 across segments, valid. N151's two segments are at ≤ 1.9e−5.
