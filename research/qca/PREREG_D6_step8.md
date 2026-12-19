@@ -9947,3 +9947,21 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Stated limits:** one start; finite iterations; trust-radius-limited rates. N164 (0.01505, running) shares the start lineage (N160).
 - **My prediction:** opening 0.45, closing 0.35, flat or mixed 0.20. Classes: released 0.25, indeterminate 0.65, other 0.10.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm166*` outputs or checkpoints exist.
+- **Review of N166 (fresh reviewer, read-only): go with amendments (1–3 required).**
+  - Chain, shas and start verified. Feasible: printed min gap 0.0152; S − 4g 1.819e−3. Expected transient +0.9–1e−4, giving S ≈ 1.91e−3 by row 100. No outputs exist.
+  - **"Closing ⇒ bistability" does not follow.** A 600-row closing sign shows only the local descent direction; the run could sit on a slow saddle and turn later (N155 and N159 both dipped, then opened).
+    - The released states at 0.015 are themselves uncertified and still drifting, so "two attractors" would rest on zero certified minima.
+    - Closure to baseline (≈ 4e−4) needs ≈ −1.5e−3 in 1600 rows, out of reach at observed rates (N157: −6.5e−4 in 1600).
+    - Only a complete J0 face (E1/2|T2 back on the floor), or a certified face with λ_J0 > 0, would show a second local minimum. Short of that, closing means a watershed in S, in (1.9e−3, 2.36e−3) with N159: consistent with first order, not shown. dev_corr cannot separate the branches.
+  - **N164 interim (0.01505, 766 of 800 rows; seen by the reviewer and by me before N164 is scored, and disclosed):** after a +5e−5 transient, the span opens very slowly (≈ +1.0e−6 per 100 rows). 200 → end +5.7e−6 and the last 200 +2.0e−6, so H164 is likely "flat or mixed".
+  - **Trust-radius normalisation:** rate per row divided by the median trust radius is −0.0065 (N160, N160p), +0.005 (N164), +0.007 (N159) and +0.014 (N155). So the drift sign changes between 0.0151 and 0.01505 at S ≈ 1.4–1.7e−3. **The S-line zero at 2.2e−3 is largely an artefact of the trust radius growing with S**; normalised, it extrapolates to ≈ 1.2e−3, below N166's start. N164 opening from 1.7e−3 at a higher gap argues against closing here.
+  - **Reviewer's predictions:** opening 0.45, flat or mixed 0.40, closing 0.15 (a trust radius ≈ 2e−6 gives ≈ 1e−8 per row). Classes: released 0.20, indeterminate 0.72, other 0.08. Certified bound face ≤ 0.03.
+- **Amendments adopted (all five, before launch, 12:23 UTC):**
+  1. **(required) "Closing" split:**
+     - (a) "**closing to a bound face**": E1/2|T2 within 2e−4 of the floor, or a certified face (pg ≤ 1e−5, λ_J0 > 0). Only this is read as bistability (a second local minimum).
+     - (b) "**closing, slow**": read only as "low-excess descent at 0.015; a watershed in (1.9e−3, 2.36e−3) consistent with a barrier; bistability not shown".
+  2. **(required) Persistence:** a closing reading also needs the polishing segment, if it runs, to stay non-opening (end − 200 rows earlier < +1e−5 over the polishing rows); otherwise "**transient closing**". The released states being uncertified is restated in any reading.
+  3. **(required) "Flat or mixed"** is a near-null drift with no reading (not an attractor boundary). The trust-radius normalisation and N164's interim are disclosed above.
+  4. **Reported:** rate per row divided by the median trust radius (with N160, N164, N159) and the E1/2|T2 position per 100 rows.
+  5. **My prediction, revised (the original stays above):** opening 0.40, flat or mixed 0.40, closing 0.20 (to a bound face ≤ 0.03). The S-line's −1.9e−7 per row is dropped as the main expectation.
+- Launched.
