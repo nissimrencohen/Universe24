@@ -9577,3 +9577,37 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - P(score-eligible) ≈ 0.45.
 - Launched.
 - **Correction to amendment 1 (made at 09:00:18 UTC, ≈ 1 min after launch, before any iterate was readable; arithmetic slip, mine):** λ̄₄_cf is **157.6229** (quadratic drift k 2.003244: 124.493968 × (9/8)^2.003244), not 157.5994. The trend value is **157.6309**, not 157.6081. Check (i) uses 157.6229. The reviewer's "≈ 157.6" agrees.
+
+## N128 result (scored stage `n36_1+_G035_devcm128t210.json`, n8 sha 9c2f0eaa…b9b3; the first rung not ending "bar met"): valid, **certified KKT minimum**. Level at c₀ **−2.091782**: H128 bin **(−2.3, −2.0]**.
+- **Predictions:**
+  - **My registered "moderate" (−1.30, −1.12] failed.** It was kept on record after the probe made it near-impossible.
+  - **The reviewer's modal bin (−2.3, −2.0], 43%: met.** Their projection −2.2 (80% [−2.05, −2.6]) contains the result.
+  - Disclosure (amendment 6): levels down to ≈ −2.0 were known feasible from the review's probe. The test is prospective only for the certified minimum and its active set.
+- **Ladder:** rungs t120–t200 all ended "bar met", with no voids and no half rungs. Rung t200 was resumed three times across container restarts; it is valid across all segments (≤ 6.8e−5).
+  - **t210 (target −2.10):** 104 accepted iterates, trust region collapsed at dev −2.09178899. max|c − c₀| 8.2e−5 (single segment, no restart).
+  - "E57 releases 30 [4, 5]" (E1/2|A2, A2|T2[J3]).
+- **KKT (lab3, J1, GAP 0.035; 2e−4 and 1.5e−4 agree):** 10 active, **pg 1.30e−7**, λ_c +1.17644, σ_min 0.0456, rank 11. All λ ≥ −4e−8, so it is a KKT minimum.
+  - At 1e−4 the fit fails (pg 2.85): several active gaps sit at floor + 1e−4 (pin buffer). Descriptive, as before.
+
+  | Gap | λ |
+  |---|---|
+  | J0 group (T1[J0]\|A1, A1\|G3/2, G3/2\|E1/2, E1/2\|T2) | **2.147593** each |
+  | T1\|E | **30.4408** |
+  | E\|T2[J1] | **30.3387** |
+  | E\|E5/2 | 0.091139 |
+  | E5/2\|T1[J0] | 0.091139 |
+  | E1/2\|A2, A2\|T2[J3] | ≈ 0 (−1.5e−8, −3.7e−8; touching) |
+
+  Σλ **69.5522**.
+- **Amendment 3 (span class):**
+  - The N → J1 span is T1|E + E|T2[J1] = 0.0351 + 0.0351 = **0.0702 = 2·floor + 2e−4**: the "N-span wall" geometry the reviewer projected (Δ_N ≈ 0.070).
+  - Both span gaps bind strongly (λ ≈ 30), so this is a certified minimum on the wall, not a crawl. The registered class's "in-band |λ| < 1e−3" condition has no in-band gap to apply to, so I report the class as **"N-span wall (both span gaps binding)"**.
+- **Secondary:**
+  - Level at c₀ = −2.0917890 + 1.17644 × 6.04e−6 = **−2.091782**.
+  - ω_J −2.4717 / −0.0539 / 1.8545 / 1.9835.
+  - Active set: the J0 group, the N-span pair, and the E|E5/2 – E5/2|T1[J0] pair (equal λ 0.0911), plus two touching gaps. That is the J0 group and T1|E as expected, with E|T2[J1] replacing the J2 span as the reviewer projected.
+- **Checks:** e49 (GAP 0.035, J1) running, serialised; appended when done.
+- **Reading:**
+  - J1's − level at gap 0.035, after the J2-group release, has a certified minimum at −2.0918, about twice as deep as N125's stopping point (−1.07).
+  - The minimum sits on the geometric wall where the unmatched T1 cluster N and J1 are separated by exactly two floor gaps (E in between), with both gaps carrying large multipliers (≈ 30).
+  - So "unbounded" does not apply at fixed gap: the descent ends on the floor geometry. The level is set by the floor (a wall), not by a smooth balance.

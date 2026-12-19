@@ -1328,6 +1328,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N158 (J0, gap 0.009; marginal-certified after a void restart and polishing): the drift law predicted k again, now to 1.2e−5.** Per-gap λ 124.493968, k(0.01 → 0.009) 2.003802 (both-ended Maxwell 2.003817), in the pre-declared "drift law" bin. The quadratic drift of (k − 2)/f gave 2.00379; a + b/f² (2.00345) and the trend (2.00436) missed on opposite sides. (k − 2)/f_mid = 0.400. The gap was moved from 0.0075 to 0.009 before launch, because the review projected a face change. E5/2|T1[J0] is now 0.0099 above the floor (falling faster than projected), so the four-gap J0 face should end near f ≈ 0.0085. This is a curvature extrapolation, not a mechanism. Both predictions were met.
 
+- **N128 (J1 − level, gap 0.035, pinned descent ladder from N125; certified KKT minimum, pg 1.3e−7): the minimum is at −2.0918, on the N-span wall.** Level at c₀ −2.091782, in the (−2.3, −2.0] bin: the reviewer's modal bin and inside their projection. My registered "moderate" (−1.30, −1.12] failed; it had been made near-impossible by the review's disclosed probe. Active: the J0 group (λ 2.148 each), T1|E and E|T2[J1] (λ ≈ 30.4 / 30.3), whose span is exactly 2·floor, and E|E5/2–E5/2|T1[J0] (0.091 each). The descent ends on floor geometry (N and J1 two floor gaps apart), not on a smooth balance; the level is wall-set. Rungs t120–t200 all reached target; t210 collapsed at the minimum.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
