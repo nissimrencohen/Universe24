@@ -9210,3 +9210,29 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction:** weak (or bound) **0.55**, λ_J0 **0.007 ± 0.002** (power-law 0.40, polynomial 0.45, faster 0.10, slower 0.05). Released 0.15; at threshold 0.05; indeterminate 0.25.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm157*` outputs or checkpoints exist.
 - **N153 checks (completes the N153 result):** e49 (`n153_verify.json`, GAP 0.0155, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 2.1e−15; min_gap 0.0155980; dev −0.25946220; eig vs e38 c3 1.3e−8; track_ok and band_ok True. The N153 certificate stands.
+
+## Interruption note 5 (2026-12-19, ≈ 02:21 UTC; not a result)
+- A second container restart killed N155, N156 and the N128 rung t200. All three were resumed from their checkpoints at ≈ 02:22, unchanged: N155 at accepted iterate 238, N156 at 79, N128 t200 at 33.
+- **Hand void check over the pre-restart segments:** N155 1.9e−5 (valid); N128 3.6e−5 (valid); **N156 3.07e−3: a void in its first run.**
+  - As for N149, the chain's segment-only `chk` would miss it. The N156 chain parent was replaced by `k2/n156_followup.sh` (sha bcf53b7d…0dbd; N149's follow-up with N156 settings). It waits for the resumed first run, then runs the registered restart `…156r`, lab3 and polishing.
+  - Its header comment still says "149r" (cosmetic; the commands use `_G01_devcm156r`).
+- **Review of N157 (fresh reviewer, read-only): go with amendments (1 required).**
+  - Chain and shas verified; start feasible. Projections reproduce (linear 0.00813, quadratic 0.00751, cubic 0.00738, power law 0.00582).
+  - **Omitted:** the power-law family is unstable. Through (0.02, 0.016, 0.0155) it gives 0.0045 (on the "faster" edge); a 4-point power law gives 0.0035 ("faster"); **β = 1/2 through the last two points gives g* 0.01531, released at 0.01525.**
+  - Polynomial fits overshot at each past step; corrected, they give ≈ 0.0066–0.0070, on the 0.0067 edge.
+  - P(graded) ≈ 0.3. A smooth NLP sends a multiplier to zero linearly, so β < 1 would mean lost regularity.
+  - The registered "weak at marginal" change is sound (it needs pg ≲ 4.6e−6). There is a seam: λ ∈ [0.01, 0.01 + δλ).
+  - **Main risk: maxit** (≈ 40%): ≈ 1e−3 excess to close at ≈ 2.9e−6 per iterate, as N151.
+  - **N155 interim, visible in its log when N157 was written (descriptive, unscored):** S − 4g fell 4.39e−3 → 3.59e−3 by iterate ≈ 30, then rose steadily to 4.03e−3 by iterate 232.
+  - **Reviewer's predictions:** weak (incl. marginal) 0.33 / bound 0.02 / at threshold 0.03 / released 0.12 / released (continuous) 0.05 / not a minimum 0.02 / indeterminate 0.40 / other 0.03. λ_J0 0.0066 ± 0.0015 (faster 0.12, power law 0.45, polynomial 0.40, slower 0.03).
+- **Amendments adopted (all five, before launch, 02:22 UTC):**
+  1. **(required) MAXIT raised to 800.** Chain re-frozen: `k2/n157_chain_frozen.sh` sha **2eb4c32b5b77eba5a153d66a0b27a6f23606f522a57a8199d272aaeb3a81925f** (the only change from the registered sha 72fe0414… is MAXIT).
+  2. **Disclosed** as above. The "faster" bin is relabelled "**faster than the 3-point power law**".
+  3. **Seam closed:** λ_J0 ∈ [0.01, 0.01 + δλ) counts as bound-or-weak for H157b. The spread of the four J0 multipliers is reported; weak at a marginal endpoint additionally requires spread ≤ max(δλ, 1e−4).
+  4. **N155 × N157 interpretation matrix (stated before launch):**
+     - N155 released + N157 weak or bound → continuous release with g* ∈ (0.015, 0.01525).
+     - Both released → g* > 0.01525 (the β ≈ ½ fit) or a first-order release (to be split by excess size and dev_corr).
+     - N155 bound or weak + N157 released → path dependence (or a numerical artefact) to be investigated.
+     - Both weak or bound → g* < 0.015, against all current fits.
+  5. **Disclosure:** N155's live log (span re-opening) was visible when my N157 predictions were written. **My prediction, revised now after that interim and the review, and so labelled:** weak or bound 0.40, λ_J0 0.0065 ± 0.002 (power law 0.45, polynomial 0.35, faster 0.15, slower 0.05); released 0.15; at threshold 0.05; indeterminate 0.35. The original stays above.
+- Launched.
