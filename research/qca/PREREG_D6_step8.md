@@ -9421,3 +9421,34 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Stated limits:** the trend is trust-radius-limited, so it gives a sign, not a rate. One path. "Closing" could in principle be slow relaxation of a face that later reopens (as N155's span closed until iterate 29). The 200-iterate exclusion and the two-window rule are the guard.
 - **My prediction:** closing 0.50, opening 0.35, flat or mixed 0.15. Classes: indeterminate 0.60, released 0.30, bound or weak 0.05, other 0.05.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm160*` outputs or checkpoints exist.
+- **Review of N160 (fresh reviewer, read-only): go with amendments (1–3 required).**
+  - Chain, shas, feasibility (min gap 0.0153498, nothing active) and DTARGET (−0.272479) verified. Start excess 1.3619e−3 (J2-group excess 7.5e−4).
+  - Fits reproduce: polynomial zeros 0.014956 / 0.015012 / 0.015023 (5-point 0.015026), with λ(0.0151) 0.00399 / 0.00282 / 0.00256. Power law g* 0.015156 (β 0.727); β = ½ g* 0.015314.
+  - **Omitted:** power laws through (0.02, 0.016, 0.0155) give g* 0.015201, and through 0.025… give 0.015257; β 0.8 gives 0.015103. The polynomials overshot at every past step (corrected zero ≈ 0.01505–0.0151). So 0.0151 sits mid-bracket.
+  - **What the sign measures:** the slope at the current excess, not λ at the face. Closing means a stable face unless a small released minimum lies below (continuous, g_b just above 0.0151). Opening means unstable unless there is a barrier.
+  - **Rates (accepted-row windows):**
+
+    | Run | 200 → end | Last 100 |
+    |---|---|---|
+    | N157 first run | −2.71e−4 | −3.8e−5 |
+    | N157p | −2.13e−4 | −2.1e−5 |
+    | N159 (first run, 800 rows) | +1.56e−4 | +2.3e−5 |
+    | N155 | +3.4e−4 | +9.5e−5 |
+
+    Step noise is ≈ 1e−6, so ±1e−5 is safe.
+  - **Main risk:** interpolating the N157 and N159 rates in g puts the null at **0.01509–0.01513**, so the last-100 rule likely sits at threshold. P(flat or mixed) ≈ 0.35.
+  - **Pin premise wrong:** N159 began opening at iterate 8 while J2 was still closing (≈ 3e−6 per iterate over 10–50), and slowed when J2 pinned at ≈ 50. The early transient ends by ≈ 60, so the 200 exclusion is sensible.
+  - "Released" is near-automatic, since the start is already above 8e−4. "Bound" is unreachable.
+  - **Reviewer's predictions:** H160 opening 0.40, closing 0.30, flat or mixed 0.30. Classes: indeterminate 0.62, released 0.33, bound or weak 0.02, other 0.03.
+- **Amendments adopted (all six, before launch, 07:40 UTC):**
+  1. **(required) Index:** accepted rows of the n8 hist, row 0 = start, counted across resumed segments; end = the first run's (or the restart's) last accepted row. If that run has fewer than 300 accepted rows, H160 is scored from H160b: certified bound or weak → closing; released → opening; otherwise unscored.
+  2. **(required) The late-window rule is now "end − value 200 rows earlier"** (≥ +1e−5 or ≤ −1e−5). 200 → end is kept at ±1e−5.
+  3. **(required) Labels restated as the slope at the current excess.**
+     - Closing → the face is stable on this path (g_b < 0.0151), unless the closure stalls above the bound baseline (≈ 4e−4).
+     - Opening → unstable (g_b > 0.0151), unless there is a barrier.
+     - Added to the stated limits.
+  4. **Secondary guards:** the J2 excess must stay ≤ 3.1e−4 from row 200 on (flagged if it unpins). n_pinned over 200–800 is reported. Endpoint per-gap lab3 is reported, with whether T1[J0]|A1 is > 2e−4 above the floor (the released-branch signature, as H159b).
+  5. **"Flat or mixed"** is read descriptively as "g_b ≈ 0.0151 within a few e−5". The rate interpolation (null at 0.01509–0.01513) and the extra power-law fits come from this review, as disclosed above.
+  6. **The first-order reading keeps N155's caveat:** a continuous vanishing followed by a large released branch is not excluded, and 4.8e−3 is a lower bound. The pin premise is corrected as above.
+- **My prediction, revised after the review (the original stays above):** closing 0.40, opening 0.35, flat or mixed 0.25. Classes unchanged.
+- Launched.
