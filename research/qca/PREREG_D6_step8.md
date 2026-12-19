@@ -9886,3 +9886,6 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Secondary:** per-group λ and exponents; shares; λ_c; e57 releases; e49 at GAP 0.02.
 - **My prediction:** wall persists 0.85. k_W **2.11 ± 0.05** (steady 0.65, drifting 0.20, steepening 0.15). k_Σ 2.10 ± 0.07. L ≈ −3.955 ± 0.015.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm165*` outputs exist.
+- **N163 checks (completes the N163 result):** e49 passed: checks_ok True; track_ok and band_ok True. The N163 certificate stands.
+  - Run: `n163_verify.json`, J1, GAP 0.025, CMIN 0.06, serialised; n42.json restored and verified identical.
+  - retract_move 4.5e−14; min_gap 0.0250000; dev −3.07766999; eig vs e38 c3 1.6e−8.
