@@ -9495,3 +9495,41 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - The eighth certified J0 step, and the second in a row where the pre-declared curvature extrapolation (quadratic drift of (k − 2)/f) predicted k: to 1.1e−4 at N156 and **1.2e−5** here. Both two-parameter laws missed by 3.5–5.6e−4, in opposite directions.
   - As both reviews stressed, the drift law is a curvature extrapolation through the same points, not a mechanism. Its value-level success is the informative part.
   - The four-gap face is about to end: E5/2|T1[J0] activates near f ≈ 0.0085.
+
+## N161 (own idea; prospective, sharp, can fail): does J0's four-gap face end at the projected point, and what does the face change do to the exponent? J0 + 0.009 → 0.008, from N158rp, with e57 (checkpointing wrapper)
+- **Why.**
+  - E5/2|T1[J0]'s margin above the floor fell 0.0566 → 0.0260 → 0.0099 (f 0.0125 / 0.01 / 0.009), accelerating (−0.0122, then −0.0161 per 0.001).
+  - Projected to 0.008, it would be ≈ −0.006 to −0.010, so it becomes active between 0.0086 and 0.0084.
+  - The drift law (quadratic drift of (k − 2)/f) has predicted the last two exponents to 1.1e−4 and 1.2e−5, for the four-gap face. A fifth binding gap is the first structural change on this path since N139. Whether the law survives it says whether the law describes the face or the family.
+- **Run:** chain `k2/n161_chain_frozen.sh` (sha 381983fc0df7ea9d654ac509981c63a843a2a327bf4db82d4b7f7262742ed49d). It is N158's re-frozen chain with labels, GAP 0.008, DTARGET −4.9094, start, suffix and lab3 gap changed.
+  - Start `n8_n36_0+_G0009_devcm158rp_14.json` (sha 40984284…96ed6; feasible: all gaps ≥ 0.009). Suffix `_G0008_devcm161`; MAXIT 400; void restart; polishing if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.008) at c₀ ≈ −4.89908** (−4.338740 minus 4·∫λ dg at k 2.0034; four-gap face assumed). DTARGET = L − 1.285 f = **−4.9094**.
+  - P(void) ≈ 60%. On a container restart, the void check is done by hand across all segments, with the follow-up-script procedure.
+- **H161a (primary, structural): does E5/2|T1[J0] bind at 0.008?** Read from lab3 at the scored endpoint (thresholds 2e−4 and 1.5e−4):
+  - "**binds**": within floor + 2e−4 and active with λ ≥ 1e−6 relative to the face λ, i.e. a five-gap face;
+  - "**touches**": within 2e−4 with |λ| < 1e−6 relative (reported; it counts as "not binding" for H161b);
+  - "**stays open**": margin > 2e−4. The margin is reported against the projection [−0.010, −0.006] → active. A margin > 0.002 would mean the fall decelerated sharply.
+  - Any other newly active gap is reported by label (a face change of another kind).
+  - Certification as N156/N158: certified pg < 1e−6; marginal 1e−6 ≤ pg ≤ 1e−5 with δk < 3e−4. An uncertified endpoint scores H161a descriptively from geometry (margin) only.
+- **H161b: k of the four original face gaps**, k = ln(λ̄₄/124.493968)/ln(9/8), with λ̄₄ the mean λ of T1[J0]|A1, A1|G3/2, G3/2|E1/2 and E1/2|T2.
+  - **No-change references (four-gap face, frozen now):**
+
+    | Reference | k |
+    |---|---|
+    | a + b/f² | **2.00304** |
+    | Drift law, linear / quadratic / cubic | **2.00326** / 2.00324 / 2.00325 |
+    | λf² quadratic | 2.00326 |
+    | Trend | **2.00367** |
+    | Constant | 2.00380 |
+
+    The a + b/f² backtest at 0.009 was 2.00345, against 2.003802 measured.
+  - **If "binds":** "**below the drift law**" k < 2.00294; "**on it**" [2.00294, 2.00354]; "**above**" > 2.00354 (±3e−4 around 2.00324). Graded within ±max(1e−4, δk) of an edge.
+  - **If not binding:** the N158 bins are re-centred: "a + b/f² side" < 2.00315; "drift law" [2.00315, 2.003455); "trend side" [2.003455, 2.003735); "constant or above" ≥ 2.003735. Graded within ±max(1e−4, δk + 5e−5).
+- **H161c (if binds): load share.** λ(E5/2|T1[J0])/λ̄₄ is reported, together with Σλ and λ_c against the four-gap extrapolation (λ_c 8.04 → 8.94 → ≈ 9.95).
+- **Secondary:** G3/2|G3/2 and E1/2|A2 margins (near-touch at 5e−5 and 1.0e−4); (k − 2)/f_mid; both-ended Maxwell k; L at c₀; e49 at 0.008.
+- **My prediction:**
+  - **H161a: binds 0.70**, touches 0.10, stays open 0.15, other 0.05.
+  - **H161b, if binds:** below 0.50, on 0.35, above 0.15. A fifth multiplier should share the load and slow the four-gap λ.
+  - If not binding: drift law, k 2.00325 ± 0.0002.
+  - P(score-eligible) ≈ 0.55.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm161*` outputs or checkpoints exist.
