@@ -1330,6 +1330,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 - **N128 (J1 − level, gap 0.035, pinned descent ladder from N125; certified KKT minimum, pg 1.3e−7): the minimum is at −2.0918, on the N-span wall.** Level at c₀ −2.091782, in the (−2.3, −2.0] bin: the reviewer's modal bin and inside their projection. My registered "moderate" (−1.30, −1.12] failed; it had been made near-impossible by the review's disclosed probe. Active: the J0 group (λ 2.148 each), T1|E and E|T2[J1] (λ ≈ 30.4 / 30.3), whose span is exactly 2·floor, and E|E5/2–E5/2|T1[J0] (0.091 each). The descent ends on floor geometry (N and J1 two floor gaps apart), not on a smooth balance; the level is wall-set. Rungs t120–t200 all reached target; t210 collapsed at the minimum.
 
+- **N162 (J1 − level, gap 0.035 → 0.03 from N128's wall minimum; certified KKT minimum, pg 2.0e−7): the wall-set minimum deepens as f^−2.** Level at c₀ −2.496958, in the pre-declared "≈ f^−2" bin (exact-integral reference −2.4975). Σλ 69.55 → 94.50 gives a local exponent of 1.99. The wall pair (T1|E, E|T2[J1]: λ 42.13 / 42.11, span exactly 2·floor) carries 89% of Σλ and scales as f^−2.1. The J0 group binds weakly (1.09) and the E|E5/2 pair is releasing. The two-ended envelope check closes to 0.005. My revised modal bin and point estimate were met; the original modal (≈ f^−1) and the reviewer's modal (≈ f^−1) failed narrowly, though both point estimates held. One step.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

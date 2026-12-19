@@ -9685,3 +9685,34 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - Linear interpolation puts the zero of the drift at **g ≈ 0.01509**, just below 0.0151.
   - With N157, this puts the bound face's stability limit on this path at 0.0150–0.0151, as the polynomial fits (0.01496–0.01502, overshoot-corrected 0.01505–0.0151) said. It disfavours the power-law (0.01516) and β = ½ (0.01531) fits.
   - This reading is descriptive: the registered rule did not resolve it.
+
+## N162 result (scored rung `n36_1+_G003_devcm162t250.json`, n8 sha abf74056…c7a; the first rung not ending "bar met"): valid, **certified KKT minimum**, wall persists. Level at c₀ **−2.496958**: H162b **"≈ f^−2"** (0.015 inside the −2.4823 edge; not graded)
+- **Predictions:**
+  - Mine, revised (≈ f^−2 0.40 modal; point −2.485 ± 0.02): **met** (point −0.6σ).
+  - My original (≈ f^−1 0.35 modal; −2.48 ± 0.03): the modal bin **failed**; the point estimate is consistent (−0.6σ).
+  - The reviewer's (≈ f^−1 0.36, ≈ f^−2 0.34; point −2.488 ± 0.02): the modal bin **failed** narrowly; the point estimate is consistent (−0.4σ). Their measured wall scaling (span^−1.94) is what the result shows.
+- **Ladder:** t220, t230 and t240 all ended "bar met" (5–6 min each, maxdc ≤ 1.44e−4, no voids). **t250** (target −2.50): 74 accepted iterates, trust region collapsed at dev −2.49696220. max|c − c₀| 9.8e−5. No e57 releases. No container restart.
+- **KKT (lab3, J1, GAP 0.03; 2e−4 and 1.5e−4 agree):** 8 active, **pg 2.04e−7**, λ_c +1.40548, σ_min 0.0445, rank 9. All λ > 0, so it is a KKT minimum. At 1e−4 the fit fails (pin buffer), descriptive as before.
+
+  | Gap(s) | λ |
+  |---|---|
+  | T1\|E / E\|T2[J1] (wall pair) | **42.1254 / 42.1113** |
+  | J0 group | **2.541877** each (T1[J0]\|A1 at floor + 8.6e−5) |
+  | E\|E5/2 and E5/2\|T1[J0] | 0.049854 each |
+
+  - E1/2|A2 and A2|T2[J3], which were touching at 0.035, are now off the floor (0.0333 and 0.0381).
+  - Σλ **94.5039**.
+- **H162a: wall persists.** Both wall gaps are active with λ ≥ 1. Their span is 0.0301000 + 0.0301000 = 0.0602000 ≤ 2·floor + 2e−4 + 1e−6. The J0 group is still bound (secondary, amendment 4).
+- **Level at c₀** = −2.4969622 + 1.40548 × 2.67e−6 = **−2.496958**. Against the exact references: constant −2.4395, f^−1 −2.4670, **f^−2 −2.4975** (+5e−4), f^−3 −2.531.
+- **Two-ended check (amendment 5):** ΔL = −0.405176, against −½(69.552 + 94.504) × 0.005 = −0.410140. The residual is +0.0050 < 0.01, so there is no branch jump.
+- **Local exponents (0.035 → 0.03):**
+  - Σλ **1.99**: Σλ ∝ f^−2;
+  - wall pair 2.12;
+  - J0 group 1.09;
+  - E pair −3.91 (releasing);
+  - λ_c 1.17644 → 1.40548.
+- **Checks:** e49 (J1, GAP 0.03) running, serialised; appended when done.
+- **Reading:**
+  - J1's wall-set − minimum deepens by 0.405 for a 0.005 floor drop, and the total multiplier scales as f^−1.99. The wall pair, which carries 89% of Σλ, scales as f^−2.1.
+  - So the J1 − level on this face follows the same f^−2 force law as the J0 face (where k → 2 from above), although here the active structure is a two-gap geometric wall (N and J1 two floor gaps apart) rather than J0's four-gap face.
+  - One step; whether the exponent drifts toward 2 as J0's does needs a further step.
