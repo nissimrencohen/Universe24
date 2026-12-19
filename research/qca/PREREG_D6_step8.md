@@ -9533,3 +9533,6 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - If not binding: drift law, k 2.00325 ± 0.0002.
   - P(score-eligible) ≈ 0.55.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm161*` outputs or checkpoints exist.
+- **N158 checks (completes the N158 result):** e49 passed: checks_ok True; track_ok and band_ok True; the N158 certificate stands.
+  - Run: `n158_verify.json`, GAP 0.009, CMIN 0.06, serialised; n42.json restored and verified identical.
+  - retract_move 1.1e−12; min_gap 0.0090000; dev −4.33929479; eig vs e38 c3 5.3e−8.
