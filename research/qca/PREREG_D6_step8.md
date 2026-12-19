@@ -9640,3 +9640,32 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **My prediction:** wall persists 0.75. If so: ≈ f^−1 0.35, ≈ f^−2 0.30, flat or slower 0.15, faster 0.10, uncertified or void 0.10. Point estimate L(0.03) ≈ −2.48 ± 0.03.
 - **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm162*` outputs exist.
 - **N128 checks (completes the N128 result):** e49 (`n128_verify.json`, J1, GAP 0.035, CMIN 0.06, serialised; n42.json restored and verified identical) checks_ok True; retract_move 5.0e−15; min_gap 0.0350000; dev −2.09178899; eig vs e38 c3 3.3e−9; track_ok and band_ok True. The N128 certificate stands.
+- **Review of N162 (fresh reviewer, read-only): go with amendments (1 and 2 required, 3–5 recommended).**
+  - **Launcher:** sha and frozen shas verified. The diff against n128_resume3.sh is only labels, the log, the start, prevmag, GAP, the rungs and the suffix. st/dc/dv propagate (`read` runs in the current shell), and the void branch is correct.
+    - On a crash, dc is empty and the ladder ends with an empty status, so it must be checked by hand.
+  - **Start:** feasible at 0.03 (min gap 0.035; nothing within 2e−4; pg 3.44, so there is a real descent direction). No `*devcm162*` outputs or stale checkpoints exist.
+  - **Arithmetic:** the trapezoid references check out (constant −2.43954). Exact power-law integrals give constant −2.4395, f^−1 −2.4670, f^−2 −2.4975 and f^−3 −2.531.
+    - The trapezoid overstates f^−2 by 0.0048, which is more than the grading band.
+    - My −2.520 edge was underived.
+  - **Envelope sign is right** (dL/dg = +Σλ; λ_c does not enter dL/dg).
+  - **But "shallower than first order ⇒ inconsistency" is wrong.** Along a branch, ΔL = −∫Σλ dg, so a shallower level only means Σλ fell. The J0 group's λ fell 26 → 3.47 → 2.15 along t190–t210, and convexity would make first order a lower bound, not an upper one.
+  - **Wall-pair scaling, measured on N128 rungs t120–t180:** the path slope fits span^−1.94, extrapolating to 27 at span 0.0702 (λ_wall 30.4). So the wall force is ≈ f^−2.
+    - The reviewer's model: L ≈ −2.48 to −2.50, or ≈ −2.47 if the J0 group keeps falling.
+  - **Face:** the gap ordering cannot change, so there is no swap. The main risk is the J0 group releasing, which H162a would count as "face changed".
+    - **Knife-edge:** t210's span already exceeds 2·floor + 2e−4 by 1.4e−8.
+  - **Void risk ≈ 5–8%.** Runtime: wall rungs take hours (t210 took 3.3 h), so expect 10–20 h, with likely ≥ 1 restart.
+  - **Reviewer's predictions:** wall persists 0.85; ≈ f^−1 0.36, ≈ f^−2 0.34, faster 0.06, flat or slower 0.07, uncertified, void or face-changed 0.17. Point estimate −2.488 ± 0.02. P(certified) ≈ 0.75.
+- **Amendments adopted (all five, before launch, 09:17 UTC):**
+  1. **(required) Span test tolerance:** span ≤ 2·floor + 2e−4 + 1e−6.
+  2. **(required) The "inconsistency" label is withdrawn.** L > −2.4355 is the ordinary class "**slower than constant (Σλ decreasing)**", reported with the face.
+  3. **Exact power-law integrals and derived edges:**
+     - "slower than constant" > −2.4355;
+     - "≈ constant" (−2.4533, −2.4355];
+     - "**≈ f^−1**" (−2.4823, −2.4533];
+     - "**≈ f^−2**" (−2.514, −2.4823];
+     - "**faster than f^−2**" ≤ −2.514 (the f^−2 / f^−3 midpoint).
+     - Graded within ±0.004 of an edge. The trapezoid values are kept above for the record; the exact edges govern.
+  4. **H162b is scored whenever the wall pair persists** (both λ ≥ 1 and the span test), whatever the J0 group does. The J0 group's status (bound, released, λ) is a secondary.
+  5. **Two-ended check:** ΔL is compared with −½(Σλ₀.₀₃₅ + Σλ₀.₀₃)·Δg. A residual > 0.01 flags a branch jump. e49 runs with an explicit n42.json backup and restore, serialised, as before.
+- **My prediction, revised after the review (the original stays above):** wall persists 0.85; ≈ f^−2 0.40, ≈ f^−1 0.35, ≈ constant 0.05, slower 0.02, faster 0.05, other 0.13. Point estimate −2.485 ± 0.02.
+- Launched.
