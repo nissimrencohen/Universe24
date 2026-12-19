@@ -9611,3 +9611,31 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - J1's − level at gap 0.035, after the J2-group release, has a certified minimum at −2.0918, about twice as deep as N125's stopping point (−1.07).
   - The minimum sits on the geometric wall where the unmatched T1 cluster N and J1 are separated by exactly two floor gaps (E in between), with both gaps carrying large multipliers (≈ 30).
   - So "unbounded" does not apply at fixed gap: the descent ends on the floor geometry. The level is set by the floor (a wall), not by a smooth balance.
+
+## N162 (own idea; prospective, can fail): how does J1's wall-set minimum move with the floor? J1 − at GAP 0.035 → 0.03, from N128's certified minimum (t210), with a pinned descent ladder (N128 design)
+- **Why.**
+  - N128 found J1's − minimum at 0.035 on a geometric wall. N and J1 are exactly two floor gaps apart (T1|E and E|T2[J1], λ ≈ 30.4 / 30.3), with the J0 group (λ 2.148 each) and the E|E5/2–E5/2|T1[J0] pair (0.091 each) also active; Σλ 69.552.
+  - By the envelope theorem dL/dg = Σλ_active, so lowering the floor must lower the level by ≈ Σλ·Δg at first order. The second-order term (how fast the multipliers grow as the wall moves) is the open question.
+  - It says whether J1's − level deepens like a fixed-wall force or with the f^−1 / f^−2 growth seen in the J0/J2 faces.
+- **Run:** ladder `k2/n162_ladder_frozen.sh` (sha 64a238551b312771a0e338cb7caa37569c4315ed9714b4db24cbb7dccbdea026).
+  - It is N128's RESUME3 launcher with GAP 0.03, log `n162_ladder.log`, start `n8_n36_1+_G035_devcm128t210_14.json` (sha 9c2f0eaa…b9b3; feasible: all gaps ≥ 0.035), prevmag 2.0918, rungs DTARGET −2.20, −2.30, …, −3.00 (suffix `_G003_devcm162t<NNN>`), pin 0.11176961, e57, MAXIT 400, checkpointing wrapper.
+  - The ladder stops at the first rung not ending "bar met"; that rung is scored.
+  - On a void: a half rung (target −(prevmag + 0.05)), then the voided rung is retried (`…b`). A second void is final, and the deepest valid level is reported as an upper bound (N128 amendment 4).
+  - After a container restart, the void check is done by hand across segments.
+- **H162a (structural): does the wall face persist?** At the scored endpoint (lab3, J1, GAP 0.03; thresholds 2e−4 and 1.5e−4):
+  - "**wall persists**": T1|E and E|T2[J1] both active with λ ≥ 1, their span ≤ 2·floor + 2e−4, and the J0 group active.
+  - "**wall face changed**": otherwise, with the new active set reported by label.
+- **H162b (primary, if a certified KKT minimum with the wall persisting): level at c₀, L(0.03) = dev + λ_c(c₀ − c).** References from Σλ(0.035) = 69.552 by trapezoid over Δg = 0.005:
+
+  | Reference | L(0.03) |
+  |---|---|
+  | Constant multipliers (first-order envelope) | **−2.4396** |
+  | Σλ ∝ f^−1 | **−2.4685** |
+  | Σλ ∝ f^−2 | **−2.5023** |
+
+  - **Bins:** "**flat or slower**" > −2.454; "**≈ f^−1**" (−2.485, −2.454]; "**≈ f^−2**" (−2.520, −2.485]; "**faster than f^−2**" ≤ −2.520. Graded within ±0.004 of an edge.
+  - A level above −2.4396 + 0.004 (shallower than the first-order envelope) would contradict the envelope bound (D convex in the floor along a fixed face is not guaranteed, but a shallower level means the face changed or the result is a non-minimum). It is reported as an inconsistency.
+- **Secondary:** per-group λ at 0.03 and local exponents vs 0.035 (wall pair, J0 group, E|E5/2 pair); Σλ; λ_c; the N-span; ω_J; e57 releases; e49 at GAP 0.03.
+- **Rules as N128:** void if max|c − c₀| > 1e−3 within a rung; certificate pg < 1e−6 and λ ≥ −1e−6; a crawl stop (maxit, or collapse with pg > 1e−5) is reported as an upper bound.
+- **My prediction:** wall persists 0.75. If so: ≈ f^−1 0.35, ≈ f^−2 0.30, flat or slower 0.15, faster 0.10, uncertified or void 0.10. Point estimate L(0.03) ≈ −2.48 ± 0.03.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm162*` outputs exist.
