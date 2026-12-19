@@ -9116,3 +9116,26 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - **L at c₀** = −3.0852096 + 6.42080 × 6.34e−5 = **−3.084803** (registered −3.08490).
 - **Checks:** e49 (GAP 0.0125) running, serialised; appended when done.
 - **Reading:** this is the sixth certified J0 step. The λf²-linear trend law, nearest at every step from 0.03 to 0.015, now ties with a + b/f² within the grading band. The (k − 2)/f drift predicted the crossover, and both predictions were met in value. J0's exponent approaches 2 from above faster than the trend law.
+
+## N156 (own idea; prospective, sharp, can fail): does the accelerating (k − 2)/f drift predict J0's exponent at 0.01? J0 + 0.0125 → 0.01, from N149rp, with e57 (checkpointing wrapper)
+- **Why.**
+  - (k − 2)/f_mid 0.515 / 0.512 / 0.504 / 0.485 / 0.461 (certified J0 steps 0.03 → 0.0125). The drops grow: 0.003 / 0.008 / 0.019 / 0.024.
+  - At N149 the outcome landed at the trend / a + b/f² midpoint, as the drift extrapolation predicted.
+  - **The drift law itself** (extrapolating (k − 2)/f to f_mid 0.01125) predicts **k(0.0125 → 0.01) ≈ 2.00485–2.00498**. That sits between the a + b/f² law (2.00423) and the trend law (2.00542).
+  - This test scores the drift law's value against the two named laws, instead of another nearest-of-three that the N149 outcome makes likely to be graded.
+- **Run:** chain `k2/n156_chain_frozen.sh` (sha 229266799b4b4812e5c179b488de9e750b37125af064f6ed42be78af51272371). It is N149's chain with labels, GAP, DTARGET, start and suffix changed.
+  - Settings: `N56_GAP=0.01 N36_OBJ=devc N36_DTARGET=-3.9037 N36_C0=0.11223692`; start `n8_n36_0+_G0125_devcm149rp_14.json` (sha ca17727b…a6ac); suffix `_G01_devcm156`; MAXIT 400; CKPT_RESUME=1; appended log.
+  - On a void, the registered restart `…156r`. Mandatory polishing if 1e−6 ≤ pg ≤ 1e−4.
+  - **L(0.01) at c₀ ≈ −3.89085** (−3.084803 minus 4·∫λ dg, k 2.0055). DTARGET = L − 1.285 f = **−3.9037**, unreachable as usual.
+  - P(void) ≈ 60% (the J0 record).
+- **H156a (structural):** as N149, including the near-touch rule for G3/2|G3/2 and E1/2|A2. A face change → unscored.
+- **H156b (primary, sharp): k(0.0125 → 0.01)** = ln(λ/64.442412)/ln(1.25) (uncorrected; Maxwell-corrected reported). References, frozen from certified points (no Maxwell):
+  - a + b/f² (0.015 / 0.0125) **2.00423** (λ 100.7864);
+  - trend λf² linear in f (0.019 / 0.015 / 0.0125) **2.00542** (λ 100.8130);
+  - constant 2.00634;
+  - **drift law** (linear extrapolation of (k − 2)/f) **2.00498**; quadratic 2.00493.
+- **Bins:** "**a + b/f² side**" < 2.00455; "**drift law**" [2.00455, 2.00525); "**trend side**" [2.00525, 2.00588); "**constant or above**" ≥ 2.00588. Graded within ±max(1.5e−4, δk + 5e−5) of an edge.
+- **Score eligibility:** as N149 (certified; or marginal pg ≤ 1e−5 after polishing with δk = pg/(σ_min·λ·ln 1.25) + start term < 3e−4). The start term is 1.9e−5 (N149rp). Void restart, polishing and the all-segment hand void check as N149. If the container restarts, follow interruption note 4.
+- **Secondary:** (k − 2)/f_mid; Maxwell-corrected k; the E1/2|A2 and G3/2|G3/2 margins; L at c₀; e49 at 0.01.
+- **My prediction:** **drift law**, k **2.0049 ± 0.0004** (a + b/f² side 0.25, drift 0.50, trend 0.20, constant 0.05). P(score-eligible) ≈ 0.65.
+- **Frozen:** e57 fd63fdbf…c1f; e48 b38ab0f6…4255; e32 47f02d67…bd0; `lab3_frozen.py` 1f6ecf42…aa3; `ckpt_run.py` dce2a7b7…d32d. No `*devcm156*` outputs or checkpoints exist.
