@@ -9918,3 +9918,11 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   - (iii) e49 passed (recorded above). The N163 F98 entry is amended.
 - **My prediction, revised after the review (the original stays above):** span-effective k_W **2.075 ± 0.04** (drifting 0.40, steady 0.55, steepening 0.05). k_Σ 2.10 ± 0.06. L −3.955 ± 0.012.
 - Launched.
+- **N160 H160b (completes N160; scored endpoint `n36_2+_G0151_devcm160p.json`, n8 sha 7ec52931…0f28; polishing 800 iterates, maxit, max|c − c₀| 1.87e−5): indeterminate.**
+  - pg 9.98e−6 (marginal). But E1/2|T2 is still 1.0e−3 above the other J0 gaps (0.0162187 vs 0.0152), so the face is incomplete and not bound or weak.
+  - S − 4g = 1.419e−3 > 8e−4, but the span is closing, so not released.
+  - **KKT (lab3, GAP 0.0151):** 7 active; λ_c −2.80831; σ_min 0.00977. J2 group 1.97152; T1|E 0.19432. The three floored J0 gaps have λ 9e−8 to 3e−7 (not λ_J0).
+  - **Span across both segments:** 1.4815e−3 (row 200) → 1.4580e−3 (800) → **1.4190e−3** (1600). Closing steadily at ≈ −4.6e−8 per row throughout polishing (−5.0e−6 over the last 100). No reopening in 1400 rows.
+  - **dev_corr** = −0.2618504 − (−2.80831)(1.869e−5) = **−0.2617980**. That is within 1.9e−5 of the linear bound-branch extrapolation L ≈ −0.261779 used for DTARGET.
+  - J2 excess pinned at 3.0e−4. The `…160p` trend at N164's scoring will be this closing.
+  - Predictions on classes: mine (indeterminate 0.60) met; the reviewer's (indeterminate 0.62) met.
