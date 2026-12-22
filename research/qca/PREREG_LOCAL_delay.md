@@ -15,3 +15,18 @@ Delay = t (1 - progress along the free direction / free progress). 100 media per
 probe type"): record and stop D4. Check: b_t = free transport of b_0 on random states (0 violations).
 
 Timing job: 0.1 s per sample, check passed (stepper = sector_map; b free). Full run estimate 40 s, hard cap 80 s, 1 process.
+
+## Result (2026-12-22)
+- **FAIL: delay depends on the probe type. D4 stopped.** (rc 124: the 80 s cap ended the run after p = 0.5; p = 0.7 was
+  not measured. FAIL needs only one density, and all three measured ones show it.)
+- Probe A (lone carrier): delay 0.0000 at p = 0.1, 0.3, 0.5 (every sample).
+- Probe B (extra unit): delay 9.06 +- 0.44, 11.19 +- 0.21, 11.19 +- 0.17 updates out of t = 12. For p >= 0.3 the
+  difference spreads (median 7 sites), so this is a centroid delay of a cloud, not one particle's arrival time.
+- Check passed: the vectorised step equals `sector_map`, and b evolves by free transport on 60 random states.
+
+## Consequence of the free b field (claimed, pending one review)
+For any state, each occupied central pair slot (g, x) moves to (gT, x + n_g) in one update, so it advances by
+R_g(1,1,1) every 3 updates. Hence on the infinite lattice no finite nonempty configuration is stationary, periodic
+or confined to a box; on the torus the b field has period dividing 3L. No static body and no localised oscillator
+exists in this law (D3), support transport is exactly ballistic (G1), and no probe that occupies an empty slot is
+ever delayed by any medium. Interaction lives only in the second unit of a pair, riding on this fixed background.
