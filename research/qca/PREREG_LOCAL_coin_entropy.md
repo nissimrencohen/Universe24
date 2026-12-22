@@ -16,3 +16,11 @@ Cap: wall time 2x the estimate from one timed job; the driver stops itself. At m
   have no degenerate k (ndeg = 0), so seed 0's value is unaffected.
 - Estimate 20 min wall with 11 processes; hard cap 40 min (2400 s), enforced by the driver.
 - Control after the fix: C = I gives S = log2 6 = 2.585 exactly and S(j=0) = S(j=7).
+
+## Result (2026-12-22)
+- **Stopped at the 2400 s cap:** 351 of 500 generic coins (n = 24). The n = 40 step did not run. The estimate (20 min) was
+  wrong: jobs ran several times slower with 11 processes than alone.
+- S min / median / max = 5.430 / 5.515 / 5.546 bits (ceiling 5.585). Every one of the 351 coins is above 5.306.
+- Controls: C = I gives 2.585 = log2 6; max |S(j=0) - S(j=7)| = 1.4e-13; max orthogonality defect 2.1e-8.
+- **H-C3: not confirmed as registered** (the n = 40 stability check is missing). On n = 24 the bar is exceeded, but it was too
+  easy. Descriptive result: generic covariant coins keep 97-99 % of the maximum internal entropy. No physics claim.
