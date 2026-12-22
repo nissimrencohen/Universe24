@@ -1,9 +1,9 @@
 # PC queue (unified plan, 2026-12-22)
 
 1. D1 conserved census: **done** (`qca/PREREG_LOCAL_census.md`): vector account exists, per-diagonal and kinematic only.
-2. D4 operational delay map, probe independence. Next.
-3. D3 localized structures + inverse Anderson near flat coins (cap 40 CPU-h).
-4. G1 transport exponents (D1 found invariants, so it is allowed).
+2. D4 delay map: **done, FAIL** (probe-dependent).
+3. D3: **static hole found, FAIL** on inertia (`qca/PREREG_LOCAL_hole.md`). Inverse Anderson part not run (other law).
+4. G1: over empty vacuum b is ballistic by theorem; over filled backgrounds open.
 
 ---
 Old cost table (superseded):

@@ -28,10 +28,12 @@ def run(g2, s2):
 
 if __name__ == '__main__':
     t0 = time.time()
-    jobs = [(g, s) for g in range(48) for s in itertools.product(*[range(c - 1, c + 2) for c in C]) if (g, s) != (0, C)]
+    jobs = [(g, s) for s in itertools.product(*[range(c - 1, c + 2) for c in C]) if sum(abs(v - c) for v, c in zip(s, C)) <= 1
+            for g in range(48) if (g, s) != (0, C)]
     if sys.argv[1] == 'one':
         print(run(*jobs[0]), time.time() - t0, len(jobs)); sys.exit()
     res = collections.Counter(); ex = {}
     for j in jobs:
         k = run(*j); res[k] += 1; ex.setdefault(k, j)
+        if sum(res.values()) % 50 == 0: print(sum(res.values()), dict(res), round(time.time() - t0), flush=True)
     print(dict(res)); print('examples', ex); print('seconds', round(time.time() - t0))

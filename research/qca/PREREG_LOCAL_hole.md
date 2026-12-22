@@ -10,3 +10,11 @@ a new resting site and leaves (momentum-like transfer), and the hole number stay
 **FAIL:** holes either rest where they were or separate with the first hole never displaced: no inertial property.
 Cap: 2x the timed estimate. 1 process.
 Timing job: 0.025 s; estimate 32 s, cap 65 s.
+- First run stopped at the 65 s cap, no output (estimate wrong). Amendment before any result: second-hole sites = centre + 6 face neighbours (335 jobs, a quartet links only face neighbours), counts printed every 50 jobs; cap 65 s.
+
+## Result (2026-12-22)
+- **FAIL: the static hole has no inertial property.** 335 second holes: 334 end with both holes at rest (centre still
+  occupied); 1 moves (second hole in the central partner of the first: the pair is empty, a gap in b, which moves freely
+  as expected). Post-hoc, at t = 12: 288 neighbour and 46 same-node cases sit on the initial sites; only that 1 changed.
+  So no second hole set the first one moving or moved it to a new resting site.
+- The hole is a stable resting excitation (period 6), but it cannot be pushed: not a massive body in the PHYSICS.md sense.
