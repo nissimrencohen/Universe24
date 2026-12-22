@@ -10126,3 +10126,8 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - **Other:** λ_c 10.062; level at c₀ **−4.899006**; margin of G3/2|G3/2 3.1e−5.
 - **Predictions:** "binds" (mine 0.80, reviewer 0.83) **failed**: the projected negative margin (−0.002 to −0.009) did not turn into a force; the gap reaches the floor with zero multiplier. If-not-binding (drift law 2.00325 ± 0.0002 / ± 0.00015): met, both.
 - **Pending:** e49 at 0.008 (queued for a free core).
+
+## Container restart, 2026-12-22 (all four running jobs killed; resumed from checkpoints about 17:07 UTC, before any resumed iterate was read)
+- Resumed: N164 polishing `…164p2` (from accepted it 604), N166 (758), N167 `…167b` (518), N168 rung t400 (4; its first-segment log is saved as `…t400.seg1.log`).
+- A resume restarts the driver's MAXIT count, so N164p2, N166 and N167b can exceed their registered 800 rows. **Registered now:** H166 and H167 use accepted rows counted across segments, with end = row 800 (or the last row if fewer); later rows are descriptive. N164p2's polishing trend is likewise read over 800 rows. The endpoint for the KKT classes is the run's end, and this difference is stated in each result.
+- Void checks are done by hand across segments. Windows are also reported without the 50 rows after the resume (N167 amendment 5).

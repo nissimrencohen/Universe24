@@ -1,0 +1,14 @@
+# Next cloud items (2026-12-22)
+
+score = P(meaningful) × value ÷ (CPU-h/10 + tokens/100k). Value: 5 = new testable prediction, 1 = reproduces known theory.
+The CPU-h and token figures are estimates from this session's earlier runs, not measurements.
+
+| # | item | CPU-h | tokens | P | value | score |
+|---|---|---|---|---|---|---|
+| 1 | Analytic: derive the wall and face force exponent (≈ f^−2) from the KKT envelope relation, then register numeric predictions for runs not yet read | 0.1 | 50k | 0.35 | 4 | **2.7** |
+| 2 | N169: J1 wall, 0.0175 → 0.015 (needs N168's endpoint) | 1 | 60k | 0.75 | 2 | 2.1 |
+| 3 | J3 floor sweep, a family not used in any fit (hold-out test of the exponent) | 4 | 90k | 0.50 | 5 | 1.9 |
+| 4 | J0 long step 0.008 → 0.006 (out-of-sample test of the drift law) | 4 | 70k | 0.45 | 4 | 1.6 |
+
+**Pick: #1.** It needs no core, and all four are taken by resumed runs (N164p2, N166, N167b, N168).
+**CPU queue:** e49 for N161 on the first free core (required check, about 0.1 CPU-h), then #2 after N168 is scored (cap: 2 h wall).
