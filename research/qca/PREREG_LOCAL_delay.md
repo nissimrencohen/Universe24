@@ -30,3 +30,12 @@ R_g(1,1,1) every 3 updates. Hence on the infinite lattice no finite nonempty con
 or confined to a box; on the torus the b field has period dividing 3L. No static body and no localised oscillator
 exists in this law (D3), support transport is exactly ballistic (G1), and no probe that occupies an empty slot is
 ever delayed by any medium. Interaction lives only in the second unit of a pair, riding on this fixed background.
+
+## Review (one reviewer, 2026-12-22)
+- Confirmed: b transports freely (production Engine = sector_map, prepared Boolean states only); no finite
+  configuration **over empty vacuum** is periodic or confined.
+- **Wrong, withdrawn:** "no static body / no localised oscillator / support transport ballistic (D3, G1)". All bits full
+  except one hole: the hole stays on one site with period 6 (re-checked: L = 3, 4, 7). The statements hold only over the
+  empty vacuum, not for excitations of a filled background.
+- D4 asymmetry: A used b (zero by theorem), B raw bits. A on raw bits gave 0.0 / -1.5 / -5.0 at p = .1/.3/.5 (reviewer,
+  8 samples each); B's delay is a centroid of a scattered cloud. The FAIL (probe dependence) stands.
