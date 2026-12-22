@@ -10209,3 +10209,7 @@ Scoring as N161 (four original face gaps; λ̄₄ = their mean; k₄ = ln(λ̄�
 - **H171 (primary):** k₄ = 2.00274 ± 0.0002 (drift continues). Exactly-2 law (|k₄ − 2| < 0.001) or k₄ > 2.0035 fails it.
   λ̄₄ = 205.95 ± 0.1. L at c0 = −5.620 ± 0.003. P(valid and at least marginal-certified) 0.65.
 - Secondary (descriptive): whether E5/2|T1[J0] stays at "touches" or gains a multiplier.
+
+## N169 result: stopped at the 2 h wall cap during rung t545. **Unscored (H169a–d).**
+Rungs t470–t535 reached target (max|c − c₀| ≤ 3.9e−4, valid). Bound only: the floor-0.015 level at this pin is at or
+below −5.35. The −5.362 prediction is consistent with this and not tested. The partial t545 state is not restarted.

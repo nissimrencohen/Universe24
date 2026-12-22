@@ -1367,6 +1367,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 ## F98 — N164 polishing: still marginal and indeterminate (pg 2.8e−6); span quasi-static over 800 more rows (+6.4e−6)
 
+## F98 — N169 (J1 wall, floor 0.015): stopped at the 2 h cap; level ≤ −5.35, predictions unscored
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
