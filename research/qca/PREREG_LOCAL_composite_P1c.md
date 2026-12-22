@@ -100,3 +100,17 @@ root counts and seconds). Engine unchanged.
 - Free memory at launch: 15.3 GB physical.
 - Tests finished after launch (14:3x): ALL PASS. Velocity FD worst 3.5e-7 (limit 1e-5) over all 6 masks;
   |p0_mask - formula| worst 6.2e-12 (limit 1e-8). The main run continues.
+
+## Result (2026-12-22)
+- Why the run hung: the pilot's perp job was never stopped (3 pilot + 12 main processes on 12 cores). The perp jobs
+  were far slower than the ≥ 2.7 h estimate: the pilot perp ran 83 CPU-h and the 12 main perp jobs ran 58–63 CPU-h each,
+  and none finished. Also one MemoryError retry (19 Dec 23:39). The last finished job was at 19 Dec 16:42, so there was
+  no progress for more than 24 h. All P1c processes were stopped on 22 Dec 18:57.
+- **perp / perp_f: not measured** (0 of 32 jobs). The analysis verdict is formally INCOMPLETE for these masks.
+- **same, same_f, opp, opp_f: complete (64/64 jobs). No cell meets the bar → FAIL for these masks.**
+  - same / same_f: best rms 0.079 (coin 46) and 0.084 (coin 17), about 40 % of the bar (0.199 / 0.202).
+  - opp / opp_f at φ = 4π/3: rms 0.208 (46) and 0.211 (17) at the 0.5 cut, just above the bar. But no root has
+    p0 ≥ 0.6 (max p0 = 0.548), so bar 2 fails at the 0.6 cut, as pre-registered. These are loosely bound states
+    (p0 0.50–0.55) that move like free pairs. This is a near miss, not a PASS.
+  - forward vs post timing makes no difference (identical within 0.001).
+- The mechanism guess (same > opp) is wrong: same pairs are the slowest.
