@@ -10118,3 +10118,11 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
   5. Spans are computed from lab3 gap values at 7 decimals.
 - **My prediction, revised after the review (the original stays above):** k_W,eff 2.072 ± 0.035 (steady 0.60, drifting 0.35, steepening 0.05). H168c scored outcome 0.20 (faster drift 0.10, reversal 0.10). k_Σ 2.00 ± 0.08. **L −4.548 ± 0.012, skewed deep.**
 - **Launch:** deferred until a core frees (4 jobs running). An automatic waiter launches the ladder once fewer than 4 venv-python processes have run for 90 s in a row; the start time will be in `n168_ladder.log`.
+
+## N161 result (scored endpoint `n36_0+_G0008_devcm161rp.json`, n8 sha 1a5d54a0…46b6): valid, **marginal-certified** (pg 4.17e−6, δk 5.6e−6). **H161a: "touches"** (counts as not binding). **H161b: k₄ 2.003236, "drift law".**
+- **Runs:** the first run was void (max|c − c₀| 2.45e−3). The registered restart `…161r` was valid (6.1e−5), pg 6.0e−6, and was polished as `…161rp` (collapsed trust region, 6.1e−5). Both ended before the 2026-12-22 container restart.
+- **H161a:** E5/2|T1[J0] sits 1.08e−4 above the floor (within 2e−4), with λ 5.4e−7, far below the relative threshold (1.6e−4 absolute). G3/2|G3/2 and E1/2|A2 are at the floor with negligible λ (no "other").
+- **H161b:** λ̄₄ **157.62275** (four-gap spread 8e−7), k = **2.003236** against the quadratic drift 2.003244 (−8e−6). (k − 2)/f_mid 0.3807 (series … 0.42883 / 0.40024 / 0.3807).
+- **Other:** λ_c 10.062; level at c₀ **−4.899006**; margin of G3/2|G3/2 3.1e−5.
+- **Predictions:** "binds" (mine 0.80, reviewer 0.83) **failed**: the projected negative margin (−0.002 to −0.009) did not turn into a force; the gap reaches the floor with zero multiplier. If-not-binding (drift law 2.00325 ± 0.0002 / ± 0.00015): met, both.
+- **Pending:** e49 at 0.008 (queued for a free core).

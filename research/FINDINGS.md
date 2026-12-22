@@ -1348,6 +1348,11 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - k_Σ 1.972 ("≈ f^−2") came in below every point prediction (2.10, −2 to −2.6σ). The cause is the J0 group's slow growth this step (k 1.22; series 1.09 / 1.99 / 1.22), not the wall.
 - The level is −3.931521, 1.9σ shallower than predicted. The per-gap two-ended bookkeeping closes it to 5e−4, so there is no branch flag. e49 is pending. Details: PREREG N165 result.
 
+## F98 — N161 (J0 + 0.008): drift law holds to 8e−6; the projected face change did not happen
+- Marginal-certified (pg 4.2e−6). The four-gap k is 2.003236 against the drift law's 2.003244.
+- E5/2|T1[J0] reaches the floor with zero multiplier ("touches"). Both "binds" predictions (0.80 / 0.83) failed.
+- Level −4.899006. The e49 check is pending.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
