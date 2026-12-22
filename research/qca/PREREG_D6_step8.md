@@ -10175,3 +10175,20 @@ about as a/Δ, so the family has shown no uniform bound on it as the gap floor f
 - N170: H170a met (u_E 6e−30; 1.0e−4). H170b met (q 0.090325). H170c met (1.762). H170d met (predicted −4.545285,
   off by 7.6e−4). H170d does not discriminate: the plain k = 2 reference (−4.5455) is about as close.
   The ratio λ_W/(q/Δ²) keeps rising (1.73, 1.74, 1.76, 1.76) as Δ falls, so the underived share is not yet shrinking.
+
+### e49 results: N161 (J0, 0.008) and N168 (J1, 0.0175) both passed
+checks_ok, track_ok, band_ok True; retract_move 9.2e−12 / 0; min_gap 0.0080000 / 0.0175385; eig vs closed form
+4.3e−8 / 5.1e−8; n42.json restored.
+
+## N169 — J1 wall, floor 0.0175 → 0.015 (does the constant-a law keep holding out of sample?). Registered 2026-12-22 19:08Z
+No reviewer (queue rule: review only before a significance claim). Launcher `k2/n169_ladder_frozen.sh`
+(sha e89df05fe3c069322a7f7e3edcdf6bd2f8faf6ae9df35611c02664692ef5d81f): N168's with GAP 0.015, start
+`…devcm168t460` (sha cc970b31…b5ea), prevmag 4.5448, rungs −4.7, −4.9, −5.1, −5.25, −5.35, −5.45, −5.55.
+**Design change:** steps of 0.2 and 0.1 instead of 0.1 throughout, to fit a 2 h wall cap (N168 took about 2 h).
+At the cap the last completed rung is reported as a bound, unscored.
+- **H169a:** L at c0 = −5.362 ± 0.012 at measured Δ, from L = −4.544522 − 0.1737·(1/Δ − 1/0.0352). The plain
+  k = 2 law gives nearly the same number, so this does not separate the two.
+- **H169b:** k_W,eff (from 0.0175) = 2.035 ± 0.03, in N168's bins. P("drifting toward 2", < 2.06) 0.80.
+- **H169c:** λ_W/(q/Δ²) in [1.755, 1.80]; above 1.80 or below 1.755 fails. q in [0.0900, 0.0915];
+  |Δ·T_diag + q| < 1e−3·q; u_E weight < 1e−20.
+- **H169d:** wall persists with all four J0 gaps active (P 0.85); certified (P 0.70).
