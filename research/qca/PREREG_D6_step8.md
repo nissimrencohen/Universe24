@@ -10131,3 +10131,28 @@ Scripts committed as `experiments/k2/dec.py` (per-cluster decomposition of dev, 
 - Resumed: N164 polishing `…164p2` (from accepted it 604), N166 (758), N167 `…167b` (518), N168 rung t400 (4; its first-segment log is saved as `…t400.seg1.log`).
 - A resume restarts the driver's MAXIT count, so N164p2, N166 and N167b can exceed their registered 800 rows. **Registered now:** H166 and H167 use accepted rows counted across segments, with end = row 800 (or the last row if fewer); later rows are descriptive. N164p2's polishing trend is likewise read over 800 rows. The endpoint for the KKT classes is the run's end, and this difference is stated in each result.
 - Void checks are done by hand across segments. Windows are also reported without the 50 rows after the resume (N167 amendment 5).
+
+## N170 — wall force from the envelope relation (analytic; no optimisation). Registered 2026-12-22 18:12Z, before the N168 endpoint was read
+No reviewer (queue rule of 2026-12-22: review only before a significance claim; none is claimed).
+Tool `experiments/k2/wall_env.py` (splits T2 and c2 of cone J1 by partner cluster) on certified endpoints.
+
+**What was found (retrospective: N162 floor 0.03, N163 0.025, N165 0.02).** Δ = span of the wall pair (0.0602, 0.0501, 0.0402).
+- J1's only near partner is the T1 cluster at distance Δ. The middle E cluster decouples (weight ≤ 1e-28).
+- c2 = Σκw = 0 forces q = κ_near w_near to stay finite (set by distant clusters): 0.08808, 0.08910, 0.08985.
+- The near diagonal term is −q/Δ to 4e-4 (the near state has zero D expectation, numerically). So it alone gives a
+  force q/Δ², exponent exactly 2 at leading order.
+- It is only 57 % of the force: λ_W/(q/Δ²) = 1.73, 1.74, 1.76. The rest is the near–far cross term, not derived.
+  With a fixed coin it would scale as Δ^-1/2; its measured amplitude grows instead.
+- Empirical closure: λ_W ≈ 0.962, 0.963, 0.966 × (near diag + cross)/Δ, and a = (λ_W + 2λ_J0)Δ² = 0.1711, 0.1737, 0.1737,
+  matching the level: L = C − a/Δ with a = 0.1736 from both level differences.
+
+**Predictions for N168 (floor 0.0175, only if it certifies on the same face).**
+- H170a: u_E weight < 1e-20 and |Δ·T_diag + q| < 1e-3·q.
+- H170b: q in [0.0895, 0.0915].
+- H170c: λ_W/(q/Δ²) in [1.75, 1.80].
+- H170d: L = −3.931521 − 0.1737·(1/Δ − 1/0.0402), evaluated at the measured Δ, to ±0.006.
+  (At Δ = 0.0352: −4.545. N168's own registrations sit at −4.548 ± 0.012 to 0.010.)
+- A miss in H170a would falsify the decoupling; a miss in H170d alone would falsify the constant-a law.
+
+**Limits.** A property of the pinned cone-J1 third-order objective on this face, on one descent path. Not a derived
+law of the lattice model, and it closes no row of docs/PHYSICS.md.

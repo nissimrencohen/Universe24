@@ -1353,6 +1353,12 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - E5/2|T1[J0] reaches the floor with zero multiplier ("touches"). Both "binds" predictions (0.80 / 0.83) failed.
 - Level −4.899006. The e49 check is pending.
 
+## F98 — N170 (analytic): the J1 wall force has an exact q/Δ² leading term, but it is only 57 % of the force
+- One near partner (T1 at the wall span Δ; E decouples). The constraint c2 = 0 keeps q = κw finite, and the near
+  diagonal term is −q/Δ, so it alone forces exponent 2.
+- The near–far cross term supplies the other ~43 % and is not derived. Empirically L = C − a/Δ, a = 0.1736.
+- Retrospective on N162/N163/N165. Predictions for N168 are registered (PREREG N170). No physics row is closed.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

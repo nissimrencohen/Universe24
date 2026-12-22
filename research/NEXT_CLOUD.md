@@ -12,3 +12,8 @@ The CPU-h and token figures are estimates from this session's earlier runs, not 
 
 **Pick: #1.** It needs no core, and all four are taken by resumed runs (N164p2, N166, N167b, N168).
 **CPU queue:** e49 for N161 on the first free core (required check, about 0.1 CPU-h), then #2 after N168 is scored (cap: 2 h wall).
+
+## Update (N170 done)
+- #1: partly closed. Leading exponent 2 has a closed form (57 % of the force); the cross term does not. Stopped within budget.
+- Next, when N168 is scored: score H170a-d, then e49 for N161 and N168, then J3 hold-out (#3), then N169, then J0 long step.
+- The hold-out should use J3 only if it is unused: J3 appears in N143-N150 fits, so pick a fit-free family before registering.
