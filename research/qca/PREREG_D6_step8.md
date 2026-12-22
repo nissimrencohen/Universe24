@@ -10198,3 +10198,14 @@ At the cap the last completed rung is reported as a bound, unscored.
 - Span S − 4g: 200 → end +6.40e−6, last 200 rows +2.19e−6 (descriptive; same as the first run: below ±1e−5).
 - **H164b re-scored: indeterminate, unchanged.** T1[J0]|A1 is 1.19e−4 above the floor (released needs > 2e−4);
   J0-side multipliers ≈ 0, J2 group λ 1.987 each, T1|E 0.195. H164 stays as scored. Both modal H164b calls met.
+
+## N171 — J0 + out of sample at GAP 0.007 (does the face exponent stay on the quadratic drift?). Registered 2026-12-22 20:53Z
+No reviewer (queue rule). Chain `k2/n171_chain_frozen.sh`
+(sha 2c9a12d80c5dbc4363773ca3cd572e94deaec32cd3f9edd17462ed0f274e22a8): N161's with GAP 0.007, start
+`…devcm161rp` (certified-marginal, e49 passed), DTARGET −5.63 (about 0.01 past the expected level), void restart and
+polishing as N161, no endpoint pg class change. Wall cap 8 h (estimate 4 CPU-h).
+**Design change from the queue:** 0.007, not 0.006; the 0.006 step is about 1.7 in level and would not fit the cap.
+Scoring as N161 (four original face gaps; λ̄₄ = their mean; k₄ = ln(λ̄₄/157.62275)/ln(8/7)).
+- **H171 (primary):** k₄ = 2.00274 ± 0.0002 (drift continues). Exactly-2 law (|k₄ − 2| < 0.001) or k₄ > 2.0035 fails it.
+  λ̄₄ = 205.95 ± 0.1. L at c0 = −5.620 ± 0.003. P(valid and at least marginal-certified) 0.65.
+- Secondary (descriptive): whether E5/2|T1[J0] stays at "touches" or gains a multiplier.
