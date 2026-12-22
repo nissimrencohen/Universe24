@@ -14,3 +14,9 @@ Anything else, or any tau_m not reached: report as neither.
 **Controls.** Gate off (same p=0.5): must give z in [0.85, 1.15], else the method is wrong.
 **Limits.** One seed per p. Finite k only. It cannot close a PHYSICS.md row by itself: a diffusion law
 would only say that this sector carries no waves at long wavelength.
+
+## First run and amendment (2026-12-22, made after seeing the first run)
+T=300 was too short: tau not reached, so the first run is **neither** by the bar. Control passed (z=0.998).
+The first run looks diffusive (same D at all three k), so the change is disclosed as result-informed.
+Change only T: p=0.2: 700, p=0.5: 3000, p=0.8: 22000. Bar, seed and method are unchanged.
+Estimated 17 min for the longest job; hard cap 35 min.
