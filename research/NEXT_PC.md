@@ -4,6 +4,13 @@
 2. D4 delay map: **done, FAIL** (probe-dependent).
 3. D3: **static hole found, FAIL** on inertia (`qca/PREREG_LOCAL_hole.md`). Inverse Anderson part not run (other law).
 4. G1: over empty vacuum b is ballistic by theorem; over filled backgrounds open.
+   Row notes: `qca/NOTE_rows_D3_D4.md`.
+
+Next by score (P x value / (CPU-h/10 + tokens/100k), estimates):
+| G1b transport of the doubly-occupied charge d in filled backgrounds | 0.1 | 30k | 0.7 | 2 | **4.5** |
+| D4 p=0.7 | 0.1 | 15k | 0.9 | 0.3 | 1.7 |
+| C2b inverse Anderson (other law) | 20 | 80k | 0.5 | 3 | 0.54 |
+Pick G1b. It can find a transport law; it cannot by itself close a PHYSICS.md row.
 
 ---
 Old cost table (superseded):
