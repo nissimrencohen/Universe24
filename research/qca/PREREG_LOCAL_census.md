@@ -24,3 +24,20 @@ Not covered: longer range, degree >= 3, longer periods for quadratic ones. Cost 
 Timing job (one sector, kappa = 0, lambda = +1): 0.1 s, nullity 10 (seen before the full run; vector content not yet
 looked at). Full run estimate 30 s, hard cap 60 s. A momentum must be a vector with lambda = +1; lambda = -1 or
 kappa != 0 vectors are staggered and are reported separately.
+
+## Result (2026-12-22; full run 5 s, 1 process; not reviewed yet)
+- **Bar met (PASS as written).** At kappa = 0, lambda = +1 the invariant space has dimension 10 = A1+A1+A2+A2+T1+T2. It
+  contains one vector (T1):
+  **M = sum_x sum_{central pairs {g, zg}} R_g(1,1,1) OR(z_g(x), z_zg(x))** (z = the central element of 2O).
+- Meaning: on an isolated carrier M equals the PHYSICS.md proxy P; it counts an occupied central pair once, not twice.
+  Explicit check with `sector_map`: 0 violations in 1500 updates (L = 3, 4, 5); P violated in 1426 of them.
+- Why (by hand): on each quartet the slots {0,2} and {1,3} are the two endpoint pairs, and the gate keeps the number of
+  occupied endpoint pairs (weight 2 moves them, weight 3 is held).
+- **Limit, important:** M is conserved because the number of occupied pair slots on **each of the 8 body diagonals** is
+  conserved separately (8 invariants; the other 2 are doubly-occupied counts). The law never moves occupation between
+  directions, so there is no momentum exchange in a collision. This is a kinematic account, not a dynamical momentum,
+  and not a stress-energy tensor. The PHYSICS.md row is not closed; its sentence "no different conserved account" can
+  now be answered: one exists, of this limited kind.
+- Also: linear invariants over all time phases: 6 classes (odd L), 24 (even L), free period 6. Staggered invariants
+  exist (kappa != 0). Free-law control: 80 invariants (> 10). Checked by `sector_map` on random states.
+- Not covered: range > 1, degree > 2 (8 counts make any function of them conserved too), longer periods.

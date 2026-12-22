@@ -115,7 +115,7 @@ def nullspace(cols, own, kappa, lam):
             s = -sum(v * x.get(k, 0) for k, v in piv[p].items() if k != p) % PRIME
             if s: x[p] = s
         basis.append({k: (v if v < PRIME // 2 else v - PRIME) for k, v in x.items()})
-    return len(free_cols), basis
+    return len(free_cols), basis, free_cols[:50]
 
 
 def linear(L):
@@ -174,8 +174,7 @@ def characters_of(results, kappas, lam):
     for q in range(48):
         R = np.array(G.rotations[q])
         for kap in kappas:
-            n, basis = results[(kap, lam)]
-            free_cols = [max(b) for b in basis]            # x_f = 1 on its own free column, 0 on the others
+            n, basis, free_cols = results[(kap, lam)]      # x_f = 1 on its own free column, 0 on the others
             kap2 = tuple(int(v) % 2 for v in np.abs(R @ np.array(kap)))
             if kap2 != kap:
                 continue
@@ -188,7 +187,11 @@ def characters_of(results, kappas, lam):
                         img += w * (-1) ** (sum(k * v for k, v in zip(kap, t)) & 1)
                 chi[q] += img
     chars = {name: c for name, d, c in irreps()}
-    return {name: int(round(float(chi @ c) / 48)) for name, c in chars.items() if abs(chi @ c) > 1}
+    out = {name: float(chi @ c) / 48 for name, c in chars.items()}
+    assert all(abs(v - round(v)) < 1e-9 and v > -1e-9 for v in out.values()), out
+    dim = sum(round(v) * d for v, (_, d, _) in zip(out.values(), irreps()))
+    assert dim == sum(results[(k, lam)][0] for k in kappas), (dim, out)
+    return {name: round(v) for name, v in out.items() if round(v)}
 
 
 def check_equivariance(L=4):
@@ -212,7 +215,7 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['one']:
         cols, own = columns(False)
         print('columns', round(time.time() - t0, 1), flush=True)
-        n, basis = nullspace(cols, own, (0, 0, 0), 1)
+        n, basis, _ = nullspace(cols, own, (0, 0, 0), 1)
         print('one sector: nullity', n, 'total s', round(time.time() - t0, 1), check(basis, (0, 0, 0), 1))
         sys.exit()
     print('equivariance check', check_equivariance(), flush=True)
@@ -226,10 +229,13 @@ if __name__ == '__main__':
         results = {}
         sectors = [((0, 0, 0), 1)] if free else [(k, l) for k in itertools.product((0, 1), repeat=3) for l in (1, -1)]
         for kappa, lam in sectors:
-            n, basis = nullspace(cols, own, kappa, lam)
+            n, basis, fc = nullspace(cols, own, kappa, lam)
             total += n
-            assert n <= 50
-            results[(kappa, lam)] = (n, basis)
+            assert free or n <= 50
+            results[(kappa, lam)] = (n, basis, fc)
+            if not free and kappa == (0, 0, 0) and lam == 1:
+                for b in basis:
+                    print('    vec', [(''.join(f'{c}{"" if d == (0,0,0) else d} ' for c, d in UNK[u]).strip(), w) for u, w in sorted(b.items())])
             if basis and not free:
                 print('    sector_map check', check(basis, kappa, lam), flush=True)
             sup = [sorted({len(UNK[u]) for u in b}) for b in basis[:8]]
@@ -239,6 +245,8 @@ if __name__ == '__main__':
                 q = {u: 1 for u in range(48)}
                 assert any(all(b.get(u, 0) == b.get(0, 0) for u in range(48)) for b in basis) or n > 1, 'Q missing'
         print('  total nullity', total, flush=True)
+        if free:
+            continue
         orbits = [[(0, 0, 0)]] if free else [[(0, 0, 0)], [(1, 1, 1)], [(1, 0, 0), (0, 1, 0), (0, 0, 1)],
                                              [(1, 1, 0), (1, 0, 1), (0, 1, 1)]]
         for orb in orbits:

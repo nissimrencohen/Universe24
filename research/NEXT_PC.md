@@ -1,3 +1,13 @@
+# PC queue (unified plan, 2026-12-22)
+
+1. D1 conserved census: **done** (`qca/PREREG_LOCAL_census.md`): vector account exists, per-diagonal and kinematic only.
+2. D4 operational delay map, probe independence. Next.
+3. D3 localized structures + inverse Anderson near flat coins (cap 40 CPU-h).
+4. G1 transport exponents (D1 found invariants, so it is allowed).
+
+---
+Old cost table (superseded):
+
 # Next PC item (2026-12-22)
 
 Score = P x value / (CPU-h/10 + tokens/100k). All numbers are estimates.
