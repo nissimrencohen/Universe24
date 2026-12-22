@@ -1359,6 +1359,12 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - The near–far cross term supplies the other ~43 % and is not derived. Empirically L = C − a/Δ, a = 0.1736.
 - Retrospective on N162/N163/N165. Predictions for N168 are registered (PREREG N170). No physics row is closed.
 
+## F98 — N168 (J1 − wall, gap 0.02 → 0.0175): certified; wall exponent 2.051 ("drifting toward 2", graded)
+- Series of span-effective exponents 2.124 / 2.095 / 2.081 / 2.051. The modal "steady" predictions failed; the point
+  predictions held within their ranges.
+- N170's four registered predictions for this endpoint were met (q = 0.0903, ratio to q/Δ² 1.76, level off by 8e−4).
+  The level test does not separate the constant-a law from a plain k = 2 reference. e49 pending.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

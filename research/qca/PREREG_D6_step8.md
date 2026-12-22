@@ -10162,3 +10162,16 @@ Nearest row: "Maxwell light, Lorentz invariance and physical momentum: Unestabli
 third-order deviation from a linear cone (c3/c) of one Universe24-Q cone, not of the installed law.
 The wall result bears on it in one direction only: on this family and path the deviation can be driven to grow
 about as a/Δ, so the family has shown no uniform bound on it as the gap floor falls. It does not close the row.
+
+## N168 result and N170 scores (endpoint `…devcm168t460`, n8 sha cc970b31…b5ea): certified (pg 5.4e−7), maxdc 1.45e−4
+- Face: both wall gaps and all four J0 gaps active; E5/2|T1[J0] stays released; T1[J2]|E1/2 has λ 5e−8. H168a met
+  (λ 127.94 / 129.02, span 0.0352).
+- H168b: **k_W,eff = 2.0507, bin "drifting toward 2" (< 2.06), graded** (0.009 from the edge). Nominal 2.040;
+  per gap 2.041 / 2.039. Both point predictions are inside their ranges (mine 2.072 ± 0.035, reviewer 2.075 ± 0.035);
+  the modal "steady" call of both failed.
+- H168c: Δ = −0.031, inside the no-reading zone. H168d: k_Σ = 1.967 ("≈ f^−2", predictions met). k_J0 1.18.
+- L at c0 = −4.544522 (both L predictions met). Two-ended check: ΔL −0.6130 inside [power-law −0.6125,
+  trapezoid −0.6179], no flag. lambda_c 2.992. e49 to follow.
+- N170: H170a met (u_E 6e−30; 1.0e−4). H170b met (q 0.090325). H170c met (1.762). H170d met (predicted −4.545285,
+  off by 7.6e−4). H170d does not discriminate: the plain k = 2 reference (−4.5455) is about as close.
+  The ratio λ_W/(q/Δ²) keeps rising (1.73, 1.74, 1.76, 1.76) as Δ falls, so the underived share is not yet shrinking.
