@@ -1,0 +1,14 @@
+# Next PC item (2026-12-22)
+
+Score = P x value / (CPU-h/10 + tokens/100k). All numbers are estimates.
+
+| Item | CPU-h | tokens | P(meaningful) | value 1-5 | score |
+|---|---|---|---|---|---|
+| C3 long-time internal (cell-position) entanglement over the coin family | 2 | 40k | 0.6 | 1 | **1.00** |
+| IDEAS_TOP5 #1: l=3 / l=4 dispersion extraction (mostly done: F52/F53) | 0.5 | 30k | 0.2 | 1 | 0.57 |
+| C2b inverse Anderson near flat coins (disorder delocalises) | 20 | 80k | 0.5 | 3 | 0.54 |
+| C2 Anderson transition, generic covariant coins | 100 | 100k | 0.35 | 3 | 0.10 |
+| P1c perp / another P1 variant | 2000+ | 50k | 0.1 | 3 | 0.00 |
+
+Pick: C3 (top score). After timing: bar already met by seed 0, run cut to 500 coins (see prereg). Caveat: it wins because it is cheap, not because it can find new physics
+(known style of result). C2b is the best value-3 item if a higher-value run is wanted.
