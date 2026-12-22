@@ -10192,3 +10192,9 @@ At the cap the last completed rung is reported as a bound, unscored.
 - **H169c:** λ_W/(q/Δ²) in [1.755, 1.80]; above 1.80 or below 1.755 fails. q in [0.0900, 0.0915];
   |Δ·T_diag + q| < 1e−3·q; u_E weight < 1e−20.
 - **H169d:** wall persists with all four J0 gaps active (P 0.85); certified (P 0.70).
+
+## N164 polishing result (`…devcm164p2`, 800 accepted rows including the pre-restart segment; maxit, max|c − c₀| 1.87e−5)
+- pg 2.81e−6 (still marginal, not certified); σ_min 0.00975; λ_c −2.816; dev_corr basis dev −0.2621572.
+- Span S − 4g: 200 → end +6.40e−6, last 200 rows +2.19e−6 (descriptive; same as the first run: below ±1e−5).
+- **H164b re-scored: indeterminate, unchanged.** T1[J0]|A1 is 1.19e−4 above the floor (released needs > 2e−4);
+  J0-side multipliers ≈ 0, J2 group λ 1.987 each, T1|E 0.195. H164 stays as scored. Both modal H164b calls met.

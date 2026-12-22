@@ -1365,6 +1365,8 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 - N170's four registered predictions for this endpoint were met (q = 0.0903, ratio to q/Δ² 1.76, level off by 8e−4).
   The level test does not separate the constant-a law from a plain k = 2 reference. e49 passed (as did N161's).
 
+## F98 — N164 polishing: still marginal and indeterminate (pg 2.8e−6); span quasi-static over 800 more rows (+6.4e−6)
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
