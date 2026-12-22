@@ -20,3 +20,20 @@ T=300 was too short: tau not reached, so the first run is **neither** by the bar
 The first run looks diffusive (same D at all three k), so the change is disclosed as result-informed.
 Change only T: p=0.2: 700, p=0.5: 3000, p=0.8: 22000. Bar, seed and method are unchanged.
 Estimated 17 min for the longest job; hard cap 35 min.
+
+## Result
+| p | tau (m=1,2,4) | z |
+|---|---|---|
+| 0.2 | 482, 119, 30 | 1.996 |
+| 0.5 | 2352, 643, 157 | 1.953 |
+| 0.8 | 11680, 3283, 955 | 1.806 |
+Gate off: z=0.998. By the written bar: DIFFUSIVE at all three p.
+
+**Review (one reviewer), which narrows the claim.**
+- Diffusion is supported for p=0.2 and p=0.5 only. L dependence at p=0.2 was not tested.
+- p=0.8 is **not established**: at fixed k=0.393, D depends on box size (L=32 .0059, checked again by me; L=64 .0047;
+  L=96 .0042, reviewer) and the decay is not a clean exponential. The cause is unknown.
+- d is really two separately conserved densities (two sets of 12 pairs); D1 already counted these invariants.
+- Holds (reviewer): d conserved, b free, product state invariant, no axis artifact, amplitude 0.04 gives the same D.
+- One seed in the main runs (reviewer: a second seed at p=0.2 gave z=2.05).
+- No PHYSICS.md row is closed or changed.

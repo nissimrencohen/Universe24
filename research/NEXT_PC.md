@@ -10,7 +10,7 @@ Next by score (P x value / (CPU-h/10 + tokens/100k), estimates):
 | G1b transport of the doubly-occupied charge d in filled backgrounds | 0.1 | 30k | 0.7 | 2 | **4.5** |
 | D4 p=0.7 | 0.1 | 15k | 0.9 | 0.3 | 1.7 |
 | C2b inverse Anderson (other law) | 20 | 80k | 0.5 | 3 | 0.54 |
-Pick G1b. It can find a transport law; it cannot by itself close a PHYSICS.md row.
+G1b: **done**: diffusion of d at p=0.2, 0.5; p=0.8 size-dependent, not established. No row closed.
 
 ---
 Old cost table (superseded):
