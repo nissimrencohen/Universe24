@@ -10156,3 +10156,9 @@ Tool `experiments/k2/wall_env.py` (splits T2 and c2 of cone J1 by partner cluste
 
 **Limits.** A property of the pinned cone-J1 third-order objective on this face, on one descent path. Not a derived
 law of the lattice model, and it closes no row of docs/PHYSICS.md.
+
+### N170 addendum: relation to docs/PHYSICS.md (added after registration; predictions unchanged)
+Nearest row: "Maxwell light, Lorentz invariance and physical momentum: Unestablished". The N170 quantity is the
+third-order deviation from a linear cone (c3/c) of one Universe24-Q cone, not of the installed law.
+The wall result bears on it in one direction only: on this family and path the deviation can be driven to grow
+about as a/Δ, so the family has shown no uniform bound on it as the gap floor falls. It does not close the row.
