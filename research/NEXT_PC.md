@@ -34,3 +34,8 @@ Score = P x value / (CPU-h/10 + tokens/100k). All numbers are estimates.
 
 Pick: C3 (top score). After timing: bar already met by seed 0, run cut to 500 coins (see prereg). Caveat: it wins because it is cheap, not because it can find new physics
 (known style of result). C2b is the best value-3 item if a higher-value run is wanted.
+
+## Row-closing items only (2026-12-23)
+D1b range-2 momentum census: done, FAIL (`qca/PREREG_LOCAL_census2.md`). Degree-5 viscosity: side result (other law).
+Degree 3 at 14/16 bits: open, does not bear on a row of the current rule.
+No other PC item has a realistic chance to close a PHYSICS.md row.
