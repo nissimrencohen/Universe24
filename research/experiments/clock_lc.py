@@ -40,7 +40,7 @@ def starts(T):
 if __name__ == '__main__':
     T = int(sys.argv[1]); tally = collections.Counter(); hist = collections.Counter(); last = {}; t0 = time.time()
     for tau, D1, D2, s in starts(T):
-        r, h = follow(D1, D2, s); tally[r] += 1; hist[h] += 1; last[h] = max(last.get(h, 0), tau)
+        r, h = follow(D2, D1, s); tally[r] += 1; hist[h] += 1; last[h] = max(last.get(h, 0), tau)
         if r == 'cycle': print('CYCLE', tau, D1, D2, s, h); break
         if time.time()-t0 > 360: print('TIME CAP at tau', tau); break
     print('taumax', T, dict(tally), 'holds', dict(sorted(hist.items())), 'largest tau', dict(sorted(last.items())), f'{time.time()-t0:.0f}s')

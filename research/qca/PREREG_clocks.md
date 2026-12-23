@@ -67,3 +67,19 @@ The single s could bounce between pairs D1 and D2. Same event follower, holds co
 Start: hold (D1, s), then D2 placed where it makes s's next hold after tau <= 3000 ticks. Outcome: cycle / escape /
 open (200 holds). Bounded search, not a proof. Prediction P(cycle) = 0.15. Stop: found: check with model.sector_map;
 none: record. Estimate 0.05 CPU-h, 15k tokens; cap 2x.
+
+### Light clock (5 carriers: two pairs + one single): none, tau <= 3000
+First launch void (implementation error: the follower held the pair that was not in the quartet). Fixed; matches the
+tick simulation on 1500 starts. 576,000 starts: all escape, no further hold. Prediction 0.15 resolved: none.
+
+## General claim (registered before the dense-state test; the argument below was found first and is disclosed)
+Class c = {g, g h^2} at node x, n = number occupied (0..2), u = [n >= 1], w = [n = 2].
+A quartet is two classes A, B. A hold needs (n_A, n_B) = (2,1) or (1,2); there u_A = u_B = 1, so keeping and rotating
+give the same u. h^2 is central, so the onsite turn maps classes to classes. **Claim C1: u evolves by free transport,
+for every state.** Two classes of one quartet have different velocities R_g(1,1,1). Hence:
+- **C2:** N_v = number of occupied classes with velocity v is conserved for each of the 8 v (degree-2 local account).
+- **C3:** no finite set of carriers on Z^3 stays bounded up to a translation while ever holding: bounded requires equal
+  velocity for all classes, and equal-velocity classes never share a quartet. No material cycle, for any N.
+- **C4:** w stays in place where both classes of its quartet have u = 1, and rides with its class otherwise. In the
+  filled background (u = 1 everywhere), w' = onsite turn of w: a point of w is localized, periodic and immobile.
+**Falsifier:** one state where the installed law's next u differs from free transport of u, or C4 fails.
