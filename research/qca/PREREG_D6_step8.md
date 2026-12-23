@@ -10242,3 +10242,9 @@ below −5.35. The −5.362 prediction is consistent with this and not tested. T
 - **Descriptive, unpolished endpoint:** λ̄₄ 205.9505 (predicted 205.95 ± 0.1); **k₄ 2.00276** (predicted 2.00274 ± 0.0002; |k₄ − 2| = 0.0028, k₄ < 2.0035); level at c₀ −5.6196 (predicted −5.620 ± 0.003). The δk estimate from pg/σ_min is 2.3e−5.
 - **E5/2|T1[J0]:** at floor + 1.0e−4 with λ 7.8e−7, still "touches". G3/2|G3/2 and E1/2|A2 λ ≈ 0.
 - **P(valid and at least marginal-certified) 0.65:** the event did not happen. e49 was not run (uncertified endpoint).
+
+## N172 — finish the N169 ladder (rungs −5.45, −5.55). Registered 2026-12-23 12:53Z
+No reviewer (review only before a significance claim). Launcher `k2/n172_ladder_frozen.sh` (sha f373a0c903f9f3c99520e93472f1a48c27aa7ce66bc6f57055aea4e2b6409b43): N169's, started
+fresh from the finished t535 rung; the partial t545 state is not used. **Cap 6 h wall**; at the cap the last completed
+rung is a bound and the item is unscored. **H169a–d copied unchanged** (scored as H172a–d). Not blind: it is already
+known that the level is at or below −5.35.
