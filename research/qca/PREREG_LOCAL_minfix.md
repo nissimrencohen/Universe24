@@ -17,3 +17,12 @@ rows removed gave 40 (the method can find moves).
 The first encoding used SVD (floating) conservation rows. On one 12-bit set it returned "infeasible", which is
 impossible (S = identity is feasible), so that run's numbers are discarded. Rows are now the exact integer rows.
 12 bits redone: 21/21 optimum 0 in 102 s. 14 and 16 bits are redone with a 15 min limit, **over the 60 min total cap**.
+
+## Result (local half)
+| Sets | Result |
+|---|---|
+| 12 bits (21 lift-closed sets holding label 0's pair) | 21/21: no degree-3 candidate moves b |
+| 14 bits (7 sets) | 4 none, 1 undecided, 2 not run |
+| all 16 bits | undecided (900 s limit) |
+Solver-based (HiGHS MILP, floating point), not an exact certificate. No candidate to test against the blocking theorem.
+The degree-3 question is **not settled**. Cloud: all sets up to 7 bits, none.
