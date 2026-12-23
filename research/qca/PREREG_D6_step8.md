@@ -10234,3 +10234,5 @@ below −5.35. The −5.362 prediction is consistent with this and not tested. T
 - **Predictions:** H167 "opening" modal for both, met. H167b: "indeterminate" was modal for both (released 0.35 each); both missed.
 
 **N171 status:** the first run `…171` voided (max|c − c₀| 3.4e−3 > 1e−3); the registered restart `…171r` started 01:36:44 UTC.
+
+**N171 interruption (container restart, 2026-12-23 ≈ 02:10 UTC; not a result).** The restart run `…171r` was killed after 98 accepted rows. Resumed 02:10:54 with `k2/n171_resume.sh` (sha 1c834dd6…e5f7) from its checkpoint, MAXIT 303 so the total stays ≈ 400. The first segment's log and checkpoint are saved as `….seg1.*`. The resume is under `timeout 9800`, which keeps the run inside the 8 h wall cap; if polishing does not fit, the unpolished endpoint is reported descriptively.
