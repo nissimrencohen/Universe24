@@ -28,3 +28,12 @@ could not certify. No remaining candidate touches an open docs/PHYSICS.md row; n
 
 Update 2026-12-23 (clocks): 3 carriers exhaustive none; 4-6 bounded none; plane route to a general proof fails.
 Momentum combined verdict: waiting for the PC's sizes 12-16 (not in the repository yet).
+
+## Row-closing items only (2026-12-23). score = P(meaningful) × value ÷ (CPU-h/10 + tokens/100k); estimates
+| item | PHYSICS.md row | CPU-h | tokens | P | value | score | state |
+|---|---|---|---|---|---|---|---|
+| Free u-field theorem: proof + Engine falsification + review | massive bodies; proper clocks; momentum | 0.05 | 40k | 0.85 | 5 | 10.5 | **picked**; test passed, review running |
+| Joint momentum verdict with the PC's sizes 12-16 | momentum | 0 | 5k | 0.5 | 2 | 20 | blocked: commit 8388627 not on the remote (checked once) |
+| Cycles localized on a filled background that also move | proper clocks | 0.2 | 40k | 0.25 | 4 | 2.3 | next |
+| Bell/Born: local deterministic reversible law cannot violate CHSH | quantum | 0 | 10k | 0.9 | 1 | 8.6 | textbook result; not run, listed only |
+| N = 5 three singles search | clocks | 0.1 | 15k | - | - | - | dropped: decided by the theorem if it survives review |
