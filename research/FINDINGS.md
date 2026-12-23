@@ -1375,6 +1375,9 @@ H166 "opening": J0 span +2.9e-5 over rows 200-800 and +1.01e-5 over the last 200
 ## F98 addendum (N167): J2 at gap 0.0149 opens and is released
 H167 "opening" (+1.19e-4 over rows 200-800); H167b "released" (uncertified, pg 7.6e-5; the dev_corr-over-last-100 condition not checkable from logs). Modal class predictions (indeterminate) missed. Opening was expected either way, so only weak information. Descriptive.
 
+## F98 addendum (N171): J0 face at gap 0.007, uncertified
+H171 unscored (pg 2.6e-5; polishing cut at the wall cap). Descriptively k4 = 2.00276 (predicted 2.00274 +- 0.0002), lambda 205.9505, level -5.6196: the exponent follows the drift above 2 rather than sitting at 2. Not certified.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

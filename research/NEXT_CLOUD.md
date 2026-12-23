@@ -18,3 +18,5 @@ The CPU-h and token figures are estimates from this session's earlier runs, not 
 - Next, when N168 is scored: score H170a-d, then e49 for N161 and N168, then J3 hold-out (#3), then N169, then J0 long step.
 - The hold-out should use J3 only if it is unused: J3 appears in N143-N150 fits, so pick a fit-free family before registering.
 - PHYSICS.md tie: only the Lorentz-invariance row, and only as a limitation on Universe24-Q (N170 addendum). D1 census is the PC's; not duplicated here.
+
+**Update 2026-12-23:** N166, N167 scored; N169, N171 unscored (wall caps). The cloud queue is empty. No PHYSICS.md row was closed; a new plan is needed before further runs.

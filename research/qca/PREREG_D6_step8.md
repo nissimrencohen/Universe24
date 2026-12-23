@@ -10236,3 +10236,9 @@ below −5.35. The −5.362 prediction is consistent with this and not tested. T
 **N171 status:** the first run `…171` voided (max|c − c₀| 3.4e−3 > 1e−3); the registered restart `…171r` started 01:36:44 UTC.
 
 **N171 interruption (container restart, 2026-12-23 ≈ 02:10 UTC; not a result).** The restart run `…171r` was killed after 98 accepted rows. Resumed 02:10:54 with `k2/n171_resume.sh` (sha 1c834dd6…e5f7) from its checkpoint, MAXIT 303 so the total stays ≈ 400. The first segment's log and checkpoint are saved as `….seg1.*`. The resume is under `timeout 9800`, which keeps the run inside the 8 h wall cap; if polishing does not fit, the unpolished endpoint is reported descriptively.
+
+## N171 result (restart `n36_0+_G0007_devcm171r`, maxit, valid: max|c − c₀| 6.9e−5 across both segments; n8 sha 5d91eb19…a62175): uncertified (pg 2.6e−5). **H171 unscored**; all three numbers fall inside the registered bands, descriptively.
+- **Runs:** first run void (max|c − c₀| 3.4e−3). The restart was interrupted by the container restart and resumed (above). Polishing `…171rp` was cut by the wall cap at 390 of ≈ 400 rows and wrote no endpoint file; it was not resumed.
+- **Descriptive, unpolished endpoint:** λ̄₄ 205.9505 (predicted 205.95 ± 0.1); **k₄ 2.00276** (predicted 2.00274 ± 0.0002; |k₄ − 2| = 0.0028, k₄ < 2.0035); level at c₀ −5.6196 (predicted −5.620 ± 0.003). The δk estimate from pg/σ_min is 2.3e−5.
+- **E5/2|T1[J0]:** at floor + 1.0e−4 with λ 7.8e−7, still "touches". G3/2|G3/2 and E1/2|A2 λ ≈ 0.
+- **P(valid and at least marginal-certified) 0.65:** the event did not happen. e49 was not run (uncertified endpoint).
