@@ -20,3 +20,5 @@ The CPU-h and token figures are estimates from this session's earlier runs, not 
 - PHYSICS.md tie: only the Lorentz-invariance row, and only as a limitation on Universe24-Q (N170 addendum). D1 census is the PC's; not duplicated here.
 
 **Update 2026-12-23:** N166, N167 scored; N169, N171 unscored (wall caps). The cloud queue is empty. No PHYSICS.md row was closed; a new plan is needed before further runs.
+
+Momentum search (2026-12-23): not found within cap, juntas ≤7 bits, not a proof (qca/PREREG_momentum.md).

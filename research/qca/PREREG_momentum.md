@@ -22,3 +22,10 @@ No change to the degree bound, the symmetry contract or the momentum definition 
 
 ## Prediction
 P(a real-exchange degree-3 S exists) = 0.25. A one-off 4-bit controlled swap is degree 3 and conserves N and P; the doubt is whether its covariant images can coexist.
+
+## Result (2026-12-23): not found within cap
+- Quartet class: no momentum-conserving hold set gives scattering (derivation above; experiments/momentum_quartet_check.py: 48 roots, 3360 word pairs, 0 violations).
+- F_S class: linear conditions leave a 520-dimensional nullspace (697 monomials). No covariant family of bit-disjoint 4-bit controlled swaps exists.
+- Boolean search over S − identity (label 0) depending on at most V input bits, 0 in V: all V up to 7 done, 0 bijective solutions with real exchange. Size 8 was cut by the 5400 s internal cap.
+- NOT a proof: a degree-3 function may depend on up to about 10-12 bits. Stopped by the cap rule.
+- Prediction P(exists)=0.25: unresolved, nothing found.
