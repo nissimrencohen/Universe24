@@ -10249,3 +10249,16 @@ fresh from the finished t535 rung; the partial t545 state is not used. **Cap 6 h
 rung is a bound and the item is unscored. **H169a–d copied unchanged** (scored as H172a–d). Not blind: it is already
 known that the level is at or below −5.35.
 N172 implementation error: first launch exited at once (launcher rewrite had wrong start file and log path; no run). Fixed, sha 6af34d4f62cc8502ba82dd28a1c6c36f485dcf5dad37b101bfc094c67d71fb71.
+
+## N172 result (endpoint `…devcm172t545_14`, rung −5.45 trust-region-collapsed = scored floor rung, 25 min): max|c − c₀| 2.8e−4, valid; **pg 4.1e−6, marginal, not certified**
+- Δ = 0.03020, L at c0 = dev − λ_c(c − c0) = −5.3542, λ_W = 174.32 (173.63 / 175.02), q = 0.09102, λ_c 4.565.
+- **H172a met:** −5.3615 predicted at this Δ, off by +0.0073 (band ±0.012).
+- **H172b FAILED:** k_W,eff = 1.992 (registered 2.035 ± 0.03). "Drifting toward 2" (< 2.06) is met.
+- **H172c:** λ_W/(q/Δ²) = 1.747, **FAILED** (band [1.755, 1.80]); q in range; |Δ·T_diag + q| = 7e−6 < 1e−3·q.
+- **H172d:** wall persists (both wall gaps and four J0 gaps active; span at the 0.030201 edge, within rounding). **Certified: FAILED.**
+- The failures are on a marginal point; N173 checks them. The ratio series 1.73, 1.74, 1.76, 1.76, 1.747 turned down for the first time.
+
+## N173 — polish N172's endpoint. Registered 2026-12-23 13:20Z, no reviewer
+`ckpt_run.py 1 +`, GAP 0.015, C0 0.11176961, start `n8_n36_1+_G0015_devcm172t545_14.json`, DTARGET −5.45, suffix `_G0015_devcm172t545p`,
+MAXIT 400, cap 2 h wall. Predictions: certified (pg < 1e−6) 0.5; if certified, k_W,eff in 1.992 ± 0.01 (0.75) and ratio
+< 1.755 (0.7). Uncertified: the N172 misses stay provisional.
