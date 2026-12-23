@@ -10266,3 +10266,6 @@ MAXIT 400, cap 2 h wall. Predictions: certified (pg < 1e−6) 0.5; if certified,
 ## N173 result: trust region collapsed after 3 steps; **not certified** (pg 4.8e−6; max|c − c₀| 2.7e−4, valid)
 Δ, q, λ_W and λ_c agree with N172 to about 5 digits. The certification prediction (0.5) failed; the two conditional
 predictions are not scored. The N172 misses (H172b, H172c) stay provisional.
+
+**N172 standing (coordinator note, 2026-12-23): recorded as a preregistered FAIL, provisional** (H172b, H172c missed
+on an uncertified point). No further polishing runs: they cannot change a docs/PHYSICS.md row.

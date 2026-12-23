@@ -40,3 +40,15 @@ Stop: if such a sequence exists, the route fails; record and stop (20k tokens).
 ### Result: the route fails
 On the plane, 32 frame states are reachable without facing +x, 8 of them facing -x, so an entering carrier can leave
 (k2 check: experiments/plane_route.py; it ignores the other carriers each hold needs). Existence stays undecided.
+
+## N = 4, exact event test (registered before running)
+**Derived first (not a prediction):** a held triple holds two slots at one node, channels g and g h^2. h^2 is central, so
+under both free and held turns the two keep the same node and differ by h^2 forever: a permanent pair D. Two pairs make
+quartets of 4, never 3. So a 4-carrier material cycle is D plus two singles c, d, and each hold is D with one single.
+**Test:** start from hold (D, c); D runs free for tau ticks; place d in a free slot of D's quartet (hold 2), then follow
+exactly (event driven: between holds motion is free, and the next meeting is solved, not cut off by an idle limit).
+All tau <= 3000. Outcome per start: cycle, escape (no meeting ever), or open after 200 holds.
+**Scope:** complete for orbits with some hold gap tau <= 3000 before the single changes; larger gaps are not covered.
+Also check that escape patterns stop depending on tau (largest tau giving more than the typical number of holds).
+**Prediction:** P(a 4-carrier cycle is found) = 0.15. **Stop:** cycle found: verify with model.sector_map; none: record.
+Estimate 0.1 CPU-h, 20k tokens; cap 2x. Rows: "proper clocks", "massive bodies". A negative narrows them, closes neither.
