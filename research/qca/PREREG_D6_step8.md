@@ -10223,3 +10223,14 @@ below −5.35. The −5.362 prediction is consistent with this and not tested. T
   - T1[J0]|A1 is 0.0152523: 2.5e−4 above the floor (the released-branch signature, > 2e−4), 1.5e−4 above the pin buffer. E1/2|T2 0.0166349. A1|G3/2 and G3/2|E1/2 multipliers ≈ 0. J2 group λ 2.0037 each; T1|E 0.195.
 - **Secondaries:** S at row 200 1.926e−3. Late rate +5.0e−8 per row (first run), +7.3e−8 (polishing); divided by median trust radius +0.0065 and +0.0047 (N160 −0.0065, N164 +0.0051, N159 +0.007). The S-line's −1.9e−7 per row is refuted in sign. dev_corr −0.2624132 (N159 −0.2624153, N155 −0.2624233); unconverged, descriptive. The E1/2|T2 trajectory per 100 rows (amendment 4) was not extracted.
 - **Predictions:** H166: reviewer's modal "opening" (0.45) met; mine was a tie after revision (opening 0.40, flat 0.40), original "opening" 0.45. H166b: indeterminate modal for both, met.
+
+## N167 result (first run `n36_2+_G0149_devcm167b`, 800 rows counted across the resume, then polishing `…167bp`, 800 rows, both maxit; max|c − c₀| 1.74e−5, valid; scored endpoint `n8_n36_2+_G0149_devcm167bp_14.json`, sha a40f3bd0…7806): **H167 "opening". H167b: "released" (uncertified, pg 7.6e−5).**
+- **H167 (S − 4g, log rows):** row 200 2.48017e−3 → end 2.59911e−3 = **+1.19e−4**; last 200 **+4.3e−5**. Without the rows after the resume: +1.09e−4 and +4.2e−5. Polishing also opens (+2.2e−4; +1.24e−4).
+- **H167b:** T1[J0]|A1 0.0154507, +4.5e−4 above the pin buffer (> 2e−4). A1|G3/2 and G3/2|E1/2 lie 7e−6 and 1.9e−5 from the buffer (limit 2e−5), multipliers ≈ 0. E1/2|T2 0.0170938. S − 4g stays above 8e−4; end − 100 earlier +6.0e−5. J2 group λ 2.0375 each, T1|E 0.195.
+  - **Not checked as registered:** "dev_corr decreasing over the last 100 rows" (dev is not logged per row). Over the whole polishing dev fell by 2.2e−6.
+- **Secondaries:** S at row 200 2.48e−3; ΔS/Δpath over the last 200 rows +0.0062 (first run), +0.0089 (polishing). dev −0.2630893, dev_corr −0.2630404.
+  - Post hoc, descriptive: moved to 0.015 with Σλ × 1e−4 this is ≈ −0.262410, next to N166 (−0.262413) and N159 (−0.262415), and the same two J0 gaps are open as in N159.
+- **Joint N166/N167 matrix:** both open, so release at or below 0.015 from S ≳ 1.9e−3 on both paths. Per amendment 1, N167's opening was expected under both readings (only closing was informative).
+- **Predictions:** H167 "opening" modal for both, met. H167b: "indeterminate" was modal for both (released 0.35 each); both missed.
+
+**N171 status:** the first run `…171` voided (max|c − c₀| 3.4e−3 > 1e−3); the registered restart `…171r` started 01:36:44 UTC.
