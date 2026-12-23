@@ -25,3 +25,6 @@ Momentum search (2026-12-23): not found within cap, juntas ≤7 bits, not a proo
 
 Update 2026-12-23 (later): N172 scored on a marginal point (H172a met; H172b, H172c failed, provisional); N173 polishing
 could not certify. No remaining candidate touches an open docs/PHYSICS.md row; no further run started.
+
+Update 2026-12-23 (clocks): 3 carriers exhaustive none; 4-6 bounded none; plane route to a general proof fails.
+Momentum combined verdict: waiting for the PC's sizes 12-16 (not in the repository yet).

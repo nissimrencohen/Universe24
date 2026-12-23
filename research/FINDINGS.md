@@ -1381,6 +1381,9 @@ H171 unscored (pg 2.6e-5; polishing cut at the wall cap). Descriptively k4 = 2.0
 ## F98 addendum (momentum search): no real momentum exchange found in the smallest step-rule changes
 Research-only variants, not Universe24. Changing which quartet words are held cannot scatter while N and P are conserved (derived; 0 violations in 3360 word pairs). Replacing the edge map by O∘Tr∘S: no covariant disjoint swap family; no real-exchange S with S − identity depending on ≤7 bits. Size 8 cut by the cap, so not a nonexistence proof. See qca/PREREG_momentum.md.
 
+## F98 addendum (retained-cycle clocks): no material cycle found
+Installed law on Z^3. Fewer than 3 carriers are never held. 3 carriers: no cycle with a hold (exhaustive). 4-6 carriers: none in a bounded search. A single-plane argument for general nonexistence fails. The "proper clocks" row of PHYSICS.md stays Unestablished. See qca/PREREG_clocks.md.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.

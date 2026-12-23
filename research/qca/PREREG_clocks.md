@@ -24,3 +24,19 @@ P(Q1 finds a cycle) = 0.3. P(a cycle exists for some N <= 6) = 0.45.
 ## Stop rule
 Cap 1 CPU-h or 60k tokens. No cycle: record the result (Q1 exact, Q2 bounded) and stop. A positive result alone does
 not close the row: proper-time calibration is still required. The simulator is checked against `model.sector_map`.
+
+## Result (2026-12-23)
+- Q1 (exhaustive, proof by enumeration): **no 3-carrier material cycle**; all 192 held states escape.
+- Q2 (bounded, not a proof): no cycle in 589,248 (N=4), 1,075,028 (N=5, random, 600 s cap) and 873,276 (N=6, same) starts.
+  Escape is declared after 60 hold-free ticks.
+- Both predictions (0.3, 0.45) resolved as "nothing found". Stop rule applied. The PHYSICS.md row stays open.
+
+## Next item (registered before computing): can finite material cycles exist at all?
+Route: in a drift-free finite cycle, take the plane x = M of largest x ever occupied. No carrier there may face +x
+(its quartet has at most 2 occupied slots, so it would leave). If no sequence of held/free turns leads from entering
+that plane to facing -x while never facing +x, no drift-free finite cycle exists. Prediction: P(route proves it) = 0.15.
+Stop: if such a sequence exists, the route fails; record and stop (20k tokens).
+
+### Result: the route fails
+On the plane, 32 frame states are reachable without facing +x, 8 of them facing -x, so an entering carrier can leave
+(k2 check: experiments/plane_route.py; it ignores the other carriers each hold needs). Existence stays undecided.
