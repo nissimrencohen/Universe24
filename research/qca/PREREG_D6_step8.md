@@ -10262,3 +10262,7 @@ N172 implementation error: first launch exited at once (launcher rewrite had wro
 `ckpt_run.py 1 +`, GAP 0.015, C0 0.11176961, start `n8_n36_1+_G0015_devcm172t545_14.json`, DTARGET −5.45, suffix `_G0015_devcm172t545p`,
 MAXIT 400, cap 2 h wall. Predictions: certified (pg < 1e−6) 0.5; if certified, k_W,eff in 1.992 ± 0.01 (0.75) and ratio
 < 1.755 (0.7). Uncertified: the N172 misses stay provisional.
+
+## N173 result: trust region collapsed after 3 steps; **not certified** (pg 4.8e−6; max|c − c₀| 2.7e−4, valid)
+Δ, q, λ_W and λ_c agree with N172 to about 5 digits. The certification prediction (0.5) failed; the two conditional
+predictions are not scored. The N172 misses (H172b, H172c) stay provisional.
