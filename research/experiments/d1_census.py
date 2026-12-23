@@ -85,7 +85,7 @@ def columns(free):
     return cols, own
 
 
-def nullspace(cols, own, kappa, lam):
+def nullspace(cols, own, kappa, lam, cap=50):
     chi = lambda t: -1 if (kappa[0] * t[0] + kappa[1] * t[1] + kappa[2] * t[2]) & 1 else 1
     rows = {}
     for u, col in enumerate(cols):
@@ -109,13 +109,13 @@ def nullspace(cols, own, kappa, lam):
                 else: r.pop(k, None)
     free_cols = [u for u in range(len(UNK)) if u not in piv]
     basis = []
-    for f in free_cols[:50]:
+    for f in free_cols[:cap]:
         x = {f: 1}
         for p in sorted(piv):
             s = -sum(v * x.get(k, 0) for k, v in piv[p].items() if k != p) % PRIME
             if s: x[p] = s
         basis.append({k: (v if v < PRIME // 2 else v - PRIME) for k, v in x.items()})
-    return len(free_cols), basis, free_cols[:50]
+    return len(free_cols), basis, free_cols[:cap]
 
 
 def linear(L):
