@@ -12,7 +12,8 @@ Next by score (P x value / (CPU-h/10 + tokens/100k), estimates):
 | C2b inverse Anderson (other law) | 20 | 80k | 0.5 | 3 | 0.54 |
 G1b: **done**: diffusion of d at p=0.2, 0.5; p=0.8 size-dependent, not established. No row closed.
 Blocking theorem: **done, reviewed** (`qca/THEOREM_LOCAL_blocking.md`). D4 p=0.7: done (FAIL unchanged).
-Next: C2b (inverse Anderson, other law; cannot close a PHYSICS.md row of this law).
+C2b: premise check only (`qca/NOTE_C2b_flatcoins.md`): the tested flat coins have finite blocks, so no inverse Anderson there.
+Approved queue is used up. Left and not started: C2 generic-coin Anderson (about 100 CPU-h, over the approved cap, score 0.10).
 
 ---
 Old cost table (superseded):
