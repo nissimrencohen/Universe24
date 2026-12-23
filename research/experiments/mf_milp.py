@@ -23,8 +23,8 @@ def solve(V, limit, C=None):
     pts = np.array([[(w >> i) & 1 for i in range(n)] for w in range(N)])
     E = np.stack([pts[:, [pos[v] for v in J.monos[c]]].prod(1) if J.monos[c] else np.ones(N) for c in cols], 1)
     Cv = C[:, cols]; Cv = Cv[np.any(Cv, 1)]
-    u, sv, vt = np.linalg.svd(Cv, full_matrices=False)
-    Cv = vt[sv > 1e-9 * sv[0]]                               # full-rank conservation equalities
+    Cv = np.unique(Cv, axis=0)                               # exact integer rows (SVD rows gave a false 'infeasible')
+    assert np.array_equal(Cv, np.rint(Cv))
     w0 = pts[:, pos[0]].astype(float)
     empty = (pts[:, pos[0]] == 0) & (pts[:, pos[Zb[0]]] == 0)
     res = milp(-E[empty].sum(0), integrality=np.ones(len(cols)), bounds=Bounds(-20, 20),
@@ -45,7 +45,7 @@ if __name__ == '__main__':
     size, limit, cap = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])
     first = [p for p in PAIRS if 0 in p][0]
     rest = [p for p in PAIRS if p != first]
-    out = HERE / f'milp_{size}.jsonl'
+    out = HERE / f'milp_int_{size}.jsonl'
     t0, tally = time.time(), {}
     for combo in itertools.combinations(rest, size // 2 - 1):
         if time.time() - t0 > cap:

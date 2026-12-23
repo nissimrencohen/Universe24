@@ -12,3 +12,8 @@ Not solved in time -> undecided, not a negative.
 **Cap.** Estimate 30 min for the 16-bit solve; hard cap 60 min in total.
 **Already seen before writing this:** sizes 8, 10, 12 (first set) gave optimum 0 while timing; control with momentum
 rows removed gave 40 (the method can find moves).
+
+## Amendment (during the run)
+The first encoding used SVD (floating) conservation rows. On one 12-bit set it returned "infeasible", which is
+impossible (S = identity is feasible), so that run's numbers are discarded. Rows are now the exact integer rows.
+12 bits redone: 21/21 optimum 0 in 102 s. 14 and 16 bits are redone with a 15 min limit, **over the 60 min total cap**.
