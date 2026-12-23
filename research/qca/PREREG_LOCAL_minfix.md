@@ -1,0 +1,14 @@
+# Prereg (local half): minimal momentum-exchange fix, larger variable sets (2026-12-23)
+
+Class and contract: exactly `origin/research/audit:research/qca/PREREG_momentum.md` (0e87dac). Cloud: junta sizes 4-6 done
+(0 real exchange), running 7-9. Local half: D0 depending on **more than 9** of the 16 bits.
+
+**Method.** Unknowns: integer ANF coefficients of D0 (degree <= 3). Constraints: cloud's N and P rows; w0 + D0 in {0,1}.
+Objective (HiGHS MILP): number of words where an empty (site, direction) class gets a bit. For a bijective S this is
+zero iff S never changes b on any word, so zero optimum = no candidate moves b in that class of D0.
+Sizes: lift-closed sets of 12 and 14 bits, then all 16 bits (the whole prereg class).
+**Verdicts.** optimum 0 -> proven none; solution -> check bijective, inverse degree, covariance, P, and whether b stays free.
+Not solved in time -> undecided, not a negative.
+**Cap.** Estimate 30 min for the 16-bit solve; hard cap 60 min in total.
+**Already seen before writing this:** sizes 8, 10, 12 (first set) gave optimum 0 while timing; control with momentum
+rows removed gave 40 (the method can find moves).
