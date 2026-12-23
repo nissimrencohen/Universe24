@@ -37,3 +37,6 @@ Momentum combined verdict: waiting for the PC's sizes 12-16 (not in the reposito
 | Cycles localized on a filled background that also move | proper clocks | 0.2 | 40k | 0.25 | 4 | 2.3 | next |
 | Bell/Born: local deterministic reversible law cannot violate CHSH | quantum | 0 | 10k | 0.9 | 1 | 8.6 | textbook result; not run, listed only |
 | N = 5 three singles search | clocks | 0.1 | 15k | - | - | - | dropped: decided by the theorem if it survives review |
+
+Result: the u-field theorem survived review (sound with limits). No run started after it: the moving w-point item is
+one-body motion in a free background (P of changing a row estimated 0.1), and the momentum verdict waits for the PC.

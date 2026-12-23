@@ -83,3 +83,12 @@ for every state.** Two classes of one quartet have different velocities R_g(1,1,
 - **C4:** w stays in place where both classes of its quartet have u = 1, and rides with its class otherwise. In the
   filled background (u = 1 everywhere), w' = onsite turn of w: a point of w is localized, periodic and immobile.
 **Falsifier:** one state where the installed law's next u differs from free transport of u, or C4 fails.
+
+### Result of the general claim: C1-C4 hold (one independent reviewer: sound with limits)
+Installed Engine: 20 dense runs, 2,400 steps, C1/C2 exact; C4 in 20 filled-background runs. The reviewer re-derived the
+channel map from single-carrier Engine runs: 0 failures in 2,800 random states (C1) and 600 (general C4 rule).
+**Limits:** C3 is for finitely many carriers on an empty Z^3 (not tori, not infinite backgrounds; a filled background has
+localized periodic w points). C2 counts occupied classes, not carriers; nothing exchanges it, so it is not physical
+momentum or stress-energy. **All three PHYSICS.md rows stay Unestablished**; clocks and massive bodies are narrowed.
+General C4 rule: each w stays iff its partner class is occupied, else rides; w never affects u or another w.
+Corollary for node load: with U(x) = occupied classes (free transport), U(x) <= Q(x) <= 2 U(x) for every state.

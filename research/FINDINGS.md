@@ -1384,6 +1384,9 @@ Research-only variants, not Universe24. Changing which quartet words are held ca
 ## F98 addendum (retained-cycle clocks): no material cycle found
 Installed law on Z^3. Fewer than 3 carriers are never held. 3 carriers: no cycle with a hold (exhaustive). 4-6 carriers: none in a bounded search. A single-plane argument for general nonexistence fails. The "proper clocks" row of PHYSICS.md stays Unestablished. See qca/PREREG_clocks.md.
 
+## F98 addendum (free u field): "at least one of {g, g h^2}" moves by free transport in every state
+Installed law. Proof, Engine test and independent review (qca/PREREG_clocks.md). Consequences: (a) no finite set of carriers on an empty Z^3 both stays bounded and ever holds, so no vacuum material cycle or bound interacting body, for any N; (b) 8 exact degree-2 counts N_v, not physical momentum; (c) U(x) <= Q(x) <= 2U(x), with U from free transport; the occupied-node set is that of free transport (proves F4 in general). PHYSICS.md rows stay Unestablished (narrowed for clocks and massive bodies). Not shown: infinite backgrounds, tori, other notions of clock or body.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
