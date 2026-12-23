@@ -35,7 +35,7 @@ def modes(x):
 if __name__ == '__main__':
     p, identity = float(sys.argv[1]), bool(int(sys.argv[2]))
     table = np.arange(256) if identity else T
-    x = init(p, np.random.default_rng(11))
+    x = init(p, np.random.default_rng(int(sys.argv[3]) if len(sys.argv) > 3 else 11))
     hist, tau, t0 = [modes(x)], [None] * 3, time.time()
     for t in range(1, 3001):
         x = step(S(x, table), free=True)
@@ -49,5 +49,5 @@ if __name__ == '__main__':
     z = float(np.polyfit(np.log([L / (2 * np.pi * m) for _, _, m in MODES]), np.log(tau), 1)[0]) if all(tau) else None
     out = Path(__file__).resolve().parents[1] / 'runs' / 'shear'
     out.mkdir(parents=True, exist_ok=True)
-    (out / f'p{p}_i{int(identity)}.json').write_text(json.dumps(dict(tau=tau, z=z, hist=hist)))
+    (out / f'p{p}_i{int(identity)}{"_s" + sys.argv[3] if len(sys.argv) > 3 else ""}.json').write_text(json.dumps(dict(tau=tau, z=z, hist=hist)))
     print(f'p={p} identity={int(identity)} tau={[round(v, 1) if v else None for v in tau]} z={z and round(z, 3)} steps={len(hist) - 1} s={time.time() - t0:.0f}')
