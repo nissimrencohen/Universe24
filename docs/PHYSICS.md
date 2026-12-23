@@ -17,8 +17,8 @@ results from a different law cannot be combined as one physical universe.
 | Vacuum propagation | One graph edge per update, with a repeating three-axis path |
 | Maxwell light, Lorentz invariance and physical momentum | Unestablished; the natural coarse momentum proxy fails at a capacity collision |
 | Evolving common geometric length/metric | Unestablished; local holding is not a measured geometric edge length |
-| Massive bodies and ordinary/dark species | Unestablished; occupation and optical silence are not species identifiers |
-| Operational material proper clocks | Unestablished; retained cycles have no proper-time calibration |
+| Massive bodies and ordinary/dark species | Unestablished; occupation and optical silence are not species identifiers, and finitely many carriers in empty space form no bound interacting set |
+| Operational material proper clocks | Unestablished; retained cycles have no proper-time calibration, and finitely many carriers in empty space form no interacting cycle |
 | Einstein constraints and gravitational waves | Unestablished for this law |
 | Big Bang, cosmological expansion or bounces | Unestablished; the burst and halo are explicit initial data |
 | Monotonic structural complexity | Not a property of this finite reversible sector |
@@ -53,6 +53,25 @@ The fixed symbolic work schedule is identical at every node. Within this
 proved domain a,b remain 1 or 2 and carries remain in 1..5. Occupied capacity
 therefore does not imply growing integer arithmetic cost. A bit-length or
 queue-load measure is not automatically physical energy.
+
+## No bound interacting set in empty space
+
+Let h be the edge root, so h² is the central element. At each node group the
+channels into pairs {g, gh²} and let u be 1 when at least one channel of a pair
+is occupied. An edge quartet consists of two such pairs, one at each endpoint.
+It is held only when both are occupied, so holding and rotating give the same u.
+Hence u moves by free transport in every state. The two pairs of one quartet
+have different free velocities R_g(1,1,1).
+
+Consequently, on the infinite lattice with finitely many occupied slots and
+nothing else, no set of carriers both stays bounded up to translation and ever
+holds: staying bounded requires one common velocity, and pairs with a common
+velocity never share a quartet. This narrows the massive-body and proper-clock
+rows and closes neither. It says nothing about periodic finite lattices, where
+every orbit recurs, or about infinite occupied backgrounds. A filled background
+(u = 1 everywhere) does contain localized periodic doubled occupations, which do
+not move. The number of occupied pairs of each velocity is conserved, but
+nothing exchanges it, so it is not physical momentum or stress-energy.
 
 ## Light and the missing stress-energy account
 

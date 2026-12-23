@@ -29,3 +29,8 @@ P(a real-exchange degree-3 S exists) = 0.25. A one-off 4-bit controlled swap is 
 - Boolean search over S − identity (label 0) depending on at most V input bits, 0 in V: all V up to 7 done, 0 bijective solutions with real exchange. Size 8 was cut by the 5400 s internal cap.
 - NOT a proof: a degree-3 function may depend on up to about 10-12 bits. Stopped by the cap rule.
 - Prediction P(exists)=0.25: unresolved, nothing found.
+
+## Joint verdict with the PC half (2026-12-23, from research/local-census b0f44e7; PC files read, not re-run)
+No degree-3 real-exchange move found: cloud up to 7 bits, PC up to 12 bits; 14 and 16 bits undecided. So this is not a
+nonexistence proof. The PC reports a smallest one-end fix of degree 5 (another law, not Universe24), and D1b finds no
+interacting momentum up to range 2, degree 2. PHYSICS.md "Maxwell light, Lorentz invariance and physical momentum" stays Unestablished.
