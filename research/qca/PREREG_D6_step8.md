@@ -10248,3 +10248,4 @@ No reviewer (review only before a significance claim). Launcher `k2/n172_ladder_
 fresh from the finished t535 rung; the partial t545 state is not used. **Cap 6 h wall**; at the cap the last completed
 rung is a bound and the item is unscored. **H169a–d copied unchanged** (scored as H172a–d). Not blind: it is already
 known that the level is at or below −5.35.
+N172 implementation error: first launch exited at once (launcher rewrite had wrong start file and log path; no run). Fixed, sha 6af34d4f62cc8502ba82dd28a1c6c36f485dcf5dad37b101bfc094c67d71fb71.

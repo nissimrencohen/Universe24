@@ -3,9 +3,9 @@
 cd /home/user/Universe24/research/experiments || exit 1
 PY=../../.venv/bin/python
 OUT=../runs/E26_tnodes
-LOG=$OUT/n169_ladder.log
+LOG=$OUT/n172_ladder.log
 C0=0.11176961
-start=n8_n36_1+_G0015_devcm172t535_14.json
+start=n8_n36_1+_G0015_devcm169t535_14.json
 prevmag=5.35
 voids=0
 check() {  # $1 suffix -> prints "status maxdc"
