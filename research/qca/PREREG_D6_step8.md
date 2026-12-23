@@ -10213,3 +10213,13 @@ Scoring as N161 (four original face gaps; λ̄₄ = their mean; k₄ = ln(λ̄�
 ## N169 result: stopped at the 2 h wall cap during rung t545. **Unscored (H169a–d).**
 Rungs t470–t535 reached target (max|c − c₀| ≤ 3.9e−4, valid). Bound only: the floor-0.015 level at this pin is at or
 below −5.35. The −5.362 prediction is consistent with this and not tested. The partial t545 state is not restarted.
+
+## N166 result (first run `n36_2+_G015_devcm166`, 800 rows counted across the resume, then polishing `…166p`, 800 rows, both maxit; max|c − c₀| 1.90e−5, valid; scored endpoint `n8_n36_2+_G015_devcm166p_14.json`, sha 28a383d6…afef2): **H166 "opening" (by a margin of 1e−7). H166b: indeterminate.**
+- **H166 (S − 4g over log rows; end = row 800):** row 200 1.92576e−3 → end 1.95451e−3 = **+2.88e−5**; end − 200 rows earlier **+1.01e−5** (threshold +1e−5).
+  - The second window passes by about 2 rows of drift. Variants: with or without the duplicated resume row, +1.01e−5 to +1.03e−5. Cut at the last pre-restart row (758) it would be +8.5e−6, "flat or mixed".
+  - Registered reading, at that margin: release from low excess (S ≈ 1.9e−3); no barrier seen. Not a significance claim.
+  - Polishing also opens: 200 → end +4.3e−5, last 200 +1.47e−5.
+- **H166b:** lab3 pg 1.94e−5, so neither certified nor marginal. S − 4g ≥ 2.09e−3 over the last 50 rows, but end − 100 earlier is +7.4e−6 < 1e−5 (amendment 5), so not "released". **Indeterminate.**
+  - T1[J0]|A1 is 0.0152523: 2.5e−4 above the floor (the released-branch signature, > 2e−4), 1.5e−4 above the pin buffer. E1/2|T2 0.0166349. A1|G3/2 and G3/2|E1/2 multipliers ≈ 0. J2 group λ 2.0037 each; T1|E 0.195.
+- **Secondaries:** S at row 200 1.926e−3. Late rate +5.0e−8 per row (first run), +7.3e−8 (polishing); divided by median trust radius +0.0065 and +0.0047 (N160 −0.0065, N164 +0.0051, N159 +0.007). The S-line's −1.9e−7 per row is refuted in sign. dev_corr −0.2624132 (N159 −0.2624153, N155 −0.2624233); unconverged, descriptive. The E1/2|T2 trajectory per 100 rows (amendment 4) was not extracted.
+- **Predictions:** H166: reviewer's modal "opening" (0.45) met; mine was a tie after revision (opening 0.40, flat 0.40), original "opening" 0.45. H166b: indeterminate modal for both, met.

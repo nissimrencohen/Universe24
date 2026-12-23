@@ -1369,6 +1369,9 @@ closed-form U1 coins for every c ∈ (0, 1/3].** See `qca/DERIVATION_D6_step6.md
 
 ## F98 — N169 (J1 wall, floor 0.015): stopped at the 2 h cap; level ≤ −5.35, predictions unscored
 
+## F98 addendum (N166): J2 at gap 0.015 from low excess opens, barely
+H166 "opening": J0 span +2.9e-5 over rows 200-800 and +1.01e-5 over the last 200 (threshold 1e-5, a margin of 1e-7). H166b indeterminate (pg 1.9e-5). No barrier seen at S ~ 1.9e-3; descriptive, not certified, no significance claim.
+
 ## F97 — N56/N43/N51: the + ceiling and the U1-only plateau are not gap-floor effects
 - N56 (j = 1): with the falling-c route closed, the + run drives c onto the exact bound 1/3 (to 2e−8) and stops at
   dev 0.073, against +1/6 needed for axial nulling. F94 replicates on a second cluster.
