@@ -4,15 +4,15 @@ import clock_cycles as C
 F, E, H, coset, add = C.F, C.EVEN, C.HELD, C.coset, C.add
 h2 = C.M.TAB[C.M.EDGE_ROOT][C.M.EDGE_ROOT]
 assert all(C.M.TAB[t[g]][h2] == t[C.M.TAB[g][h2]] for t in (E, H) for g in range(48))
-def free3(p):   # states at offsets 0,1,2 and displacement per 3 ticks
+def free3(p):   # states at offsets 0..5 and displacement per 6 ticks (the channel returns after 6)
     x, g = p; out = []
-    for _ in range(3): out.append((x, g)); x, g = add(x, F[g]), E[g]
+    for _ in range(6): out.append((x, g)); x, g = add(x, F[g]), E[g]
     assert g == p[1]
     return out, tuple(x[i]-p[0][i] for i in range(3))
 def meet(D, m):
     """smallest s >= 0 with D and single m in one quartet under free motion, else None."""
     a, va = free3(D); b, vb = free3(m); best = None
-    for r in range(3):
+    for r in range(6):
         (x, g), (y, f) = a[r], b[r]
         if coset(g) != coset(f): continue
         u = tuple(vb[i]-va[i] for i in range(3))
@@ -23,11 +23,11 @@ def meet(D, m):
             else:
                 i = next(i for i in range(3) if u[i]); k = d[i]//u[i] if d[i] % u[i] == 0 else None
                 if k is not None and (k < 0 or any(k*u[j] != d[j] for j in range(3))): k = None
-            if k is not None and (best is None or 3*k+r < best): best = 3*k+r
+            if k is not None and (best is None or 6*k+r < best): best = 6*k+r
     return best
 def jump(p, s):
-    a, v = free3(p); x, g = a[s % 3]
-    return (tuple(x[i]+v[i]*(s//3) for i in range(3)), g)
+    a, v = free3(p); x, g = a[s % 6]
+    return (tuple(x[i]+v[i]*(s//6) for i in range(3)), g)
 def held(p): return (p[0], H[p[1]])
 def rel(S):
     D, c, d = S; z = D[0]

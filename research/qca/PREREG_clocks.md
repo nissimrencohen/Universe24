@@ -52,3 +52,18 @@ All tau <= 3000. Outcome per start: cycle, escape (no meeting ever), or open aft
 Also check that escape patterns stop depending on tau (largest tau giving more than the typical number of holds).
 **Prediction:** P(a 4-carrier cycle is found) = 0.15. **Stop:** cycle found: verify with model.sector_map; none: record.
 Estimate 0.1 CPU-h, 20k tokens; cap 2x. Rows: "proper clocks", "massive bodies". A negative narrows them, closes neither.
+
+### Result: no 4-carrier material cycle exists (proof for every tau)
+- Lemma (192 held states): after a hold, the pair and that single never share a quartet again (free motion, solved exactly).
+- After holds (D,c) then (D,d), the meeting condition D-c is linear in (m, k), tau = r + 6m: **no integer solution in any of
+  the 2304 classes** (7680 conditions; experiments/clock4_all_tau.py).
+- So any 4-carrier configuration on Z^3 has **at most 2 holds in its whole history**; with 3 carriers, at most 1. No
+  material cycle with N <= 4. Independent bounded run: 1,152,000 starts (tau <= 3000), all escape after the second hold;
+  the follower matches tick-by-tick simulation on 1500 starts. Solver control: 3000 planted solutions, 0 missed.
+- Prediction 0.15 resolved: none. Narrows the "proper clocks" and "massive bodies" rows for N <= 4; closes neither.
+
+## N = 5 with two pairs and one single (registered before running): a "light clock"
+The single s could bounce between pairs D1 and D2. Same event follower, holds counted when a quartet has exactly 3.
+Start: hold (D1, s), then D2 placed where it makes s's next hold after tau <= 3000 ticks. Outcome: cycle / escape /
+open (200 holds). Bounded search, not a proof. Prediction P(cycle) = 0.15. Stop: found: check with model.sector_map;
+none: record. Estimate 0.05 CPU-h, 15k tokens; cap 2x.
