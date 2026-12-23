@@ -11,6 +11,8 @@ Next by score (P x value / (CPU-h/10 + tokens/100k), estimates):
 | D4 p=0.7 | 0.1 | 15k | 0.9 | 0.3 | 1.7 |
 | C2b inverse Anderson (other law) | 20 | 80k | 0.5 | 3 | 0.54 |
 G1b: **done**: diffusion of d at p=0.2, 0.5; p=0.8 size-dependent, not established. No row closed.
+Blocking theorem: **done, reviewed** (`qca/THEOREM_LOCAL_blocking.md`). D4 p=0.7: done (FAIL unchanged).
+Next: C2b (inverse Anderson, other law; cannot close a PHYSICS.md row of this law).
 
 ---
 Old cost table (superseded):

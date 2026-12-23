@@ -39,3 +39,6 @@ ever delayed by any medium. Interaction lives only in the second unit of a pair,
   empty vacuum, not for excitations of a filled background.
 - D4 asymmetry: A used b (zero by theorem), B raw bits. A on raw bits gave 0.0 / -1.5 / -5.0 at p = .1/.3/.5 (reviewer,
   8 samples each); B's delay is a centroid of a scattered cloud. The FAIL (probe dependence) stands.
+
+## p = 0.7 (run 2026-12-23, after the FAIL; does not change it)
+100 samples: probe A delay 0.0000 +- 0; probe B 11.64 +- 0.09 of t=12, median cloud 5 sites.
