@@ -23,3 +23,8 @@ L=48: z in [0.85, 1.15]. Time L=48 first; hard cap 2x the scaled estimate.
 # Amendment to PREREG_LOCAL_minfix: 14 bits
 The 3 open 14-bit sets (2 not run, 1 undecided), one process each, limit 3600 s each, no retry.
 16 bits is not rerun: 900 s gave not even a feasible point, so there is no estimate of when it would end.
+
+## Amendment (before any result beyond N=2)
+First control run: toy BOUND 0/12. Cause: a bug (a lone particle was labelled escaped before it could return).
+Fixed. The "same velocity pair" control was also mis-specified: a pair that can never meet is labelled escape,
+which is correct, so it is dropped as a control. N=2 is rerun after the fix.

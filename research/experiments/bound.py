@@ -87,8 +87,8 @@ def classify(ps, table, tmax=600):
         acted |= a
         if canon(cur) == start:
             return ('BOUND' if acted else 'periodic_free'), t
-        if not any(can_meet(p, q) for p, q in itertools.combinations(cur, 2)):
-            return ('escape' if len(cur) > 1 else 'single'), t
+        if len(cur) > 1 and not any(can_meet(p, q) for p, q in itertools.combinations(cur, 2)):
+            return 'escape', t
     return 'undecided', tmax
 
 
