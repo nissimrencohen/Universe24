@@ -81,3 +81,16 @@ split test, array replay (0 mismatches), 10^5 ticks. All fail sturdiness: pertur
 
 **Before the class runs.** M keeps the sum of 3-step velocity labels; C keeps the number per side of the edge; W keeps
 the number in each quartet. Same domain, same test. Predictions for a linked mover: M 0.4, C 0.1, W 0.2.
+
+## Result: which constraint kills the mover (N=3, same domain; review pending)
+| class | S keeps | linked bound sets | exhaustive? |
+|---|---|---|---|
+| A | number only | 7 (6 moving) | 1,364 starts have open branches |
+| C | number on each side of the edge (S never moves a carrier, only its channel) | 7 (7 moving) | 1,364 open |
+| W | number in each quartet | none found | no: 1,328 starts have "spread" branches |
+| M | sum of 3-step velocity labels | none | yes for this domain: 0 open, 0 unfinished |
+| B | hop sums at all 3 phases | none | yes |
+The C movers also fail sturdiness (perturbations 7%, collisions 37-49%).
+**Reading.** Keeping momentum kills it (M, B). Moving carriers between quartets is needed in what was searched (W, not
+proved). Moving carriers across the edge is not needed (C). Reversibility and covariance are part of every class.
+Predictions: M 0.4 (none), C 0.1 (found), W 0.2 (none found).
