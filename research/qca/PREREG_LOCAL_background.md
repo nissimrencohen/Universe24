@@ -27,3 +27,6 @@ Prediction PASS: 0.2.
 
 **N=4,5,6, registered before running.** Same bar. Per set 40 random starts per N: a quartet pair plus others within 1
 step. Cap 30 min. Prediction PASS: 0.1 (low).
+
+## Result, N=4, 5, 6: FAIL (random starts)
+N=4: 30 linked bound sets, N=5, 6: none; no composite hit. **The composite line is closed.**
