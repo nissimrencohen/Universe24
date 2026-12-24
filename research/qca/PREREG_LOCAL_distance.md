@@ -1,0 +1,28 @@
+# Smallest gate change with two-way interaction. Registered 2026-12-25, before the full runs (PC session)
+**Claim of work.** PC: edge gates by distance from the installed law. Cloud G3 (quartet gates x onsite turns) is not repeated.
+**Why not the quartet.** THEOREM_LOCAL_oneway.md (review pending): no covariant number-keeping 4-slot gate has two-way
+interaction at any turn q. So the gate must act on more slots; the edge (16 slots) is the next size.
+
+**Variant laws, NOT Universe24.** Tick = S on every edge word, then the free step. S = U o tau, U = installed gate.
+tau is a number-keeping covariant bijection of edge words; lone carriers unchanged. Kept: reversibility, locality (one
+edge), the 48-element covariance, number, the lattice, channels, onsite turn. Given up: momentum in general (reported
+per hit). **Distance** = number of word orbits where S differs from U. 1 = tau acts inside one orbit; 2 = two such
+changes, or a swap of two orbits.
+
+**Two-way interaction:** no proper part of the set evolves inside the whole as it does alone (a part that does is a
+source that nothing acts back on). **Hit:** linked (edgegate prereg 2), unequal velocity labels at some tick, returns up
+to translation, two-way. Moving if the drift is non-zero.
+**Domain.** All 10,324 starts with 3 carriers (pair on one edge, third within 1 step); all gates of distance <= D,
+generated on demand, exact for these starts (branches that end open are counted). D = 1, then D = 2.
+**Scattering** at distance 1 or 2 is expected from the construction and is not counted as a result by itself.
+**Stop / next.** Hit: array replay, then prereg 2 robustness (perturbations and collisions, >= 50% to count as sturdy)
+and linked mover. No hit at D <= 2: soups with 4-12 carriers over the distance-1 and weight-2 distance-2 gates.
+**Predictions.** Two-way bound 3-set at D <= 2: 0.2. Moving: 0.08. Sturdy: 0.02.
+**Controls.** Stepper with U equals `model.sector_map`; the known class-A edge mover passes linked and two-way.
+**Cap.** Time 33 starts first; wall cap 2x the estimate, 11 processes.
+
+**Amendment, after the control and the 33-start timing, before the full runs.** The control shows the known class-A edge
+mover (edgegate) is linked, two-way and differs from the installed gate on only **2** orbits. So a D = 2 hit is expected:
+it is the positive control of the search, and the D <= 2 predictions above are void for it. Open: whether D = 1 has any hit
+(0.1), whether D = 2 has a different mover family (0.2), whether any hit is sturdy (0.03).
+Estimates: D = 1 1,106 s, D = 2 1,220 s (both include start-up).
