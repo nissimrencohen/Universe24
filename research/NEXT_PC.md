@@ -56,3 +56,6 @@ Update (node rules, not reviewed beyond N=2 with 3-step momentum):
 
 Edge gates (PREREG_LOCAL_edgegate.md): CLOSED. One fragile 3-carrier mover (pair + follower, speed 1/3) in a rule without
 momentum; none if momentum is kept (N<=3); pairs alone only comove. Not Universe24; no PHYSICS.md row moves.
+
+**THEOREM_LOCAL_dlinear.md (reviewed):** in the installed law no two things interact both ways (u free, d carried by a
+u-only permutation). Do not search this law for interaction-bound bodies again. PHYSICS.md edit is for research/audit.

@@ -1,4 +1,4 @@
-# Extra bits never interact with each other (capacity-scatter48). PC session, 2026-12-24. Review pending
+# Extra bits never interact with each other (capacity-scatter48). PC session, 2026-12-24. Reviewed (one subagent): holds, narrower wording
 **Scope.** `model.sector_map` on prepared Boolean states, any L >= 3 and the infinite lattice. Not arbitrary Engine
 (a,b,r) states, not other rules.
 **Setup.** Central pair {g, zg}: u = OR, d = AND of the two bits. A quartet is two pairs, p at one end and p' at the
@@ -22,4 +22,5 @@ moves freely with its d. These are all cases. QED
 composite. Nothing here about waves, probabilities, or other rules (changed gates can couple d to d).
 ## Check
 `experiments/dlinear_check.py`: 1,800 updates of random states (L = 3,4,5, density 0.05-0.95): formula mismatch 0,
-union mismatch 0.
+union mismatch 0. Reviewer's independent test: 0 mismatches, 120 states each at L = 3,4,5,6; one Engine step =
+sector_map on prepared states (L = 3, 6 steps).
