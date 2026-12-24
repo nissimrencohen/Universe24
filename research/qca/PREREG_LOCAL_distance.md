@@ -36,3 +36,8 @@ counts are triangular. A bound hit with unequal velocity labels cannot have free
 lazy injective chains (closed on words never met), exact for every D; parts run alone in the two-way test branch too.
 Positive control of the new search: from the old mover's start, D = 3 finds 14 two-way hits (12 moving).
 D = 1 and 2 are rerun with it. Predictions: D = 3 finds the old family (certain); D = 4 a different family: 0.3.
+
+**Post hoc widening (registered before it runs, after the radius-1 results).** The third carrier within 1 step misses a
+structure whose third is far while the pair meets. Rerun D = 2 with radius 4 and D = 3 with radius 3 (caps 2 h each).
+Radius-1 results: D = 1, 2 no hit; D = 3 and unlimited the same two movers. Prediction: D <= 2 stays empty: 0.85; a new
+mover family at D = 3, radius 3: 0.2.

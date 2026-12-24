@@ -88,6 +88,21 @@ def search(config, D, limit=10**7):
     return n, hits, True, kinds
 
 
+def three(r):
+    """as edge.three, but the third carrier within r steps of the pair's site."""
+    seen = set()
+    for w in E.reps(2):
+        pair = E.place(w)
+        for off in itertools.product(range(-r, r + 1), repeat=3):
+            for g in range(48):
+                if (*off, g) in pair:
+                    continue
+                ps = pair + [(*off, g)]
+                key = tuple(N.canon(ps))
+                if key not in seen:
+                    seen.add(key); yield ps
+
+
 def work(job):
     D, c = job
     return (c, *search(c, D))
@@ -145,12 +160,13 @@ if __name__ == '__main__':
         control()
         sys.exit()
     D = int(sys.argv[2])
-    cs = list(E.three())
+    R = int(sys.argv[4]) if len(sys.argv) > 4 else 1
+    cs = list(E.three() if R == 1 else three(R))
     if mode == 'sample':
         cs = cs[::len(cs) // 33][:33]
     cap = float(sys.argv[3]) if len(sys.argv) > 3 else 3600
     tot, done_n, hits, moving, unfinished, branches = collections.Counter(), 0, 0, 0, 0, 0
-    with Pool(11) as pool, open(OUT / f'{mode}_D{D}.jsonl', 'w') as f:
+    with Pool(11) as pool, open(OUT / f'{mode}_D{D}_R{R}.jsonl', 'w') as f:
         for c, n, found, done, kinds in pool.imap_unordered(work, [(D, c) for c in cs], chunksize=1):
             done_n += 1; branches += n; unfinished += not done; tot.update(kinds)
             for h in found:
@@ -162,6 +178,6 @@ if __name__ == '__main__':
                 print('stopped at time cap', flush=True)
                 break
     el = time.time() - t0
-    print(f'{mode} D={D} starts={done_n}/{len(cs)} branches={branches} twoway_hits={hits} moving={moving} '
+    print(f'{mode} D={D} R={R} starts={done_n}/{len(cs)} branches={branches} twoway_hits={hits} moving={moving} '
           f'unfinished={unfinished} kinds={dict(tot)} s={el:.0f}' +
-          (f' full_est_s={el / done_n * 10324:.0f}' if mode == 'sample' else ''), flush=True)
+          (f' full_est_s={el / done_n * len(cs):.0f}' if mode == 'sample' else ''), flush=True)
