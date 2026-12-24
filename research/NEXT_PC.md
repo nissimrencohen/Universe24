@@ -52,4 +52,4 @@ No other PC item has a realistic chance to close a PHYSICS.md row.
 Update (node rules, not reviewed beyond N=2 with 3-step momentum):
 - The 5 bound pairs found with 3-step momentum: a reviewer says binding is trivial by construction and that momentum
   does not set the real motion of the pair. Treat as "a different law has bound pairs", not as a PHYSICS.md result.
-- With phase momentum (centre of mass moves as free): N=2 FAIL (exact), N=3 none, N=4 none so far, 16 starts open.
+- With phase momentum (centre of mass moves as free): N=2 FAIL (exact), N=3 and N=4 also none (all starts finished; "spread" label not exact).

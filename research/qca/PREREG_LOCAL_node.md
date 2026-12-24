@@ -68,3 +68,6 @@ start reached). So N=4 is **undecided**, not FAIL.
 Amendment before the next run: finish only these 16 starts, same rules, branch limit 10^7 per start, wall cap 7,200 s.
 Same bar: any BOUND or "undecided" leaf is reported; 0 hits and 0 unfinished = FAIL. Starts not finished at the cap are
 reported as unfinished.
+
+N=4 finishing run: all 16 open starts finished (760,592 branches, at most 47,666 per start), 0 hits.
+**N=4 one node: FAIL** (0 bound, 0 unfinished). "spread" leaves are not an exact proof of separation. Not reviewed.
