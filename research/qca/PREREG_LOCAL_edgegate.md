@@ -63,3 +63,13 @@ the next tick). The 336 words with unequal labels never meet again (600 ticks). 
 not, a pair that stays linked is always a same-velocity pair. A mover with unequal velocities needs 3 or more carriers.
 Positive control: the linked test accepts real interacting pairs ('comoving_moving', 16 cases) and rejects the old
 spectator hit. A hand-built bound set with unequal labels does not exist yet (the fact above rules out 2 carriers).
+
+## First full class-A run: BUG, results invalid as a whole (found by the array replay)
+The class-A list of images included words on other edges. Then carriers leave their edge and the rule is not reversible.
+7 of the 9 hits use such words (rejected). Hits 2 and 4 keep every carrier on its edge. The B "none" results still hold
+(their search covered a superset of the valid rules and found nothing). The N=2 "equal labels" results hold likewise.
+Fix: images keep the axis of their word. Class A is rerun in full.
+
+Hits 2 and 4 (valid; drift (0,0,4) per 12 ticks, speed 1/3): periodic for 10^5 ticks; no split; array replay with
+d4_delay.step(free=True): 0 mismatches; free carriers separate. **Sturdiness: fails the bar.** Perturbations stay: 11/153
+(7%). Collisions, mover left: 130/300 and 144/300 (one carrier), 113/300 and 130/300 (two) — all under 50%.

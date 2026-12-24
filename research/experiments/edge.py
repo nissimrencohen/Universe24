@@ -82,6 +82,42 @@ def update(ps, T):
     return out, acted
 
 
+def step_linked(ps, lab, T):
+    """one tick; carriers whose word S changes get one common group label."""
+    cells = {}
+    for i, (x, y, z, g) in enumerate(ps):
+        low = LOW[g]
+        cells.setdefault((x + low[0], y + low[1], z + low[2], AXIS[g]), []).append(i)
+    out, newlab, merge = [], [], []
+    for (x, y, z, _), ids in cells.items():
+        gs = sorted(ps[i][3] for i in ids)
+        by = {ps[i][3]: lab[i] for i in ids}
+        v = gs
+        if len(gs) > 1:
+            v = list(N.slots(T[word(gs)]))
+        if v != gs:
+            joined = {by[g] for g in gs}
+            merge.append(joined)
+            first = min(joined)
+            by = {g: first for g in v}
+        for g in v:
+            h, o = FREE[g]
+            low = LOW[g]
+            out.append((x - low[0] + o[0], y - low[1] + o[1], z - low[2] + o[2], h))
+            newlab.append(by[g])
+    for joined in merge:
+        first = min(joined)
+        newlab = [first if a in joined else a for a in newlab]
+    return out, newlab
+
+
+def linked(ps, T, period):
+    cur, lab = ps, list(range(len(ps)))
+    for _ in range(2 * period):
+        cur, lab = step_linked(cur, lab, T)
+    return len(set(lab)) == 1
+
+
 def free_forever(ps, T):
     groups = []
     for p in ps:
@@ -91,7 +127,7 @@ def free_forever(ps, T):
 
 
 def classify(ps, T, tmax=300):
-    start, cur, acted, unequal = N.canon(ps), ps, False, False
+    start, cur, acted, unequal, start_ps = N.canon(ps), ps, False, False, ps
     m0 = min(p[:3] for p in ps)
     for t in range(1, tmax + 1):
         cur, a = update(cur, T)
@@ -101,6 +137,8 @@ def classify(ps, T, tmax=300):
             if not acted:
                 return 'periodic_free', t, None
             drift = tuple(i - j for i, j in zip(min(p[:3] for p in cur), m0))
+            if not linked(start_ps, T, t):
+                return 'parts', t, drift
             return ('BOUND' if unequal else 'comoving'), t, drift
         if len(cur) > 1 and not any(can_meet(p, q) for p, q in itertools.combinations(cur, 2)):
             return 'escape', t, None
@@ -138,10 +176,10 @@ def targets(w, cls):
             else:
                 parts.append([part])
         return [word(sum(choice, [])) for choice in itertools.product(*parts)]
-    n = len(gs)
+    n, axis = len(gs), AXIS[gs[0]]                        # S acts inside the edge: images keep the axis
     if cls == 'B':
-        return same(n, tuple(map(sum, zip(*(KEY[g] for g in gs)))))
-    return [word(c) for e in EDGE for c in itertools.combinations(e, n)]
+        return [t for t in same(n, tuple(map(sum, zip(*(KEY[g] for g in gs))))) if AXIS[next(N.slots(t))] == axis]
+    return [word(c) for c in itertools.combinations(EDGE[axis], n)]
 
 
 CACHE = {}
