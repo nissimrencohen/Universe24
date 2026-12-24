@@ -26,3 +26,7 @@ impossible (S = identity is feasible), so that run's numbers are discarded. Rows
 | all 16 bits | undecided (900 s limit) |
 Solver-based (HiGHS MILP, floating point), not an exact certificate. No candidate to test against the blocking theorem.
 The degree-3 question is **not settled**. Cloud: all sets up to 7 bits, none.
+
+## Amendment result (2026-12-24)
+The 3 open 14-bit sets: all optimum 0 (111-199 s). So all 7 lift-closed 14-bit sets holding label 0's pair have no
+degree-3 candidate that moves b. 16 bits stays undecided. Degree 3 is **not settled**. Solver-based, not exact.

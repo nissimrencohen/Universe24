@@ -79,6 +79,15 @@ def canon(ps):
     return sorted((x - m[0], y - m[1], z - m[2], g) for x, y, z, g in ps)
 
 
+def free_forever(ps, table):
+    """S never acts again: meeting groups are each periodic without action, and groups can never meet each other."""
+    groups = []
+    for p in ps:
+        hit = [g for g in groups if any(can_meet(p, q) for q in g)]
+        groups = [g for g in groups if g not in hit] + [[p] + [q for g in hit for q in g]]
+    return len(groups) > 1 and all(len(g) == 1 or classify(g, table)[0] == 'periodic_free' for g in groups)
+
+
 def classify(ps, table, tmax=600):
     start, acted = canon(ps), False
     cur = ps
@@ -89,7 +98,7 @@ def classify(ps, table, tmax=600):
             return ('BOUND' if acted else 'periodic_free'), t
         if len(cur) > 1 and not any(can_meet(p, q) for p, q in itertools.combinations(cur, 2)):
             return 'escape', t
-    return 'undecided', tmax
+    return ('free_forever' if free_forever(cur, table) else 'undecided'), tmax
 
 
 def particles(e, w, at=(0, 0, 0)):

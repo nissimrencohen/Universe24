@@ -39,3 +39,8 @@ Pick: C3 (top score). After timing: bar already met by seed 0, run cut to 500 co
 D1b range-2 momentum census: done, FAIL (`qca/PREREG_LOCAL_census2.md`). Degree-5 viscosity: side result (other law).
 Degree 3 at 14/16 bits: open, does not bear on a row of the current rule.
 No other PC item has a realistic chance to close a PHYSICS.md row.
+
+## Status 2026-12-24
+- Degree-5 variant, bound sets (N <= 4): FAIL, none (PREREG_LOCAL_bound.md).
+- Degree-5 variant, shear at L = 48, 96: bar met, not reviewed; viscosity value not clean at p=0.2.
+- Degree-3 momentum: all 14-bit sets none; 16 bits undecided.
