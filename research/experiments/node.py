@@ -123,7 +123,8 @@ def update(ps, T):
     out = []
     for (x, y, z), w in cells.items():
         v = T[w]
-        acted |= v != w and w & (w - 1) != 0
+        if w & (w - 1):
+            acted |= v != sum(T[1 << g] for g in slots(w))
         for g in slots(v):
             h, o = FREE[g]
             out.append((x + o[0], y + o[1], z + o[2], h))
@@ -144,12 +145,13 @@ def free_forever(ps, T):
 
 
 def classify(ps, T, tmax=300):
-    start, cur, acted = canon(ps), ps, False
+    start, cur, acted, unequal = canon(ps), ps, False, False
     for t in range(1, tmax + 1):
         cur, a = update(cur, T)
         acted |= a
+        unequal |= len({MOM[p[3]] for p in cur}) > 1
         if canon(cur) == start:
-            return ('BOUND' if acted else 'periodic_free'), t
+            return (('BOUND' if unequal else 'comoving') if acted else 'periodic_free'), t
         if len(cur) > 1 and not any(can_meet(p, q) for p, q in itertools.combinations(cur, 2)):
             return 'escape', t
     return ('free_forever' if free_forever(cur, T) else 'undecided'), tmax

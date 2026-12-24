@@ -13,3 +13,11 @@ orbit, then pair + third slot at |x_i| <= 1 if the sample says it fits in 1 h.
 the array stepper.
 **Prediction:** P(pass, N<=3) = 0.55. **Cap:** 1 h total; 20,000 branches per start, else reported unfinished.
 A pass is a candidate rule for bound states, not a PHYSICS.md row, and needs a reviewer before any claim.
+
+## Amendment (after the first run; post hoc, stricter)
+First run: controls pass; N=2 8 hits (5 starts unfinished), N=3 one node 360 hits; N=3 wide skipped (est. over cap).
+Two weaknesses of the BOUND test: (1) a multi-slot word mapped exactly as its slots move alone counted as
+interaction; (2) slots that all have the same velocity stay together without any binding. Now **interaction** means
+S(w) differs from the union of the lone-slot images, and a hit is **BINDING** only if at some moment of the period
+the slots do not all have the same three-step displacement (so free motion would separate them forever).
+Only BINDING hits count. Each is replayed by separate code (node_verify.py) with S completed to a full table.
