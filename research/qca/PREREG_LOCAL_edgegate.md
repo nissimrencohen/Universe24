@@ -36,3 +36,23 @@ velocity labels. My prediction (0.95) was wrong.
 (2,-2,2), largest gap 2 over 600 ticks; with S = identity the gap is 401. 24 words chosen; covariant, number kept, injective.
 **Reading.** In this variant law (not Universe24) a whole-edge gate allows a moving 3-carrier bound set. The 4-slot
 quartet gates had none in G1 (N<=3, bounded). The rule was chosen to make it, and it does not keep momentum.
+
+## RETRACTION (2026-12-24): the 3-carrier "bound mover" of 5e7c726 is not bound
+The third carrier never shares an edge with the pair. "Pair alone" plus "third carrier with no rule" equals the whole
+system on 600 of 600 ticks. It is a same-place pair steered by S, with a free carrier flying beside it. My BOUND test
+did not ask that the carriers are linked by interactions, so a parallel spectator passed (and gave the "unequal labels").
+The same hit was my only positive control, so the class A search has no positive control yet. The B and A N=2 "none"
+results are unaffected: a stricter test cannot add hits.
+
+**Prereg 2 (before the next runs). What counts as a mover.**
+1. Linked: over 2 periods, interactions (S(w) != w on a shared edge) join **all** carriers into one group.
+2. No split of the carriers into two parts that evolve alone reproduces the whole.
+3. Returns up to translation with non-zero drift (this repeats forever, exactly; a long run is only a code check).
+4. Speed: |dx|+|dy|+|dz| per period. A lone carrier has 1 per tick, the maximum. "Below light cone" means < 1.
+5. Perturbations (one carrier moved by one step or given another channel; rule completed with S = identity wherever
+   that stays reversible): counts as sturdy if >= 50% stay within span 10 for 10^4 ticks.
+6. Collisions (one or two free carriers aimed at it): sturdy if in >= 50% a linked set with the same period remains.
+**Search.** Class A, N=3, full domain (10,324 starts, branch limit 200,000, wall cap 27,000 s). Then, only if a
+genuine mover exists, the classes that keep more of Universe24: M (3-step velocity-label sum kept), C (number per side
+kept), W (number per quartet kept). Reversibility and covariance are part of every class; dropping them only adds rules.
+**Predictions.** A genuine 3-carrier bound set: 0.4. A genuine mover with speed < 1: 0.15.
