@@ -1,4 +1,4 @@
-// G3 soup search: law = q*32+gate (qca/PREREG_gates.md). usage: soup_q first stride seconds_per_law [pass] | 0 1 0 check
+// G3 soup search: law = q*32+gate (qca/PREREG_gates.md). usage: soup_q first stride seconds_per_law [pass [small]] | 0 1 0 check
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
@@ -40,7 +40,7 @@ int main(int argc, char** argv) {
         int law, n, T; while (scanf("%d %d %d", &law, &n, &T) == 3) { set_law(law); S a(n), b; for (auto& p : a) if (scanf("%d %d %d %d", &p.x, &p.y, &p.z, &p.c) != 4) return 1;
             for (int t = 0; t < T; t++) { step(a, b); a.swap(b); } std::sort(a.begin(), a.end()); for (auto& p : a) printf("%d %d %d %d ", p.x, p.y, p.z, p.c); printf("\n"); }
         return 0; }
-    int pass = argc > 4 ? atoi(argv[4]) : 0;
+    int pass = argc > 4 ? atoi(argv[4]) : 0; bool small = argc > 5 && argv[5][0] == 's';   // G4
     S a, b, s0, s1, g0, cur, nxt; int m0[3], m1[3];
     for (int law = first; law < 48 * 32; law += stride) {
         set_law(law); std::mt19937_64 rng(1000003ull * law + pass);
@@ -48,11 +48,12 @@ int main(int argc, char** argv) {
         int t1 = MUL[POW[0][1]][INV[Q]], v[3] = {0, 0, 0}, c = 0, order = 0;   // lone carrier: drift over one channel period
         do { for (int k = 0; k < 3; k++) v[k] += FR[c][k]; c = MUL[c][t1]; order++; } while (c != 0);
         int at_rest = !v[0] && !v[1] && !v[2];
+        if (small && !at_rest) continue;
         auto t0 = std::chrono::steady_clock::now();
         while (std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() < secs) {
-            int N = 4 + rng() % 21, L = 2 + rng() % 2; a.clear();
+            int N = small ? 3 + rng() % 6 : 4 + rng() % 21, L = 2 + rng() % 2; a.clear();
             while ((int)a.size() < N) { P p{int(rng() % L), int(rng() % L), int(rng() % L), int(rng() % 48)}; if (std::find(a.begin(), a.end(), p) == a.end()) a.push_back(p); }
-            for (int t = 0; t < 600; t++) { step(a, b); a.swap(b); }
+            for (int t = 0, pre = small ? 40 * (rng() % 2) : 600; t < pre; t++) { step(a, b); a.swap(b); }
             soups++;
             std::vector<int> lab(a.size(), -1); int nl = 0;
             for (size_t i = 0; i < a.size(); i++) if (lab[i] < 0) {
@@ -63,7 +64,7 @@ int main(int argc, char** argv) {
             }
             for (int l = 0; l < nl; l++) {
                 g0.clear(); for (size_t i = 0; i < a.size(); i++) if (lab[i] == l) g0.push_back(a[i]);
-                if (g0.size() < 2 || g0.size() > 12) continue;
+                if (g0.size() < 2 || g0.size() > (small ? 24u : 12u)) continue;
                 groups++; norm(g0, s0, m0); cur = g0; int acted = 0;
                 for (int t = 1; t <= 1200; t++) {
                     acted |= step(cur, nxt); cur.swap(nxt); norm(cur, s1, m1);

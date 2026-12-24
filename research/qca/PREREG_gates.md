@@ -49,3 +49,16 @@ For some q a lone carrier closes a loop (zero velocity); a moving bound structur
 **Predictions.** P(some law has a moving interacting hit) = 0.6. P(such a hit on a q whose lone carrier is at rest) = 0.4.
 **Stop.** Moving hits: verify independently with gates.step, then report and register stage 2 (which laws; period against
 drift; collisions). No hit: longer passes under a new registration.
+
+## G3 result (2026-12-24): no moving hit
+All 1,536 laws, 20 s each (one container restart after 140 laws; resumed). 99.5 million soups, 272 million groups.
+Moving hits 0. Resting interacting hits: 480 of the 512 laws whose lone carrier is at rest (1.04 million), 13 of the
+1,024 others (15). All 975 printed hits reproduced with gates.step (experiments/soup_q_hits.py); 4-12 carriers.
+Control: installed turn q = 5 has none, as the theorem requires. Predictions: moving 0.6, not met; moving on an
+at-rest q 0.4, not met. Weak spot: in at-rest laws carriers do not spread, so most clusters exceeded 12 and were dropped.
+
+## G4: small sparse clusters in the at-rest laws. Registered 2026-12-24, before running
+The 512 laws (16 q x 32 gates) with a resting lone carrier. Start: 3..8 carriers in a box of side 2..3, pre-run 0 or 40
+ticks, group cap 24, same hit rule and period cap. 15 s per law, about 35 min on 4 cores.
+**Prediction:** P(a moving hit) = 0.2. **Stop:** moving hit: verify with gates.step, report. None: stop enlarging this
+class by soups; next step is an obstruction proof or a larger quartet, chosen on the scorecard.
