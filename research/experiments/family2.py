@@ -35,26 +35,33 @@ class Table(dict):
         raise Need(w)
 
 
+ONE_BIT = next(r for r in M.reps if bin(r).count('1') == 1)
+
+
 def search(config, momentum=True, limit=20000):
     """-> (branches, found: None | (kind, period, partial table), finished)"""
-    stack, n = [(Table({0: 0, 255: 255}), {0, 255})], 0
-    while stack:
-        T, used = stack.pop()
-        n += 1
-        if n > limit:
-            return n, None, False
-        try:
-            k, t = B.classify(config, T)
-        except Need as e:
-            r = REP[e.args[0]]
-            for img in OPT[momentum][r]:
-                vals = set(img.values())
-                if not vals & used:
-                    new = Table(T); new.update(img)
-                    stack.append((new, used | vals))
-            continue
-        if k in ('BOUND', 'undecided'):
-            return n, (k, t, dict(T)), True
+    n = 0
+    for one in OPT[momentum][ONE_BIT]:
+        T0 = Table({0: 0, 255: 255}); T0.update(one)
+        B.set_single(T0)
+        stack = [(T0, {0, 255} | set(one.values()))]
+        while stack:
+            T, used = stack.pop()
+            n += 1
+            if n > limit:
+                return n, None, False
+            try:
+                k, t = B.classify(config, T)
+            except Need as e:
+                r = REP[e.args[0]]
+                for img in OPT[momentum][r]:
+                    vals = set(img.values())
+                    if not vals & used:
+                        new = Table(T); new.update(img)
+                        stack.append((new, used | vals))
+                continue
+            if k in ('BOUND', 'undecided'):
+                return n, (k, t, dict(T)), True
     return n, None, True
 
 

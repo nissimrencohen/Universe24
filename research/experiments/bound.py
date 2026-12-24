@@ -23,17 +23,30 @@ for g in range(48):
     FREE.append((int(h), (int(a) - 2, int(b) - 2, int(c) - 2)))
 
 PERIOD, DRIFT, PATH = 1, [], []
-for g in range(48):
-    h, n = FREE[g][0], 1
-    while h != g:
-        h, n = FREE[h][0], n + 1
-    PERIOD = int(np.lcm(PERIOD, n))
-for g in range(48):
-    h, r, path = g, (0, 0, 0), []
-    for _ in range(PERIOD):
-        path.append((WHERE[h][0], r))
-        o = FREE[h][1]; r = (r[0] + o[0], r[1] + o[1], r[2] + o[2]); h = FREE[h][0]
-    PATH.append(path); DRIFT.append(r)
+
+
+def set_single(table):
+    """free motion of a lone slot = its own one-bit action, then the free step."""
+    global PERIOD
+    nxt = []
+    for g in range(48):
+        e, i = WHERE[g]
+        nxt.append(FREE[ENDS[e][table[1 << i].bit_length() - 1]])
+    PERIOD, DRIFT[:], PATH[:] = 1, [], []
+    for g in range(48):
+        h, n = nxt[g][0], 1
+        while h != g:
+            h, n = nxt[h][0], n + 1
+        PERIOD = int(np.lcm(PERIOD, n))
+    for g in range(48):
+        h, r, path = g, (0, 0, 0), []
+        for _ in range(PERIOD):
+            path.append((WHERE[h][0], r))
+            o = nxt[h][1]; r = (r[0] + o[0], r[1] + o[1], r[2] + o[2]); h = nxt[h][0]
+        PATH.append(path); DRIFT.append(r)
+
+
+set_single(range(256))
 
 
 def update(ps, table):
@@ -45,7 +58,7 @@ def update(ps, table):
     out = []
     for (x, y, z, e), w in cells.items():
         v = table[w]
-        acted |= v != w
+        acted |= v != w and w & (w - 1) != 0
         for i in range(8):
             if v >> i & 1:
                 h, o = FREE[ENDS[e][i]]
@@ -89,6 +102,7 @@ def free_forever(ps, table):
 
 
 def classify(ps, table, tmax=600):
+    """call set_single(table) first if the table changes lone slots."""
     start, acted = canon(ps), False
     cur = ps
     for t in range(1, tmax + 1):

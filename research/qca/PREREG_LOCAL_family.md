@@ -25,3 +25,11 @@ N=2 one-end words; N=3 one-end words, and pair + third slot |x_i| <= 2; N=4 one-
 Start words are one per symmetry orbit in one end (2O covariance).
 **Positive control:** drop momentum conservation (keep N, bijective, covariant): the search must find BOUND sets.
 **Cap:** time a sample, hard cap 2x. A start that exceeds 20,000 branches is reported as not finished.
+
+## Amendment 2 (after a first on-demand run; post hoc, its hits are void)
+First on-demand run: 748 "BOUND" in N3 wide. Flaw: S may change a lone slot (swap within a central pair). The code
+counted that as interaction, and its escape test followed the unmodified free path. Fixed: the lone-slot action is
+part of free motion (two cases, branched first), and only a change to a word of two or more slots counts as
+interaction. A hit must also be **irreducible**: removing any one slot must not leave a smaller BOUND set plus a
+spectator. family.py's N=2 result had the same flaw and is replaced by this run. PREREG_LOCAL_bound is not
+affected (its map fixes lone slots, checked).
