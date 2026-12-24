@@ -94,3 +94,15 @@ The C movers also fail sturdiness (perturbations 7%, collisions 37-49%).
 **Reading.** Keeping momentum kills it (M, B). Moving carriers between quartets is needed in what was searched (W, not
 proved). Moving carriers across the edge is not needed (C). Reversibility and covariance are part of every class.
 Predictions: M 0.4 (none), C 0.1 (found), W 0.2 (none found).
+
+## Review (one subagent) and closing verdict
+Confirmed by the reviewer: the tick is covariant (also with positions rotated) and reversible; an independent stepper
+reproduces the hits; random rules rarely keep these starts together. Corrected (and rechecked by `edge_review_check.py`):
+- **One mover, not six.** All 7 class-A hits lie on one orbit up to rotation; the 7 class-C hits also form one orbit.
+- **Structure:** a same-place pair that would stay together with no rule, plus one follower held by S. Alone under S the
+  pair runs at speed 1; the follower slows the whole to 1/3.
+- **Sturdiness is zero, not 7%:** every "stayed within span 10" case is the same orbit or has a free carrier flying
+  along. No real one-carrier change stays bound (identity completion only). The collision percentages were not reviewed.
+**CLOSED: the mover exists but fails the sturdiness bar.** In a variant law (not Universe24), a hand-selected covariant,
+reversible, number-keeping edge rule without momentum lets such a pair plus follower move periodically at L1 speed 1/3.
+No PHYSICS.md row moves.

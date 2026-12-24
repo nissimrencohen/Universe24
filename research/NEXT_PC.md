@@ -54,5 +54,5 @@ Update (node rules, not reviewed beyond N=2 with 3-step momentum):
   does not set the real motion of the pair. Treat as "a different law has bound pairs", not as a PHYSICS.md result.
 - With phase momentum (centre of mass moves as free): N=2 FAIL (exact), N=3 and N=4 also none (all starts finished; "spread" label not exact).
 
-Edge gates (PREREG_LOCAL_edgegate.md): the 3-carrier mover of 5e7c726 is RETRACTED (pair plus free spectator). None found
-with 2 carriers; none for N<=3 if the centre of mass moves as free; full free-choice N=3 rerun in progress.
+Edge gates (PREREG_LOCAL_edgegate.md): CLOSED. One fragile 3-carrier mover (pair + follower, speed 1/3) in a rule without
+momentum; none if momentum is kept (N<=3); pairs alone only comove. Not Universe24; no PHYSICS.md row moves.
