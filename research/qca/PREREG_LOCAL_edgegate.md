@@ -56,3 +56,10 @@ results are unaffected: a stricter test cannot add hits.
 genuine mover exists, the classes that keep more of Universe24: M (3-step velocity-label sum kept), C (number per side
 kept), W (number per quartet kept). Reversibility and covariance are part of every class; dropping them only adds rules.
 **Predictions.** A genuine 3-carrier bound set: 0.4. A genuine mover with speed < 1: 0.15.
+
+## Two-carrier fact (`edge_remeet.py`, checked over all 360 two-carrier edge words, not reviewed)
+With no rule acting, a pair on one edge is ever on one edge again only if its two labels are equal (24 words, again at
+the next tick). The 336 words with unequal labels never meet again (600 ticks). So under **any** edge rule, covariant or
+not, a pair that stays linked is always a same-velocity pair. A mover with unequal velocities needs 3 or more carriers.
+Positive control: the linked test accepts real interacting pairs ('comoving_moving', 16 cases) and rejects the old
+spectator hit. A hand-built bound set with unequal labels does not exist yet (the fact above rules out 2 carriers).
