@@ -13,3 +13,14 @@ that radius). N=4,5,6: 200,000 random clusters each (box of side 2), only if tim
 **Predictions.** An interacting static cycle: 0.6. A moving one (drift != 0, no mate pair): 0.1.
 **Controls.** (1) My hole stepper = sector_map on complemented states. (2) A lone hole: period 6, never moves.
 (3) A mate pair moves. **Cap.** 2x the timed estimate, under 1 h.
+
+## Result (review pending)
+Controls: hole stepper vs sector_map 0/60 mismatches; lone hole rests, period 6; a mate pair moves.
+N=2: all 48 two-hole words are interacting cycles, period 12, no drift. N=3: 384 linked unsplittable cycles (periods 6, 18).
+Example (N=2, `engine_check` true): holes on two adjacent sites exchange every 3 updates.
+**Short proof (from the blocking theorem).** On a full background with no empty central pair, b = 1 everywhere and
+b_t = F^t b_0 keeps it so: no mate pair ever forms. So two holes sharing a quartet are at opposite ends and swap ends.
+Hence **the number of holes on each site never changes**; the finite state space and reversibility then make every
+finite such set periodic. So: interacting cycles exist, bodies cannot move (my 0.1 prediction was impossible).
+N=4..6 not run (the proof covers every N). Numeric check: `holecycles_theorem.py`.
+**What it is not:** no proper-time calibration, no motion, no inertia; a filled background, not empty space.
