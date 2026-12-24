@@ -1,5 +1,5 @@
 """PREREG_LOCAL_node.md. Usage: run. Summary lines only; details in research/runs/node/."""
-import itertools, json, sys, time
+import itertools, json, os, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 import p1w_search  # noqa: F401
@@ -27,8 +27,20 @@ def act(k, w):
     return sum(1 << ACT[k][g] for g in slots(w))
 
 
+def hops(g):
+    out = ()
+    for _ in range(3):
+        g, o = FREE[g][0], FREE[g][1]
+        out += o
+    return out
+
+
+PHASE = bool(os.environ.get('PHASE'))                       # conserve each phase's hop sum, not only the 3-step sum
+KEY = [hops(g) for g in range(48)] if PHASE else MOM
+
+
 def mom(w):
-    return tuple(map(sum, zip(*(MOM[g] for g in slots(w)))))
+    return tuple(map(sum, zip(*(KEY[g] for g in slots(w)))))
 
 
 BY = {}                                                    # (n, momentum) -> words
@@ -211,7 +223,7 @@ def work(c):
 
 if __name__ == '__main__':
     t0 = time.time()
-    out = Path(__file__).resolve().parents[1] / 'runs' / 'node'
+    out = Path(__file__).resolve().parents[1] / 'runs' / ('node_phase' if PHASE else 'node')
     out.mkdir(parents=True, exist_ok=True)
     ctrl = [search(one_node(w), momentum=False, limit=500)[1] for w in reps(2)[:6]]
     ident = Table({sum(1 << g for g in c): sum(1 << g for g in c) for n in (1, 2) for c in itertools.combinations(range(48), n)})
@@ -220,8 +232,9 @@ if __name__ == '__main__':
     print(f'control no_momentum_hits={sum(c is not None for c in ctrl)}/6 identity_BOUND={bad} '
           f'lone_choices={len(options(1, True)[1])} s={time.time() - t0:.0f}', flush=True)
     with Pool(11) as pool:
-        for name, cs in (('N2', [one_node(w) for w in reps(2)]), ('N3same', [one_node(w) for w in reps(3)]),
-                         ('N3wide', list(wide()))):
+        domains = [('N2', [one_node(w) for w in reps(2)]), ('N3same', [one_node(w) for w in reps(3)]),
+                   ('N3wide', list(wide()))]
+        for name, cs in domains[:2 if PHASE else 3]:
             sample = cs[::max(1, len(cs) // 33)][:33]
             t = time.time()
             res = pool.map(work, sample, chunksize=1)

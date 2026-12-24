@@ -31,3 +31,18 @@ covariant, N and P conserved; on a 31^3 lattice for 240 steps the pair stays wit
 lone-slot action the same start separates. So bound pairs exist in this family. The family is large (S on pairs is
 nearly free inside each momentum class), so existence is weak evidence by itself. Not Universe24; no PHYSICS.md row.
 Not checked: motion of the pair, stability when something hits it, a simple local form of S.
+
+## Review (one reviewer, subagent) and my check
+Holds only in narrower words: the 5 rules are valid and the pairs are bound, but binding by construction is easy
+(period-1 hits just glue two slots; the reviewer built one by hand), and the conserved P does **not** set the pair's
+motion. Checked by me: per update the hits move e.g. (0,0,1) where P predicts (0,0,1/3). So P here is a conserved
+velocity label, not momentum, and existence of these pairs is not evidence of physics. Hit 5 is not separated by the
+"identity on pairs" control. The same caveat on "momentum" applies to the degree-5 variant results.
+
+# Prereg 2: bound pairs when momentum does set the motion (2026-12-24, after the review)
+Same family, plus: S conserves the **sum of the hop vectors at each of the three phases**. Then the centre of mass of
+any set moves exactly as under free motion, at every update.
+**Domain.** N=2, one start per orbit (complete for two-body), branch cap 20,000. N=3 one node if N=2 has a hit.
+**PASS:** a BINDING pair (PREREG_LOCAL_node amendment), verified by the array replay including the centre of mass.
+**FAIL:** none, with no start unfinished. Unfinished starts make it open. **Prediction** P(pass) = 0.35.
+**Cap:** 15 min.
