@@ -26,3 +26,7 @@ mover (edgegate) is linked, two-way and differs from the installed gate on only 
 it is the positive control of the search, and the D <= 2 predictions above are void for it. Open: whether D = 1 has any hit
 (0.1), whether D = 2 has a different mover family (0.2), whether any hit is sturdy (0.03).
 Estimates: D = 1 1,106 s, D = 2 1,220 s (both include start-up).
+
+**Note after the theorem review (before reading any full-run result).** The two-way test (no proper part evolves inside
+the whole as alone) is necessary but not sufficient: a doubled pair scattering off a single passes it even where pair
+counts are triangular. A bound hit with unequal velocity labels cannot have free u; each hit is also checked for that.
