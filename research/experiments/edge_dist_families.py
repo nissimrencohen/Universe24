@@ -11,7 +11,8 @@ def key(line):
     S, cur, states = R.Rule(tau), ps, []
     for _ in range(per):
         states.append(cur); cur = R.run(cur, S, 1)
-    best = min(tuple(N.canon([(*N.M.m.rot(k, p[:3]), N.ACT[k][p[3]]) for p in s])) for s in states for k in range(48))
+    best = min(tuple(sorted(tuple(N.canon([(*N.M.m.rot(k, p[:3]), N.ACT[k][p[3]]) for p in s])) for s in states))
+               for k in range(48))              # the WHOLE cycle, not one state of it
     return (best, per), line, D.cost(tau)
 
 
