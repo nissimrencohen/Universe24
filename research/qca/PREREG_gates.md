@@ -33,3 +33,19 @@ state repeating up to translation (period <= 1200) with at least one non-free st
 parts that do not interact. **Prediction:** P(a moving hit) = 0.15; P(a resting hit beyond pairs) = 0.25.
 **Stop:** a moving hit: verify in Python independently, then report. Otherwise run to 8 h wall on 4 cores, record counts
 per gate, then widen the class under a new registration.
+
+## G2 result (2026-12-24): no hit
+8 h, 4 cores, all 32 gates: 10.8-11.0 million soups per gate, 43.6-45.4 million evolved groups per gate (1.43e9 total).
+Moving hits 0, resting hits beyond pairs 0. Predictions (0.15, 0.25): neither happened. Limits: random box starts, groups
+of at most 12 carriers, period at most 1200; this is no proof, and the method had no positive control for a moving
+bound set (none is known in this class). Stage result: in the 32-gate class nothing was found to bind.
+
+## G3: vary the onsite turn as well. Registered 2026-12-24, before any run
+**Assumption broken next.** The lone-carrier law. The onsite turn q is right multiplication, so every q in 2O keeps
+covariance, reversibility, the lattice and the quartets. Free step: x -> x+n_g, g -> g h q^-1 (installed q = ONSITE).
+For some q a lone carrier closes a loop (zero velocity); a moving bound structure would then be carried by interaction.
+**Class (complete).** 48 q x 32 gates = 1,536 research laws, none but the installed one is Universe24.
+**Method.** G2 soup search (same parameters and hit rule), 20 s per law for a first pass, about 2.2 h on 4 cores.
+**Predictions.** P(some law has a moving interacting hit) = 0.6. P(such a hit on a q whose lone carrier is at rest) = 0.4.
+**Stop.** Moving hits: verify independently with gates.step, then report and register stage 2 (which laws; period against
+drift; collisions). No hit: longer passes under a new registration.

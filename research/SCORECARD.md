@@ -30,3 +30,7 @@ finite, exhaustive questions about the step rule or its nearest variants cost se
 | Universe24-Q descents | 0.3 | 1 | 4-8 h each | <0.5 | stopped |
 
 A variant gate is a different law: a result there does not close a Universe24 row. It says which assumption has to go.
+
+## Update after G1/G2 (2026-12-24)
+G1 and G2: no moving or interacting bound set in the 32-gate class (2 carriers exhaustive; soups, 1.43e9 groups, no hit).
+Rows moved: 0. Next top item: **G3**, onsite turn x gate (1,536 laws), P 0.6, value 4, cost 2 h: running.
