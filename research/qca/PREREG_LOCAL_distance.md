@@ -30,3 +30,9 @@ Estimates: D = 1 1,106 s, D = 2 1,220 s (both include start-up).
 **Note after the theorem review (before reading any full-run result).** The two-way test (no proper part evolves inside
 the whole as alone) is necessary but not sufficient: a doubled pair scattering off a single passes it even where pair
 counts are triangular. A bound hit with unequal velocity labels cannot have free u; each hit is also checked for that.
+
+**Correction, before the D >= 3 runs.** The control miscounted: the old mover's completed rule differs on **3** orbits, not
+2. The search offered only one-orbit changes and swaps, so it was not complete for D >= 3 (longer cycles). Replaced by
+lazy injective chains (closed on words never met), exact for every D; parts run alone in the two-way test branch too.
+Positive control of the new search: from the old mover's start, D = 3 finds 14 two-way hits (12 moving).
+D = 1 and 2 are rerun with it. Predictions: D = 3 finds the old family (certain); D = 4 a different family: 0.3.

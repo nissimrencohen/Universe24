@@ -25,22 +25,22 @@ class Table(dict):
 INSTALLED = type('I', (dict,), {'__missing__': lambda self, w: U(w)})()
 
 
-def options(w, budget):
-    """(cost, {word: image}): keep (0), change this orbit only (1), swap with another orbit (2). S = U o tau."""
-    orbit = {N.act(k, w) for k in range(48) if E.AXIS[next(N.slots(N.act(k, w)))] is not None}
-    keep = {o: U(o) for o in orbit}
-    yield 0, keep
-    if not budget:
-        return
-    for tau in E.options(w, 'A'):
-        v = tau[w]
-        if v == w and all(tau[o] == o for o in orbit):
-            continue
-        if v in orbit:
-            yield 1, {o: U(tau[o]) for o in orbit}
-        elif budget >= 2 and len(set(tau.values())) == len(orbit):
-            back = {b: a for a, b in tau.items()}
-            yield 2, {**{o: U(tau[o]) for o in orbit}, **{b: U(a) for b, a in back.items()}}
+REP = {}
+
+
+def rep(w):
+    if w not in REP:
+        o = [N.act(k, w) for k in range(48)]
+        m = min(o)
+        for v in o:
+            REP[v] = m
+    return REP[w]
+
+
+def cost(tau):
+    """fewest orbits where any completion of the partial permutation tau differs from the identity."""
+    ends = set(tau.values()) - tau.keys()
+    return len({rep(a) for a, b in tau.items() if a != b} | {rep(b) for b in ends})
 
 
 def two_way(ps, T, period):
@@ -59,28 +59,32 @@ def two_way(ps, T, period):
     return True
 
 
-def search(config, D, limit=10**6):
-    n, kinds, hits, stack = 0, collections.Counter(), [], [(Table(), D)]
+def search(config, D, limit=10**7):
+    """S = U o tau; tau is chosen on demand, injective and covariant. Open chains close on words that are never met."""
+    n, kinds, hits, stack = 0, collections.Counter(), [], [(Table(), {})]
     while stack:
-        T, budget = stack.pop()
+        T, tau = stack.pop()
         n += 1
         if n > limit:
             return n, hits, False, kinds
         try:
             k, t, drift = E.classify(config, T)
+            if k == 'BOUND':                     # parts alone may meet new words: they branch like any other
+                k = 'twoway' if two_way(config, T, t) else 'oneway'
         except N.Need as e:
-            for cost, img in options(e.args[0], budget):
-                if not any(o in T for o in img):
-                    new = Table(T); new.update(img)
-                    stack.append((new, budget - cost))
+            used = set(tau.values())
+            for img in E.options(e.args[0], 'A'):
+                if not used.isdisjoint(img.values()):
+                    continue
+                new = {**tau, **img}
+                if cost(new) <= D:
+                    table = Table(T); table.update({a: U(b) for a, b in img.items()})
+                    stack.append((table, new))
             continue
         moving = drift is not None and any(drift)
-        if k == 'BOUND':
-            k = 'twoway' if two_way(config, T, t) else 'oneway'
         kinds[k + ('_moving' if moving else '')] += 1
         if k == 'twoway':
-            changed = {w: v for w, v in T.items() if v != U(w)}
-            hits.append(dict(period=t, drift=drift, cost=D - budget, T=dict(T), changed=len(changed)))
+            hits.append(dict(period=t, drift=drift, cost=cost(tau), tau=tau, T=dict(T)))
     return n, hits, True, kinds
 
 
@@ -125,9 +129,13 @@ def control():
             return w
 
     S, ps = Rule(T), [tuple(p) for p in r['c']]
-    changed = len({min(N.act(k, w) for k in range(48)) for w in set(T) | {N.act(k, w) for w in T for k in range(48)} if S[w] != U(w)})
+    words = {N.act(k, w) for w in list(T) + list(T.values()) for k in range(48)}
+    changed = len({rep(w) for w in words if S[w] != U(w)})
     print(f'control sector_map_bits_differ={bad} known_mover_linked={E.linked(ps, S, r["period"])} '
           f'twoway={two_way(ps, S, r["period"])} orbits_off_installed={changed}', flush=True)
+    n, hits, done, kinds = search(ps, 3)
+    print(f'control search_from_known_start D=3 branches={n} done={done} twoway_hits={len(hits)} '
+          f'moving={sum(any(h["drift"]) for h in hits)}', flush=True)
 
 
 if __name__ == '__main__':
