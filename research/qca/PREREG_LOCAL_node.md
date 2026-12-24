@@ -62,3 +62,9 @@ N=4 one node is added (same rules, one start per orbit, estimate gate 30 min, ha
 
 N=4 one node, amendment before running: the sample (33 starts: 0 bound, 0 unfinished) estimates 10,455 s, over the
 30 min gate, so it was not run. New cap: 2x estimate = 21,000 s. No result exists yet beyond the sample.
+
+N=4 one node, result: 4,064 starts, 7,955,174 branches, 0 bound, **16 starts unfinished** (branch limit of 20,000 per
+start reached). So N=4 is **undecided**, not FAIL.
+Amendment before the next run: finish only these 16 starts, same rules, branch limit 10^7 per start, wall cap 7,200 s.
+Same bar: any BOUND or "undecided" leaf is reported; 0 hits and 0 unfinished = FAIL. Starts not finished at the cap are
+reported as unfinished.

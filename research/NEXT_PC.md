@@ -48,3 +48,8 @@ No other PC item has a realistic chance to close a PHYSICS.md row.
   A two-end or wider rule change is needed for bound sets; not tested here.
 - Whole-node collision rules: bound PAIRS exist (5 found, verified; PREREG_LOCAL_node.md). Different law.
   Next questions: do bound pairs move, survive collisions, and is there a simple rule that gives them.
+
+Update (node rules, not reviewed beyond N=2 with 3-step momentum):
+- The 5 bound pairs found with 3-step momentum: a reviewer says binding is trivial by construction and that momentum
+  does not set the real motion of the pair. Treat as "a different law has bound pairs", not as a PHYSICS.md result.
+- With phase momentum (centre of mass moves as free): N=2 FAIL (exact), N=3 none, N=4 none so far, 16 starts open.
