@@ -237,6 +237,8 @@ if __name__ == '__main__':
     with Pool(11) as pool:
         domains = [('N2', [one_node(w) for w in reps(2)]), ('N3same', [one_node(w) for w in reps(3)]),
                    ('N3wide', list(wide()))]
+        if os.environ.get('ONLY'):
+            domains = [('N4same', [one_node(w) for w in reps(4)])]
         for name, cs in domains:
             sample = cs[::max(1, len(cs) // 33)][:33]
             t = time.time()

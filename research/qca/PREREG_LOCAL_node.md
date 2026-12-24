@@ -56,3 +56,6 @@ So in node rules, two slots can be bound only if the rule also moves the pair di
 N=3 one node: 363 starts, 79,578 branches, none bound ("spread" label used, not exact).
 Controls: momentum dropped finds a BOUND set (1 of 6 starts), identity none. Prediction P(pass) = 0.35.
 N=3 wide is added next (same rules, estimate gate 30 min).
+N=3 wide: 31,056 starts, 1,051,696 branches, 0 bound, 0 unfinished.
+
+N=4 one node is added (same rules, one start per orbit, estimate gate 30 min, hard cap 1 h). Prediction P(pass) = 0.15.
