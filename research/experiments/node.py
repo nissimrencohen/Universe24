@@ -246,7 +246,7 @@ if __name__ == '__main__':
             est = (time.time() - t) / len(sample) * len(cs)
             print(f'{name} starts={len(cs)} sample_hits={sum(r[2] is not None for r in res)} '
                   f'sample_unfinished={sum(not r[3] for r in res)} est_s={est:.0f}', flush=True)
-            if est > 1800:
+            if est > (21000 if os.environ.get('ONLY') else 1800):
                 print(f'{name} skipped: estimate over cap', flush=True)
                 continue
             hits = unfinished = branches = 0
@@ -255,7 +255,7 @@ if __name__ == '__main__':
                     branches += n; unfinished += not done; hits += found is not None
                     if found or not done:
                         f.write(json.dumps(dict(c=c, found=found, done=done)) + '\n'); f.flush()
-                    if time.time() - t0 > 3300:
+                    if time.time() - t0 > (20800 if os.environ.get('ONLY') else 3300):
                         print(f'{name} stopped at time cap', flush=True)
                         break
             print(f'{name} branches={branches} hits={hits} unfinished={unfinished} s={time.time() - t0:.0f}', flush=True)

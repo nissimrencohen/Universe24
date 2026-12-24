@@ -59,3 +59,6 @@ N=3 wide is added next (same rules, estimate gate 30 min).
 N=3 wide: 31,056 starts, 1,051,696 branches, 0 bound, 0 unfinished.
 
 N=4 one node is added (same rules, one start per orbit, estimate gate 30 min, hard cap 1 h). Prediction P(pass) = 0.15.
+
+N=4 one node, amendment before running: the sample (33 starts: 0 bound, 0 unfinished) estimates 10,455 s, over the
+30 min gate, so it was not run. New cap: 2x estimate = 21,000 s. No result exists yet beyond the sample.
