@@ -11,16 +11,22 @@ Weight 3 (both carriers present, d_p != d_p'): the quartet is held. The held pla
 so in carrier terms the two d values are swapped. Weight 4, or weight 2 with both carriers (d_p = d_p'): the quartet
 moves; d stays on its carrier, and swapping two equal values is the same thing. One carrier only (weight 1 or 2): it
 moves freely with its d. These are all cases. QED
-## Consequences
-1. d is linear on a given u: the evolution of a union of d sets is the union of their evolutions. Two d excitations
-   never bind, scatter or exchange anything, on any background, for any number.
-2. The law is a one-way cascade: u is free; u alone steers d; d (with u) changes only which member of a single-bit pair
-   is set. Nothing acts back on u or on d from d.
-3. So no body in this law can be held together by interaction, in empty **or filled** space. Any bound motion of two
-   d's is two independent motions that happen to coincide. d carries no back-reaction on u.
-**Not said.** One d on a patterned u can have a period or a speed below 1: that is motion on a background, not a
-composite. Nothing here about waves, probabilities, or other rules (changed gates can couple d to d).
+## Consequences (wording after review)
+For a fixed u history, each d follows a path set by u alone, so d's never bind or act on each other. u itself is free
+transport and nothing acts on it. So **no set of carriers or d's is held together by mutual (two-way) interaction**, in
+empty or filled space. u can still steer or localize a d (for example u = 1, where d does not move): that is one-way.
+- "Union = union" holds for d added on **existing** carriers. A new bit that creates a carrier changes u, and so changes
+  other d paths.
+- It covers the uniform-background composite searches for every N and every B: a bound d set's drift is a member's
+  lone velocity, because tagged paths are lone paths.
+
+**Not said.** Nothing about waves, probabilities or other rules (changed gates can couple d to d).
+**PHYSICS.md.** Narrows "massive bodies" and "material proper clocks" (no d-d binding or d-d composite period, also on
+filled backgrounds). Closes no row. A short corollary of the blocking theorem; no earlier statement found in the repo.
+
 ## Check
 `experiments/dlinear_check.py`: 1,800 updates of random states (L = 3,4,5, density 0.05-0.95): formula mismatch 0,
 union mismatch 0. Reviewer's independent test: 0 mismatches, 120 states each at L = 3,4,5,6; one Engine step =
 sector_map on prepared states (L = 3, 6 steps).
+Reviewer's independent test: 0 mismatches, 120 states each at L = 3,4,5,6; one Engine step = sector_map on
+prepared states (L = 3, 6 steps).
