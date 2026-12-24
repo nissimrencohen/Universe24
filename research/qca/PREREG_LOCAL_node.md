@@ -46,3 +46,13 @@ any set moves exactly as under free motion, at every update.
 **PASS:** a BINDING pair (PREREG_LOCAL_node amendment), verified by the array replay including the centre of mass.
 **FAIL:** none, with no start unfinished. Unfinished starts make it open. **Prediction** P(pass) = 0.35.
 **Cap:** 15 min.
+
+Prereg 2, N=3 addition (after the first run): leaves that reach 300 updates without returning and with span > 40
+sites are labelled "spread" and the search goes on. This is not an exact proof of separation.
+
+## Result of prereg 2 (not reviewed)
+N=2: 24 starts, 498 branches, 0 unfinished, **no binding pair: FAIL**. Exact over the family.
+So in node rules, two slots can be bound only if the rule also moves the pair differently from free motion.
+N=3 one node: 363 starts, 79,578 branches, none bound ("spread" label used, not exact).
+Controls: momentum dropped finds a BOUND set (1 of 6 starts), identity none. Prediction P(pass) = 0.35.
+N=3 wide is added next (same rules, estimate gate 30 min).

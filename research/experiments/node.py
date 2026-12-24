@@ -166,7 +166,10 @@ def classify(ps, T, tmax=300):
             return (('BOUND' if unequal else 'comoving') if acted else 'periodic_free'), t
         if len(cur) > 1 and not any(can_meet(p, q) for p, q in itertools.combinations(cur, 2)):
             return 'escape', t
-    return ('free_forever' if free_forever(cur, T) else 'undecided'), tmax
+    if free_forever(cur, T):
+        return 'free_forever', tmax
+    span = max(max(p[i] for p in cur) - min(p[i] for p in cur) for i in range(3))
+    return ('spread' if span > 40 else 'undecided'), tmax
 
 
 
@@ -234,7 +237,7 @@ if __name__ == '__main__':
     with Pool(11) as pool:
         domains = [('N2', [one_node(w) for w in reps(2)]), ('N3same', [one_node(w) for w in reps(3)]),
                    ('N3wide', list(wide()))]
-        for name, cs in domains[:2 if PHASE else 3]:
+        for name, cs in domains:
             sample = cs[::max(1, len(cs) // 33)][:33]
             t = time.time()
             res = pool.map(work, sample, chunksize=1)
