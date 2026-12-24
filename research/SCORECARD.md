@@ -1,0 +1,32 @@
+# Scorecard (2026-12-24, no new runs used to make it)
+
+Counts are from headings and result blocks; groupings and CPU-hours are rough estimates from memory of run times,
+not measurements. "Row" means a row of docs/PHYSICS.md marked Unestablished.
+
+| track type | about how many | outcome | rough CPU-h | rows moved |
+|---|---|---|---|---|
+| Reproduction / red-team of the repository (F1-F59 area) | ~25 | reproduced; some headline claims weakened (F4: support = free support) | <2 | 0 |
+| Analytic proof / derivation | ~8 | mostly succeeded: F83/F86 lemmas, F94 bound c <= 1/3 (Universe24-Q), PC blocking theorem, no-bound-set corollary, 4-carrier proof; N170 partial | <0.5 | **1 narrowing** (clocks, massive bodies) |
+| Preregistered prediction runs (Universe24-Q cone descents, N1-N173) | ~170 | mixed pass/fail/unscored; a detailed picture of one optimisation landscape | several hundred | 0 |
+| Parameter scans / optimiser nulls (F52, F60-F66, C3, G1b) | ~20 | mostly "not reached" or descriptive | ~50-100 | 0 |
+| Searches (pair binding P1*, momentum fix, clocks, D1/D3/D4) | ~15 | mostly FAIL; two positive finds in other laws (degree-5 fix is viscous; H-W2 coins) | ~30 | 0 (D-items gave scope statements) |
+
+**Rows closed: 0. Rows narrowed: 2** (today's PHYSICS.md edit, clocks and massive bodies).
+
+**Check of the coordinator's read.** Right that analytic items produced the firm results and that scans and long
+descents did not move any row. Two corrections: F52 is a registered bar NOT met, not a positive result; and the
+"free pair-occupancy" theorem is the PC's (THEOREM_LOCAL_blocking.md, 2026-12-22). The cloud rediscovered it on 12-23
+without reading it; the new part was only the no-bound-finite-set corollary.
+
+**Lesson for ranking.** Universe24-Q descents cost the most and cannot touch a row of the installed law. Exact,
+finite, exhaustive questions about the step rule or its nearest variants cost seconds to hours and give yes/no.
+
+## Ranking now (score = P(meaningful) x value / (CPU-h/10 + tokens/100k))
+| item | P | value | cost | score | owner |
+|---|---|---|---|---|---|
+| G1: all covariant number-conserving quartet gates that keep vacuum propagation (32), exhaustive bound-set search | 0.6 | 5 | 0.5 h, 40k | 6.7 | cloud, **running** |
+| Degree-5 variant and degree-3 verdict | - | - | - | - | PC (not duplicated) |
+| Gates on larger neighbourhoods / degree-5 bound states | 0.3 | 5 | hours | ~2 | next, if G1 finds nothing |
+| Universe24-Q descents | 0.3 | 1 | 4-8 h each | <0.5 | stopped |
+
+A variant gate is a different law: a result there does not close a Universe24 row. It says which assumption has to go.
