@@ -11,3 +11,12 @@ reviewer before any claim. A lone excitation slower than 1 is expected and is **
 quartet. **Predictions.** A lone d with 0 < speed < 1: 0.95. PASS: 0.35.
 **Controls.** (1) my stepper = sector_map (u and d). (2) B = all 24: nothing moves alone. (3) B = one pair: a lone d is free.
 **Cap.** 30 min.
+
+## Result, N=2: FAIL
+Controls: stepper = sector_map 0/80; full B: nothing moves alone; one pair: free. 22,324 sets: lone speeds 0, 1/3, 1/2, 1
+all occur (speed < 1 is common). Interacting pairs: bound ones exist and some move, but **no bound interacting pair has
+members with different lone velocities**, so none has a new velocity. 57,968 starts end "apart" (distance > 40).
+
+**N=3, registered before running.** Same bar; all three linked by shared quartets; velocity differs from all three lone
+velocities. Domain: the same sets; per set 100 random starts (a quartet pair plus a third d within 1 step). Cap 30 min.
+Prediction PASS: 0.2.
