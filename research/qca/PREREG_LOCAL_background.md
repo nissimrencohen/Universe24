@@ -20,3 +20,10 @@ members with different lone velocities**, so none has a new velocity. 57,968 sta
 **N=3, registered before running.** Same bar; all three linked by shared quartets; velocity differs from all three lone
 velocities. Domain: the same sets; per set 100 random starts (a quartet pair plus a third d within 1 step). Cap 30 min.
 Prediction PASS: 0.2.
+
+## Result, N=3: FAIL (random starts, not exhaustive)
+22,324 sets, 100 random starts each: 4,291 linked bound triples, none with a velocity different from its members'; no
+"open" cases. 1,278,785 starts end "apart" (distance > 40). Not reviewed.
+
+**N=4,5,6, registered before running.** Same bar. Per set 40 random starts per N: a quartet pair plus others within 1
+step. Cap 30 min. Prediction PASS: 0.1 (low).
