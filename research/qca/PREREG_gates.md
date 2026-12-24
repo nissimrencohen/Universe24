@@ -62,3 +62,17 @@ The 512 laws (16 q x 32 gates) with a resting lone carrier. Start: 3..8 carriers
 ticks, group cap 24, same hit rule and period cap. 15 s per law, about 35 min on 4 cores.
 **Prediction:** P(a moving hit) = 0.2. **Stop:** moving hit: verify with gates.step, report. None: stop enlarging this
 class by soups; next step is an obstruction proof or a larger quartet, chosen on the scorecard.
+
+## G4 result (2026-12-24): no moving hit; an exact obstruction for 12 onsite turns
+1.14e9 small clusters in the 512 at-rest laws, 36.4 million resting hits (960 printed, all reproduced by gates.step), 0
+moving. Prediction 0.2: not met.
+**Exact (experiments/g4_reach.py, exhaustive, any shift s in 0..3 chosen freely each tick):** for
+q in {0,1,3,7,9,14,23,29,30,33,43,44} a carrier never gets more than 2 steps (L1) from its start. So no rule of the form
+g -> g h^s q^-1, x -> x+n_g [s odd], with any occupancy dependence and any number of carriers, moves a structure.
+The other at-rest turns {2,13,24,45}: not confined for free s; observed at most 4 steps under the 32 gates
+(16 carriers, 4,000 ticks, 12 starts per gate): observation only. All of this concerns variants; installed q = 5.
+
+## G5: deep search on the laws with a travelling lone carrier and resting composites. Registered before running
+The 13 laws with lone_rest 0 and at least one G3 resting hit: [256, 258, 352, 354, 376, 378, 682, 866, 874, 880, 882, 1024, 1026]. 450 s per law in both modes
+(large soups, small clusters), about 1 h on 4 cores. **Prediction:** P(a moving hit) = 0.15.
+**Stop:** moving hit: verify with gates.step, report. None: the soup line ends here.

@@ -48,7 +48,7 @@ int main(int argc, char** argv) {
         int t1 = MUL[POW[0][1]][INV[Q]], v[3] = {0, 0, 0}, c = 0, order = 0;   // lone carrier: drift over one channel period
         do { for (int k = 0; k < 3; k++) v[k] += FR[c][k]; c = MUL[c][t1]; order++; } while (c != 0);
         int at_rest = !v[0] && !v[1] && !v[2];
-        if (small && !at_rest) continue;
+        if (small && !at_rest && argv[5][1] != 'a') continue;
         auto t0 = std::chrono::steady_clock::now();
         while (std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() < secs) {
             int N = small ? 3 + rng() % 6 : 4 + rng() % 21, L = 2 + rng() % 2; a.clear();

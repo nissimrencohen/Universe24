@@ -34,3 +34,8 @@ A variant gate is a different law: a result there does not close a Universe24 ro
 ## Update after G1/G2 (2026-12-24)
 G1 and G2: no moving or interacting bound set in the 32-gate class (2 carriers exhaustive; soups, 1.43e9 groups, no hit).
 Rows moved: 0. Next top item: **G3**, onsite turn x gate (1,536 laws), P 0.6, value 4, cost 2 h: running.
+
+## Update after G3/G4 (2026-12-24)
+G3 (1,536 laws) and G4 (512 at-rest laws): no moving bound structure. New exact result: 12 onsite turns confine every
+carrier to radius 2 (variants only). Rows of the installed law moved: 0. Next: G5, deep search on the 13 laws where a
+moving composite is most plausible (P 0.15, value 4, 1 h). After G5 the soup line stops whatever the outcome.
