@@ -19,3 +19,20 @@ A is descriptive only: a moving pair is expected, because a free choice of S can
 **Controls.** (1) My stepper with each of the 32 quartet gates equals the cloud's gates.step on random clusters.
 (2) The same search restricted to the G1 quartet class finds no moving pair (G1's verdict). (3) S = identity: no bound.
 **Cap.** Time a sample first; wall cap 2x the estimate, never over 1 h.
+
+**Amendment (after the first A2 and B runs).** The first A2 hit was two carriers with the same velocity at the same
+place; they stay together with no rule at all, so it shows nothing. A now also requires **binding** (unequal labels) and
+moving. B already required binding, so B does not change.
+
+## Result (not reviewed)
+Controls: stepper vs gates.step 0/640 mismatches (32 gates); quartet class: no moving pair; identity: none bound;
+meeting test vs brute force 0/3000 (only 9 meeting cases).
+**B (centre of mass moves as free): FAIL.** N=2 (8 starts, 49 branches) and N=3 (10,324 starts, 68,564 branches):
+no bound set; every branch ends exactly (escape, free, or free parts). Exact over the whole family for these starts.
+**A, N=2** (free choice): 8 starts, 2,384 branches, all exact: no binding bound pair at all. Every bound pair has equal
+velocity labels. My prediction (0.95) was wrong.
+**A, N=3:** the full domain was not run (estimate 13,603 s over the gate). A sample of 225 starts, run after the gate
+(post hoc, to get a positive control), found binding bound sets. One replayed by `edge_verify3.py`: period 6, drift
+(2,-2,2), largest gap 2 over 600 ticks; with S = identity the gap is 401. 24 words chosen; covariant, number kept, injective.
+**Reading.** In this variant law (not Universe24) a whole-edge gate allows a moving 3-carrier bound set. The 4-slot
+quartet gates had none in G1 (N<=3, bounded). The rule was chosen to make it, and it does not keep momentum.

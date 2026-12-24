@@ -53,3 +53,6 @@ Update (node rules, not reviewed beyond N=2 with 3-step momentum):
 - The 5 bound pairs found with 3-step momentum: a reviewer says binding is trivial by construction and that momentum
   does not set the real motion of the pair. Treat as "a different law has bound pairs", not as a PHYSICS.md result.
 - With phase momentum (centre of mass moves as free): N=2 FAIL (exact), N=3 and N=4 also none (all starts finished; "spread" label not exact).
+
+Edge gates (16 slots, PREREG_LOCAL_edgegate.md, not reviewed): a moving 3-carrier bound set exists if S is free; none
+with 2 carriers; none for N<=3 if the centre of mass must move as free. Not Universe24; no PHYSICS.md row moves.
