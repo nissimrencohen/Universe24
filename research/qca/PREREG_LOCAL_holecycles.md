@@ -24,3 +24,10 @@ Hence **the number of holes on each site never changes**; the finite state space
 finite such set periodic. So: interacting cycles exist, bodies cannot move (my 0.1 prediction was impossible).
 N=4..6 not run (the proof covers every N). Numeric check: `holecycles_theorem.py`.
 **What it is not:** no proper-time calibration, no motion, no inertia; a filled background, not empty space.
+
+## Review (one subagent): holds with narrower wording
+On the all-ones background with finitely many holes and no empty central pair, each site's hole count is conserved (the
+hole-side case of the known u=1 immobility), so the state is periodic. Two adjacent holes sharing a quartet have period
+12 instead of 6: each passes through the same six channels as a lone hole, in an altered order. **This is not binding,
+motion or a calibrated clock.** "Exchange every 3 updates" is not observable for identical holes (withdrawn). "Bodies
+cannot move" holds only without an empty central pair. No PHYSICS.md row changes. **CLOSED.**
