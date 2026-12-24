@@ -33,3 +33,16 @@ part of free motion (two cases, branched first), and only a change to a word of 
 interaction. A hit must also be **irreducible**: removing any one slot must not leave a smaller BOUND set plus a
 spectator. family.py's N=2 result had the same flaw and is replaced by this run. PREREG_LOCAL_bound is not
 affected (its map fixes lone slots, checked).
+
+## Result (on-demand search after amendment 2; not reviewed)
+| Start domain | starts | branches | BOUND | unfinished |
+|---|---|---|---|---|
+| N=2 one end | 4 | 42 | 0 | 0 |
+| N=3 one end | 7 | 150 | 0 | 0 |
+| N=3 pair + third slot, \|x_i\| <= 2 | 23,992 | 255,784 | 0 | 0 |
+| N=4 one end | 10 | 256 | 0 | 0 |
+| N=4 pair + pair, \|x_i\| <= 1 | 18,092 | 629,908 | 0 | 0 |
+**FAIL:** no map of the one-end family has a bound interacting set from these starts. Each is exact over all maps
+for that start. Positive control (momentum dropped): 4 of 5 starts give BOUND. The 748 hits of the previous run were
+all artifacts of the lone-slot flaw. The old toy control (a lone-slot swap) now correctly reports none.
+Not covered: N >= 5, wider starts, two-end maps, infinite backgrounds. Prediction P(pass) = 0.5: wrong.
