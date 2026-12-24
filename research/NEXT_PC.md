@@ -46,3 +46,5 @@ No other PC item has a realistic chance to close a PHYSICS.md row.
 - Degree-3 momentum: all 14-bit sets none; 16 bits undecided.
 - One-end rule family (all maps), bound sets: FAIL, none for N <= 4 in the stated starts (PREREG_LOCAL_family.md).
   A two-end or wider rule change is needed for bound sets; not tested here.
+- Whole-node collision rules: bound PAIRS exist (5 found, verified; PREREG_LOCAL_node.md). Different law.
+  Next questions: do bound pairs move, survive collisions, and is there a simple rule that gives them.

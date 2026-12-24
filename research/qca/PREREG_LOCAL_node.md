@@ -21,3 +21,13 @@ interaction; (2) slots that all have the same velocity stay together without any
 S(w) differs from the union of the lone-slot images, and a hit is **BINDING** only if at some moment of the period
 the slots do not all have the same three-step displacement (so free motion would separate them forever).
 Only BINDING hits count. Each is replayed by separate code (node_verify.py) with S completed to a full table.
+
+## Result (before review)
+Controls pass. N=2 (24 starts, one per orbit): **5 BINDING bound pairs** (periods 1, 1, 4, 4, 8); 5 starts
+unfinished (branch cap). N=3 one node: 359 starts end "undecided" at 300 steps, which is not a bound set, and the
+search stops there, so N=3 is **open**. N=3 wide skipped (estimate over cap).
+Replay (`node_verify.py`, separate code, S completed on all 1- and 2-slot words, identity above): all 5 bijective,
+covariant, N and P conserved; on a 31^3 lattice for 240 steps the pair stays within gap 2, and with only the
+lone-slot action the same start separates. So bound pairs exist in this family. The family is large (S on pairs is
+nearly free inside each momentum class), so existence is weak evidence by itself. Not Universe24; no PHYSICS.md row.
+Not checked: motion of the pair, stability when something hits it, a simple local form of S.
