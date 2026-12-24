@@ -1,5 +1,5 @@
 """PREREG_LOCAL_shear.md. Usage: p identity(0/1). One line."""
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 import p1w_search  # noqa: F401
 import numpy as np
@@ -7,7 +7,7 @@ from d4_delay import step, DISP
 import mindeg as M
 from mindeg_lattice import S, T
 
-L, MODES = 64, ((1, 0, 1), (2, 1, 2), (0, 2, 4))      # (momentum axis, space axis, m)
+L, MODES = int(os.environ.get("SHEAR_L", 64)), ((1, 0, 1), (2, 1, 2), (0, 2, 4))      # (momentum axis, space axis, m)
 COS = [np.cos(2 * np.pi * m * np.arange(L) / L) for _, _, m in MODES]
 V = np.sign(DISP).astype(int)
 
@@ -37,7 +37,7 @@ if __name__ == '__main__':
     table = np.arange(256) if identity else T
     x = init(p, np.random.default_rng(int(sys.argv[3]) if len(sys.argv) > 3 else 11))
     hist, tau, t0 = [modes(x)], [None] * 3, time.time()
-    for t in range(1, 3001):
+    for t in range(1, int(os.environ.get("SHEAR_T", 3000)) + 1):
         x = step(S(x, table), free=True)
         hist.append(modes(x))
         for i in range(3):
@@ -49,5 +49,5 @@ if __name__ == '__main__':
     z = float(np.polyfit(np.log([L / (2 * np.pi * m) for _, _, m in MODES]), np.log(tau), 1)[0]) if all(tau) else None
     out = Path(__file__).resolve().parents[1] / 'runs' / 'shear'
     out.mkdir(parents=True, exist_ok=True)
-    (out / f'p{p}_i{int(identity)}{"_s" + sys.argv[3] if len(sys.argv) > 3 else ""}.json').write_text(json.dumps(dict(tau=tau, z=z, hist=hist)))
-    print(f'p={p} identity={int(identity)} tau={[round(v, 1) if v else None for v in tau]} z={z and round(z, 3)} steps={len(hist) - 1} s={time.time() - t0:.0f}')
+    (out / f'L{L}_p{p}_i{int(identity)}{"_s" + sys.argv[3] if len(sys.argv) > 3 else ""}.json').write_text(json.dumps(dict(tau=tau, z=z, hist=hist)))
+    print(f'L={L} p={p} identity={int(identity)} tau={[round(v, 1) if v else None for v in tau]} z={z and round(z, 3)} steps={len(hist) - 1} s={time.time() - t0:.0f}')
