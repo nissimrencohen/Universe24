@@ -1,5 +1,5 @@
 """Check every hit of full_A: rule validity, split test, array replay on the Engine-free step, speed."""
-import itertools, json
+import itertools, json, sys
 import numpy as np
 from d4_delay import step
 import edge as E, node as N
@@ -53,7 +53,7 @@ def array(ps):
 
 
 if __name__ == '__main__':
-    for i, line in enumerate(open('research/runs/edge/full_A.jsonl')):
+    for i, line in enumerate(open(f'research/runs/edge/full_{(sys.argv[1:] or ["A"])[0]}.jsonl')):
         ps, per, drift, T = load(line)
         assert all(bin(a).count('1') == bin(b).count('1') for a, b in T.items()) and len(set(T.values())) == len(T)
         assert all(T.get(N.act(k, a)) == N.act(k, b) for a, b in T.items() for k in range(48))

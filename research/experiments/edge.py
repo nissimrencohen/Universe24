@@ -179,7 +179,13 @@ def targets(w, cls):
     n, axis = len(gs), AXIS[gs[0]]                        # S acts inside the edge: images keep the axis
     if cls == 'B':
         return [t for t in same(n, tuple(map(sum, zip(*(KEY[g] for g in gs))))) if AXIS[next(N.slots(t))] == axis]
-    return [word(c) for c in itertools.combinations(EDGE[axis], n)]
+    every = [word(c) for c in itertools.combinations(EDGE[axis], n)]
+    if cls == 'A':
+        return every
+    keep = {'M': lambda u: tuple(map(sum, zip(*(MOM[g] for g in N.slots(u))))),
+            'C': lambda u: sum(F[g][axis] for g in N.slots(u)),
+            'W': lambda u: sorted(min(g, H[g], H[H[g]], H3[g]) for g in N.slots(u))}[cls]
+    return [t for t in every if keep(t) == keep(w)]
 
 
 CACHE = {}

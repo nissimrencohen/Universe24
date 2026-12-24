@@ -1,5 +1,5 @@
 """Perturbations and collisions for the valid movers (rule completed with identity / closed chains)."""
-import itertools, json, random
+import itertools, json, random, sys
 import numpy as np
 import edge as E, node as N
 from edge_verify import load, run
@@ -38,7 +38,7 @@ def mover_left(end, T, per, drift):
 
 if __name__ == '__main__':
     rng = random.Random(5)
-    for i, line in enumerate(open('research/runs/edge/full_A_buggy.jsonl')):
+    for i, line in enumerate(open(f'research/runs/edge/full_{(sys.argv[1:] or ["A"])[0]}.jsonl')):
         ps, per, drift, T = load(line)
         if not valid(T) or not any(drift):
             continue

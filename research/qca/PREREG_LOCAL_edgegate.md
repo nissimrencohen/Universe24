@@ -73,3 +73,11 @@ Fix: images keep the axis of their word. Class A is rerun in full.
 Hits 2 and 4 (valid; drift (0,0,4) per 12 ticks, speed 1/3): periodic for 10^5 ticks; no split; array replay with
 d4_delay.step(free=True): 0 mismatches; free carriers separate. **Sturdiness: fails the bar.** Perturbations stay: 11/153
 (7%). Collisions, mover left: 130/300 and 144/300 (one carrier), 113/300 and 130/300 (two) — all under 50%.
+
+## Fixed class-A run (N=3, 10,324 starts, 4,108,777 branches, not reviewed yet)
+7 valid linked bound sets, 6 moving, all speed 1/3 (drift (0,0,4) type per 12, or (0,-8,0) per 24); 1 at rest. All pass
+split test, array replay (0 mismatches), 10^5 ticks. All fail sturdiness: perturbations 7%, collisions 21-47%.
+0 starts hit the branch limit; 1,364 starts have "spread/undecided" branches, so the list of movers is not complete.
+
+**Before the class runs.** M keeps the sum of 3-step velocity labels; C keeps the number per side of the edge; W keeps
+the number in each quartet. Same domain, same test. Predictions for a linked mover: M 0.4, C 0.1, W 0.2.
