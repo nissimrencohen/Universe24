@@ -11,3 +11,17 @@ symmetry orbit (uses 2O covariance; control below).
 **Control.** For 200 random maps the orbit-representative verdict equals the verdict over all 6 x 56 one-end words.
 **PASS:** a BOUND set; then check on the array stepper and review before any claim. **FAIL:** none in the domain.
 **Prediction:** P(pass) = 0.5. **Cap:** time a sample; hard cap 2x. A pass is a candidate rule, not a PHYSICS.md row.
+
+## First run (2026-12-24)
+N=2 exhaustive: all 128 maps, no BOUND. N=3 did **not finish** in the 70 min cap (rc=124, no partial output; my
+35 min estimate was wrong). No N=3 verdict from it. The PermissionError lines in that log come from workers
+losing their killed parent.
+
+## Amendment before the second method
+Same family, same PASS/FAIL. Instead of listing maps, follow one trajectory and choose S(w) only when the word w is
+first met, branching over its admissible images. This is exact over **all** maps of the family (any weight) for the
+starting set, so the sampled wide domain is replaced by the full one:
+N=2 one-end words; N=3 one-end words, and pair + third slot |x_i| <= 2; N=4 one-end words, and pair + pair |x_i| <= 1.
+Start words are one per symmetry orbit in one end (2O covariance).
+**Positive control:** drop momentum conservation (keep N, bijective, covariant): the search must find BOUND sets.
+**Cap:** time a sample, hard cap 2x. A start that exceeds 20,000 branches is reported as not finished.
