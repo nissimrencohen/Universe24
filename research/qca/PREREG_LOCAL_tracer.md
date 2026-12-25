@@ -16,3 +16,12 @@ I = <x^4+y^4+z^4>/<r^4> (0.2 for an isotropic Gaussian), share of tags still wit
 amendment if a density is "undecided". Reviewer before any claim.
 **Predictions.** Diffusive at all five q: 0.7. Isotropic where diffusive: 0.95. Some q localized or sub: 0.2.
 **Scope.** Equilibrium linear response only. A diffusive limit means "no d wave here", not "no wave in any state".
+
+## Closed without the full run (2026-12-25)
+The cloud solved it exactly, with a reviewer (research/audit, qca/NOTE_rows.md): D = (1-q)/(12q), isotropic second moment.
+**Two errors in this registration.** (1) "The d-d correlation is exactly one tag's law" is wrong: it holds for
+d - (p^2/q) b; the raw correlation also has a free-flying b term. (2) The isotropy bar 0.2 is wrong: an isotropic Gaussian
+gives <x^4+y^4+z^4>/<r^4> = 9/15 = 0.6.
+**Validation of the simulator only, not new evidence** (3,000 tags, t = 1,000 to 3,000): D measured / exact:
+q = .36: .1512 / .1481; q = .75: .02743 / .02778; q = .96: .00346 / .00347; isotropy .603, .603, .589.
+Controls before that: tag rule = sector_map (0/144), q = 0 ballistic, q = 1 bounded.

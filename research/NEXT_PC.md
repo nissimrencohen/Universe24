@@ -17,8 +17,14 @@ Score = P(meaningful) x value (1-5; a row closed or narrowed counts high) / (CPU
 | I | conserved currents / momentum | longer-range or degree-3 invariants (D1b failed at range 2) | 0.15 | 3 | 10 | 60k | 0.28 |
 | J | Born rule | counting measure over start states gives classical probabilities only; no amplitude | 0.9 | 1 | 0 | 10k | 9 |
 
-**Order.** E is the top item that needs a long run (A-D and J are short write-ups with a small numeric check; done in one
-note after E is started). Then F, G, H. I only if nothing else is left.
+**Status after the cloud's NOTE_rows.md (research/audit 2142d71).**
+- A (Bell), B (expansion), D (b flies on fixed directions): done by the cloud. E: solved exactly there; my run not started.
+- F (entropy): settled by the same result (a d blob evolves by the tag law, so it spreads diffusively; b never relaxes).
+- H (mass of d): the cloud's "no carrier is queried twice" holds for any product b, uniform or not, so the tag is a
+  Markov walk with local hold probability: no inertial motion where q > 0. To be reviewed. No run needed.
+- C, G, J: one-line consequences of known theorems; no run.
+- I (longer invariants): P now about 0.03 (a tag forgets its surroundings); not worth 10 CPU-h.
+**No item left that needs a long run.** Open: review of the reruns of the distance line.
 
 ---
 Older queue and status (kept):
