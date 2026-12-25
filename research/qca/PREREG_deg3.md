@@ -97,3 +97,15 @@ installed quartet gate must be found. Needs degree <= 3 of S only; S^-1 is repor
 pysat needed 389 s for one first solution. Replaced by CP-SAT over f's integer monomial coefficients (deg4_cp.py), with
 reversibility on 2 and 3 carriers added as a necessary condition (every output word has one source). Timed classes: 7 s,
 35 s, > 100 s. Projection 2 h on 4 cores; **cap 4 h**, 900 s per class (a class that hits it is reported open).
+
+## Deg-4 result (2026-12-25), review pending
+All **209** input-set classes complete, none open (CP-SAT; one container restart, resumed from the class logs).
+584 distinct reversible number-conserving gates on the class representatives; free motion and both quartet rotations found.
+**All 288 with S and S^-1 of degree <= 3 are one-way** (some pair variable autonomous and position-permuted, the other
+position-permuted given it). 56 gates fail the structure test; all have S^-1 of degree > 3. Predictions: all classes
+finish 0.8, met; an in-class gate fails structure 0.1, not met.
+
+## Deg-4b, registered 2026-12-25 before running: binding test of the 56 failing gates (outside the class: S^-1 > 3)
+All their images under Aut(N). Starts: changed 3-carrier words. Hit = strict criterion AND positions differ from free
+motion within 24 ticks; "holds" = free motion separates them as well. Installed turn first, then the other 47; 3 jobs,
+3600 s cap. Predictions: a position-changing two-way hit 0.3; one that holds what free motion separates 0.1; moving 0.05.
