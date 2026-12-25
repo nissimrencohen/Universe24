@@ -39,3 +39,10 @@ Rows moved: 0. Next top item: **G3**, onsite turn x gate (1,536 laws), P 0.6, va
 G3 (1,536 laws) and G4 (512 at-rest laws): no moving bound structure. New exact result: 12 onsite turns confine every
 carrier to radius 2 (variants only). Rows of the installed law moved: 0. Next: G5, deep search on the 13 laws where a
 moving composite is most plausible (P 0.15, value 4, 1 h). After G5 the soup line stops whatever the outcome.
+
+## Update 2026-12-25 (G5, H1)
+G5: 0 moving (25 resting hits). Soup line closed: G1-G5 moved no row. H1 (holes on the full background) duplicated the
+PC's closed item; second rediscovery for the same reason (research/local-census not read before registering).
+**Rule from now:** read that branch before registering anything.
+**Lanes.** The PC holds variant gates (edge and distance classes), backgrounds, and the u/d theorems. No cloud item found
+that is both unclaimed and likely to move a row (P x value near zero for further soups), so no new run is started.

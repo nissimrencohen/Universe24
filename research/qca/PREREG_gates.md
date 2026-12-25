@@ -76,3 +76,6 @@ The other at-rest turns {2,13,24,45}: not confined for free s; observed at most 
 The 13 laws with lone_rest 0 and at least one G3 resting hit: [256, 258, 352, 354, 376, 378, 682, 866, 874, 880, 882, 1024, 1026]. 450 s per law in both modes
 (large soups, small clusters), about 1 h on 4 cores. **Prediction:** P(a moving hit) = 0.15.
 **Stop:** moving hit: verify with gates.step, report. None: the soup line ends here.
+
+## G5 result (2026-12-25): no moving hit
+13 laws, 450 s per mode each: 25 resting hits (all reproduced), 0 moving. Prediction 0.15: not met. Soup line ends.
