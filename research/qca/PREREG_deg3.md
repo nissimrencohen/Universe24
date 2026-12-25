@@ -78,3 +78,22 @@ K5: **UNSAT** (cd15, 1,826 s; the other three solvers were then stopped). So no 
 extra right-multiplication symmetries has degree-3 S and S^-1 with all of u, d, s non-autonomous. **Not covered:** the
 16-slot class without such a symmetry (no verdict); an autonomous variable does not by itself exclude two-way action, it
 was checked gate by gate only for the gates found. UNSAT verdicts have no independent second encoding.
+
+## Deg-4 (registered 2026-12-25 before running): the whole 16-slot class, no extra symmetry
+**Reduction (to be reviewed).** Left covariance over the 16 slots: S_g(x) = f(g^-1 x), one Boolean f = S_e of degree <= 3.
+Write F = 1-2f = sum (k_T/4) chi_T; k_T are integers at degree <= 3, sum k_T^2 = 16, k_empty = 0 (balanced, by number
+conservation), sum over singletons of k_j = 4, hence b = sum k_j^2 >= 4. Total influence sum |T| k_T^2 / 16 <= (48-2b)/16
+<= 40/16. A relevant variable has influence >= 1/4 (its derivative has degree <= 2). So **f depends on at most 10 slots**,
+e among them (lone carriers fly freely).
+**Search.** For each 10-set J containing e, up to Aut(N): all f on J with degree <= 3 (every 4th difference zero),
+S_e(lone)=lone, and number conservation on all words of weight <= 3 (hence all). Then filter for bijective S, inverse
+degree, and structure: some A of u, d, s autonomous and position-permuted, and B position-permuted for each A. Gates
+failing the structure test go to the strict binding test **with changed positions**. Controls: free motion and the
+installed quartet gate must be found. Needs degree <= 3 of S only; S^-1 is reported, not assumed.
+**Stop:** time 1 class, cap the whole run at 2x the projection, at most 8 h; unfinished classes are reported as open.
+**Predictions:** all classes finish 0.8; a degree-3 S, S^-1 gate fails the structure test 0.1; one binds 0.05.
+
+### Deg-4 method change, before the full run (same question, same stop rule)
+pysat needed 389 s for one first solution. Replaced by CP-SAT over f's integer monomial coefficients (deg4_cp.py), with
+reversibility on 2 and 3 carriers added as a necessary condition (every output word has one source). Timed classes: 7 s,
+35 s, > 100 s. Projection 2 h on 4 cores; **cap 4 h**, 900 s per class (a class that hits it is reported open).
