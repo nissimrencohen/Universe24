@@ -14,3 +14,21 @@ Degree <= 3 makes words of weight <= 3 enough. Reversibility and the inverse deg
 **Stop.** Cap 600 s per set, 3 h total; unsolved sets are reported as open. Any exchange: verify on all 65,536 words.
 **Limits fixed now.** Solver-based (floating point), not an exact certificate. One edge, one stage, this additive momentum.
 **Prediction.** No exchange in any set 0.95.
+
+## Result (2026-12-25): no exchange. Reviewed (one subagent): holds as worded; now exact
+HiGHS: 5005/5005 sets optimum 0 (230 s). Control with momentum x only finds exchange (set 700: 37; set 4600: 0).
+The plain LP relaxation is **not** 0 (652 sets positive), so integer branching is needed.
+**Exact proof** (reviewer's code, experiments/mom3_exact/; rerun by me): 8 momentum-compatible symmetries give 762 set
+classes; all 762 proved zero by branch and bound, each leaf closed by an integer-arithmetic dual bound (about 90 s).
+Independent rebuild of slots and momenta; the known degree-5 gate is reported as exchanging by the same pipeline.
+**Completeness of the test** (reviewer): the 8 momenta are cube corners, no three in a line, so any count change on 2 or
+3 carriers fills an empty class; degree <= 3 then covers all words.
+**Theorem.** A map on the 16 bits of one edge that is covariant, of degree <= 3 and conserves number and momentum
+sum R_g(1,1,1) leaves every (site, direction) count unchanged. Reversibility is not used. Gates on sub-blocks of one
+edge (quartet, Q8 cosets, one end) are special cases. So within degree 3 a one-edge gate then free crossing exchanges no
+momentum, and there is no sound-like mode of this momentum. Prediction 0.95: met.
+**Not covered:** other block supports (all channels of a node, face blocks), several stages or clock-dependent gates,
+laws that are not block gates, gates that change number, other momenta (non-additive, non-onsite), degree >= 4 (the known
+exchange has degree 5).
+**Proposed for MIN_LAW_CHANGE rank 3 (cloud file, not edited):** "one-edge gates of degree <= 3 cannot exchange momentum
+(PREREG_LOCAL_mom3, exact)". PHYSICS.md Maxwell row stays Unestablished, narrowed.
