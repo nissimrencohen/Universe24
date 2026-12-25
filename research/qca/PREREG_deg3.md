@@ -63,3 +63,12 @@ unlogged hits were not tested.
 ## Deg-3d, registered 2026-12-25 before running: K2 and K5 with inverse-degree cuts
 Same subclasses; add the necessary constraints S^-1(y)_i in {0,1} for violated heavy words (lazy, INV=1). K2 and K5,
 solvers cd15 and g4, 1800 s each, no retry. UNSAT closes that subclass. Prediction: both UNSAT 0.7.
+
+## Deg-3d result (2026-12-25, not reviewed)
+K2: **UNSAT** with both solvers (1,682 s and 1,529 s). K5: no verdict in 1,800 s. So 8 of 9 symmetric subclasses have no
+degree-3 (S, S^-1) gate with all of u, d, s non-autonomous. This says nothing about the 16-slot class without the extra
+symmetry.
+
+## Deg-3e, registered 2026-12-25 before running: K5 once more, longer
+Same constraints, four solvers (cd15, g4, m22, cd19), cap 7200 s each (about 4x the time K2 needed); first UNSAT or FOUND
+decides. No further run of this subclass. Prediction: a verdict within the cap 0.7; UNSAT given a verdict 0.95.
