@@ -123,3 +123,8 @@ one node and 5 or more carriers are not covered. No PHYSICS.md row moves.
 
 **Completion, registered before running:** the same for classes W (number per quartet kept) and C (number per side kept),
 3 and 4 carriers. Prediction, a moving two-way set: W 0.4, C 0.85. Cap 1,800 s each.
+
+**Completion result (not reviewed).** Moving two-way sets: **C, 3 carriers: 7 starts, speed 1/3** (periods 12, 24; the
+known mover family's class; prediction 0.85 met). W 3 and 4: none. C 4: none. The W and C4 "none" are **not exact**:
+"spread" branches stay open (W3 1,874; W4 3,440; C4 77,158). W4 and C4 have many resting two-way sets. M and B above had
+no open branch. Line closed; no PHYSICS.md row moves.
