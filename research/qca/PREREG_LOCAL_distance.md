@@ -41,3 +41,11 @@ D = 1 and 2 are rerun with it. Predictions: D = 3 finds the old family (certain)
 structure whose third is far while the pair meets. Rerun D = 2 with radius 4 and D = 3 with radius 3 (caps 2 h each).
 Radius-1 results: D = 1, 2 no hit; D = 3 and unlimited the same two movers. Prediction: D <= 2 stays empty: 0.85; a new
 mover family at D = 3, radius 3: 0.2.
+
+**Soup stage (the registered step for "no hit at D <= 2"), details before running.** `experiments/edge_soup.py`: all
+8,127 gates (distance 1 on word weights 2-4: 2,331; two weight-2 single-orbit changes: 5,460; weight-2 orbit swaps: 336),
+5,000 soups each (4-12 carriers in a box of side 2-3), 600 ticks, split at distance 12, groups of 3+ tested for
+recurrence within 1,200 ticks with unequal velocity labels; candidates verified in Python (linked, two-way).
+Control passed: compiled stepper = Python stepper; all 6 known D = 3 mover gates are rediscovered by the soups.
+Limits: random starts, weight >= 5 words are only changed by nothing here, weight-3/4 distance-2 gates are not covered.
+**Prediction:** some distance <= 2 gate has a two-way bound set with 4+ carriers: 0.15. Wall cap 2 h.

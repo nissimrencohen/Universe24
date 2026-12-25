@@ -1,12 +1,13 @@
 """PREREG_LOCAL_distance.md. Every edge gate within distance D of the installed one, on demand, from each 3-carrier start.
 usage: control | sample D | run D CAP_S. One summary line; details in research/runs/dist/."""
-import collections, itertools, json, random, sys, time
+import collections, itertools, json, os, random, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 import edge as E, node as N
 
 H3, H = E.H3, E.H
 OUT = Path('research/runs/dist')
+TMAX = int(os.environ.get('TMAX', 300))                  # loops longer than this stay open
 
 
 def U(w):
@@ -68,7 +69,7 @@ def search(config, D, limit=10**7):
         if n > limit:
             return n, hits, False, kinds
         try:
-            k, t, drift = E.classify(config, T)
+            k, t, drift = E.classify(config, T, tmax=TMAX)
             if k == 'BOUND':                     # parts alone may meet new words: they branch like any other
                 k = 'twoway' if two_way(config, T, t) else 'oneway'
         except N.Need as e:
