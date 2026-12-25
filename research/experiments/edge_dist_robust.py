@@ -83,12 +83,12 @@ def replay(ps, S, per):
 
 def perturb(ps, S, orb):
     near = []
-    for j in range(3):
+    for j in range(len(ps)):
         x, y, z, g = ps[j]
         for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
             near.append(ps[:j] + [(x + d[0], y + d[1], z + d[2], g)] + ps[j + 1:])
         near += [ps[:j] + [(x, y, z, h)] + ps[j + 1:] for h in range(48) if h != g]
-    near = [q for q in near if len(set(q)) == 3]
+    near = [q for q in near if len(set(q)) == len(ps)]
     same = sum(tuple(N.canon(q)) in orb for q in near)
     other = 0
     for q in near:
@@ -98,8 +98,8 @@ def perturb(ps, S, orb):
     return len(near), same, other
 
 
-def mover_left(end, S, per, drift):
-    for trio in itertools.combinations(end, 3):
+def mover_left(end, S, per, drift, size):
+    for trio in itertools.combinations(end, size):
         ps = list(trio)
         if span(ps) <= 4:
             q = run(ps, S, per)
@@ -115,16 +115,16 @@ def collide(ps, S, per, drift, k, trials=200):
         attempts += 1
         extra = []
         for _ in range(k):
-            t = rng.randrange(20, 40); at = run(ps, S, t)[rng.randrange(3)]
+            t = rng.randrange(20, 40); at = run(ps, S, t)[rng.randrange(len(ps))]
             extra.append(back((*at[:3], rng.randrange(48)), t))
         all_ps = ps + extra
-        if len(set(all_ps)) != 3 + k:
+        if len(set(all_ps)) != len(ps) + k:
             continue
         cur = run(all_ps, S, 600)
         if sorted(cur) == sorted(run(ps, S, 600) + [run([e], S, 600)[0] for e in extra]):
             continue                                    # they never really interacted
         tried += 1
-        stay += mover_left(cur, S, per, drift)
+        stay += mover_left(cur, S, per, drift, len(ps))
     return stay, tried
 
 

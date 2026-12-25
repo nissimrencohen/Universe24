@@ -59,3 +59,14 @@ sets (10 motions; installed law 0). Collisions and perturbations leave at most 2
 with all carriers within 1 step of a site and two on one edge (exact, 300 ticks); (b) moving-only soups, 4-12 carriers,
 100,000 per gate per round, candidates verified (linked, two-way, drift). Positive control: (b) finds movers under the
 known D = 3 gates. **Prediction:** a linked two-way mover at distance 1: 0.15; sturdy: 0.02. Cap 2 h.
+
+**Mover result (2026-12-25): none found.** (a) exact: 6,692,568 starts x 8 gates, 0 linked two-way movers (32 BOUND
+results, all failing the mover-and-two-way test; 300 ticks). (b) control passed (5/5 moving D = 3 gates refound); 5,000,000
+soups per gate, 24.9M groups, 0 candidates. This is "none found", not "none exists": (a) covers only 4 carriers near one
+site with a pair on an edge; (b) is random.
+
+**Verdict (line closed).** The smallest gate change that gives a two-way bound set is 1 changed word orbit (0 is the
+installed law, which has none by THEOREM_LOCAL_oneway.md). It gives small resting cages from an added pair-reflecting rule:
+partners alternate, velocity-label momentum is not conserved, and collisions and perturbations break them. No moving
+structure was found there. The smallest distance with a moving two-way set found so far is 3 (3 carriers, not sturdy).
+Not reviewed: the exhaustive cage scan and the mover search (no significance is claimed). No PHYSICS.md row moves.
