@@ -30,6 +30,10 @@ variables is needed first.
 composites; then full pairs). Predictions: moving at installed q 0.2, not met; two-way somewhere 0.6, met only in the
 narrow sense above.
 
+**Position check, 2026-12-25 (q8_positions.py, not reviewed).** In **none** of the 1,024 cases does the gate hold
+together what free motion separates: 512 move exactly as free carriers (only channel labels are exchanged), 512 differ in
+positions while the free carriers also stay close. Read "two-way" here as a label or in-place effect, not as binding.
+
 ## 5. Stability
 A reversible map has no attractor: a perturbed state never settles back onto a periodic orbit. Robustness therefore
 needs every state of some neighbourhood to be bound, heuristically by a conserved quantity the escaping states lack.

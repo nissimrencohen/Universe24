@@ -100,14 +100,42 @@ def full(low):
         return out
     img = c @ (1 << np.arange(n))
     return img if len(np.unique(img)) == 1 << n else None
-def heavy_constraint(w, i):
+def heavy_constraint(w, i, lit=None):
+    lit = lit or has
     """S(w)_i in {0,1} for a word of weight k >= 5, as a cardinality constraint (literals repeated by coefficient)."""
     bits = [j for j in range(n) if w >> j & 1]; k = len(bits); c2 = k-3; c1 = (k-2)*(k-3)//2
-    lits = [has(mask(c), i) for c in itertools.combinations(bits, 3)]
-    pairs_ = [-has(mask(c), i) for c in itertools.combinations(bits, 2)]
+    lits = [lit(mask(c), i) for c in itertools.combinations(bits, 3)]
+    pairs_ = [-lit(mask(c), i) for c in itertools.combinations(bits, 2)]
     lits += pairs_*c2
     base = c1*(w >> i & 1) - c2*len(pairs_)
     card(lits, -base, 1-base)
+ibit = {}
+def has_inv(t, i):                                            # literal: slot i is in S^-1(t), t of weight 1, 2 or 3
+    k = bin(t).count('1')
+    if k == 1: return TRUE if t >> i & 1 else -TRUE
+    if (t, i) not in ibit:
+        v = new(); ibit[t, i] = v; src = []
+        for o, (kk, w) in enumerate(ORB):
+            if kk != k: continue
+            for g in range(G):
+                if not act(g, w) >> i & 1: continue
+                src += [x for m, x in X[o].items() if act(g, m) == t]
+        src = sorted(set(src)); clauses.append([-v]+src); clauses.extend([v, -x] for x in src)
+    return ibit[t, i]
+def inverse_violations(img):
+    inv = np.empty(1 << n, dtype=np.int64); inv[img] = np.arange(1 << n)
+    c = ((inv[:, None] >> np.arange(n)) & 1).astype(np.int32)
+    for b in range(n):
+        m = np.arange(1 << n)[(np.arange(1 << n) >> b & 1) == 1]; c[m] -= c[m ^ (1 << b)]
+    c[W > 3] = 0
+    for b in range(n):
+        m = np.arange(1 << n)[(np.arange(1 << n) >> b & 1) == 1]; c[m] += c[m ^ (1 << b)]
+    rows, cols = np.nonzero((c < 0) | (c > 1)); order = np.argsort(W[rows], kind='stable'); out = []; seen = set()
+    for w, i in zip(rows[order].tolist(), cols[order].tolist()):
+        key = min((act(g, w), ACT[g][i]) for g in range(G))
+        if key not in seen: seen.add(key); out.append(key)
+        if len(out) == 40: break
+    return out
 def degree_of(img):
     inv = np.empty(1 << n, dtype=np.int64); inv[img] = np.arange(1 << n)
     c = ((inv[:, None] >> np.arange(n)) & 1).astype(np.int32)
@@ -135,6 +163,10 @@ if __name__ == '__main__':
                 heavy += len(img)
             else:
                 sol.add_clause([-X[o][m] for o, m in enumerate(choice)])
+                if img is not None and os.environ.get('INV'):
+                    before = len(clauses)
+                    for w, i in inverse_violations(img): heavy_constraint(w, i, has_inv)
+                    for cl in clauses[before:]: sol.add_clause(cl)
             if img is not None and not isinstance(img, list):
                 dg = degree_of(img)
                 print('GATE inverse degree', dg, ' '.join(f'{w}:{v}' for w, v in low.items() if w != v), flush=True)

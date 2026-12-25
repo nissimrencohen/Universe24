@@ -52,3 +52,14 @@ so outside the class. Deg-3c: test those 13 for two-way binding anyway (deg3_bin
 changed 2-words plus a third carrier within radius 1; strict criterion (no proper subset evolves alone, modulo g/zg);
 installed turn first, then all 48; 4 jobs, 900 s each, no retry. Prediction: some gate binds 0.3, moving 0.05.
 A hit would be a changed law whose rewind is not degree 3: a lead, not a candidate inside the contract.
+
+## Deg-3c result (2026-12-25, not reviewed): no binding
+Installed turn: 0 hits in 217,920 starts. Turns 0..8 (cap 900 s per shard, then stopped): 1,912 logged hits of the strict
+criterion (moving ones at q = 6, resting at q = 0). **All** have positions identical to free motion at every tick
+(deg3_hitall.py): at q = 6 every lone carrier already travels at speed 1 along an axis; the gate only exchanges labels.
+The strict criterion counts that as two-way, so it is not enough alone; a hit must also change positions. Turns >= 9 and
+unlogged hits were not tested.
+
+## Deg-3d, registered 2026-12-25 before running: K2 and K5 with inverse-degree cuts
+Same subclasses; add the necessary constraints S^-1(y)_i in {0,1} for violated heavy words (lazy, INV=1). K2 and K5,
+solvers cd15 and g4, 1800 s each, no retry. UNSAT closes that subclass. Prediction: both UNSAT 0.7.
