@@ -106,3 +106,20 @@ reproduces the hits; random rules rarely keep these starts together. Corrected (
 **CLOSED: the mover exists but fails the sturdiness bar.** In a variant law (not Universe24), a hand-selected covariant,
 reversible, number-keeping edge rule without momentum lets such a pair plus follower move periodically at L1 speed 1/3.
 No PHYSICS.md row moves.
+
+## Recheck with the fixed two-way test, registered 2026-12-25 before running (`edge_mom.py`)
+The "linked" test dropped interaction by blocking (PREREG_LOCAL_distance.md). Momentum-keeping "none" results used it.
+Rerun classes M (3-step velocity-label sum kept) and B (hop sum kept at each phase), rule S chosen freely within the class:
+3 carriers (10,324 starts) and 4 carriers on one node (4,064 states). Hit = returns, moves, unequal labels, two-way.
+Positive control: class A, 4 carriers, must find a mover. Negative: S = identity has none.
+**Prediction:** a moving two-way set with momentum kept (M or B): 0.35; sturdy: 0.03. Cap 2x the sample estimate, 3 h.
+Control note, before the run: 56 random starts in class A gave 0 (no evidence). The positive control is class A from the
+4 known mover starts: 4/4 found, identity 0. Sample estimate for M4, B4, M3, B3: about 1,800 s in total.
+
+**Result (not reviewed; negative).** M and B, 3 carriers (10,324 starts) and 4 one-node carriers (4,064): **no moving
+two-way set**. Every branch ends exactly (escape, free forever, or free periodic): no interacting periodic set at all, so
+the flawed test had not hidden one here. Prediction 0.35: not met. Exact for these starts only; 4 carriers on more than
+one node and 5 or more carriers are not covered. No PHYSICS.md row moves.
+
+**Completion, registered before running:** the same for classes W (number per quartet kept) and C (number per side kept),
+3 and 4 carriers. Prediction, a moving two-way set: W 0.4, C 0.85. Cap 1,800 s each.
