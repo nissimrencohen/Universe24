@@ -15,3 +15,18 @@ same direction in [2.8, 5.7] (g ~ k^2). **Fail:** otherwise; report which part.
 **Stop.** Time one job, cap 2x, at most 4 h. Result of either kind: record, no PHYSICS.md row. A pass is not Lorentz
 invariance (one speed for sound only; particles and shear do not share it) and not Navier-Stokes.
 **Prediction.** Pass 0.6.
+
+## Result (2026-12-25): registered bar met. Reviewed (one subagent): holds with narrower wording
+| L=128 | (100) | (011) | (111) |
+| --- | --- | --- | --- |
+| c, p=0.2 | 0.3333 | 0.3338 | 0.3349 |
+| c, p=0.5 | 0.3333 | 0.3328 | 0.3326 |
+Static part 0.00, fit rms <= 0.030; damping g(64)/g(128) = 3.7..4.0. Control S = identity: (011) static part 0.50 (fails);
+(100) gives c = 0.3333 too, so (100) does not discriminate. Two seeds agree. Prediction pass 0.6: met.
+**Allowed wording (reviewer's limits; their refit, mean field and extra runs, not rerun by me).** In F_S a small density
+wave propagates with speed 1/3 per tick **on average** (a carrier hops one axis per tick), equal in the three directions.
+That speed is forced by number plus momentum conservation with these eight velocities (expected lattice-gas result).
+**Not isotropic:** damping/k^2 is about 1 : 9 : 13 for (100):(011):(111) at p=0.2. **Extra invariants:** besides number
+and momentum there are period-3 "staggered momentum" modes (10 unit modes at k=0, not 4) that the initial state barely
+excites. The three superposed waves interact ((100)+(011) = (111)); a single (111) wave gives the same speed. Not shown:
+Galilean invariance, Navier-Stokes, Lorentz invariance. A changed law (degree 5): no PHYSICS.md row moves.
