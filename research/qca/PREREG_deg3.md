@@ -13,3 +13,12 @@ even modulo g/zg); control: the installed gate (acting on the block's two quarte
 **Stop.** Time one sample, cap 2x. A binding degree-3 gate: verify independently, reviewer, report. None and complete: a
 theorem for 8 slots; 16 slots only if the same method is timed under 8 h.
 **Predictions.** Degree-3 gates beyond quartet products exist on 8 slots: 0.5. One of them binds: 0.2.
+
+## Result, 8 slots (2026-12-25), review pending
+Backtracking could not finish; replaced by a complete all-SAT enumeration (experiments/deg3_sat.py, python-sat, 71 s):
+weight-4 words force 0/1 linear counts; every model then checked at all weights and for bijectivity. **200** gates of
+degree <= 3, **136** with inverse degree <= 3 too; all 133 distinct gates from the earlier samples are among them.
+All 136 (deg3_struct.py): one pair variable A moves by a fixed permutation and, for each A, the other variable B moves by
+a permutation (112 with A unchanged, 24 with A permuted). So A carriers are never acted on and B carriers never act on
+each other: **no two-way binding, for any number of carriers, at any onsite turn.** Predictions: gates beyond quartet
+products exist 0.5 (see reviewer); one binds 0.2: not met. 3-carrier orbit tests of 133 sampled gates: none bound.
