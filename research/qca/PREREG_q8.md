@@ -8,3 +8,7 @@ Run each to recurrence mod translation (cap 3,000 ticks). Two-way: no split into
 **Controls.** Free orbit swap removed: no interaction; reversibility: inverse step returns the start.
 **Reading.** A hit shows 8 slots suffice for two-way binding; none shows non-autonomy alone is not enough. Neither
 moves a PHYSICS.md row. Any sturdiness claim needs perturbation tests and a reviewer.
+
+## Result (2026-12-25)
+See NOTE_support.md section 4. Controls: inverse step and left covariance on 400 random states; no swap gives no
+interaction.
