@@ -8,3 +8,11 @@ Prediction: no repeat 0.3.
 constant at t in 6Z, and S <= S_Q <= 2 S for the occupation Q. Checked with model.sector_map on finite clusters.
 **Stop:** any mismatch. **A (Bell).** Textbook CHSH <= 2 for a local deterministic update with settings independent
 of the rest of the start state; a short write-up, no run.
+
+## L (row "Global computational load balancing"), registered 2026-12-25 before the check
+By the blocking theorem U (occupied pairs per node) equals that of unconditional transport and turning from the same
+start, and U <= Q <= 2U for both. Claim: Q_law(x,t) / Q_free(x,t) lies in [1/2, 2] at every node and time (both zero
+together). Check on model.sector_map against the free control. **Stop:** any violation.
+
+Result L: 1,350 states (L = 3, 5, 7), 1,144 with a load different from free transport, node ratio range exactly
+[0.5, 2.0], 0 violations. Not reviewed.
