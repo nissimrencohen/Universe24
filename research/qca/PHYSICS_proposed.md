@@ -35,10 +35,12 @@ Evidence: blocking consequence 1 (reviewed); dclass_check.py (720 states, 0 viol
 proof, and full pairs act on nothing.
 
 ## Scope note for bodies and clocks (changed laws, not Universe24)
-> Widening the gate from 4 to 8 channels per edge, within degree 3, number conservation and covariance, still gives no
-> two-way positional binding (all 136 such gates enumerated).
+> Widening the gate from 4 channels to all 16 channels of an edge, within degree 3 (both directions), number
+> conservation, covariance and an unchanged lone carrier, still gives no two-way positional binding: carriers at
+> different pair positions never act on each other two ways, and co-located pairs never split or merge.
 
-Evidence: PREREG_deg3.md (**reviewed**, narrowed; half-pair channel labels not covered). 16 channels: open.
+Evidence: PREREG_deg3.md, Deg-4 (**reviewed**; one solver only; channel labels, other partitions, several stages and
+non-block laws not covered).
 
 ## Before applying
 All rows above are reviewed or were reviewed when found. Still pending: the PC's tracer run on the Maxwell row.

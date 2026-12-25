@@ -21,8 +21,8 @@ with S of degree <= 3, **136** with S^-1 too; the reviewer's independent encodin
 **Allowed wording.** Within one disjoint left-covariant partition into the 8-slot Q8 blocks that contain the lone
 partner, gate then free motion, number conserved, lone carrier unchanged: all 136 gates with S, S^-1 of degree <= 3 move
 the pair-occupancy counts one way (one of u, d, s by a fixed permutation, its complement by a permutation depending only
-on the first). So carrier positions show no two-way action, hence **no two-way positional binding, for any number of
-carriers and any onsite turn**.
+on the first). So there is **no two-way positional binding, for any number of carriers and any onsite turn**. (Narrowed after the
+16-slot review: a co-located pair may still be deflected as a unit, so "no two-way action on positions" is not claimed.)
 **Not covered by this:** the g/zg label of half pairs. 24 gates act on it by a three-carrier XOR and at some onsite turns
 (found at q = 23) this is two-way over time; it changes no position or count. **Withdrawn:** "no two-way interaction".
 **Not covered:** the other Q8 and the one-node block, blocks without the lone partner (that is an assumption), 16 slots,
@@ -98,12 +98,23 @@ pysat needed 389 s for one first solution. Replaced by CP-SAT over f's integer m
 reversibility on 2 and 3 carriers added as a necessary condition (every output word has one source). Timed classes: 7 s,
 35 s, > 100 s. Projection 2 h on 4 cores; **cap 4 h**, 900 s per class (a class that hits it is reported open).
 
-## Deg-4 result (2026-12-25), review pending
+## Deg-4 result (2026-12-25). Reviewed (one subagent): holds, with the wording below
 All **209** input-set classes complete, none open (CP-SAT; one container restart, resumed from the class logs).
 584 distinct reversible number-conserving gates on the class representatives; free motion and both quartet rotations found.
 **All 288 with S and S^-1 of degree <= 3 are one-way** (some pair variable autonomous and position-permuted, the other
 position-permuted given it). 56 gates fail the structure test; all have S^-1 of degree > 3. Predictions: all classes
 finish 0.8, met; an in-class gate fails structure 0.1, not met.
+
+**Allowed wording (replaces "one-way" read loosely).** Within one disjoint left-covariant partition into 16-slot edge
+blocks, gate then free motion, number conserved, lone carrier unchanged: every reversible gate with S, S^-1 of degree
+<= 3 (288; complete CP-SAT enumeration) moves one of u, d, s by a fixed position permutation and its complement by a
+permutation depending only on it. Hence carriers at different pair positions never act on each other two ways, and
+co-located pairs never split or merge: **no two-way positional binding, for any number of carriers and any onsite turn.**
+A co-located pair can be deflected as one unit (178 of the 288: its two members act on each other); g/zg labels are not
+covered. Do not write "no two-way interaction" or "no two-way action on positions".
+**Review notes.** Reduction checked line by line; Aut closure (604 images) contains all 8-slot, quartet and subclass-run
+gates; the nine subclass verdicts are consistent with the list. Independent encoding (same CP-SAT solver) matched on two
+classes, the others timed out: no second-solver confirmation. The 56 gates outside the class had only the finite test.
 
 ## Deg-4b, registered 2026-12-25 before running: binding test of the 56 failing gates (outside the class: S^-1 > 3)
 All their images under Aut(N). Starts: changed 3-carrier words. Hit = strict criterion AND positions differ from free
