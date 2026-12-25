@@ -59,3 +59,14 @@ momentum; none if momentum is kept (N<=3); pairs alone only comove. Not Universe
 
 **THEOREM_LOCAL_dlinear.md (reviewed):** in the installed law no two things interact both ways (u free, d carried by a
 u-only permutation). Do not search this law for interaction-bound bodies again. PHYSICS.md edit is for research/audit.
+
+## Status 2026-12-25 (end of the gate-distance line)
+- Installed law: no mutual binding by any 4-slot quartet gate (THEOREM_LOCAL_oneway.md, reviewed); control 0 hits.
+- 1 changed edge-word orbit: two-way 4-carrier set that moves (speed 1/2), by blocking; not sturdy (reviewed).
+  3 carriers, D <= 2: none.
+- Momentum kept (classes M, B), 3 and 4 carriers: no moving two-way set; every branch ends exactly.
+  C: the known 1/3 mover; W, C4: none found, spread branches open.
+- Flaw found and fixed: `edge.linked` missed blocking (STRICT=1 gives the old test). Only the edge-gate scripts used it;
+  bound.py / family*.py use "some rule fired", so their FAIL results are not touched by this flaw (code read, not rerun).
+- Not rerun with the fixed test: distance-1 resting gate count, D >= 3 families, soups.
+- No queued item has a realistic chance to move a PHYSICS.md row. No run started; a new direction is needed.
