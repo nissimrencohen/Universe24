@@ -1,3 +1,28 @@
+# PC queue: strategic re-score (2026-12-25)
+
+No bound states, no gate changes. Installed law only. Analytic generalizations of the one-way theorem: left to the cloud.
+Basis (proved, earlier): b (pair occupied) is free flight; d (both bits) moves by a permutation set by b alone.
+Score = P(meaningful) x value (1-5; a row closed or narrowed counts high) / (CPU-h/10 + tokens/100k). Estimates.
+
+| # | row (docs/PHYSICS.md) | approach | P | value | CPU-h | tokens | score |
+|---|---|---|---|---|---|---|---|
+| A | Bell mechanism | theorem: local deterministic update gives CHSH <= 2 if settings are independent of the rest of the start state (textbook, applied) | 0.95 | 3 | 0 | 20k | 14 |
+| B | Big Bang / expansion | theorem: b support of any finite state is free flight; size^2 is convex in time (one bounce at most); d and density cannot change it | 0.9 | 3 | 0 | 20k | 13 |
+| C | GR waves; geometric length | theorem: no b signal is ever delayed or bent by matter, so no time-delay gravity for b probes (consequence of blocking) | 0.9 | 2 | 0 | 15k | 12 |
+| D | Maxwell / Lorentz (b part) | exact equilibrium correlations of b: 8 fixed directions, no isotropic cone at any density | 0.9 | 2 | 0.1 | 15k | 11 |
+| E | Maxwell / Lorentz; emergent dispersion (d part) | **exact tracer dynamics on the infinite lattice**: d correlation = one tracer in the moving b gas. Diffusive, localized or wave-like, for all densities; isotropy | 0.8 | 4 | 3 | 40k | 4.6 |
+| F | entropy / arrow of time | relaxation of coarse d entropy from a prepared blob; b part never relaxes (known) | 0.7 | 2 | 1 | 25k | 4.0 |
+| G | proper clocks | period of comoving b clocks by direction: all equal by symmetry; no clock at rest (no b carrier rests) | 0.8 | 1 | 0 | 15k | 5.3 |
+| H | massive bodies / species | rest mass from d: d mean velocity zero but spreads; inertia test under a b gradient | 0.3 | 3 | 2 | 40k | 1.5 |
+| I | conserved currents / momentum | longer-range or degree-3 invariants (D1b failed at range 2) | 0.15 | 3 | 10 | 60k | 0.28 |
+| J | Born rule | counting measure over start states gives classical probabilities only; no amplitude | 0.9 | 1 | 0 | 10k | 9 |
+
+**Order.** E is the top item that needs a long run (A-D and J are short write-ups with a small numeric check; done in one
+note after E is started). Then F, G, H. I only if nothing else is left.
+
+---
+Older queue and status (kept):
+
 # PC queue (unified plan, 2026-12-22)
 
 1. D1 conserved census: **done** (`qca/PREREG_LOCAL_census.md`): vector account exists, per-diagonal and kinematic only.

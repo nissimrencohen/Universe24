@@ -1,6 +1,6 @@
 """PREREG_LOCAL_edgegate.md recheck: moving two-way sets in a gate class, fixed test.
 usage: CLASS N CAP_S [sample|control]. One summary line; hits in research/runs/dist/mom_{CLASS}{N}.jsonl."""
-import collections, json, sys, time
+import collections, json, os, sys, time
 from multiprocessing import Pool
 import edge as E, node as N, edge_dist as D
 from edge_dist4 import states
@@ -17,7 +17,7 @@ def search(job):
         if n > LIMIT:
             return c, n, None, False
         try:
-            k, t, drift = E.classify(c, T)
+            k, t, drift = E.classify(c, T, tmax=int(os.environ.get("TMAX", 300)))
             if k == 'BOUND' and any(drift) and D.two_way(c, T, t):
                 return c, n, dict(period=t, drift=drift, T=dict(T)), True
         except N.Need as e:
