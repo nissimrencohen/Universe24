@@ -44,3 +44,11 @@ S also commutes with right multiplication x -> x k, k in K, K each subgroup of t
 autonomous; UNSAT is a verdict for that subclass only. A found gate is then tested with the 3-carrier strict criterion.
 Positive control: K trivial found single-variable gates above. Stop: 1800 s per K, 4 at once; no retry. Predictions:
 some K gives a gate with no autonomous variable 0.25; one binds two ways 0.1.
+
+## Deg-3b result and Deg-3c (registered 2026-12-25 before the binding run; exploratory)
+Deg-3b: K1, 3, 4, 6, 7, 8, 9: UNSAT (no degree-3 S, S^-1 gate with all of u, d, s non-autonomous in that subclass).
+K2, K5: hit the cap; they printed 13 bijective gates with S of degree 3, no autonomous variable, **S^-1 of degree 5**,
+so outside the class. Deg-3c: test those 13 for two-way binding anyway (deg3_bind16.py): starts = changed 3-words and
+changed 2-words plus a third carrier within radius 1; strict criterion (no proper subset evolves alone, modulo g/zg);
+installed turn first, then all 48; 4 jobs, 900 s each, no retry. Prediction: some gate binds 0.3, moving 0.05.
+A hit would be a changed law whose rewind is not degree 3: a lead, not a candidate inside the contract.
