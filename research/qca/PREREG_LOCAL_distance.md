@@ -49,3 +49,13 @@ recurrence within 1,200 ticks with unequal velocity labels; candidates verified 
 Control passed: compiled stepper = Python stepper; all 6 known D = 3 mover gates are rediscovered by the soups.
 Limits: random starts, weight >= 5 words are only changed by nothing here, weight-3/4 distance-2 gates are not covered.
 **Prediction:** some distance <= 2 gate has a two-way bound set with 4+ carriers: 0.15. Wall cap 2 h.
+
+**Results so far (distance).** 3 carriers, exhaustive: D <= 2 none; D = 3 and unlimited: the same 6 motions. Soups
+(distance <= 2): 165 gates with resting 4- and 6-carrier sets. The reviewer showed "none at distance 1" was wrong (soups
+are weak). Exhaustive one-node 4-carrier scan (`edge_cage.py`): **8 of 2,331 distance-1 gates** have resting two-way bound
+sets (10 motions; installed law 0). Collisions and perturbations leave at most 2% bound: not sturdy.
+
+**Mover question, registered before running (`edge_mover.py`).** The 8 distance-1 cage gates: (a) every 4-carrier state
+with all carriers within 1 step of a site and two on one edge (exact, 300 ticks); (b) moving-only soups, 4-12 carriers,
+100,000 per gate per round, candidates verified (linked, two-way, drift). Positive control: (b) finds movers under the
+known D = 3 gates. **Prediction:** a linked two-way mover at distance 1: 0.15; sturdy: 0.02. Cap 2 h.

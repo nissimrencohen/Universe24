@@ -77,7 +77,7 @@ def canon(p, n, c):
 
 
 @njit(cache=False)
-def recurs(p, n, T):
+def recurs(p, n, T, moving):
     """period if the group returns up to translation within 1200 ticks, stays within 40, and ever has unequal
     velocity labels; else 0."""
     q = p.copy()
@@ -99,12 +99,16 @@ def recurs(p, n, T):
                 same = False
                 break
         if same:
-            return t if unequal else 0
+            still = True
+            for i in range(n):
+                if q[i, 0] + q[i, 1] * 4096 + q[i, 2] * 16777216 != p[i, 0] + p[i, 1] * 4096 + p[i, 2] * 16777216:
+                    still = False
+            return t if unequal and not (moving and still) else 0
     return 0
 
 
 @njit(cache=False)
-def soups(T, seed, count, found):
+def soups(T, seed, count, found, moving=False):
     """found rows: n, then NMAX x (x, y, z, g). Returns (candidates kept, groups evolved)."""
     np.random.seed(seed)
     kept, groups = 0, 0
@@ -143,7 +147,7 @@ def soups(T, seed, count, found):
             if m < 3:                                  # a linked pair always has equal labels
                 continue
             groups += 1
-            if recurs(sub, m, T) and kept < found.shape[0]:
+            if recurs(sub, m, T, moving) and kept < found.shape[0]:
                 found[kept, 0] = m
                 found[kept, 1:1 + 4 * m] = sub[:m].ravel()
                 kept += 1
