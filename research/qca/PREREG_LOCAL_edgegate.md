@@ -128,3 +128,7 @@ one node and 5 or more carriers are not covered. No PHYSICS.md row moves.
 known mover family's class; prediction 0.85 met). W 3 and 4: none. C 4: none. The W and C4 "none" are **not exact**:
 "spread" branches stay open (W3 1,874; W4 3,440; C4 77,158). W4 and C4 have many resting two-way sets. M and B above had
 no open branch. Line closed; no PHYSICS.md row moves.
+
+**Review (one subagent).** M and B: holds (own stepper and rule generator; open branches separate); scope is these starts
+only, and the class-A positive control does not test the M/B restriction. W and C: say "no MOVING two-way set found" (W4
+and C4 have many resting ones), not exhaustive (spread open), and W has no positive control of its own (read, not rerun).

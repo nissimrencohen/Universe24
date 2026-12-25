@@ -91,3 +91,11 @@ only by blocking each other's rule (they fail the stricter "fired rule joins the
 3 carriers, D <= 2: still none (10,324 starts each, unfinished 0). The motion is found by search on a chosen word, in a
 variant law that keeps none of C, W or velocity-label sum; no PHYSICS.md row moves. Reviewed: the blocking motion and its
 reproduction. Not rerun with the fixed test: the d1 gate count (8), D >= 3, the soups.
+
+**Reruns with the fixed test (2026-12-25).** Distance-1 one-node scan: **13 of 2,331 gates** have two-way sets (the old
+test found 8), 40 hits, 4 moving; installed law 0. 3 carriers D = 3: unchanged (98 hits, 84 moving). Classes W (3 and 4
+carriers) and C (4) with a 3,000-tick horizon: still no hit. Not rerun: D unlimited, the random soups.
+
+**Review of the negative results (one subagent): hold with wording.** 3 carriers, D <= 2: no two-way set among the 10,324
+starts; every branch ends periodic-free, one-way or separating. "unfinished 0" had hidden 8,951 (D = 1) and 14,051
+(D = 2) "spread" branches; the reviewer's 3,000-tick closure check finds that all of them separate.

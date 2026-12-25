@@ -20,11 +20,13 @@ Score = P(meaningful) x value (1-5; a row closed or narrowed counts high) / (CPU
 **Status after the cloud's NOTE_rows.md (research/audit 2142d71).**
 - A (Bell), B (expansion), D (b flies on fixed directions): done by the cloud. E: solved exactly there; my run not started.
 - F (entropy): settled by the same result (a d blob evolves by the tag law, so it spreads diffusively; b never relaxes).
-- H (mass of d): the cloud's "no carrier is queried twice" holds for any product b, uniform or not, so the tag is a
-  Markov walk with local hold probability: no inertial motion where q > 0. To be reviewed. No run needed.
+- H (mass of d), reviewed: under any product b the tag is a time-dependent Markov walk (holds with the queried
+  carrier's occupation probability). Uniform 0<q<1: zero drift, diffusion. **Non-uniform b can give a drift** set by the
+  environment (q = 0.1 or 0.9 per free orbit: velocity (-.159, .159, -.159), reproduced); no conserved velocity of its own.
+  My first wording "no inertial motion" was wrong for non-uniform b. Random check of no-requery only.
 - C, G, J: one-line consequences of known theorems; no run.
 - I (longer invariants): P now about 0.03 (a tag forgets its surroundings); not worth 10 CPU-h.
-**No item left that needs a long run.** Open: review of the reruns of the distance line.
+**No item left that needs a long run.** The distance-line negatives are reviewed: they hold, with wording.
 
 ---
 Older queue and status (kept):
