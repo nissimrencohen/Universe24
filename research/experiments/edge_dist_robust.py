@@ -65,7 +65,7 @@ def keeps(S, tau):
 
 def bijective(S):
     for axis in range(3):
-        for n in (2, 3):
+        for n in (2, 3, 4, 5):
             words = [E.word(c) for c in itertools.combinations(E.EDGE[axis], n)]
             if sorted(S[w] for w in words) != sorted(words):
                 return False

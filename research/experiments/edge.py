@@ -1,4 +1,5 @@
 """PREREG_LOCAL_edgegate.md. One summary line per part; details in research/runs/edge/."""
+import os
 import itertools, json, random, sys, time
 from multiprocessing import Pool
 from pathlib import Path
@@ -112,6 +113,10 @@ def step_linked(ps, lab, T):
 
 
 def linked(ps, T, period):
+    """STRICT=1 only. It counts fired changes, so it misses interaction by blocking (reviewer, 2026-12-25);
+    by default the two-way test alone rules out independent parts."""
+    if os.environ.get('STRICT') != '1':
+        return True
     cur, lab = ps, list(range(len(ps)))
     for _ in range(2 * period):
         cur, lab = step_linked(cur, lab, T)

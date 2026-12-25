@@ -70,3 +70,24 @@ installed law, which has none by THEOREM_LOCAL_oneway.md). It gives small restin
 partners alternate, velocity-label momentum is not conserved, and collisions and perturbations break them. No moving
 structure was found there. The smallest distance with a moving two-way set found so far is 3 (3 carriers, not sturdy).
 Not reviewed: the exhaustive cage scan and the mover search (no significance is claimed). No PHYSICS.md row moves.
+
+**Addendum, registered 2026-12-25 before running (`edge_dist4.py`): 4 carriers over every gate within distance 2.**
+The 3-carrier search found nothing at D <= 2; 4 carriers were scanned only at distance 1. Now: the lazy-chain search
+(all gates within distance D) from all 4,064 one-node 4-carrier states, D = 2. Positive control: at D = 1 it must find
+exactly the states of `full_Dcage.jsonl`. **Prediction:** a moving two-way set at D = 2: 0.2; sturdy: 0.02.
+**Scope:** one-node starts only. It cannot move a PHYSICS.md row (variant law). If none: D = 2, 5 carriers, only if the
+timed sample says under 3 h. Cap: 2x the sample estimate, at most 4 h.
+
+**Correction, 2026-12-25 (reviewer, reproduced).** The registered hit needs "interactions join all carriers over 2
+periods". The code (`edge.linked`) counted only words that S changes, so it dropped interaction by blocking (a larger
+word on which a pair's rule does not fire). "No mover at distance 1" was **wrong**, and other "none" results of this
+line may be too few. Fix: the two-way test alone (it already excludes independent parts); `STRICT=1` gives the old test.
+Rerun: 3 carriers D = 1, 2; 4-carrier one-node D = 0 (negative control, must be 0), 1, 2; the distance-1 one-node scan.
+
+**Corrected verdict (replaces the verdict above).** Smallest gate change with a two-way set: **1 changed word orbit**, and
+it can also **move**: 4 carriers on one node, speed 1/2 (periods 4 and 8; 2 motions, `edge_dist4.py 4 1`). The two pairs act
+only by blocking each other's rule (they fail the stricter "fired rule joins them" test). Not sturdy: perturbed stays
+0/200, collisions at most 1/200 stay. Controls: the installed law (distance 0) gives 0 hits from the same 4,064 states.
+3 carriers, D <= 2: still none (10,324 starts each, unfinished 0). The motion is found by search on a chosen word, in a
+variant law that keeps none of C, W or velocity-label sum; no PHYSICS.md row moves. Reviewed: the blocking motion and its
+reproduction. Not rerun with the fixed test: the d1 gate count (8), D >= 3, the soups.
