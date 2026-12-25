@@ -1,44 +1,42 @@
-# D4: operational delay, probe independence (2026-12-22, before any run)
+# Pair-signal delay under the cloud's rank-1 change. Registered 2026-12-25, before running
 
-PHYSICS.md rows: "Evolving common geometric length/metric" and "Operational material proper clocks" (both Unestablished);
-requirement: different physical probes must recover the same operational geometry. Law: capacity-scatter48, unchanged.
+**Source.** MIN_LAW_CHANGE.md (origin/research/audit 74fb1ce), rank 1: quartet gate that holds the opposite pair
+(degree 3). Missing there: "any dynamics of scale or delay; probes that agree". Row: PHYSICS.md "Evolving common
+geometric length/metric". The cloud is working on rank 2 (16-slot gates), not on this. Not Universe24.
 
-**Derived before the run (to be checked, not discovered):** let b(pair, site) = OR of a central pair {g, zg}. On every
-quartet, new b on slots {1,3} = old b on slots {0,2} (weights 1, 2: the word shifts; weight 3: held, but both pairs are
-occupied before and after; 0 and 4: trivial). So b evolves by free transport, whatever the medium.
+**Setting.** Gate shifts (adj, opp, tri) with opp = 0, tri in {0, 2}: a full central pair alone, or met by one lone
+carrier, keeps its node and only turns. So a set of such pairs is static matter, and a lone probe moves in it exactly:
+held (c -> c q^-1, x fixed) if matter sits at its partner slots, else moves (c -> c h q^-1, x -> x + n_c).
 
-**Probes** (world with minus world without, media of independent bits with density p in {0.1, 0.3, 0.5, 0.7}):
-A = one bit added in an empty pair slot. B = the second bit added to a singly occupied pair slot.
-Position = centroid of the signed difference (A: of b; B: of the bit difference, net weight 1), t = 12, L = 27.
-Delay = t (1 - progress along the free direction / free progress). 100 media per density, mean and standard error.
-**PASS:** delays of A and B are both > 0 and agree within 10 % at every p. **FAIL:** otherwise ("delay depends on the
-probe type"): record and stop D4. Check: b_t = free transport of b_0 on random states (0 violations).
+**Question.** Can matter delay a probe without scattering it? Pure delay D: after the matter the probe has
+x(t) = x_free(t - D), c(t) = c_free(t - D), D > 0. A metric needs the same D for every entry channel and offset.
 
-Timing job: 0.1 s per sample, check passed (stepper = sector_map; b free). Full run estimate 40 s, hard cap 80 s, 1 process.
+**Stage 1 (exact, no matter yet).** Breadth-first search over all hold/move words: from each of the 48 channels, can
+(channel, position) return to a free state after >= 1 hold? Bound |offset| <= 30 in L-infinity. If no word exists:
+no pure delay exists for any matter; the line closes. Predictions: a word exists 0.7.
+**Stage 2 (realisation).** Find static matter that produces such a word (no two pairs in one quartet). Then search
+periodic slabs for a universal D. Prediction: universal D found 0.05.
+**Controls.** The probe walk equals gates.step (cloud code) on probe + matter states; empty matter gives D = 0.
+**Stop.** Stage 1 no word: close. Stage 2: time one batch, cap 2x, at most 8 h wall. Universal D found: verify with
+gates.step, reviewer, report. Not found: report fraction of entries delayed, as a search result, not a proof.
 
-## Result (2026-12-22)
-- **FAIL: delay depends on the probe type. D4 stopped.** (rc 124: the 80 s cap ended the run after p = 0.5; p = 0.7 was
-  not measured. FAIL needs only one density, and all three measured ones show it.)
-- Probe A (lone carrier): delay 0.0000 at p = 0.1, 0.3, 0.5 (every sample).
-- Probe B (extra unit): delay 9.06 +- 0.44, 11.19 +- 0.21, 11.19 +- 0.17 updates out of t = 12. For p >= 0.3 the
-  difference spreads (median 7 sites), so this is a centroid delay of a cloud, not one particle's arrival time.
-- Check passed: the vectorised step equals `sector_map`, and b evolves by free transport on 60 random states.
+**Stage 2b (registered before running): uniform medium, complete.** Every node carries the same set S of pair classes
+(time-0 labels, no two in one quartet at any time). Then the probe sees a translation-invariant law and its drift per
+period is exact. A refractive metric needs: for every entry channel and time phase, drift = lambda x free drift with one
+lambda in (0,1). Enumerate every admissible S. Stop: none -> report the closest; extend to period-2 patterns.
+Prediction: such an S exists 0.1.
 
-## Consequence of the free b field (claimed, pending one review)
-For any state, each occupied central pair slot (g, x) moves to (gT, x + n_g) in one update, so it advances by
-R_g(1,1,1) every 3 updates. Hence on the infinite lattice no finite nonempty configuration is stationary, periodic
-or confined to a box; on the torus the b field has period dividing 3L. No static body and no localised oscillator
-exists in this law (D3), support transport is exactly ballistic (G1), and no probe that occupies an empty slot is
-ever delayed by any medium. Interaction lives only in the second unit of a pair, riding on this fixed background.
+**Stage 2b result (2026-12-25): none.** 15,625 admissible sets, complete for uniform media. Empty set: lambda = 1.
+In the sets with matter a probe is either untouched (lambda = 1) or moves at half the free speed along another
+direction. No probe is slowed along its own direction. Prediction 0.1: not met.
 
-## Review (one reviewer, 2026-12-22)
-- Confirmed: b transports freely (production Engine = sector_map, prepared Boolean states only); no finite
-  configuration **over empty vacuum** is periodic or confined.
-- **Wrong, withdrawn:** "no static body / no localised oscillator / support transport ballistic (D3, G1)". All bits full
-  except one hole: the hole stays on one site with period 6 (re-checked: L = 3, 4, 7). The statements hold only over the
-  empty vacuum, not for excitations of a filled background.
-- D4 asymmetry: A used b (zero by theorem), B raw bits. A on raw bits gave 0.0 / -1.5 / -5.0 at p = .1/.3/.5 (reviewer,
-  8 samples each); B's delay is a centroid of a scattered cloud. The FAIL (probe dependence) stands.
+**Stage 2c (registered before running): periodic media, search.** Matter repeats with period P = 2 or 4 in each axis,
+any admissible choice per node. Every probe orbit (channel, node mod P, time phase) has an exact drift. Score = fraction
+of probe starts whose drift is lambda x free drift with one common lambda in (0,1). Hill climb with restarts (add or
+remove one pair). Success: score 1. Cap: 4 h wall on 11 processes. Prediction: score 1 reached 0.03; score above 0.5: 0.2.
 
-## p = 0.7 (run 2026-12-23, after the FAIL; does not change it)
-100 samples: probe A delay 0.0000 +- 0; probe B 11.64 +- 0.09 of t=12, median cloud 5 sites.
+**Stage 1 result: a word exists** in all 48 channels (shortest: six holds in a row, which static matter cannot produce,
+because matter repeats every six ticks).
+**Stage 2a result (not reviewed; independent step check below still running).** For every channel there is static matter
+of a few held pairs giving one lone probe a pure delay of 15 ticks (word hmmhmmmmhmmmhmmmh, experiments/delay2.py).
+It is tailored to that one entry line; it is not a metric.
