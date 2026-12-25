@@ -40,3 +40,13 @@ because matter repeats every six ticks).
 **Stage 2a result (not reviewed; independent step check below still running).** For every channel there is static matter
 of a few held pairs giving one lone probe a pure delay of 15 ticks (word hmmhmmmmhmmmhmmmh, experiments/delay2.py).
 It is tailored to that one entry line; it is not a metric.
+
+**Step check (done).** Under gates.step the 15-tick delay holds exactly for all 48 channels with tri = 0 (192/192).
+With tri = 2 position and direction are the same and only the probe's central label differs (192/192).
+**Stage 2c result (2026-12-25): not met.** 1.25e8 periodic media, 4 h, 10 processes (experiments/delay4.py; controlled
+against a plain walker on uniform and non-uniform media). Period 2: no probe is ever slowed along its own direction.
+Period 4: best score 0.266; in that medium the slowed probes all have lambda = 2/9, evenly across the four parity
+classes; the rest are turned (53%), held at rest (17%), untouched (3%) or reversed (1%). Restarts reached 0.23-0.27.
+This is a hill climb, not a proof. Predictions: score 1 (0.03) not met; above 0.5 (0.2) not met.
+**Verdict.** The rank-1 change does make signals delayable, which the installed law forbids, but no medium found acts on
+all signals alike, so no metric. No PHYSICS.md row moves.
