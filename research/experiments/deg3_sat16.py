@@ -7,24 +7,34 @@ from pysat.card import CardEnc, EncType
 import support_check as S
 n = 16; els = sorted(S.N); mul = S.mul; z = mul(S.h, S.h); idx = {x: i for i, x in enumerate(els)}
 ACT = [[idx[mul(k, x)] for x in els] for k in els]
+import os
+for _k in [int(t) for t in os.environ.get('RIGHT', '').split(',') if t]:           # extra right-multiplication symmetry
+    ACT.append([idx[mul(x, els[_k])] for x in els])
+_seen = {tuple(p) for p in ACT}; _todo = list(_seen)
+while _todo:
+    p = _todo.pop()
+    for q in ACT:
+        r = tuple(q[i] for i in p)
+        if r not in _seen: _seen.add(r); _todo.append(r)
+ACT = [list(p) for p in sorted(_seen)]; G = len(ACT)
 def act(k, w): return sum(1 << ACT[k][i] for i in range(n) if w >> i & 1)
 def mask(c): return sum(1 << i for i in c)
 words = {k: [mask(c) for c in itertools.combinations(range(n), k)] for k in (1, 2, 3, 4)}
 def orbits(k):
     seen, out = set(), []
     for w in words[k]:
-        if w not in seen: out.append(w); seen |= {act(g, w) for g in range(n)}
+        if w not in seen: out.append(w); seen |= {act(g, w) for g in range(G)}
     return out
 ORB = [(k, w) for k in (2, 3) for w in orbits(k)]
 where = {}
 for o, (k, w) in enumerate(ORB):
-    for g in range(n): where.setdefault(act(g, w), (o, g))
+    for g in range(G): where.setdefault(act(g, w), (o, g))
 top = 0; clauses = []
 def new():
     global top; top += 1; return top
 X = []
 for k, w in ORB:
-    stab = [g for g in range(n) if act(g, w) == w]
+    stab = [g for g in range(G) if act(g, w) == w]
     X.append({m: new() for m in words[k] if all(act(g, m) == m for g in stab)})
 def card(lits, lo, hi):
     global top
@@ -34,7 +44,7 @@ def card(lits, lo, hi):
 for d in X: card(list(d.values()), 1, 1)
 for k in (2, 3):
     for t in orbits(k):
-        T = {act(g, t) for g in range(n)}
+        T = {act(g, t) for g in range(G)}
         card([v for o, (kk, _) in enumerate(ORB) if kk == k for m, v in X[o].items() if m in T], 0, 1)
 bit = {}
 def has(word, i):
@@ -84,7 +94,7 @@ def full(low):
     if c.min() < 0 or c.max() > 1:
         rows, cols = np.nonzero((c < 0) | (c > 1)); order = np.argsort(W[rows], kind='stable'); out = []; seen = set()
         for w, i in zip(rows[order].tolist(), cols[order].tolist()):
-            key = min((act(g, w), ACT[g][i]) for g in range(n))
+            key = min((act(g, w), ACT[g][i]) for g in range(G))
             if key not in seen: seen.add(key); out.append(key)
             if len(out) == 40: break
         return out
@@ -116,7 +126,7 @@ if __name__ == '__main__':
             choice = [next(m for m, v in X[o].items() if v in model) for o in range(len(ORB))]
             models += 1
             low = {0: 0}; low.update({1 << i: 1 << i for i in range(n)})
-            low.update({act(g, w): act(g, choice[o]) for o, (k, w) in enumerate(ORB) for g in range(n)})
+            low.update({act(g, w): act(g, choice[o]) for o, (k, w) in enumerate(ORB) for g in range(G)})
             img = full(low)
             if isinstance(img, list):                         # violated heavy words: add their constraints
                 before = len(clauses)

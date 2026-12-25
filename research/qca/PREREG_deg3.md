@@ -37,3 +37,10 @@ u, d, s is not autonomous. Found one gate with s not autonomous (u unchanged, 51
 unchanged variable, d is moved by a position permutation (deg3_cond16.py): one-way again, no positional binding from
 either. The run asking for all of u, d, s non-autonomous (2 solvers) returned nothing in 7457 s and was stopped by me:
 no verdict either way.
+
+## Deg-3b, registered 2026-12-25 before running: 16 slots with an extra internal symmetry (a subclass)
+S also commutes with right multiplication x -> x k, k in K, K each subgroup of the order-16 edge stabilizer not inside
+{1, z}. Fewer word orbits, so the solver can finish. Per K: ask for a degree-3 gate (S, S^-1) with none of u, d, s
+autonomous; UNSAT is a verdict for that subclass only. A found gate is then tested with the 3-carrier strict criterion.
+Positive control: K trivial found single-variable gates above. Stop: 1800 s per K, 4 at once; no retry. Predictions:
+some K gives a gate with no autonomous variable 0.25; one binds two ways 0.1.
