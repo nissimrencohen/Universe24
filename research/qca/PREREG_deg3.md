@@ -127,3 +127,8 @@ In **none** does free motion separate the carriers ("holds" = 0): the gate chang
 stay close anyway. Predictions: position-changing two-way hit 0.3, met; holds 0.1, not met; moving (positions changed,
 free also close) 0.05, met in the weak sense only. These gates have S^-1 of degree 5, so they are outside the contract.
 Not tested: starts on two nodes, 4+ carriers.
+
+## Second-solver check of Deg-4, registered 2026-12-25 before running
+SAT (cadical), independent encoding (4th differences on all 1,024 points, no coefficient variables): per class, block every
+listed gate supported on J; any further model must be irreversible overall; the class passes on UNSAT. deg4_sat_check.py,
+2 jobs, 600 s per class; class 0 timed at 100 s, projection 3 h, cap 6 h. Unfinished classes: reported unconfirmed.
