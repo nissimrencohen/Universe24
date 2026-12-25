@@ -72,3 +72,9 @@ symmetry.
 ## Deg-3e, registered 2026-12-25 before running: K5 once more, longer
 Same constraints, four solvers (cd15, g4, m22, cd19), cap 7200 s each (about 4x the time K2 needed); first UNSAT or FOUND
 decides. No further run of this subclass. Prediction: a verdict within the cap 0.7; UNSAT given a verdict 0.95.
+
+## Deg-3e result (2026-12-25, not reviewed): all 9 symmetric subclasses closed
+K5: **UNSAT** (cd15, 1,826 s; the other three solvers were then stopped). So no 16-slot edge gate with any of the nine
+extra right-multiplication symmetries has degree-3 S and S^-1 with all of u, d, s non-autonomous. **Not covered:** the
+16-slot class without such a symmetry (no verdict); an autonomous variable does not by itself exclude two-way action, it
+was checked gate by gate only for the gates found. UNSAT verdicts have no independent second encoding.

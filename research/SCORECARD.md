@@ -51,3 +51,10 @@ that is both unclaimed and likely to move a row (P x value near zero for further
 Note qca/NOTE_support.md (narrowed after review): 8-slot blocks give resting 3-carrier sets with no independent part,
 none at the installed turn; no motion. S1 (general integer states, installed law): no periodic orbit in 64,152 starts.
 Rows moved: 0.
+
+## Deg-3 (cloud, 2026-12-25)
+- Can a degree-3 gate bind two ways? 8 slots: no positional binding in any of 136 gates (**reviewed**).
+- 16 slots: 9 symmetric subclasses have no gate with all three pair variables non-free (not reviewed); unrestricted open.
+- Binding hits found on 13 out-of-class gates (S^-1 degree 5) are label exchanges with free-motion positions; the same
+  holds for the earlier degree-7 "resting two-way" cases in the sense that nothing free motion separates is held.
+- No PHYSICS.md row moves.
