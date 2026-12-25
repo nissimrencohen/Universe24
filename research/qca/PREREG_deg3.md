@@ -14,11 +14,18 @@ even modulo g/zg); control: the installed gate (acting on the block's two quarte
 theorem for 8 slots; 16 slots only if the same method is timed under 8 h.
 **Predictions.** Degree-3 gates beyond quartet products exist on 8 slots: 0.5. One of them binds: 0.2.
 
-## Result, 8 slots (2026-12-25), review pending
-Backtracking could not finish; replaced by a complete all-SAT enumeration (experiments/deg3_sat.py, python-sat, 71 s):
-weight-4 words force 0/1 linear counts; every model then checked at all weights and for bijectivity. **200** gates of
-degree <= 3, **136** with inverse degree <= 3 too; all 133 distinct gates from the earlier samples are among them.
-All 136 (deg3_struct.py): one pair variable A moves by a fixed permutation and, for each A, the other variable B moves by
-a permutation (112 with A unchanged, 24 with A permuted). So A carriers are never acted on and B carriers never act on
-each other: **no two-way binding, for any number of carriers, at any onsite turn.** Predictions: gates beyond quartet
-products exist 0.5 (see reviewer); one binds 0.2: not met. 3-carrier orbit tests of 133 sampled gates: none bound.
+## Result, 8 slots (2026-12-25). Reviewed (one subagent): holds for positions, narrower wording
+Backtracking could not finish; replaced by a complete all-SAT enumeration (experiments/deg3_sat.py, 71 s). **200** gates
+with S of degree <= 3, **136** with S^-1 too; the reviewer's independent encoding gives the identical sets. 104 of the
+136 are not quartet products on the lone-partner cosets.
+**Allowed wording.** Within one disjoint left-covariant partition into the 8-slot Q8 blocks that contain the lone
+partner, gate then free motion, number conserved, lone carrier unchanged: all 136 gates with S, S^-1 of degree <= 3 move
+the pair-occupancy counts one way (one of u, d, s by a fixed permutation, its complement by a permutation depending only
+on the first). So carrier positions show no two-way action, hence **no two-way positional binding, for any number of
+carriers and any onsite turn**.
+**Not covered by this:** the g/zg label of half pairs. 24 gates act on it by a three-carrier XOR and at some onsite turns
+(found at q = 23) this is two-way over time; it changes no position or count. **Withdrawn:** "no two-way interaction".
+**Not covered:** the other Q8 and the one-node block, blocks without the lone partner (that is an assumption), 16 slots,
+other or mixed partitions, several stages or a clock-dependent gate, laws that are not disjoint block gates, gates with
+deg S > 3 whose second-order sum U + U^-1 cancels to degree <= 3.
+Predictions: gates beyond quartet products 0.5, met; one binds (positions) 0.2, not met.

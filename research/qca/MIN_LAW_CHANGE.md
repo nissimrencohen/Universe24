@@ -17,7 +17,7 @@ the same kind of theorem returns for that variable. Searches of these 16 (G1-G3)
 | rank | change | rows it could reopen | what is already known | what is still missing |
 | --- | --- | --- | --- | --- |
 | 1 | quartet gate holding the opposite pair (degree 3, same support, number, covariance, reversibility, lone motion) | expansion, pair-signal delay (metric), load balancing | breaks T1; G1: a resting pair; G2: no moving set found | any dynamics of scale or delay; probes that agree |
-| 2 | wider block, degree <= 3, number + covariance kept | bodies, clocks, species | **existence unknown.** Degree 7 works for resting sets (8 slots); PC's 16-slot gates move at 1/2, fragile (degree not computed here) | a degree <= 3 example, sturdiness, inertia |
+| 2 | wider block, degree <= 3, number + covariance kept | bodies, clocks, species | **8 slots: no** two-way positional binding in any of the 136 degree-3 gates (PREREG_deg3, reviewed). Degree 7 works for resting sets; PC's 16-slot gates move at 1/2, fragile | the 16-slot block at degree <= 3; other partitions, several stages |
 | 3 | degree 5, one-end rule (PC, PREREG_LOCAL_mindegree) | momentum, hence a sound-like mode | momentum exchanged; transport viscous; degree 3 not found up to 16 bits (14 done) | a propagating wave; breaks the degree cap |
 | 4 | more velocities than 8 diagonals (new lone-carrier law) | Lorentz-like isotropy beyond second order | with only body diagonals <v_x^4> = <v_x^2 v_y^2>, not the 3:1 isotropy needs | a different channel set |
 | 5 | non-locality, randomness, or setting dependence | Bell, Born rule | no local deterministic rule helps under independent settings | outside the contract |

@@ -34,5 +34,11 @@ statement above, which covers filled backgrounds; keep the sentence on periodic 
 Evidence: blocking consequence 1 (reviewed); dclass_check.py (720 states, 0 violations; **reviewed, holds**: proved for all L >= 3; six is a lower bound). The six counts give no further falsifiable prediction for an open row: they follow from the
 proof, and full pairs act on nothing.
 
+## Scope note for bodies and clocks (changed laws, not Universe24)
+> Widening the gate from 4 to 8 channels per edge, within degree 3, number conservation and covariance, still gives no
+> two-way positional binding (all 136 such gates enumerated).
+
+Evidence: PREREG_deg3.md (**reviewed**, narrowed; half-pair channel labels not covered). 16 channels: open.
+
 ## Before applying
 All rows above are reviewed or were reviewed when found. Still pending: the PC's tracer run on the Maxwell row.
