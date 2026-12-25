@@ -10,3 +10,12 @@ nothing changed.
 same orbit on the installed Engine, a test that no part evolves alone, and a reviewer before any claim.
 **Predictions.** Some interacting periodic orbit: 0.25. A moving one: 0.08.
 **Controls.** Stepper = Engine on random integer states; prepared Boolean starts give no interacting cycle (theorem).
+
+## Result (2026-12-25): no periodic orbit
+Stepper = Engine on 30 random integer states; carries unchanged in all. 64,152 starts (x -> -x folded): 63,028 grow
+(cap), 1,124 spread, **0 periodic** (interacting or free). Control: the 5 prepared Boolean words spread.
+Predictions 0.25 and 0.08: not met. **Limits:** values -1..1 on one quartet and its free images only; "grows" and
+"spreads" are cap classifications, not proofs, so an orbit reaching |x| > 50 and returning would be missed. No
+PHYSICS.md row moves.
+**Exact by-product (any integer state):** r is constant for ever (2u is a multiple of 6), and the total of x changes by
+the same amount every tick, N(t+1) - N(t) = N(t) - N(t-1) (the cubic terms cancel around each quartet).

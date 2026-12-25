@@ -46,3 +46,8 @@ PC's closed item; second rediscovery for the same reason (research/local-census 
 **Rule from now:** read that branch before registering anything.
 **Lanes.** The PC holds variant gates (edge and distance classes), backgrounds, and the u/d theorems. No cloud item found
 that is both unclaimed and likely to move a row (P x value near zero for further soups), so no new run is started.
+
+## Update 2026-12-25 (lane from coordinator: supports, then general states)
+Note qca/NOTE_support.md (narrowed after review): 8-slot blocks give resting 3-carrier sets with no independent part,
+none at the installed turn; no motion. S1 (general integer states, installed law): no periodic orbit in 64,152 starts.
+Rows moved: 0.
