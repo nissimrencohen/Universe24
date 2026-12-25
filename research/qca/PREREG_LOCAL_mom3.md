@@ -32,3 +32,27 @@ laws that are not block gates, gates that change number, other momenta (non-addi
 exchange has degree 5).
 **Proposed for MIN_LAW_CHANGE rank 3 (cloud file, not edited):** "one-edge gates of degree <= 3 cannot exchange momentum
 (PREREG_LOCAL_mom3, exact)". PHYSICS.md Maxwell row stays Unestablished, narrowed.
+
+## Other block shapes (registered 2026-12-25 before running)
+Blocks of a disjoint left-covariant partition are cosets gH of a subgroup H of 2O, at any positions. The equations depend
+only on the channels and their momenta. H inside an axis stabiliser (order 16): covered above, also when the block sits
+at one node. H = 2T (24): its momenta are 4 tetrahedron corners, so number and momentum fix every count (no exchange at
+any degree); likewise order 3, 6. Left: H = line stabiliser of a diagonal (order 12, 6 momenta, not inside order 16)
+and the whole node (48). **Run:** order 12, all 2^12 words, degree <= 3, MILP. A solution: verify on all words,
+bijectivity and inverse degree, then reviewer. **Prediction:** an exchanging degree-3 map exists 0.3; one with inverse
+degree 3: 0.15.
+
+## Other blocks, result (2026-12-25, not separately reviewed)
+Order 12 block, degree <= 3: no exchange. HiGHS bound 0, and exact by branch and bound with integer dual bounds (5 nodes,
+experiments/mom3_block12_exact.py). Controls: a hand-built covariant conserving bijection that exchanges exists on this
+block (degree 11) and satisfies the same constraint system with positive objective; a non-conserving degree-1 map is
+rejected by the momentum rows. Prediction (exists 0.3): not met. Degree 4: the solver found none but did not report
+optimality, so no claim.
+**So, for one disjoint left-covariant block partition:** no degree-3 momentum exchange for any block except possibly the
+whole node (48 channels).
+
+## Whole node (48), search. Registered 2026-12-25 before running
+The <= 10 reduction holds (one f, regular action of 2O); C(47,9) sets is too many to enumerate. Sample slot sets built
+from translates that can balance momentum, solve each with HiGHS as above (lone carrier may rotate about its momentum).
+**Stop:** 6 h on 10 processes. A hit: verify on words, bijectivity, degrees, then reviewer. No hit: report the number of
+sets; **not** a proof. Prediction of a hit: 0.05.

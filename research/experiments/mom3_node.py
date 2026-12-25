@@ -1,0 +1,109 @@
+"""PREREG_LOCAL_mom3.md, whole node: random 10-channel input sets for a degree-3 momentum exchange.
+usage: PROCS SECONDS   (or: test N)"""
+import sys, itertools, collections, time, json
+from multiprocessing import Pool
+import numpy as np
+from scipy.linalg import null_space
+from scipy.optimize import milp, LinearConstraint, Bounds
+from scipy.sparse import csr_matrix
+from universe24.algebra.group_2o import group
+import p1w_search  # noqa: F401
+G = group(); TAB = np.array(G.multiplication)
+def rot(k, v): return tuple(sum(G.rotations[k][i][j]*v[j] for j in range(3)) for i in range(3))
+E = next(e for e in range(48) if (TAB[e] == np.arange(48)).all())
+INV = [int(np.flatnonzero(TAB[g] == E)[0]) for g in range(48)]
+MOM = [rot(g, (1, 1, 1)) for g in range(48)]
+W = np.array([(1, *MOM[g]) for g in range(48)])
+KP = [k for k in range(48) if MOM[k] == MOM[E]]              # where a lone carrier may go
+assert len(KP) == 6 and len(set(MOM)) == 8
+def mul(g, T): return tuple(sorted(int(TAB[g][t]) for t in T))
+WORDS = [c for k in (2, 3) for c in itertools.combinations(range(48), k)]
+BITS = np.zeros((len(WORDS), 48), bool)
+for i, c in enumerate(WORDS): BITS[i, list(c)] = True
+CLASSES = [[g for g in range(48) if MOM[g] == p] for p in sorted(set(MOM))]
+EMPTY = np.stack([~BITS[:, c].any(1) for c in CLASSES], 1)    # words x 8
+CLS = np.array([next(i for i, c in enumerate(CLASSES) if g in c) for g in range(48)])
+def orbits(J):
+    """nonlinear monomials on J grouped by orbit, with the weight column of each: [(members, W matrix)]."""
+    out = []; seen = set()
+    for k in (2, 3):
+        for T in itertools.combinations(J, k):
+            if T in seen: continue
+            mem = {}
+            for g in range(48):
+                U = mul(g, T)
+                if set(U) <= set(J): mem.setdefault(U, INV[g])            # U = g T, so weight of U is W[g^-1]
+            seen |= set(mem); out.append((list(mem), np.array([W[h] for h in mem.values()], float).T))
+    return out
+def dim(J):
+    return sum(M.shape[1]-np.linalg.matrix_rank(M) for _, M in orbits(J) if M.shape[1] > 1)
+def solve(J, k, cap=60):
+    """max number of (word, output) pairs filling an empty class; lone carrier goes g -> g k. None if only zero."""
+    J = list(J); pos = {j: p for p, j in enumerate(J)}; N = 1 << len(J); x = np.arange(N)
+    cols, basis = [], []
+    for mem, M in orbits(J):
+        if M.shape[1] < 2: continue
+        Z = null_space(M)
+        if Z.shape[1]: cols.append(mem); basis.append(Z)
+    if not cols: return None
+    Phi = np.hstack([np.stack([(x & sum(1 << pos[t] for t in U)) == sum(1 << pos[t] for t in U) for U in mem], 1) @ Z
+                     for mem, Z in zip(cols, basis)])          # N x d : f = lone + Phi a
+    lone = ((x >> pos[k]) & 1).astype(float); d = Phi.shape[1]
+    idx = np.zeros((len(WORDS), 48), np.int64)
+    for g in range(48):
+        for p, j in enumerate(J): idx[:, g] |= BITS[:, TAB[g][j]].astype(np.int64) << p     # (g^-1 w)_j = w_{g j}
+    cnt = np.zeros(N); np.add.at(cnt, idx[EMPTY[:, CLS]], 1)
+    obj = np.r_[np.zeros(d), -cnt]
+    cons = LinearConstraint(csr_matrix(np.hstack([Phi, -np.eye(N)])), -lone, -lone)
+    r = milp(obj, constraints=cons, integrality=np.r_[np.zeros(d), np.ones(N)],
+             bounds=Bounds(np.r_[np.full(d, -64.0), np.zeros(N)], np.r_[np.full(d, 64.0), np.ones(N)]),
+             options={'time_limit': cap})
+    if r.x is None: return ('nopoint', r.status)
+    return (float(-r.fun), r.status, np.rint(r.x[d:]).astype(int).tolist())
+def sample(rng):
+    """10 channels: e, a lone target k, and translates of random 2/3-sets that share momentum relations."""
+    k = int(KP[rng.integers(6)]); J = {E, k}
+    while len(J) < 10:
+        size = 2+int(rng.integers(2))
+        base = list(rng.choice(sorted(J), size=min(len(J), 1+int(rng.integers(size))), replace=False))
+        T = {int(t) for t in base}
+        while len(T) < size: T.add(int(rng.integers(48)))
+        T = tuple(sorted(T))
+        p = TAB[E][T[0]]
+        cand = [g for g in range(48) if g != E and len(J | set(T) | set(mul(g, T))) <= 10]
+        if not cand: J.add(int(rng.integers(48))); continue
+        score = np.array([len(J | set(T)) + 0.0 - len(J | set(T) | set(mul(g, T))) for g in cand])
+        pr = np.exp(1.5*score); pr /= pr.sum()
+        J |= set(T)
+        for g in rng.choice(cand, size=min(len(cand), 1+int(rng.integers(3))), replace=False, p=pr):
+            U = set(mul(int(g), T))
+            if len(J | U) <= 10: J |= U
+    return tuple(sorted(J)), k
+def worker(a):
+    seed, seconds = a; rng = np.random.default_rng(seed); t0 = time.time(); seen = set(); n = collections.Counter(); dims = 0
+    while time.time()-t0 < seconds:
+        J, k = sample(rng)
+        if (J, k) in seen: continue
+        seen.add((J, k)); r = solve(J, k)
+        if r is None: n['no solution space'] += 1
+        elif r[0] == 'nopoint': n['no point'] += 1
+        elif r[0] > 0.5:
+            n['HIT'] += 1
+            with open(f'research/runs/mom3/node_hits_{seed}.jsonl', 'a') as f: f.write(json.dumps([J, k, r[0], r[2]])+'\n')
+            print('HIT', seed, J, k, r[0], flush=True)
+        else: n['zero' if r[1] == 0 else 'zero-unproved'] += 1
+        if sum(n.values()) % 50 == 0: open(f'research/runs/mom3/node_{seed}.json', 'w').write(json.dumps(n))
+    open(f'research/runs/mom3/node_{seed}.json', 'w').write(json.dumps(n))
+    return n
+if __name__ == '__main__':
+    if sys.argv[1] == 'test':
+        rng = np.random.default_rng(0); t = time.time(); c = collections.Counter(); ds = collections.Counter()
+        for _ in range(int(sys.argv[2])):
+            J, k = sample(rng); ds[min(dim(J), 20)] += 1; r = solve(J, k)
+            c['none' if r is None else 'hit' if isinstance(r[0], float) and r[0] > .5 else str(r[:2])] += 1
+        print('results', dict(c), 'dims', dict(sorted(ds.items())), f'{time.time()-t:.1f}s')
+    else:
+        procs, seconds = int(sys.argv[1]), float(sys.argv[2])
+        with Pool(procs) as pool: out = pool.map(worker, [(s, seconds) for s in range(procs)])
+        total = sum(out, collections.Counter())
+        print(f'sets {sum(total.values())}: {dict(total)}')
