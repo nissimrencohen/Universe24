@@ -109,3 +109,10 @@ finish 0.8, met; an in-class gate fails structure 0.1, not met.
 All their images under Aut(N). Starts: changed 3-carrier words. Hit = strict criterion AND positions differ from free
 motion within 24 ticks; "holds" = free motion separates them as well. Installed turn first, then the other 47; 3 jobs,
 3600 s cap. Predictions: a position-changing two-way hit 0.3; one that holds what free motion separates 0.1; moving 0.05.
+
+## Deg-4b result (2026-12-25, not reviewed): complete, no binding
+All 48 turns, 56 gate images, 1,277,952 one-node starts. Strict two-way hits that change positions: 49,152 (2,048 moving).
+In **none** does free motion separate the carriers ("holds" = 0): the gate changes where they go among carriers that would
+stay close anyway. Predictions: position-changing two-way hit 0.3, met; holds 0.1, not met; moving (positions changed,
+free also close) 0.05, met in the weak sense only. These gates have S^-1 of degree 5, so they are outside the contract.
+Not tested: starts on two nodes, 4+ carriers.
