@@ -26,15 +26,15 @@ diffuses).
 With s = r T^-t, the class s V4 never changes along a tag hop, so the number of full pairs in each of the 6 classes is
 conserved in every Boolean state, up to that relabelling in time (dclass_check.py: 720 states, L = 3,4,5, 0 violations).
 
-## B: a finite state expands at a fixed rate, with one minimum
-b is free flight and every pair moves (+-1,+-1,+-1) per 3 updates, so for any fixed centre c and t in 6Z,
-S_b(c,t) = sum over occupied pairs |x - c|^2 = N t^2/3 + linear + constant (N conserved). Occupation Q satisfies
-S_b <= S_Q <= 2 S_b. Checked on model.sector_map, 6 densities: second difference exactly 24 N, bounds hold.
-So on the infinite lattice a finite state has exactly one smallest b-size, no late acceleration or deceleration and no
-recollapse; S_Q can depart from that parabola only within a factor 2. This is spreading of a cloud, not metric
-expansion. **Row "Big Bang / expansion / bounces": narrowed.**
+## B: the pair-occupancy moment of a finite state (reviewed, narrowed)
+b is free flight and every pair moves (+-1,+-1,+-1) per 3 updates, so for a finite nonempty state on the infinite lattice
+and any fixed point c, S_b(c,t) = sum over occupied pairs |x - c|^2 = N t^2/3 + beta t + gamma(t mod 3). The occupation
+moment satisfies S_b <= S_Q <= 2 S_b. Checked on model.sector_map at every sixth update, 6 densities.
+**Withdrawn:** "exactly one smallest size, no recollapse" (channels 30, 12, 1 at (0,0,0), (-1,-1,-1), (-3,-3,-3) give two
+local minima). It is a moment about a fixed point, so rigid drift counts. Not a scale factor or expansion history.
 
-## A: Bell (textbook, applied)
-The update is deterministic and local. If the two settings are independent of the rest of the start state, outcomes are
-local functions of (setting, shared past), so CHSH <= 2. Violation would require dropping that independence. **Row
-"Born rule / Bell": narrowed** under that assumption only.
+## A: Bell (reviewed, narrowed)
+The update has range one edge per update. CHSH <= 2 holds when settings a, b are initial data in regions R_a, R_b, each
+outcome in [-1,1] is defined in every trial and is a fixed function of a region at its readout time, R_b lies outside the
+past cone of Alice's readout and R_a outside Bob's, and (a,b) are jointly independent of all other initial bits.
+**Withdrawn:** the version without the separation condition (a pair pulse sent by Alice's setting gives CHSH = 4).

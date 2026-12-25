@@ -16,3 +16,5 @@ together). Check on model.sector_map against the free control. **Stop:** any vio
 
 Result L: 1,350 states (L = 3, 5, 7), 1,144 with a load different from free transport, node ratio range exactly
 [0.5, 2.0], 0 violations. Not reviewed.
+
+Review of B, A, L, six counts (2026-12-25): B and A narrowed (first wordings withdrawn), L and counts hold.
