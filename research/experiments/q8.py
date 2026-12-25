@@ -27,12 +27,13 @@ def orbit(start, swap, q, cap=3000):
         if t % 50 == 0 and max(sum(abs(a-b) for a, b in zip(x, st[0][0])) for x, c in st) > 60: return None
     return None
 def two_way(start, swap, q, hist):
+    """no proper part evolves, alone, as a part of the whole (stricter than a split; rejects one-way composites)."""
     for k in (1, 2):
         for A in itertools.combinations(start, k):
-            a = list(A); b = [p for p in start if p not in A]
+            a = list(A)
             for t in range(1, len(hist)):
-                a = step(a, swap, q)[0]; b = step(b, swap, q)[0]
-                if set(a) & set(b) or set(a) | set(b) != hist[t]: break
+                a = step(a, swap, q)[0]
+                if not set(a) <= hist[t]: break
             else: return False
     return True
 w = [frozenset(c) for c in itertools.combinations(sorted(Q8), 3)]

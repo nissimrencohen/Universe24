@@ -12,3 +12,4 @@ moves a PHYSICS.md row. Any sturdiness claim needs perturbation tests and a revi
 ## Result (2026-12-25)
 See NOTE_support.md section 4. Controls: inverse step and left covariance on 400 random states; no swap gives no
 interaction.
+After review: counts and wording replaced by NOTE_support.md section 4. The 'no swap' control was vacuous.
