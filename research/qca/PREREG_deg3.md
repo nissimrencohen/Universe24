@@ -29,3 +29,11 @@ carriers and any onsite turn**.
 other or mixed partitions, several stages or a clock-dependent gate, laws that are not disjoint block gates, gates with
 deg S > 3 whose second-order sum U + U^-1 cancels to degree <= 3.
 Predictions: gates beyond quartet products 0.5, met; one binds (positions) 0.2, not met.
+
+## 16 slots (2026-12-25): OPEN, stopped under the stop rule (not timed under 8 h); not reviewed
+SAT with lazy constraints (experiments/deg3_sat16.py), asking for a degree-3 gate with S, S^-1 where a chosen set of
+u, d, s is not autonomous. Found one gate with s not autonomous (u unchanged, 5196 s) and one with u not autonomous
+(s unchanged, 2018 s): the 16-slot class is larger than the 8-slot one. In both, for each of the 256 patterns of the
+unchanged variable, d is moved by a position permutation (deg3_cond16.py): one-way again, no positional binding from
+either. The run asking for all of u, d, s non-autonomous (2 solvers) returned nothing in 7457 s and was stopped by me:
+no verdict either way.
