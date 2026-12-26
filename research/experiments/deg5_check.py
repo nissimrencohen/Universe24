@@ -5,18 +5,22 @@ with contextlib.redirect_stdout(io.StringIO()):
     import deg3_bind16 as T, deg4_full as D
 M, mul, F, INV, add, h = T.M, T.mul, T.F, T.INV, T.C.add, T.h
 G = np.fromfile('../runs/deg3/gates5.bin', np.uint16).reshape(-1, 65536)
+def node(c, k, part):
+    """offset from the block's label node to the node of channel c, written per partition (no shared formula)."""
+    keeps = k in T.N0
+    if part == 0: return (0, 0, 0) if keeps else tuple(-v for v in F[c])
+    return tuple(F[c]) if keeps else (0, 0, 0)
 def gate(state, g, part):
     words = collections.defaultdict(set)
     for x, c in state:
-        r = T.rep[c]; k = mul(INV[r], c); at_base = (k in T.N0) != bool(part)
-        words[(x if at_base else add(x, F[c]), r)].add(T.els.index(k))
+        r = T.rep[c]; k = mul(INV[r], c)
+        words[(tuple(a-b for a, b in zip(x, node(c, k, part))), r)].add(T.els.index(k))
     out = []
     for (base, r), W in words.items():
         v = int(G[g][sum(1 << i for i in W)])
         for i in range(16):
             if v >> i & 1:
-                c = mul(r, T.els[i]); at_base = (T.els[i] in T.N0) != bool(part)
-                out.append((base if at_base else tuple(b-f for b, f in zip(base, F[c])), c))
+                c = mul(r, T.els[i]); out.append((add(base, node(c, T.els[i], part)), c))
     return out
 def step(s, i, j, both, part, q, t):
     if both: s = gate(gate(s, i, 0), j, part)
@@ -26,7 +30,7 @@ rng = random.Random(5); cases = []
 for _ in range(20000):
     base = rng.randrange(48); fam = [mul(base, k) for k in T.els]
     cs = rng.sample(fam, 3)
-    st = [(tuple(-v for v in F[c]) if rng.random() < .5 else (0, 0, 0), c) for c in cs]
+    st = [(rng.choice([(0, 0, 0), tuple(F[c]), tuple(-v for v in F[c])]), c) for c in cs]
     cases.append((rng.randrange(288), rng.randrange(288), rng.randrange(2), rng.randrange(2), rng.randrange(48), rng.randrange(2), st))
 inp = ''.join(' '.join(map(str, c[:6]))+' '+' '.join(f'{x[0]} {x[1]} {x[2]} {g}' for x, g in c[6])+'\n' for c in cases)
 R = '../runs/deg3/'
@@ -37,3 +41,5 @@ for c, line in zip(cases, out):
     want = step(c[6], *c[:6]); bad += got != want
     fired += want != sorted((add(x, F[g]), mul(mul(g, h), INV[c[4]])) for x, g in c[6])
 print('cases', len(cases), 'mismatches', bad, 'with a gate acting', fired)
+diff = sum(sorted(gate(c[6], c[0], 0)) != sorted(gate(c[6], c[0], 1)) for c in cases)
+print('states on which the two partitions act differently', diff); assert diff > 0 and bad == 0

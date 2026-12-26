@@ -17,7 +17,7 @@ struct Law { const uint16_t* s1; const uint16_t* s2; int both, part, q; };
 static void gate(C3& s, const uint16_t* S, int part) {
     int bx[3], by[3], bz[3], r[3], k[3], done[3] = {0, 0, 0};
     for (int i = 0; i < s.n; i++) {
-        int c = s.c[i]; r[i] = REP[c]; k[i] = SLOT[c]; int off = (PRES[c] ^ part) ? 0 : 1;
+        int c = s.c[i]; r[i] = REP[c]; k[i] = SLOT[c]; int off = part ? (PRES[c] ? -1 : 0) : (PRES[c] ? 0 : 1);
         bx[i] = s.x[i] + off * FC[c][0]; by[i] = s.y[i] + off * FC[c][1]; bz[i] = s.z[i] + off * FC[c][2];
     }
     for (int i = 0; i < s.n; i++) if (!done[i]) {
@@ -25,7 +25,7 @@ static void gate(C3& s, const uint16_t* S, int part) {
         for (int j = i; j < s.n; j++) if (!done[j] && r[j] == r[i] && bx[j] == bx[i] && by[j] == by[i] && bz[j] == bz[i]) { mem[nm++] = j; w |= 1u << k[j]; done[j] = 1; }
         unsigned v = S[w]; if (v == w) continue;
         for (int m = 0; m < nm; m++) {
-            int j = mem[m], nk = __builtin_ctz(v); v &= v - 1; int c = OUT[r[i]][nk]; int off = (PRES[c] ^ part) ? 0 : 1;
+            int j = mem[m], nk = __builtin_ctz(v); v &= v - 1; int c = OUT[r[i]][nk]; int off = part ? (PRES[c] ? -1 : 0) : (PRES[c] ? 0 : 1);
             s.c[j] = c; s.x[j] = bx[i] - off * FC[c][0]; s.y[j] = by[i] - off * FC[c][1]; s.z[j] = bz[i] - off * FC[c][2];
         }
     }
