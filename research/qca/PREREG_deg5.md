@@ -31,3 +31,18 @@ Same-type control (2,002 laws): 0 hits, as the lemma requires.
 and kind; the positive hits have not been re-verified by an independent simulator.)
 **Predictions:** some mixed pair holds two ways 0.6, moving 0.35, at the installed turn 0.4: **all not met.**
 **Scope:** 3 carriers only; two stages; the two named partitions. Not: 4+ carriers, other Sylow blocks, 3+ stages.
+
+## Implementation error and corrected result (2026-12-26). Reviewed (one subagent): null holds, narrower scope
+**Error (ours).** The "second partition" of deg5.cpp only relabelled the first, so the 4,853,760 laws above were 2,426,880
+distinct laws run twice; deg5_check.py copied the same formula and could not see it. Fixed (end-preserving slots at the far
+node), the check rewritten with its own placement and a test that the partitions differ (2,784 of 20,000 states), and the
+second-partition half rerun: **2,426,880 laws, no hit**. The reviewer's independent rerun agrees; with the stages'
+partitions swapped (not registered) also no hit. Positive control on the true second partition: 690 hit lines.
+**Start count and coverage, corrected:** 334 + 1,012 starts. Not complete for 3 carriers: no full pair on two or three
+nodes, no farther third carrier (reviewer's sample of radius-1 words x 1/7 of the laws: no hit, not registered).
+**Allowed wording.** Two-stage laws from the 288 degree-3 edge gates (25,280 ordered pairs with no common one-way type;
+both schedules; the two edge partitions; 48 turns): no strict two-way hit among three carriers started as a full pair plus
+a third within radius 1, or all on one node (spread <= 12, period <= 600, free separation > 8 within 96 ticks). Pairs with
+a common type are excluded by the lemma (positions only, not g/zg labels). Do not write "no clocked law binds".
+Positive hits: the reviewer reproduced all 760 of the first control in an independent simulator (they include first-
+partition copies). Not covered: 4+ carriers, other starts, 3+ stages, other Sylow or mixed block sizes, degree > 3.
