@@ -40,7 +40,8 @@ proof, and full pairs act on nothing.
 > different pair positions never act on each other two ways, and co-located pairs never split or merge.
 
 Evidence: PREREG_deg3.md, Deg-4 (**reviewed**; one solver only; channel labels, other partitions, several stages and
-non-block laws not covered).
+non-block laws not covered). Two stages: PREREG_deg5.md (**reviewed**; three carriers, registered starts only; do not
+read as "no clocked law binds").
 
 ## Before applying
 All rows above are reviewed or were reviewed when found. Still pending: the PC's tracer run on the Maxwell row.

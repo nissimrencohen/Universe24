@@ -17,7 +17,7 @@ the same kind of theorem returns for that variable. Searches of these 16 (G1-G3)
 | rank | change | rows it could reopen | what is already known | what is still missing |
 | --- | --- | --- | --- | --- |
 | 1 | quartet gate holding the opposite pair (degree 3, same support, number, covariance, reversibility, lone motion) | expansion, pair-signal delay (metric), load balancing | breaks T1; G1: a resting pair; G2: no moving set found | any dynamics of scale or delay; probes that agree |
-| 2 | wider block, degree <= 3 both ways, number + covariance kept | bodies, clocks, species | **Closed for one edge partition:** no two-way positional binding, 8 or 16 slots (PREREG_deg3 Deg-4, reviewed) | other partitions, several stages, laws that are not disjoint block gates, degree > 3 |
+| 2 | wider block, degree <= 3 both ways, number + covariance kept | bodies, clocks, species | **Closed for one edge partition:** no two-way positional binding, 8 or 16 slots (PREREG_deg3 Deg-4, reviewed) | two stages on the two edge partitions: null for three carriers in registered starts (PREREG_deg5, reviewed); open: 4+ carriers, 3+ stages, other block sizes, non-block laws, degree > 3 |
 | 3 | degree 5, one-end rule (PC, PREREG_LOCAL_mindegree) | momentum, hence a sound-like mode | momentum exchanged; transport viscous; degree 3 not found up to 16 bits (14 done) | a propagating wave; breaks the degree cap |
 | 4 | more velocities than 8 diagonals (new lone-carrier law) | Lorentz-like isotropy beyond second order | with only body diagonals <v_x^4> = <v_x^2 v_y^2>, not the 3:1 isotropy needs | a different channel set |
 | 5 | non-locality, randomness, or setting dependence | Bell, Born rule | no local deterministic rule helps under independent settings | outside the contract |

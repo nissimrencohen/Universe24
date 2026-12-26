@@ -59,3 +59,9 @@ Rows moved: 0.
 - Binding hits found on 13 out-of-class gates (S^-1 degree 5) are label exchanges with free-motion positions; the same
   holds for the earlier degree-7 "resting two-way" cases in the sense that nothing free motion separates is held.
 - No PHYSICS.md row moves.
+
+## Deg-5 (cloud, 2026-12-26): two-stage clocked laws
+- 25,280 ordered gate pairs with no common one-way type, both schedules, two edge partitions, 48 turns: no strict two-way
+  hit among three carriers, in the registered starts only (**reviewed**, PREREG_deg5). Predictions all not met.
+- Implementation error (ours, found by the reviewer): the second partition repeated the first; fixed and rerun.
+- Second solver on Deg-4: 71 of 209 classes confirmed, none missed, 138 unconfirmed. No PHYSICS.md row moves.

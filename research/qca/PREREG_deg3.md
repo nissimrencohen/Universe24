@@ -134,3 +134,7 @@ listed gate supported on J; any further model must be irreversible overall; the 
 2 jobs, 600 s per class; class 0 timed at 100 s, projection 3 h, cap 6 h. Unfinished classes: reported unconfirmed.
 Change while running (2026-12-26): the 600 s per-class cap could not be enforced (CaDiCaL has no interrupt in pysat), and
 classes take about 400 s on average. Continued on 4 jobs instead of 2, skipping finished classes; the 6 h overall cap stays.
+
+**Second-solver result (2026-12-26, cap reached).** 71 of 209 classes finished, all UNSAT (complete): no reversible
+degree-3 gate missed by CP-SAT in those classes. The other 138 classes are unconfirmed by a second solver. No claim
+changes: Deg-4 stays a one-solver result with a partial (71/209) independent check.
