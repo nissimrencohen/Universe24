@@ -22,6 +22,7 @@ bash research/experiments/run_all.sh        # writes research/runs/ (gitignored)
 
 | Path | Content |
 | --- | --- |
+| `LEDGER.md` | One row per experiment, both sessions: what was tested, verdict, what is next |
 | `STATE.md` | Environment, reproduction table, current status, next step |
 | `FINDINGS.md` | Numbered findings with tags and evidence |
 | `CLAIMS_LEDGER.md` | Every substantive README/docs claim → status → evidence |

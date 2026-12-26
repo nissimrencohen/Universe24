@@ -1,5 +1,7 @@
 # Scorecard (2026-12-24, no new runs used to make it)
 
+**Full per-experiment record:** `LEDGER.md` (both sessions). This file keeps the ranking notes only.
+
 Counts are from headings and result blocks; groupings and CPU-hours are rough estimates from memory of run times,
 not measurements. "Row" means a row of docs/PHYSICS.md marked Unestablished.
 
