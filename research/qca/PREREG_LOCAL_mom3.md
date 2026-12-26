@@ -65,3 +65,10 @@ for their lost tasks until stopped by hand after more than 14 h. Replaying one s
 **Fix:** `mom3_node.py` now has a parent that owns the wall limit, runs each seed as its own process, restarts it after a
 crash or a 300 s stall past the offending set, and counts both. Tested: 180 s on 6 processes gave 2,874 sets, 1 crash
 recovered, no hit, no process left. Sets that crash the solver are **not judged**. The registered search stays open.
+
+## Whole node, registered 6 h run (2026-12-26, commit 3b009d9): no hit
+Ran the full 21,600 s on 10 processes: 327,758 set draws (repeats across processes not removed).
+323,300 zero (solver reports optimal), 2 zero without optimality, 538 no point within the time limit, 3,918 no solution
+space, 128 solver crashes and 8 stalls (not judged). **No degree-3 momentum exchange found.** This is a sampled search
+with a floating-point solver: **not** a proof. Prediction (hit 0.05): not met. The whole-node case stays open.
+This closes the registered search; more sampling of the same kind is not planned.
