@@ -53,3 +53,7 @@ two full pairs within radius 1 (167), and a full pair plus two one-node singles 
 for 4 carriers. Seen before registering: a 60 s timing slice (91,882 laws, installed turn, no hit) and the positive
 control (random any-degree gates: resting and moving hits). Same-type control, every 1,000th case: 0 expected.
 **Cap** 30 min per shard on 4 cores (2x projection); unfinished laws reported open. **Predictions:** any hit 0.15.
+
+**Deg-5b result (2026-12-26), not reviewed.** Sweep complete: 4,853,760 laws, **no hit** (270.6M bounded free-separating
+cases, all split). Same-type control: 11,072 cases, 0 hits. Prediction (0.15) not met. The script's exit code 1 is only
+`grep -c` counting zero hits. No claim beyond: none found in these four-carrier starts.
