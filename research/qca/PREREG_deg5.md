@@ -57,3 +57,9 @@ control (random any-degree gates: resting and moving hits). Same-type control, e
 **Deg-5b result (2026-12-26), not reviewed.** Sweep complete: 4,853,760 laws, **no hit** (270.6M bounded free-separating
 cases, all split). Same-type control: 11,072 cases, 0 hits. Prediction (0.15) not met. The script's exit code 1 is only
 `grep -c` counting zero hits. No claim beyond: none found in these four-carrier starts.
+
+## Deg-5c: random sample of three-stage laws, registered 2026-12-26 before the run
+deg5c.cpp: three gates drawn from the 288 with no type common to all three, stage 2 and 3 partitions random, schedule
+"one stage per tick" (period 3) or "all three per tick", turn random (installed turn 1 in 3); Deg-5b starts. Controls seen
+before registering: random any-degree gates give hits; same-type triples 0. **Stop:** 3,600 s on each of 4 cores; seeds
+1 to 4. A null is a sample only (space about 10^9 laws), not a closure. **Predictions:** any hit 0.1.
