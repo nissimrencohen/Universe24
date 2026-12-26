@@ -67,3 +67,6 @@ before registering: random any-degree gates give hits; same-type triples 0. **St
 **Deg-5c result (2026-12-26), not reviewed.** 22,937,076 sampled three-stage laws (cap reached): **no hit**. A sample,
 not a closure. Prediction (0.1) not met.
 **Extension, registered before running:** same binary, seeds 5 to 8, 7,000 s each; same hit rule. Prediction 0.03.
+
+**Extension result (2026-12-26).** 41,994,422 more sampled laws (seeds 5 to 8): no hit. Deg-5c total 64,931,498; a
+sample only. No further sampling: the three-stage line is stopped here.

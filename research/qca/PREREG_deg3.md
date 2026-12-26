@@ -138,3 +138,6 @@ classes take about 400 s on average. Continued on 4 jobs instead of 2, skipping 
 **Second-solver result (2026-12-26, cap reached).** 71 of 209 classes finished, all UNSAT (complete): no reversible
 degree-3 gate missed by CP-SAT in those classes. The other 138 classes are unconfirmed by a second solver. No claim
 changes: Deg-4 stays a one-solver result with a partial (71/209) independent check.
+
+**Second-solver continuation, registered 2026-12-26 before running.** The 138 unconfirmed classes, same script, 4 jobs,
+resumed in 2 h slices (projection 10 h, cap 14 h). Finished classes are skipped; any missed gate stops the run.
