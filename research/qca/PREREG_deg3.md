@@ -141,3 +141,5 @@ changes: Deg-4 stays a one-solver result with a partial (71/209) independent che
 
 **Second-solver continuation, registered 2026-12-26 before running.** The 138 unconfirmed classes, same script, 4 jobs,
 resumed in 2 h slices (projection 10 h, cap 14 h). Finished classes are skipped; any missed gate stops the run.
+Change while running (2026-12-26): classes take about 1,600 s and each 2 h slice lost its four unfinished ones, so the
+rest runs as one detached job inside the same 14 h cap. After the first slice: 83 of 209 confirmed, none missed.
