@@ -63,3 +63,7 @@ deg5c.cpp: three gates drawn from the 288 with no type common to all three, stag
 "one stage per tick" (period 3) or "all three per tick", turn random (installed turn 1 in 3); Deg-5b starts. Controls seen
 before registering: random any-degree gates give hits; same-type triples 0. **Stop:** 3,600 s on each of 4 cores; seeds
 1 to 4. A null is a sample only (space about 10^9 laws), not a closure. **Predictions:** any hit 0.1.
+
+**Deg-5c result (2026-12-26), not reviewed.** 22,937,076 sampled three-stage laws (cap reached): **no hit**. A sample,
+not a closure. Prediction (0.1) not met.
+**Extension, registered before running:** same binary, seeds 5 to 8, 7,000 s each; same hit rule. Prediction 0.03.
