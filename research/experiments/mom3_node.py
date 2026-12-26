@@ -1,7 +1,6 @@
 """PREREG_LOCAL_mom3.md, whole node: random 10-channel input sets for a degree-3 momentum exchange.
-usage: PROCS SECONDS   (or: test N)"""
-import sys, itertools, collections, time, json
-from multiprocessing import Pool
+usage: PROCS SECONDS NEW_OUTDIR   (or: test N)"""
+import sys, os, itertools, collections, time, json, subprocess
 import numpy as np
 from scipy.linalg import null_space
 from scipy.optimize import milp, LinearConstraint, Bounds
@@ -79,22 +78,51 @@ def sample(rng):
             U = set(mul(int(g), T))
             if len(J | U) <= 10: J |= U
     return tuple(sorted(J)), k
-def worker(a):
-    seed, seconds = a; rng = np.random.default_rng(seed); t0 = time.time(); seen = set(); n = collections.Counter(); dims = 0
+def child(out, seed, seconds, skip):
+    """one seed. prints 'T n' before a solve and 'R n result' after it; sets 1..skip are sampled, not solved."""
+    rng = np.random.default_rng(seed); t0 = time.time(); seen = set(); n = 0
     while time.time()-t0 < seconds:
         J, k = sample(rng)
         if (J, k) in seen: continue
-        seen.add((J, k)); r = solve(J, k)
-        if r is None: n['no solution space'] += 1
-        elif r[0] == 'nopoint': n['no point'] += 1
+        seen.add((J, k)); n += 1
+        if n <= skip: continue
+        print('T', n, json.dumps([J, k]), flush=True); r = solve(J, k)
+        if r is None: tag = 'no_solution_space'
+        elif r[0] == 'nopoint': tag = 'no_point'
         elif r[0] > 0.5:
-            n['HIT'] += 1
-            with open(f'research/runs/mom3/node_hits_{seed}.jsonl', 'a') as f: f.write(json.dumps([J, k, r[0], r[2]])+'\n')
-            print('HIT', seed, J, k, r[0], flush=True)
-        else: n['zero' if r[1] == 0 else 'zero-unproved'] += 1
-        if sum(n.values()) % 50 == 0: open(f'research/runs/mom3/node_{seed}.json', 'w').write(json.dumps(n))
-    open(f'research/runs/mom3/node_{seed}.json', 'w').write(json.dumps(n))
-    return n
+            tag = 'HIT'
+            with open(f'{out}/hits_{seed}.jsonl', 'a') as f: f.write(json.dumps([J, k, r[0], r[2]])+'\n')
+        else: tag = 'zero' if r[1] == 0 else 'zero_unproved'
+        print('R', n, tag, flush=True)
+
+def supervise(out, procs, seconds, stall=300):
+    """the parent owns the wall limit: a native crash in HiGHS or a solve that never returns cannot stop it."""
+    os.makedirs(out); end = time.time()+seconds; n = collections.Counter(); run = {}
+    path = lambda s: f'{out}/seed_{s}.log'
+    def start(s, skip):
+        f = open(path(s), 'a')
+        p = subprocess.Popen([sys.executable, '-u', __file__, 'child', out, str(s), str(end-time.time()), str(skip)], stdout=f, stderr=f)
+        run[s] = [p, f, -1, time.time()]
+    for s in range(procs): start(s, 0)
+    while run and time.time() < end:
+        time.sleep(2)
+        for s, r in list(run.items()):
+            p, f, size, when = r
+            if os.path.getsize(path(s)) != size: r[2:] = os.path.getsize(path(s)), time.time()
+            stalled = time.time()-r[3] > stall
+            if stalled: p.kill(); p.wait()
+            if p.poll() is None: continue
+            f.close(); del run[s]
+            if p.returncode == 0 and not stalled: continue
+            done = [int(l.split()[1]) for l in open(path(s), errors='replace') if l.startswith('T ')]
+            n['stall' if stalled else 'crash'] += 1
+            if done and time.time() < end: start(s, done[-1])
+            else: n['seed_lost'] += 1
+    for p, f, *_ in run.values(): p.kill(); p.wait(); f.close()
+    for s in range(procs):
+        n.update(l.split()[2] for l in open(path(s), errors='replace') if l.startswith('R ') and len(l.split()) == 3)
+    print(f'sets {sum(v for k, v in n.items() if k not in ("crash", "stall", "seed_lost"))}: {dict(n)}')
+
 if __name__ == '__main__':
     if sys.argv[1] == 'test':
         rng = np.random.default_rng(0); t = time.time(); c = collections.Counter(); ds = collections.Counter()
@@ -102,8 +130,7 @@ if __name__ == '__main__':
             J, k = sample(rng); ds[min(dim(J), 20)] += 1; r = solve(J, k)
             c['none' if r is None else 'hit' if isinstance(r[0], float) and r[0] > .5 else str(r[:2])] += 1
         print('results', dict(c), 'dims', dict(sorted(ds.items())), f'{time.time()-t:.1f}s')
+    elif sys.argv[1] == 'child':
+        child(sys.argv[2], int(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]))
     else:
-        procs, seconds = int(sys.argv[1]), float(sys.argv[2])
-        with Pool(procs) as pool: out = pool.map(worker, [(s, seconds) for s in range(procs)])
-        total = sum(out, collections.Counter())
-        print(f'sets {sum(total.values())}: {dict(total)}')
+        supervise(sys.argv[3], int(sys.argv[1]), float(sys.argv[2]))

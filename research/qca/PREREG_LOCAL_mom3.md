@@ -56,3 +56,12 @@ The <= 10 reduction holds (one f, regular action of 2O); C(47,9) sets is too man
 from translates that can balance momentum, solve each with HiGHS as above (lone carrier may rotate about its momentum).
 **Stop:** 6 h on 10 processes. A hit: verify on words, bijectivity, degrees, then reviewer. No hit: report the number of
 sets; **not** a proof. Prediction of a hit: 0.05.
+
+## Whole node, first run (2026-12-25): failed run, partial data only
+No hit in about 19,500 sets (counts flushed every 50, so a lower bound): 19,285 zero, 210 no solution space, 26 no point.
+These came from the first 35 minutes only. **The 6 h run did not happen:** all 10 workers died, `Pool.map` then waited
+for their lost tasks until stopped by hand after more than 14 h. Replaying one seed gives an access violation inside HiGHS
+(`scipy.optimize.milp`) at its set 427. The 6 h limit was checked only inside the workers, so nothing enforced it.
+**Fix:** `mom3_node.py` now has a parent that owns the wall limit, runs each seed as its own process, restarts it after a
+crash or a 300 s stall past the offending set, and counts both. Tested: 180 s on 6 processes gave 2,874 sets, 1 crash
+recovered, no hit, no process left. Sets that crash the solver are **not judged**. The registered search stays open.
