@@ -46,3 +46,10 @@ a third within radius 1, or all on one node (spread <= 12, period <= 600, free s
 a common type are excluded by the lemma (positions only, not g/zg labels). Do not write "no clocked law binds".
 Positive hits: the reviewer reproduced all 760 of the first control in an independent simulator (they include first-
 partition copies). Not covered: 4+ carriers, other starts, 3+ stages, other Sylow or mixed block sizes, degree > 3.
+
+## Deg-5b: four carriers, registered 2026-12-26 before the sweep
+Same gates, pairs, schedules, partitions, turns and hit definition (deg5b.cpp = deg5.cpp with 4 carriers). **Starts:**
+two full pairs within radius 1 (167), and a full pair plus two one-node singles of different pairs (1,012). Not complete
+for 4 carriers. Seen before registering: a 60 s timing slice (91,882 laws, installed turn, no hit) and the positive
+control (random any-degree gates: resting and moving hits). Same-type control, every 1,000th case: 0 expected.
+**Cap** 30 min per shard on 4 cores (2x projection); unfinished laws reported open. **Predictions:** any hit 0.15.
