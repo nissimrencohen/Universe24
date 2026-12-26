@@ -54,3 +54,6 @@ Control S = identity, L=48: z = 1.003. By the written bar: **HOLDS**.
 Caveat (post hoc): the same wavenumber should give the same tau at both sizes. At p=0.5 it does within 8%, and at
 k = 2pi/24, p=0.2 also (36.4, 36.0). At k = 2pi/48, p=0.2 it does not: 171 (L=48) against 107 (L=96). So the
 slope z passes, but a single viscosity value is not established at p=0.2. Cause not studied.
+
+Note (2026-12-26): the shear results here compare superposed waves along lattice axes only; see the review section of
+PREREG_LOCAL_shear.md (viscosity depends strongly on orientation).

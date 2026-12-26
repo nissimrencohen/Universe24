@@ -1,7 +1,7 @@
 # Sound wave in the degree-5 momentum-exchange law. Registered 2026-12-25, before running
 
 **Law.** F_S of PREREG_LOCAL_mindegree (not Universe24, degree 5, outside the degree-3 contract). It conserves number
-and momentum; shear momentum decays viscously (PREREG_LOCAL_shear). Missing (cloud MIN_LAW_CHANGE rank 3): a
+and momentum; axis-aligned shear waves decay diffusively, anisotropically (PREREG_LOCAL_shear). Missing (cloud MIN_LAW_CHANGE rank 3): a
 propagating wave. The cloud is working on 16-slot gates, not on this.
 
 **Expected from textbook hydrodynamics.** Eight velocities +-1/3 per axis, so <v_i v_j> = delta_ij/9: sound speed

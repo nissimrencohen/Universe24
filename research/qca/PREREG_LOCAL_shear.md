@@ -15,3 +15,13 @@ Limits: diagonal velocities have known spurious invariants; a pass is not Navier
 Control S = identity: z = 1.006. By the written bar: **VISCOUS**. Caveat: nu = ln2/(k^2 tau) is 0.17-0.19 at p=0.5 but
 0.24-0.31 at p=0.2, so the p=0.2 value is less clean. A second seed at p=0.2 follows (added after the result).
 Second seed (p=0.2): tau 302, 59, 18; z=2.041. So the nu spread is not noise; its cause is not studied.
+
+## Review (2026-12-26): holds narrower
+The registered bar was met and reproduces. But the three registered waves are rotations of one case: wave vector along a
+lattice axis. Post hoc, not registered, single waves at L=48 (reviewer): nu = 0.17-0.23 along (100) and for (110) with z
+velocity; about 0.022-0.030 for (110) with (1,-1,0) velocity (its flux, sum vx^2 - vy^2, is zero for these velocities);
+0.076-0.10 for (111). Builder recheck at L=32, p=0.5, another seed: 0.183 (100), 0.029, 0.084 (111).
+**Wording to use:** in a changed degree-5 law (not Universe24), shear waves with wave vector along a lattice axis decay
+diffusively. Momentum transport is strongly anisotropic; this is not isotropic hydrodynamics and not Navier-Stokes.
+The identity control is ballistic for the registered orientations, not for every orientation. The reviewer also reports
+that the unexplained p=0.2 spread comes from superposing the three waves (not rechecked by the builder).

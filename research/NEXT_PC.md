@@ -47,7 +47,7 @@ G1b: **done**: diffusion of d at p=0.2, 0.5; p=0.8 size-dependent, not establish
 Blocking theorem: **done, reviewed** (`qca/THEOREM_LOCAL_blocking.md`). D4 p=0.7: done (FAIL unchanged).
 C2b: premise check only (`qca/NOTE_C2b_flatcoins.md`): the tested flat coins have finite blocks, so no inverse Anderson there.
 Minimal-fix search (2026-12-23): degree 3 not found, 14/16 bits undecided; smallest one-end fix is degree 5
-(`qca/PREREG_LOCAL_mindegree.md`), and that variant passes the viscous shear bar (`qca/PREREG_LOCAL_shear.md`).
+(`qca/PREREG_LOCAL_mindegree.md`), and that variant passes the shear bar for waves along a lattice axis only; transport is strongly anisotropic (`qca/PREREG_LOCAL_shear.md`).
 Approved queue is used up. Left and not started: C2 generic-coin Anderson (about 100 CPU-h, over the approved cap, score 0.10).
 
 ---

@@ -72,3 +72,12 @@ Ran the full 21,600 s on 10 processes: 327,758 set draws (repeats across process
 space, 128 solver crashes and 8 stalls (not judged). **No degree-3 momentum exchange found.** This is a sampled search
 with a floating-point solver: **not** a proof. Prediction (hit 0.05): not met. The whole-node case stays open.
 This closes the registered search; more sampling of the same kind is not planned.
+
+## Review of the other-blocks result (2026-12-26): holds
+All 35 subgroups of 2O enumerated; independent MILP on every subgroup of order <= 12 with dependent momenta gives bound 0
+(it does find exchanges with x-momentum only on order 8). One order-12 group (axis (1,1,1)) has only two momenta: trivial.
+The 12-block exact proof reruns (5 nodes). It has no degree-3 positive control; the exact certificate does not rest on one.
+**Wording to use:** for ONE stage of one disjoint left-covariant block partition, a block gate of degree <= 3 that conserves
+number and the momentum sum R_g(1,1,1) cannot change the number of carriers per momentum in a block, for every block type
+except possibly the whole 48-channel node (searched, no hit, not a proof). Other momenta, degree >= 4 and several stages
+are not covered.
