@@ -46,16 +46,13 @@ def check(ci, cap):
         cl.append([-lit(x) if f[words_J[x]] else lit(x) for x in range(1024)]); blocked += 1
     t = time.time(); skipped = 0; verdict = 'timeout'
     with Solver(name='cd15', bootstrap_with=cl) as s:
-        import threading
-        timer = threading.Timer(cap, s.interrupt); timer.start()
         while True:
-            r = s.solve_limited(expect_interrupt=True)
+            r = s.solve()                       # CaDiCaL cannot be interrupted: no per-class cap
             if r is False: verdict = 'UNSAT (complete)'; break
             if r is None: break
             v = s.get_model(); f = np.array([v[x] > 0 for x in range(1024)], dtype=np.int8)
             if len(np.unique(D.table(f, J))) == 65536: verdict = 'SAT: A MISSED SOLUTION'; break
             s.add_clause([-lit(x) if f[x] else lit(x) for x in range(1024)]); skipped += 1     # not reversible overall
-        timer.cancel()
     print('class', ci, 'blocked', blocked, 'irreversible skipped', skipped, verdict, f'{time.time()-t:.0f}s', flush=True)
 if __name__ == '__main__':
     for ci in map(int, sys.argv[2:]): check(ci, float(sys.argv[1]))

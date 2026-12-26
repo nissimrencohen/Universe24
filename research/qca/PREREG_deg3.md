@@ -132,3 +132,5 @@ Not tested: starts on two nodes, 4+ carriers.
 SAT (cadical), independent encoding (4th differences on all 1,024 points, no coefficient variables): per class, block every
 listed gate supported on J; any further model must be irreversible overall; the class passes on UNSAT. deg4_sat_check.py,
 2 jobs, 600 s per class; class 0 timed at 100 s, projection 3 h, cap 6 h. Unfinished classes: reported unconfirmed.
+Change while running (2026-12-26): the 600 s per-class cap could not be enforced (CaDiCaL has no interrupt in pysat), and
+classes take about 400 s on average. Continued on 4 jobs instead of 2, skipping finished classes; the 6 h overall cap stays.
