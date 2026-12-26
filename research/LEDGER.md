@@ -9,74 +9,74 @@ CPU/OOM losses known: one cloud run lost to a container restart (N60, rerun; rel
 ## A. Installed law (capacity-scatter48)
 | id | question / file | method | result | verdict | commit | branch | PHYSICS row |
 |---|---|---|---|---|---|---|---|
-| clocks | 3- and 4-carrier material cycles (clocks) (`qca/PREREG_clocks.md`) | exhaustive + proof | No material cycle for N<=4; N=5,6 none in 1.9M bounded starts. Occupied-class counts conserved (reviewed, narrow limits) | ruled out (N<=4) | ? | research/audit | C, B |
-| H1 | holes in the filled state (`qca/PREREG_holes.md`) | exhaustive | Rediscovery of the PC hole result; nothing new | ruled out (duplicate) | ? | research/audit | B |
-| S1 | periodic orbits on general integer states (`qca/PREREG_states.md`) | 64,152 starts | 0 periodic; 63,028 grow (cap), 1,124 spread; values -1..1 on one quartet only | partial | ? | research/audit | B, C |
-| rows-B/A/L | PHYSICS row items from the PC ranking (`qca/PREREG_rows.md`) | proof + simulation | d field has no propagating long-wave mode at fixed b; load ratios in [0.5,2]; B and A narrowed after review | holds (narrow) | ? | research/audit | M, G |
-| D1 | conserved momentum vector, range 1 (`qca/PREREG_LOCAL_census.md`) | linear census | A conserved vector exists, counted per diagonal: kinematic only | holds (kinematic) | ? | research/local-census | M |
-| D1b | momentum at range 2, degree 2 (`qca/PREREG_LOCAL_census2.md`) | linear census | 10 invariants as at range 1: no interacting momentum | ruled out (range<=2, deg<=2) | ? | research/local-census | M |
-| D3 | static hole as a body (`qca/PREREG_LOCAL_hole.md`) | exhaustive second hole | No second hole moves the static hole | ruled out | ? | research/local-census | B |
-| D4 | probe delay as a metric (`qca/THEOREM_LOCAL_blocking.md`) | simulation + theorem | Probe-dependent delay; pair occupancy is free | ruled out | ? | research/local-census | G |
-| blocking | what never interacts (`qca/THEOREM_LOCAL_blocking.md`) | proof, reviewed | Pair occupancy u is free flight; no bound interacting finite set in empty space | holds (theorem) | ? | research/local-census | B, C |
-| d-linear | do extra bits interact (`qca/THEOREM_LOCAL_dlinear.md`) | proof, reviewed | d moves by a permutation set by u alone | holds (theorem) | ? | research/local-census | B |
-| G1b | transport of the doubly occupied charge (`qca/PREREG_LOCAL_dtransport.md`) | simulation | z = 2.00, 1.95, 1.81: diffusive at p=0.2, 0.5; p=0.8 not established | partial | ? | research/local-census | M |
-| tracer | long-time motion of d (`qca/PREREG_LOCAL_tracer.md`) | exact Markov + simulator | Solved exactly by the cloud; simulator agrees; two registration errors noted | holds | ? | research/local-census | M |
-| background | excitations on a partly filled background (`qca/PREREG_LOCAL_background.md`) | N=2 sets, N=3-6 random | No bound interacting set with a new velocity | ruled out (N=2; random beyond) | ? | research/local-census | B |
-| holecycles | interacting hole cycles on a full background (`qca/PREREG_LOCAL_holecycles.md`) | exhaustive + proof | Interacting period-12 pair, static by a short proof; no mover | holds (static only) | ? | research/local-census | B, C |
+| clocks | 3- and 4-carrier material cycles (clocks) (`qca/PREREG_clocks.md`) | exhaustive + proof | No material cycle for N<=4; N=5,6 none in 1.9M bounded starts. Occupied-class counts conserved (reviewed, narrow limits) | ruled out (N<=4) | 664198d | research/audit | C, B |
+| H1 | holes in the filled state (`qca/PREREG_holes.md`) | exhaustive | Rediscovery of the PC hole result; nothing new | ruled out (duplicate) | 1787130 | research/audit | B |
+| S1 | periodic orbits on general integer states (`qca/PREREG_states.md`) | 64,152 starts | 0 periodic; 63,028 grow (cap), 1,124 spread; values -1..1 on one quartet only | partial | 37ceac0 | research/audit | B, C |
+| rows-B/A/L | PHYSICS row items from the PC ranking (`qca/PREREG_rows.md`) | proof + simulation | d field has no propagating long-wave mode at fixed b; load ratios in [0.5,2]; B and A narrowed after review | holds (narrow) | ae7fd2d | research/audit | M, G |
+| D1 | conserved momentum vector, range 1 (`qca/PREREG_LOCAL_census.md`) | linear census | A conserved vector exists, counted per diagonal: kinematic only | holds (kinematic) | c1a2a16 | research/local-census | M |
+| D1b | momentum at range 2, degree 2 (`qca/PREREG_LOCAL_census2.md`) | linear census | 10 invariants as at range 1: no interacting momentum | ruled out (range<=2, deg<=2) | b0f44e7 | research/local-census | M |
+| D3 | static hole as a body (`qca/PREREG_LOCAL_hole.md`) | exhaustive second hole | No second hole moves the static hole | ruled out | 736b024 | research/local-census | B |
+| D4 | probe delay as a metric (`qca/THEOREM_LOCAL_blocking.md`) | simulation + theorem | Probe-dependent delay; pair occupancy is free | ruled out | 8643d14 | research/local-census | G |
+| blocking | what never interacts (`qca/THEOREM_LOCAL_blocking.md`) | proof, reviewed | Pair occupancy u is free flight; no bound interacting finite set in empty space | holds (theorem) | 8643d14 | research/local-census | B, C |
+| d-linear | do extra bits interact (`qca/THEOREM_LOCAL_dlinear.md`) | proof, reviewed | d moves by a permutation set by u alone | holds (theorem) | 969978d | research/local-census | B |
+| G1b | transport of the doubly occupied charge (`qca/PREREG_LOCAL_dtransport.md`) | simulation | z = 2.00, 1.95, 1.81: diffusive at p=0.2, 0.5; p=0.8 not established | partial | 8599461 | research/local-census | M |
+| tracer | long-time motion of d (`qca/PREREG_LOCAL_tracer.md`) | exact Markov + simulator | Solved exactly by the cloud; simulator agrees; two registration errors noted | holds | 3bd548e | research/local-census | M |
+| background | excitations on a partly filled background (`qca/PREREG_LOCAL_background.md`) | N=2 sets, N=3-6 random | No bound interacting set with a new velocity | ruled out (N=2; random beyond) | 05eac6b | research/local-census | B |
+| holecycles | interacting hole cycles on a full background (`qca/PREREG_LOCAL_holecycles.md`) | exhaustive + proof | Interacting period-12 pair, static by a short proof; no mover | holds (static only) | 72f1160 | research/local-census | B, C |
 
 ## B. Changed gates and step laws (not Universe24)
 | id | question / file | method | result | verdict | commit | branch | PHYSICS row |
 |---|---|---|---|---|---|---|---|
-| G1 | quartet gates that allow bound sets (`qca/PREREG_gates.md`) | exhaustive N=2, sampled N=3-6 | Resting pairs only, none moves (32 gates) | ruled out (moving) | ? | research/audit | B |
-| G2 | deep soups in the 32-gate class (`qca/PREREG_gates.md`) | 1.43e9 groups | No hit | partial (sampled) | ? | research/audit | B |
-| G3 | onsite turn x gate (1,536 laws) (`qca/PREREG_gates.md`) | soups | 0 moving; resting interacting sets on at-rest turns | partial | ? | research/audit | B |
-| G4 | 512 at-rest laws (`qca/PREREG_gates.md`) | soups + exhaustive reach | 0 moving; 12 onsite turns confine every carrier to radius 2 (exact) | ruled out (12 turns) | ? | research/audit | B |
-| G5 | 13 most plausible laws, deeper (`qca/PREREG_gates.md`) | soups | 25 resting, 0 moving | ruled out (sampled) | ? | research/audit | B |
-| momentum-fix | smallest degree-3 step change with momentum exchange (`qca/PREREG_momentum.md`) | Boolean search, cap | Not found within cap; not a proof | open | ? | research/audit | M |
-| Q8-1 | three carriers under an 8-slot block (`qca/PREREG_q8.md`) | exhaustive | Resting 3-carrier sets, none at the installed turn, no motion (reviewed, narrowed) | partial | ? | research/audit | B |
-| Deg-3 | degree-3 gates on 8 slots (`qca/PREREG_deg3.md`) | exhaustive, reviewed | No two-way positional binding in 136 gates | ruled out | ? | research/audit | B, C |
-| Deg-3b..e | 16 slots, 9 symmetric subclasses (`qca/PREREG_deg3.md`) | solver | All closed: no binding | ruled out | ? | research/audit | B, C |
-| Deg-4 | whole 16-slot class, degree <= 3 both ways (`qca/PREREG_deg3.md`) | CP-SAT complete (209 classes), reviewed | 288 gates, no two-way positional binding | ruled out | ? | research/audit | B, C |
-| Deg-4b | 56 gates whose inverse exceeds degree 3 (`qca/PREREG_deg3.md`) | 1,277,952 starts | No hold | ruled out | ? | research/audit | B, C |
-| Deg-4-check | second solver (SAT) for Deg-4 (`qca/PREREG_deg3.md`) | CaDiCaL per class | 140 of 209 classes confirmed at 2026-12-26, none missed; job still running | partial (running) | ? | research/audit | - |
-| Deg-5 | two-stage clocked laws, 3 carriers (`qca/PREREG_deg5.md`) | exhaustive over pairs, reviewed | 25,280 gate pairs: no two-way hit in registered starts. Second-partition bug found and fixed | ruled out (those starts) | ? | research/audit | B, C |
-| Deg-5b | two-stage, 4 carriers (`qca/PREREG_deg5.md`) | 4,853,760 laws, not reviewed | No hit | ruled out (those starts) | ? | research/audit | B, C |
-| Deg-5c | three-stage laws (`qca/PREREG_deg5.md`) | random sample | No hit in 64,931,498 laws; a sample only | open | ? | research/audit | B, C |
-| D5-degree | smallest degree of a one-end momentum fix (`qca/PREREG_LOCAL_mindegree.md`) | MILP (not exact) | None at degree <=4; found at degree 5 | holds (degree 5) | ? | research/local-census | M |
-| minfix | degree-3 momentum fix, 12-16 bits (`qca/PREREG_LOCAL_minfix.md`) | MILP | 12 and 14 bits none; 16 bits undecided | partial | ? | research/local-census | M |
-| shear | viscous momentum transport in the degree-5 law (`qca/PREREG_LOCAL_shear.md`) | simulation | z about 2.0-2.1 at L=48,64,96 (one seed) | holds (viscous, not reviewed) | ? | research/local-census | M |
-| sound | sound wave in the degree-5 law (`qca/PREREG_LOCAL_sound.md`) | simulation L=128, reviewed | Speed about 0.333 in (100),(011),(111); registered bar met, narrowed. Not Lorentz invariance | holds (narrow) | ? | research/local-census | M |
-| bound-d5 | bound sets in the degree-5 law (`qca/PREREG_LOCAL_bound.md`) | exhaustive N<=4 | None bound | ruled out (N<=4) | ? | research/local-census | B |
-| family | any one-end map with bound sets (`qca/PREREG_LOCAL_family.md`) | on-demand exact search | None from stated starts; first run void (lone-slot flaw) | ruled out (those starts) | ? | research/local-census | B |
-| node | bound sets among whole-node collision rules (`qca/PREREG_LOCAL_node.md`) | search | Pairs exist only if the rule also moves the pair off free motion; none when centre of mass stays free | ruled out (that class) | ? | research/local-census | B |
-| edgegate | gates on a whole edge (16 slots) (`qca/PREREG_LOCAL_edgegate.md`) | exhaustive N=2,3 | One fragile mover (reviewed), fails sturdiness; one retraction and one bug run | partial | ? | research/local-census | B |
-| distance | smallest gate change with two-way interaction (`qca/PREREG_LOCAL_distance.md`) | exhaustive + soups | Distance 1: resting fragile cages; smallest moving set found at distance 3, not sturdy | partial | ? | research/local-census | B |
-| oneway | can a quartet gate bind mutually (`qca/THEOREM_LOCAL_oneway.md`) | proof, reviewed | No: pair counts evolve triangularly | holds (theorem) | ? | research/local-census | B |
-| delay | pair-signal delay under the rank-1 change (`qca/PREREG_LOCAL_delay.md`) | 1.25e8 periodic media | Signals can be delayed but no medium acts on all alike (best 0.266) | ruled out as metric (search) | ? | research/local-census | G, E |
-| mom3-edge | degree-3 momentum exchange on one edge (`qca/PREREG_LOCAL_mom3.md`) | MILP + exact integer proof, reviewed | No exchange (16-slot edge and order-12 block) | ruled out | ? | research/local-census | M |
-| mom3-node | degree-3 momentum exchange on the whole node (48) (`qca/PREREG_LOCAL_mom3.md`) | sampled slot sets, HiGHS | First run failed at 35 min (HiGHS crash): about 19,500 sets, no hit. Supervisor added (04dca69, 3b009d9); registered search open | partial | ? | research/local-census | M |
+| G1 | quartet gates that allow bound sets (`qca/PREREG_gates.md`) | exhaustive N=2, sampled N=3-6 | Resting pairs only, none moves (32 gates) | ruled out (moving) | 1787130 | research/audit | B |
+| G2 | deep soups in the 32-gate class (`qca/PREREG_gates.md`) | 1.43e9 groups | No hit | partial (sampled) | 1787130 | research/audit | B |
+| G3 | onsite turn x gate (1,536 laws) (`qca/PREREG_gates.md`) | soups | 0 moving; resting interacting sets on at-rest turns | partial | 1787130 | research/audit | B |
+| G4 | 512 at-rest laws (`qca/PREREG_gates.md`) | soups + exhaustive reach | 0 moving; 12 onsite turns confine every carrier to radius 2 (exact) | ruled out (12 turns) | 1787130 | research/audit | B |
+| G5 | 13 most plausible laws, deeper (`qca/PREREG_gates.md`) | soups | 25 resting, 0 moving | ruled out (sampled) | 1787130 | research/audit | B |
+| momentum-fix | smallest degree-3 step change with momentum exchange (`qca/PREREG_momentum.md`) | Boolean search, cap | Not found within cap; not a proof | open | a42d2bd | research/audit | M |
+| Q8-1 | three carriers under an 8-slot block (`qca/PREREG_q8.md`) | exhaustive | Resting 3-carrier sets, none at the installed turn, no motion (reviewed, narrowed) | partial | 8b5a94d | research/audit | B |
+| Deg-3 | degree-3 gates on 8 slots (`qca/PREREG_deg3.md`) | exhaustive, reviewed | No two-way positional binding in 136 gates | ruled out | a7a1d81 | research/audit | B, C |
+| Deg-3b..e | 16 slots, 9 symmetric subclasses (`qca/PREREG_deg3.md`) | solver | All closed: no binding | ruled out | a7a1d81 | research/audit | B, C |
+| Deg-4 | whole 16-slot class, degree <= 3 both ways (`qca/PREREG_deg3.md`) | CP-SAT complete (209 classes), reviewed | 288 gates, no two-way positional binding | ruled out | a7a1d81 | research/audit | B, C |
+| Deg-4b | 56 gates whose inverse exceeds degree 3 (`qca/PREREG_deg3.md`) | 1,277,952 starts | No hold | ruled out | a7a1d81 | research/audit | B, C |
+| Deg-4-check | second solver (SAT) for Deg-4 (`qca/PREREG_deg3.md`) | CaDiCaL per class | 140 of 209 classes confirmed at 2026-12-26, none missed; job still running | partial (running) | a7a1d81 | research/audit | - |
+| Deg-5 | two-stage clocked laws, 3 carriers (`qca/PREREG_deg5.md`) | exhaustive over pairs, reviewed | 25,280 gate pairs: no two-way hit in registered starts. Second-partition bug found and fixed | ruled out (those starts) | 024ce52 | research/audit | B, C |
+| Deg-5b | two-stage, 4 carriers (`qca/PREREG_deg5.md`) | 4,853,760 laws, not reviewed | No hit | ruled out (those starts) | 024ce52 | research/audit | B, C |
+| Deg-5c | three-stage laws (`qca/PREREG_deg5.md`) | random sample | No hit in 64,931,498 laws; a sample only | open | 024ce52 | research/audit | B, C |
+| D5-degree | smallest degree of a one-end momentum fix (`qca/PREREG_LOCAL_mindegree.md`) | MILP (not exact) | None at degree <=4; found at degree 5 | holds (degree 5) | 3d99203 | research/local-census | M |
+| minfix | degree-3 momentum fix, 12-16 bits (`qca/PREREG_LOCAL_minfix.md`) | MILP | 12 and 14 bits none; 16 bits undecided | partial | bb46c4a | research/local-census | M |
+| shear | viscous momentum transport in the degree-5 law (`qca/PREREG_LOCAL_shear.md`) | simulation | z about 2.0-2.1 at L=48,64,96 (one seed) | holds (viscous, not reviewed) | 8388627 | research/local-census | M |
+| sound | sound wave in the degree-5 law (`qca/PREREG_LOCAL_sound.md`) | simulation L=128, reviewed | Speed about 0.333 in (100),(011),(111); registered bar met, narrowed. Not Lorentz invariance | holds (narrow) | 2697d04 | research/local-census | M |
+| bound-d5 | bound sets in the degree-5 law (`qca/PREREG_LOCAL_bound.md`) | exhaustive N<=4 | None bound | ruled out (N<=4) | bb46c4a | research/local-census | B |
+| family | any one-end map with bound sets (`qca/PREREG_LOCAL_family.md`) | on-demand exact search | None from stated starts; first run void (lone-slot flaw) | ruled out (those starts) | b6267d5 | research/local-census | B |
+| node | bound sets among whole-node collision rules (`qca/PREREG_LOCAL_node.md`) | search | Pairs exist only if the rule also moves the pair off free motion; none when centre of mass stays free | ruled out (that class) | 46ddb18 | research/local-census | B |
+| edgegate | gates on a whole edge (16 slots) (`qca/PREREG_LOCAL_edgegate.md`) | exhaustive N=2,3 | One fragile mover (reviewed), fails sturdiness; one retraction and one bug run | partial | 710b776 | research/local-census | B |
+| distance | smallest gate change with two-way interaction (`qca/PREREG_LOCAL_distance.md`) | exhaustive + soups | Distance 1: resting fragile cages; smallest moving set found at distance 3, not sturdy | partial | 710b776 | research/local-census | B |
+| oneway | can a quartet gate bind mutually (`qca/THEOREM_LOCAL_oneway.md`) | proof, reviewed | No: pair counts evolve triangularly | holds (theorem) | b7bf157 | research/local-census | B |
+| delay | pair-signal delay under the rank-1 change (`qca/PREREG_LOCAL_delay.md`) | 1.25e8 periodic media | Signals can be delayed but no medium acts on all alike (best 0.266) | ruled out as metric (search) | b95c25a | research/local-census | G, E |
+| mom3-edge | degree-3 momentum exchange on one edge (`qca/PREREG_LOCAL_mom3.md`) | MILP + exact integer proof, reviewed | No exchange (16-slot edge and order-12 block) | ruled out | 04dca69 | research/local-census | M |
+| mom3-node | degree-3 momentum exchange on the whole node (48) (`qca/PREREG_LOCAL_mom3.md`) | sampled slot sets, HiGHS | First run failed at 35 min (HiGHS crash): about 19,500 sets, no hit. Supervisor added (04dca69, 3b009d9); registered search open | partial | 04dca69 | research/local-census | M |
 
 ## C. Quantum research laws (Universe24-Q) and local composites
 | id | question / file | method | result | verdict | commit | branch | PHYSICS row |
 |---|---|---|---|---|---|---|---|
-| D6-step1 | covariant unitary single-particle walk (`FINDINGS.md`) | construction | Exists (F21); front much less anisotropic than classical (F22, preliminary) | holds | ? | research/audit | Q |
-| D6-step2 | many-body scrambling (`qca/PREREG_D6_step2.md`) | exact statevector | Primary hypothesis fails in all five configurations | ruled out | ? | research/audit | Q |
-| D6-step3 | conserved charge fermions (`qca/PREREG_D6_step3.md`) | exact statevector | Collective encoding does not survive; H-conserved and H-slowdown fail | ruled out | ? | research/audit | Q |
-| D6-step4 | emergent isotropy and geometry (`qca/PREREG_D6_step4.md`) | dispersion | Weyl and spin-1 cones isotropic; spin-3/2 anisotropic; no common speed | ruled out | ? | research/audit | M, G |
-| D6-step5 | universal light cone (`qca/PREREG_D6_step5.md`) | optimisation + proof | Sum rule proved: 14 species cannot share one speed; codim-12 cone only for k < 1e-3; NULL | ruled out | ? | research/audit | M |
-| D6-step6 | reverse engineering by derivation (`qca/PREREG_D6_step6.md`) | derivation + numerics | See F findings R1-R5 and F47-F59 | partial | ? | research/audit | M |
-| D6-step7 | A1, C2, I1 (`qca/PREREG_D6_step7.md`) | numerics | Gap-rule test inconclusive; inverse Weyl search null | partial | ? | research/audit | M |
-| top5 | known-theory checks (causal sets, holography, CDT) (`PREREG_TOP5_cloud.md`) | simulation | Bars pass where checked; reproduces known theory only | holds (no novelty) | ? | research/audit | G, Q |
-| C3 | long-time internal entanglement across coins (`qca/PREREG_LOCAL_coin_entropy.md`) | numerics | 351 of 500 coins, 5.43-5.55 bits; stability check missing | partial | ? | research/local-census | Q |
-| C2b | inverse Anderson at flat coins (`qca/NOTE_C2b_flatcoins.md`) | premise check | Tested flat coins have finite hopping blocks | partial | ? | research/local-census | Q |
-| P1 | coin with two-particle gap and fast cone (`qca/PREREG_LOCAL_composite.md`) | search, reviewed | PASS: 17/11/10 coins | holds | ? | research/local-census | B |
-| P1b | mobile composites (`qca/PREREG_LOCAL_composite_P1b.md`) | closed before running | Bandwidth bounded by the fixed gap window | ruled out (by argument) | ? | research/local-census | B |
-| H-W | wide window and fast constituents (`qca/PREREG_LOCAL_composite_W.md`) | search | Best 1.0434 vs bar 1.0472: not found | ruled out (search) | ? | research/local-census | B |
-| H-W2 | finer certificate of H-W coins (`qca/PREREG_LOCAL_composite_W2.md`) | certificate, reviewed | PASS, window 1.1073 (near-certain verification) | holds | ? | research/local-census | B |
-| P1b2 | tight and mobile pairs (`qca/PREREG_LOCAL_composite_P1b2.md`) | numerics | Tight pairs slower than a free pair | ruled out | ? | research/local-census | B |
-| P1b3 | any interaction strength (`qca/PREREG_LOCAL_composite_P1b3.md`) | numerics | FAIL on 6 kept phi; 5 stopped for futility | ruled out | ? | research/local-census | B |
-| P1b4 | every certified coin (`qca/PREREG_LOCAL_composite_P1b4.md`) | numerics | FAIL on all 12 cells | ruled out | ? | research/local-census | B |
-| P1c | velocity-matched contact interaction (`qca/PREREG_LOCAL_composite_P1c.md`) | numerics | same/opp FAIL; perp jobs hung and were never measured | partial (perp lost) | ? | research/local-census | B |
+| D6-step1 | covariant unitary single-particle walk (`FINDINGS.md`) | construction | Exists (F21); front much less anisotropic than classical (F22, preliminary) | holds | 664198d | research/audit | Q |
+| D6-step2 | many-body scrambling (`qca/PREREG_D6_step2.md`) | exact statevector | Primary hypothesis fails in all five configurations | ruled out | 7981e71 | research/audit | Q |
+| D6-step3 | conserved charge fermions (`qca/PREREG_D6_step3.md`) | exact statevector | Collective encoding does not survive; H-conserved and H-slowdown fail | ruled out | 951777c | research/audit | Q |
+| D6-step4 | emergent isotropy and geometry (`qca/PREREG_D6_step4.md`) | dispersion | Weyl and spin-1 cones isotropic; spin-3/2 anisotropic; no common speed | ruled out | c9ec343 | research/audit | M, G |
+| D6-step5 | universal light cone (`qca/PREREG_D6_step5.md`) | optimisation + proof | Sum rule proved: 14 species cannot share one speed; codim-12 cone only for k < 1e-3; NULL | ruled out | 0edeee9 | research/audit | M |
+| D6-step6 | reverse engineering by derivation (`qca/PREREG_D6_step6.md`) | derivation + numerics | See F findings R1-R5 and F47-F59 | partial | 2b2a698 | research/audit | M |
+| D6-step7 | A1, C2, I1 (`qca/PREREG_D6_step7.md`) | numerics | Gap-rule test inconclusive; inverse Weyl search null | partial | 2a38b5b | research/audit | M |
+| top5 | known-theory checks (causal sets, holography, CDT) (`PREREG_TOP5_cloud.md`) | simulation | Bars pass where checked; reproduces known theory only | holds (no novelty) | 8cb7645 | research/audit | G, Q |
+| C3 | long-time internal entanglement across coins (`qca/PREREG_LOCAL_coin_entropy.md`) | numerics | 351 of 500 coins, 5.43-5.55 bits; stability check missing | partial | 7a56901 | research/local-census | Q |
+| C2b | inverse Anderson at flat coins (`qca/NOTE_C2b_flatcoins.md`) | premise check | Tested flat coins have finite hopping blocks | partial | 8af27cd | research/local-census | Q |
+| P1 | coin with two-particle gap and fast cone (`qca/PREREG_LOCAL_composite.md`) | search, reviewed | PASS: 17/11/10 coins | holds | c26ee2c | research/local-census | B |
+| P1b | mobile composites (`qca/PREREG_LOCAL_composite_P1b.md`) | closed before running | Bandwidth bounded by the fixed gap window | ruled out (by argument) | 714be9d | research/local-census | B |
+| H-W | wide window and fast constituents (`qca/PREREG_LOCAL_composite_W.md`) | search | Best 1.0434 vs bar 1.0472: not found | ruled out (search) | 8677341 | research/local-census | B |
+| H-W2 | finer certificate of H-W coins (`qca/PREREG_LOCAL_composite_W2.md`) | certificate, reviewed | PASS, window 1.1073 (near-certain verification) | holds | a6b419e | research/local-census | B |
+| P1b2 | tight and mobile pairs (`qca/PREREG_LOCAL_composite_P1b2.md`) | numerics | Tight pairs slower than a free pair | ruled out | 5fbb46a | research/local-census | B |
+| P1b3 | any interaction strength (`qca/PREREG_LOCAL_composite_P1b3.md`) | numerics | FAIL on 6 kept phi; 5 stopped for futility | ruled out | 3882bca | research/local-census | B |
+| P1b4 | every certified coin (`qca/PREREG_LOCAL_composite_P1b4.md`) | numerics | FAIL on all 12 cells | ruled out | 758248a | research/local-census | B |
+| P1c | velocity-matched contact interaction (`qca/PREREG_LOCAL_composite_P1c.md`) | numerics | same/opp FAIL; perp jobs hung and were never measured | partial (perp lost) | 94b0a56 | research/local-census | B |
 
 ## Kabbalah track (background; NOT in this repository)
 Relayed on 2026-12-26 by another of the user's sessions from the user's notes. **Not verified here**; no code or commit

@@ -2,7 +2,7 @@
 import re, subprocess, pathlib
 R = pathlib.Path(__file__).resolve().parents[1]
 AUD, PC = 'research/audit', 'research/local-census'
-git = lambda *a: subprocess.run(['git', *a], cwd=R, capture_output=True, text=True, check=True).stdout
+git = lambda *a: subprocess.run(['git', *a], cwd=R.parent, capture_output=True, text=True, check=True).stdout
 def last(path, ref='origin/research/audit'):
     return git('log', '-1', '--format=%h', ref, '--', path).strip() or '?'
 subjects = [l.split(' ', 1) for l in git('log', '--reverse', '--format=%h %s', 'origin/research/audit', 'origin/research/local-census').splitlines()]
@@ -10,7 +10,7 @@ def bymsg(tag):
     hit = [h for h, s in subjects if re.search(r'\b%s\b' % tag, s)]
     if hit: return hit[-1]
     f = 'FINDINGS.md' if tag[0] == 'F' else 'qca/PREREG_D6_step8.md'   # else: commit that first wrote the id
-    first = git('log', '--reverse', '--format=%h', '-G', r'\b%s\b' % tag, 'origin/research/audit', '--', f).split()
+    first = git('log', '--reverse', '--format=%h', '-G', r'\b%s\b' % tag, 'origin/research/audit', '--', 'research/' + f).split()
     return first[0] + ' (first written)' if first else '-'
 def clean(s, n=230):
     s = re.sub(r'\s+', ' ', s.replace('|', '/').replace('**', '')).strip()
