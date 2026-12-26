@@ -1,12 +1,13 @@
 """PREREG_LOCAL_mom3.md, whole node: random 10-channel input sets for a degree-3 momentum exchange.
 usage: PROCS SECONDS NEW_OUTDIR   (or: test N)"""
-import sys, os, itertools, collections, time, json, subprocess
+import sys, itertools, collections, time, json
 import numpy as np
 from scipy.linalg import null_space
 from scipy.optimize import milp, LinearConstraint, Bounds
 from scipy.sparse import csr_matrix
 from universe24.algebra.group_2o import group
 import p1w_search  # noqa: F401
+from supervise import supervise
 G = group(); TAB = np.array(G.multiplication)
 def rot(k, v): return tuple(sum(G.rotations[k][i][j]*v[j] for j in range(3)) for i in range(3))
 E = next(e for e in range(48) if (TAB[e] == np.arange(48)).all())
@@ -95,34 +96,6 @@ def child(out, seed, seconds, skip):
         else: tag = 'zero' if r[1] == 0 else 'zero_unproved'
         print('R', n, tag, flush=True)
 
-def supervise(out, procs, seconds, stall=300):
-    """the parent owns the wall limit: a native crash in HiGHS or a solve that never returns cannot stop it."""
-    os.makedirs(out); end = time.time()+seconds; n = collections.Counter(); run = {}
-    path = lambda s: f'{out}/seed_{s}.log'
-    def start(s, skip):
-        f = open(path(s), 'a')
-        p = subprocess.Popen([sys.executable, '-u', __file__, 'child', out, str(s), str(end-time.time()), str(skip)], stdout=f, stderr=f)
-        run[s] = [p, f, -1, time.time()]
-    for s in range(procs): start(s, 0)
-    while run and time.time() < end:
-        time.sleep(2)
-        for s, r in list(run.items()):
-            p, f, size, when = r
-            if os.path.getsize(path(s)) != size: r[2:] = os.path.getsize(path(s)), time.time()
-            stalled = time.time()-r[3] > stall
-            if stalled: p.kill(); p.wait()
-            if p.poll() is None: continue
-            f.close(); del run[s]
-            if p.returncode == 0 and not stalled: continue
-            done = [int(l.split()[1]) for l in open(path(s), errors='replace') if l.startswith('T ')]
-            n['stall' if stalled else 'crash'] += 1
-            if done and time.time() < end: start(s, done[-1])
-            else: n['seed_lost'] += 1
-    for p, f, *_ in run.values(): p.kill(); p.wait(); f.close()
-    for s in range(procs):
-        n.update(l.split()[2] for l in open(path(s), errors='replace') if l.startswith('R ') and len(l.split()) == 3)
-    print(f'sets {sum(v for k, v in n.items() if k not in ("crash", "stall", "seed_lost"))}: {dict(n)}')
-
 if __name__ == '__main__':
     if sys.argv[1] == 'test':
         rng = np.random.default_rng(0); t = time.time(); c = collections.Counter(); ds = collections.Counter()
@@ -133,4 +106,6 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'child':
         child(sys.argv[2], int(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]))
     else:
-        supervise(sys.argv[3], int(sys.argv[1]), float(sys.argv[2]))
+        out = sys.argv[3]
+        sys.exit(supervise(lambda s, left, skip: [sys.executable, '-u', __file__, 'child', out, str(s), str(left), str(skip)],
+                           out, int(sys.argv[1]), float(sys.argv[2])))
