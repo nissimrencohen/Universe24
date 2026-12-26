@@ -44,17 +44,17 @@ CPU/OOM losses known: one cloud run lost to a container restart (N60, rerun; rel
 | Deg-5c | three-stage laws (`qca/PREREG_deg5.md`) | random sample | No hit in 64,931,498 laws; a sample only | open | 024ce52 | research/audit | B, C |
 | D5-degree | smallest degree of a one-end momentum fix (`qca/PREREG_LOCAL_mindegree.md`) | MILP (not exact) | None at degree <=4; found at degree 5 | holds (degree 5) | 3d99203 | research/local-census | M |
 | minfix | degree-3 momentum fix, 12-16 bits (`qca/PREREG_LOCAL_minfix.md`) | MILP | 12 and 14 bits none; 16 bits undecided | partial | bb46c4a | research/local-census | M |
-| shear | viscous momentum transport in the degree-5 law (`qca/PREREG_LOCAL_shear.md`) | simulation | z about 2.0-2.1 at L=48,64,96 (one seed) | holds (viscous, not reviewed) | 8388627 | research/local-census | M |
-| sound | sound wave in the degree-5 law (`qca/PREREG_LOCAL_sound.md`) | simulation L=128, reviewed | Speed about 0.333 in (100),(011),(111); registered bar met, narrowed. Not Lorentz invariance | holds (narrow) | 2697d04 | research/local-census | M |
-| bound-d5 | bound sets in the degree-5 law (`qca/PREREG_LOCAL_bound.md`) | exhaustive N<=4 | None bound | ruled out (N<=4) | bb46c4a | research/local-census | B |
+| shear | viscous momentum transport in the degree-5 law (`qca/PREREG_LOCAL_shear.md`) | simulation | z about 2.0-2.1 at L=48,64,96 (one seed) | holds (viscous, not reviewed) | 4930779 | research/local-census | M |
+| sound | sound wave in the degree-5 law (`qca/PREREG_LOCAL_sound.md`) | simulation L=128, reviewed | Speed about 0.333 in (100),(011),(111); registered bar met, narrowed. Not Lorentz invariance | holds (narrow) | 4930779 | research/local-census | M |
+| bound-d5 | bound sets in the degree-5 law (`qca/PREREG_LOCAL_bound.md`) | exhaustive N<=4 | None bound | ruled out (N<=4) | 4930779 | research/local-census | B |
 | family | any one-end map with bound sets (`qca/PREREG_LOCAL_family.md`) | on-demand exact search | None from stated starts; first run void (lone-slot flaw) | ruled out (those starts) | b6267d5 | research/local-census | B |
 | node | bound sets among whole-node collision rules (`qca/PREREG_LOCAL_node.md`) | search | Pairs exist only if the rule also moves the pair off free motion; none when centre of mass stays free | ruled out (that class) | 46ddb18 | research/local-census | B |
 | edgegate | gates on a whole edge (16 slots) (`qca/PREREG_LOCAL_edgegate.md`) | exhaustive N=2,3 | One fragile mover (reviewed), fails sturdiness; one retraction and one bug run | partial | 710b776 | research/local-census | B |
 | distance | smallest gate change with two-way interaction (`qca/PREREG_LOCAL_distance.md`) | exhaustive + soups | Distance 1: resting fragile cages; smallest moving set found at distance 3, not sturdy | partial | 710b776 | research/local-census | B |
 | oneway | can a quartet gate bind mutually (`qca/THEOREM_LOCAL_oneway.md`) | proof, reviewed | No: pair counts evolve triangularly | holds (theorem) | b7bf157 | research/local-census | B |
 | delay | pair-signal delay under the rank-1 change (`qca/PREREG_LOCAL_delay.md`) | 1.25e8 periodic media | Signals can be delayed but no medium acts on all alike (best 0.266) | ruled out as metric (search) | b95c25a | research/local-census | G, E |
-| mom3-edge | degree-3 momentum exchange on one edge (`qca/PREREG_LOCAL_mom3.md`) | MILP + exact integer proof, reviewed | No exchange (16-slot edge and order-12 block) | ruled out | 04dca69 | research/local-census | M |
-| mom3-node | degree-3 momentum exchange on the whole node (48) (`qca/PREREG_LOCAL_mom3.md`) | sampled slot sets, HiGHS | First run failed at 35 min (HiGHS crash): about 19,500 sets, no hit. Supervisor added (04dca69, 3b009d9); registered search open | partial | 04dca69 | research/local-census | M |
+| mom3-edge | degree-3 momentum exchange on one edge (`qca/PREREG_LOCAL_mom3.md`) | MILP + exact integer proof, reviewed | No exchange (16-slot edge and order-12 block) | ruled out | 4930779 | research/local-census | M |
+| mom3-node | degree-3 momentum exchange on the whole node (48) (`qca/PREREG_LOCAL_mom3.md`) | sampled slot sets, HiGHS | First run failed at 35 min (HiGHS crash): about 19,500 sets, no hit. Supervisor added (04dca69, 3b009d9); registered search open | partial | 4930779 | research/local-census | M |
 
 ## C. Quantum research laws (Universe24-Q) and local composites
 | id | question / file | method | result | verdict | commit | branch | PHYSICS row |
@@ -77,20 +77,6 @@ CPU/OOM losses known: one cloud run lost to a container restart (N60, rerun; rel
 | P1b3 | any interaction strength (`qca/PREREG_LOCAL_composite_P1b3.md`) | numerics | FAIL on 6 kept phi; 5 stopped for futility | ruled out | 3882bca | research/local-census | B |
 | P1b4 | every certified coin (`qca/PREREG_LOCAL_composite_P1b4.md`) | numerics | FAIL on all 12 cells | ruled out | 758248a | research/local-census | B |
 | P1c | velocity-matched contact interaction (`qca/PREREG_LOCAL_composite_P1c.md`) | numerics | same/opp FAIL; perp jobs hung and were never measured | partial (perp lost) | 94b0a56 | research/local-census | B |
-
-## Kabbalah track (background; NOT in this repository)
-Relayed on 2026-12-26 by another of the user's sessions from the user's notes. **Not verified here**; no code or commit
-for it was seen in this repository. Rounds 1-6 live in a channel document and its file folder.
-
-| item | relayed result | verdict (as relayed) |
-|---|---|---|
-| Ari tree quantum walk, Keter to Malkhut | 0.82, p=0.0003; explained by near-cospectral Keter/Malkhut | explained |
-| Gra tree | 0.88, p=0.003 | open |
-| Kircher tree | no effect | ruled out |
-| 231 gates | p=0.22, nothing | ruled out |
-| Sefer Yetzirah cube, cone anisotropy | 0.037; mixed faces/edges/corners 73/20/7% gives 0.0003 in momentum space | open |
-| Cube inside the repository step rule | failed: 0.27 vs best coin 0.12 | ruled out |
-| Triad coin on cube (queued 23 Dec) | result unknown | lost |
 
 ## Next steps, ranked by score = P(meaningful) x value / cost (estimates by judgment, not measured)
 | rank | step | P | value | cost | score |

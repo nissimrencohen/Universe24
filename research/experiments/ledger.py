@@ -114,20 +114,6 @@ nrows = []
 for k, d in sorted(ids.items(), key=lambda x: (int(re.search(r'\d+', x[0])[0]), x[0])):
     res = d['r']
     nrows.append([k, clean(d['q'] or '(no separate registration heading)', 170), 'Universe24-Q numerics', clean(res, 260) if res else 'no result heading found', verdict(res[:450]) if res else 'open (read source)', bymsg(k), AUD, '- (separate law)'])
-kab = '''## Kabbalah track (background; NOT in this repository)
-Relayed on 2026-12-26 by another of the user's sessions from the user's notes. **Not verified here**; no code or commit
-for it was seen in this repository. Rounds 1-6 live in a channel document and its file folder.
-
-| item | relayed result | verdict (as relayed) |
-|---|---|---|
-| Ari tree quantum walk, Keter to Malkhut | 0.82, p=0.0003; explained by near-cospectral Keter/Malkhut | explained |
-| Gra tree | 0.88, p=0.003 | open |
-| Kircher tree | no effect | ruled out |
-| 231 gates | p=0.22, nothing | ruled out |
-| Sefer Yetzirah cube, cone anisotropy | 0.037; mixed faces/edges/corners 73/20/7% gives 0.0003 in momentum space | open |
-| Cube inside the repository step rule | failed: 0.27 vs best coin 0.12 | ruled out |
-| Triad coin on cube (queued 23 Dec) | result unknown | lost |
-'''
 nxt = '''## Next steps, ranked by score = P(meaningful) x value / cost (estimates by judgment, not measured)
 | rank | step | P | value | cost | score |
 |---|---|---|---|---|---|
@@ -147,7 +133,7 @@ G geometry, B bodies/species, C clocks, E Einstein, Q quantum. No Unestablished 
 CPU/OOM losses known: one cloud run lost to a container restart (N60, rerun; relayed), P1c perp jobs never measured.
 
 ## A. Installed law (capacity-scatter48)
-''' + table(installed) + '\n## B. Changed gates and step laws (not Universe24)\n' + table(variant) + '\n## C. Quantum research laws (Universe24-Q) and local composites\n' + table(quantum) + '\n' + kab + '\n' + nxt + '\n## D. Numbered findings (extracted)\n' + table(frows) + '\n## E. Numbered Universe24-Q runs, N series (extracted from PREREG_D6_step8.md and headings)\n' + table(nrows)
+''' + table(installed) + '\n## B. Changed gates and step laws (not Universe24)\n' + table(variant) + '\n## C. Quantum research laws (Universe24-Q) and local composites\n' + table(quantum) + '\n' + nxt + '\n## D. Numbered findings (extracted)\n' + table(frows) + '\n## E. Numbered Universe24-Q runs, N series (extracted from PREREG_D6_step8.md and headings)\n' + table(nrows)
 (R / 'LEDGER.md').write_text(out)
 print(len(installed), len(variant), len(quantum), len(frows), len(nrows), len(out))
 from collections import Counter
